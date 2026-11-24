@@ -68,6 +68,7 @@ Never run `scripts/test-everything.sh` with `--force`. Always run it without the
 - [goals.md](goals.md): what Graft aims to be.
 - `docs/setup.md`: set up the project and a worktree.
 - `docs/development.md`: develop, test and contribute.
+- `docs/performance-tests.md`: the performance tests and the repos they run on.
 - `docs/architecture.md`: the parts, how they fit together and why.
 - `docs/user-guide.md`: how a user installs and uses Graft.
 - `docs/spec/`: what the app does, feature by feature.

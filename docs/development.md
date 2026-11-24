@@ -59,7 +59,7 @@ smoke-tests/         The smoke tests: one directory per test, each with a test.s
 .github/workflows/   The CI workflow and one release workflow per platform.
 .claude/commands/    The /ziggy: Claude Code commands that came with the template.
 what-changed.yaml    The files each check watches, for scripts/test-everything.sh.
-docs/                Setup, development, architecture, the user guide, the spec, the testing manual and the rules.
+docs/                Setup, development, performance testing, architecture, the user guide, the spec, the testing manual and the rules.
 ```
 
 ## Testing
