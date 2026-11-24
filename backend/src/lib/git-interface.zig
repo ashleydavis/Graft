@@ -96,13 +96,22 @@ pub const RunGit = *const fn (
 ) anyerror!GitResult;
 
 //
+// The text a pane's error row shows when Graft cannot find git on PATH, so the user knows to
+// install git or add its directory to PATH and start Graft again.
+//
+pub const git_not_on_path_text = "Graft could not find git on PATH. Install git, or add the " ++
+    "directory that holds git to PATH, then start Graft again.";
+
+//
 // The Git interface function. Starts `git -C <repo>` with the command's arguments through
 // `start_git`, timing it on the awake clock, which never jumps when the system time is changed.
 // Then it sends the task's event naming the command as the help panel shows it, with how long git
 // ran, so the event is sent once the duration is known. A command the task's cancel stopped is
 // sent too, so the help panel lists it, and then the function returns error.Cancelled. Everything
 // it allocates for the event is freed before it returns. When the event cannot be sent, it frees
-// git's output and returns the error.
+// git's output and returns the error. When git is not on PATH it sets `git_not_on_path_text` as
+// the task's failure text, so the pane that ran the task shows it, and returns the error. Any
+// other failure to start git is returned as it is.
 //
 pub fn run_git(
     io: std.Io,
@@ -123,6 +132,9 @@ pub fn run_git(
     const started = std.Io.Clock.awake.now(io);
 
     const result = start_git(io, services, allocator, argv) catch |err| {
+        if (err == error.GitNotOnPath) {
+            services.fail_with(git_not_on_path_text);
+        }
         if (err == error.Cancelled) {
             try send_git_command_event(
                 io,
@@ -408,8 +420,11 @@ const GitJob = switch (native_os) {
 };
 
 //
-// Starts `git` (found on PATH) with the arguments, waits for it to end and reports its exit code,
-// standard output and standard error. Git runs with the environment `git_environ_map` picks. Git
+// Starts `git` with the arguments, waits for it to end and reports its exit code, standard output
+// and standard error. Git runs with the environment `git_environ_map` picks. Git is looked up on
+// the PATH of that same environment with `git_program_path`, because the spawn searches the PATH of
+// the Io Ziggy gives the task, which on Linux and macOS is Zig's built-in list of system
+// directories. Git
 // and every process it starts, such as a hook, run in a process group of their own on Linux and
 // macOS, or in a job object on Windows, so a cancel ends all of them. While it waits it checks
 // whether the task was cancelled each time git writes and at least every tenth of a second. When
@@ -417,8 +432,8 @@ const GitJob = switch (native_os) {
 // returns error.Cancelled, Ziggy's own error for a cancelled task, so the caller gets the cancel in
 // place of a partial result.
 // A `git` that exits with an error still returns its result, and the caller reads the exit code,
-// because what a failure means depends on the command. It returns an error when it fails to
-// start `git`.
+// because what a failure means depends on the command. It returns error.GitNotOnPath when no
+// directory on PATH holds git, and an error when it fails to start `git`.
 //
 pub fn start_git(
     io: std.Io,
@@ -428,16 +443,22 @@ pub fn start_git(
 ) anyerror!GitResult {
     assert(args.len > 0);
 
-    const argv = try allocator.alloc([]const u8, args.len + 1);
-    defer allocator.free(argv);
-
-    argv[0] = "git";
-    @memcpy(argv[1..], args);
-
     var arena_state = std.heap.ArenaAllocator.init(allocator);
     defer arena_state.deinit();
 
     const environ_map = try git_environ_map(arena_state.allocator());
+
+    const git_path = try git_program_path(
+        io,
+        arena_state.allocator(),
+        environ_map.get("PATH") orelse "",
+    ) orelse return error.GitNotOnPath;
+
+    const argv = try allocator.alloc([]const u8, args.len + 1);
+    defer allocator.free(argv);
+
+    argv[0] = git_path;
+    @memcpy(argv[1..], args);
 
     var child = try spawn_git(io, argv, environ_map);
     defer child.kill(io);
@@ -529,7 +550,7 @@ fn spawn_git(
     environ_map: *const std.process.Environ.Map,
 ) !std.process.Child {
     assert(argv.len > 1);
-    assert(std.mem.eql(u8, argv[0], "git"));
+    assert(std.mem.endsWith(u8, argv[0], git_program_name));
 
     if (native_os == .windows) {
         return try std.process.spawn(io, .{
@@ -661,3 +682,62 @@ extern "kernel32" fn TerminateJobObject(
     job: windows.HANDLE,
     exit_code: windows.UINT,
 ) callconv(.winapi) windows.BOOL;
+
+//
+// The name of git's program file: `git` with the ending the system gives programs, so it is
+// `git.exe` on Windows and `git` on Linux and macOS.
+//
+pub const git_program_name = "git" ++ builtin.target.exeFileExt();
+
+//
+// Looks for git's program in each directory of the PATH value in turn, as a shell does, and
+// returns the path of the first one Graft may run, allocated with the arena, or null when no
+// directory holds one. `start_git` starts git by that path. A directory that is missing, is not a
+// directory or does not let Graft run git from it is passed over, as a shell passes over it. Any
+// other error reading a directory is returned, because it is a fault of the file system.
+//
+pub fn git_program_path(
+    io: std.Io,
+    arena: std.mem.Allocator,
+    path_value: []const u8,
+) !?[]const u8 {
+    var directories = std.mem.tokenizeScalar(u8, path_value, std.fs.path.delimiter);
+    while (directories.next()) |directory| {
+        assert(directory.len > 0);
+        const candidate = try std.fs.path.join(arena, &.{
+            directory,
+            git_program_name,
+        });
+        assert(std.mem.endsWith(u8, candidate, git_program_name));
+        if (try is_runnable_file(io, candidate)) {
+            return candidate;
+        }
+    }
+    return null;
+}
+
+//
+// Checks whether the file at the path exists and Graft may run it, for `git_program_path`. A
+// missing file and a file Graft may not run are both a no, so the search moves on to the next
+// directory. Any other error is returned.
+//
+pub fn is_runnable_file(io: std.Io, path: []const u8) !bool {
+    assert(path.len > 0);
+
+    std.Io.Dir.cwd().access(io, path, .{
+        .follow_symlinks = true,
+        .read = false,
+        .write = false,
+        .execute = true,
+    }) catch |err| {
+        switch (err) {
+            error.FileNotFound, error.AccessDenied, error.PermissionDenied => {
+                return false;
+            },
+            else => {
+                return err;
+            },
+        }
+    };
+    return true;
+}

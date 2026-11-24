@@ -2,7 +2,7 @@
 
 What every smoke test uses: it starts the app, talks to it through the remote control server and checks what the frontend shows. Each smoke test's `test.sh` sources it. It defines functions only, and stops the app when the smoke test ends, however it ends.
 
-- `start_test_app`: starts the remote control server and the app with `--remote-control`, which connects to the server, and with `--theme` when `ZIGGY_THEME` is set. The app keeps its config and state files in the smoke test's own directory.
+- `start_test_app`: starts the remote control server and the app with `--remote-control`, which connects to the server, with `--theme` when `ZIGGY_THEME` is set and with `ZIGGY_APP_PATH` as its PATH when that is set. The app keeps its config and state files in the smoke test's own directory.
 - `start_app_on_start_page`: starts the app as `start_test_app` does and waits until it shows its start page, the welcome page. Every smoke test starts the app with it, so a change to the start page is one edit in this file.
 - `restart_test_app`: stops the app and starts it again, with a new remote control server, on the config and state files the last run left.
 - `restart_app_on_start_page`: starts the app again as `restart_test_app` does and waits until it shows its start page.

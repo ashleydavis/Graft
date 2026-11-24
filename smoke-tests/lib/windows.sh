@@ -47,6 +47,7 @@ ziggy_platform_start() {
         LOCALAPPDATA="$(windows_native_path "$test_dir/data")" \
         GRAFT_CONFIG_DIR="$(windows_native_path "$test_dir/config")" \
         GRAFT_STATE_DIR="$(windows_native_path "$test_dir/state")" \
+        ${ZIGGY_APP_PATH:+PATH="$ZIGGY_APP_PATH"} \
         "$app" ${ZIGGY_REMOTE_CONTROL:+--remote-control "$ZIGGY_REMOTE_CONTROL"} ${ZIGGY_THEME:+--theme "$ZIGGY_THEME"}) || return 1
     echo "$pgid" > "$test_dir/$WINDOWS_PGID_FILE_NAME"
 }

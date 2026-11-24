@@ -18,6 +18,7 @@ The repo explorer page shows the open repo (see [open-repo](../open-repo/index.m
 - The commit pane lists every commit, newest first, reading the next page as the list scrolls. Each row shows the commit's title, its refs, its author's name, its author date and the first seven characters of its hash, as [columns](columns/detail.md) describes.
 - While a commits task runs, the commit pane shows grey placeholder rows where commits will appear. When the task fails an error row in the commit pane shows why, such as git log failing in a folder outside a repo, and an error toast shows it as well, as [toasts](../toasts/detail.md) describes. Once the last page has been read, "That is every commit." shows under the last commit, or "There are no commits." in a repo with none, as [columns](columns/detail.md) describes.
 - The `log` wrapper starts `git` through the Git interface function, the one function that runs `git` and reports its exit code, standard output and standard error. Its unit tests use a mock of that function in place of `git`.
+- The Git interface function looks for `git` in each directory on Graft's `PATH` in turn and starts the first one it finds. When no directory on `PATH` holds `git`, the task fails with the text "Graft could not find git on PATH. Install git, or add the directory that holds git to PATH, then start Graft again." The error row of the pane that ran the task shows that text: the commit pane, the commit details pane, the file pane and the changes pane. Any other failure to start `git` fails the task with the text the wrapper sets, or with the error's name when the wrapper sets none.
 
 ## Acceptance criteria
 
@@ -36,6 +37,7 @@ The repo explorer page shows the open repo (see [open-repo](../open-repo/index.m
 - [x] The breadcrumb trail shows the page's title and the page starts with its panes, or with the message that no repo is open.
 - [x] The page reads the open repo, and a smoke test opens its own test repo with the welcome page's "Open repo" button.
 - [x] A script under `scripts/test/` creates the test repo in a known state with a few commits, at `/tmp/graft/test-repo` or at the path given as its argument.
+- [x] When no directory on `PATH` holds `git`, the commit pane, the commit details pane, the file pane and the changes pane show "Graft could not find git on PATH. Install git, or add the directory that holds git to PATH, then start Graft again." in their error row.
 
 ## Open questions
 

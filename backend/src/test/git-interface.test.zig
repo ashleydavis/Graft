@@ -4,8 +4,9 @@
 // can run in parallel with themselves, and checks only that the function starts git with the
 // arguments, reports its exit code, standard output and standard error and sends the event that
 // names the command with how long it ran, and how that command is written for a shell. It checks
-// git runs with the environment Ziggy gives the calling thread, or with the process's own, and that
-// git reads a path after `:(literal)` as itself. It also runs the `log` wrapper's page command
+// git runs with the environment Ziggy gives the calling thread, or with the process's own, that
+// git is looked up on that environment's PATH, what `run_git` sets when git is not on PATH and
+// that git reads a path after `:(literal)` as itself. It also runs the `log` wrapper's page command
 // against a real repo with a merge, a branch of its own, a remote-tracking branch, a detached HEAD
 // and a stash, because only real git shows whether paging every branch and HEAD by a skip count
 // lists every commit once and leaves the stash out, and checks the `git log` commands the `log`
@@ -26,6 +27,7 @@ const ziggy = @import("ziggy");
 const git_branch = @import("../lib/git-branch.zig");
 const git_interface = @import("../lib/git-interface.zig");
 const git_log = @import("../lib/git-log.zig");
+const git_mock = @import("git-mock.zig");
 const test_environment = @import("test-environment.zig");
 
 const assert = std.debug.assert;
@@ -237,6 +239,229 @@ fn read_newest_commit_diff(directory: *const TestDirectory, path: []const u8) ![
 }
 
 //
+// Makes a directory in the test directory and returns its path, allocated with the arena, so a
+// test can put the directory on PATH.
+//
+fn make_child_directory(
+    arena: std.mem.Allocator,
+    directory: *const TestDirectory,
+    name: []const u8,
+) ![]const u8 {
+    const path = try std.fs.path.join(arena, &.{
+        directory.path(),
+        name,
+    });
+    try std.Io.Dir.cwd().createDirPath(io, path);
+    return path;
+}
+
+//
+// Writes a file named as git's program into the directory, with the permission to run it, so
+// `git_program_path` finds it. It holds the text "not a program", so starting it fails.
+//
+fn write_git_program(arena: std.mem.Allocator, directory_path: []const u8) ![]const u8 {
+    const path = try std.fs.path.join(arena, &.{
+        directory_path,
+        git_interface.git_program_name,
+    });
+    try std.Io.Dir.cwd().writeFile(io, .{
+        .sub_path = path,
+        .data = "not a program",
+        .flags = .{
+            .read = false,
+            .truncate = true,
+            .exclusive = true,
+            .permissions = .executable_file,
+        },
+    });
+    return path;
+}
+
+//
+// Joins the directories into one PATH value, split by the system's PATH delimiter.
+//
+fn join_path_value(arena: std.mem.Allocator, directories: []const []const u8) ![]const u8 {
+    const delimiter: []const u8 = &.{std.fs.path.delimiter};
+    return try std.mem.join(arena, delimiter, directories);
+}
+
+test "git_program_path returns the first directory on PATH that holds git" {
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const empty = try make_child_directory(arena.allocator(), &directory, "empty");
+    const first = try make_child_directory(arena.allocator(), &directory, "first");
+    const second = try make_child_directory(arena.allocator(), &directory, "second");
+    const first_git = try write_git_program(arena.allocator(), first);
+    _ = try write_git_program(arena.allocator(), second);
+
+    const git_path = try git_interface.git_program_path(
+        io,
+        arena.allocator(),
+        try join_path_value(arena.allocator(), &.{
+            "",
+            empty,
+            first,
+            second,
+        }),
+    );
+    try std.testing.expectEqualStrings(first_git, git_path.?);
+}
+
+test "git_program_path returns null when no directory on PATH holds git or an entry is a file" {
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const empty = try make_child_directory(arena.allocator(), &directory, "empty");
+    const missing = try std.fs.path.join(arena.allocator(), &.{
+        directory.path(),
+        "missing",
+    });
+    const plain_file = try std.fs.path.join(arena.allocator(), &.{
+        directory.path(),
+        "plain-file",
+    });
+    try std.Io.Dir.cwd().writeFile(io, .{
+        .sub_path = plain_file,
+        .data = "a file, so the PATH entry is not a directory",
+        .flags = .{
+            .read = false,
+            .truncate = true,
+            .exclusive = true,
+        },
+    });
+    const path_value = try join_path_value(arena.allocator(), &.{
+        empty,
+        missing,
+        plain_file,
+        "",
+    });
+    try std.testing.expectEqual(
+        @as(?[]const u8, null),
+        try git_interface.git_program_path(io, arena.allocator(), path_value),
+    );
+    try std.testing.expectEqual(
+        @as(?[]const u8, null),
+        try git_interface.git_program_path(io, arena.allocator(), ""),
+    );
+}
+
+test "git_program_path returns the error a directory on PATH could not be read with" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const long_name = try arena.allocator().alloc(u8, 8192);
+    @memset(long_name, 'a');
+    try std.testing.expectError(
+        error.NameTooLong,
+        git_interface.git_program_path(io, arena.allocator(), long_name),
+    );
+}
+
+//
+// Looks up git in a directory that holds it with an arena on the allocator and frees the arena,
+// for the allocation failure test.
+//
+fn look_up_git_program(allocator: std.mem.Allocator, directory_path: []const u8) !void {
+    var arena = std.heap.ArenaAllocator.init(allocator);
+    defer arena.deinit();
+
+    const git_path = try git_interface.git_program_path(io, arena.allocator(), directory_path);
+    try std.testing.expect(git_path != null);
+}
+
+test "git_program_path frees everything when an allocation fails" {
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const bin = try make_child_directory(arena.allocator(), &directory, "bin");
+    _ = try write_git_program(arena.allocator(), bin);
+    try std.testing.checkAllAllocationFailures(
+        std.testing.allocator,
+        look_up_git_program,
+        .{bin},
+    );
+}
+
+//
+// Runs `git --version` through `run_git` with PATH set to the PATH value in the calling thread's
+// environment, as Ziggy gives a task's thread, frees what git wrote and returns the error
+// `run_git` failed with. It puts the text `run_git` set with `fail_with` in `failure`, or null
+// when it set none.
+//
+fn run_git_with_path(path_value: []const u8, failure: *?[]const u8) !void {
+    var environment = try std.testing.environ.createMap(std.testing.allocator);
+    defer environment.deinit();
+
+    try environment.put("PATH", path_value);
+    ziggy.utils.process_env.setEnvironMap(&environment);
+    defer ziggy.utils.process_env.setEnvironMap(null);
+
+    var task = git_mock.mock_task();
+    defer failure.* = task.failure;
+
+    const result = try git_interface.run_git(
+        io,
+        git_mock.mock_services(&task),
+        std.testing.allocator,
+        .{
+            .repo_path = ".",
+            .args = &.{"--version"},
+        },
+    );
+    std.testing.allocator.free(result.stdout);
+    std.testing.allocator.free(result.stderr);
+}
+
+test "run_git sets the text that git is not on PATH and fails when no directory on PATH holds it" {
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const empty = try make_child_directory(arena.allocator(), &directory, "empty");
+    var failure: ?[]const u8 = null;
+    try std.testing.expectError(error.GitNotOnPath, run_git_with_path(empty, &failure));
+    try std.testing.expectEqualStrings(
+        "Graft could not find git on PATH. Install git, or add the directory that holds git " ++
+            "to PATH, then start Graft again.",
+        failure.?,
+    );
+}
+
+test "run_git sets no text and returns the error when git on PATH fails to start" {
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const bin = try make_child_directory(arena.allocator(), &directory, "bin");
+    _ = try write_git_program(arena.allocator(), bin);
+    var failure: ?[]const u8 = null;
+    if (run_git_with_path(bin, &failure)) |_| {
+        return error.TestExpectedError;
+    } else |err| {
+        try std.testing.expect(err != error.GitNotOnPath);
+    }
+    try std.testing.expectEqual(@as(?[]const u8, null), failure);
+}
+
 // The data the start git test task is queued with: the arguments to start git with.
 //
 const StartGitTaskRequest = struct {

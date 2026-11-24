@@ -42,6 +42,7 @@ ziggy_platform_start() {
         CFFIXED_USER_HOME="$test_dir/home" \
         GRAFT_CONFIG_DIR="$test_dir/config" \
         GRAFT_STATE_DIR="$test_dir/state" \
+        ${ZIGGY_APP_PATH:+PATH="$ZIGGY_APP_PATH"} \
         "$app" ${ZIGGY_REMOTE_CONTROL:+--remote-control "$ZIGGY_REMOTE_CONTROL"} ${ZIGGY_THEME:+--theme "$ZIGGY_THEME"} "-geometry=$MACOS_WINDOW_SIZE") || return 1
     echo "$pgid" > "$test_dir/$MACOS_PGID_FILE_NAME"
 }

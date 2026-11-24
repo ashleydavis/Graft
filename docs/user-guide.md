@@ -10,7 +10,7 @@ Graft runs on Linux, Windows and macOS (Intel and Apple silicon). Each platform'
 - Windows: a zip and an `.msi` installer, which installs Graft for the current user with a Start menu shortcut. It needs no administrator rights.
 - macOS: a `.dmg` and a zip, one of each for Intel and for Apple silicon. The app is not notarized.
 
-Graft runs the `git` command, so Git must be installed and on `PATH`.
+Graft runs the `git` command, so Git must be installed and on `PATH`. Graft looks for `git` in each directory on its `PATH`. When none holds it, each pane that reads from Git shows "Graft could not find git on PATH. Install git, or add the directory that holds git to PATH, then start Graft again." in place of what it reads.
 
 ## Running Graft
 
