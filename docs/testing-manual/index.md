@@ -13,3 +13,4 @@ The manual test steps for every top-level feature of Graft. See [README.md](READ
 - [zoom](zoom/index.md): zooming the window with the keys and the View menu, and starting at the saved zoom.
 - [toasts](toasts/index.md): the error toasts at the bottom left of the window, which show why a Git operation failed.
 - [layout](layout/index.md): the top bar with the breadcrumb trail and the theme menu, the left and right sidebars and the main content area every page shows in.
+- [tree-view](tree-view/index.md): the tree view every tree in Graft draws with, with guide lines, +/- toggles, merged single directories, Expand all and Collapse all and the tree keys.

@@ -1,0 +1,75 @@
+# Tree view
+
+## Overview
+
+Every tree in Graft, such as the directory browser and the lists of files, is drawn by one tree view component, so every tree looks and behaves the same, as the style guide's trees do. A page gives the tree view its items and the tree view draws them. A page that reads a directory's items only as the user opens it, such as the directory browser, is sent each directory the user opens.
+
+## Behaviour
+
+### Rows
+
+- The tree view lives in `frontend/src/components/tree-view.tsx`, because more than one page uses it.
+- It takes the tree's items. Each item has a path and a name. A directory has the items inside it.
+- It draws one row per item shown. A directory's subdirectories come before its files, both in name order.
+- Each row is a MaterialUI `ListItemButton`, with the style guide's hover and selected colours. A click on a row selects it.
+- A directory's row shows a folder icon, open while the directory is open, and draws in the muted text colour. A file's row shows a file icon.
+- A page chooses whether every directory starts open, as in a list of changed files, or every directory starts collapsed, as in the directory browser.
+
+### Guide lines
+
+- Each row draws tree guide lines as the style guide's `TreeGuides` does, in `--color-border-control`.
+- A row has one indent column per directory it sits inside.
+- A column draws a line down where an outer directory's rows carry on below.
+- The column beside the row draws a junction when more items of its directory follow it and a corner beside the last item of its directory.
+
+### Toggles
+
+- A directory's row has a +/- toggle on its tree line, as the style guide's `DirectoryToggle`: a minus while the directory is open and a plus while it is collapsed.
+- The toggle's tooltip is "Collapse the directory" or "Expand the directory", with its keys, Space or E.
+- A click on the toggle opens or closes the directory and leaves the selection as it was.
+
+### Merged directories
+
+- A run of directories that each hold only the next directory shows as one row. Its name is the run's names joined with "/", as in "frontend/src/components".
+- Opening or closing that row opens or closes the run as one.
+
+### Expand all and Collapse all
+
+- The bar above the tree, as the style guide's `TreeBar`, has an Expand all button and a Collapse all button.
+- Expand all opens every directory of the tree. Collapse all closes every directory of the tree.
+- Their tooltips name the A key, which expands every directory when all are collapsed and collapses them all otherwise.
+
+### Focusing on a directory
+
+- F focuses the tree on the selected directory: the tree shows only the items inside it, drawn from it down. Focusing on a directory opens it.
+- While the tree is focused on a directory, the bar shows the directory's path with a back button. The back button's tooltip is "Back to the directory above", with its key, U.
+- U and the back button focus the tree on the directory above, and on the top of the tree from a directory at the top. The row that holds the directory the tree was focused on is selected.
+
+### Keys
+
+- The tree keys act only while the tree has the keyboard focus.
+- Up and Down move the selection to the row above or below. With no row selected, either key selects the first row.
+- E or Space opens the selected directory when it is collapsed and closes it when it is open.
+- F focuses the tree on the selected directory and U goes to the directory above, as above.
+- A expands every directory when all are collapsed and collapses them all otherwise.
+- A key held with Ctrl, Alt, Cmd or Shift leaves the tree as it was, as the style guide's `directoryKeyAction` does.
+
+### Look
+
+- The tree view uses the style guide's tokens, so it shows in Graft's light and dark themes.
+- Every element a test touches has a `data-id`, which starts with the tree's own `data-id`, so a page with several trees can tell them apart.
+
+## Acceptance criteria
+
+- [x] One row per item shown, each subdirectory before the files of its directory, both in name order.
+- [x] Guide lines with a line, a junction or a corner in each indent column, in `--color-border-control`.
+- [x] A +/- toggle on each directory's tree line, with its tooltip and keys, that opens or closes the directory and leaves the selection as it was.
+- [x] A run of single directories shows as one row named with "/" and opens and closes as one.
+- [x] Expand all and Collapse all open and close every directory.
+- [x] The rows are `ListItemButton`s with the style guide's hover and selected colours, and a click selects a row.
+- [x] Up, Down, E, Space, F, U and A do what the Keys section above sets out, only while the tree has the keyboard focus and with no Ctrl, Alt, Cmd or Shift held.
+- [x] The tree shows in the light and dark themes.
+
+## Open questions
+
+None.
