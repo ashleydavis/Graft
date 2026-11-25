@@ -85,8 +85,7 @@ BINARY_FILE_SIZE_BYTES=8388608
 #
 # A binary file is written in chunks, each a header with the chunk's index followed by random
 # bytes. The chunk size is larger than zlib's 32 KiB window, so the file keeps its full size when
-# Git compresses it. The
-# header is "b<file index in 4 digits>-chunk<chunk index in 5 digits>".
+# Git compresses it. The header is "b<file index in 4 digits>-chunk<chunk index in 5 digits>".
 #
 BINARY_CHUNK_SIZE_BYTES=65536
 BINARY_CHUNK_HEADER_SIZE_BYTES=16
