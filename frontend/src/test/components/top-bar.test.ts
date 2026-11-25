@@ -2,7 +2,7 @@
 // Tests the top bar: renders it with each state of the two sidebars and each theme setting and
 // checks it shows Graft's name, that each button's label says what a click does next, that a click
 // asks for the change, that the theme menu's choice is passed on, that it shows the breadcrumb
-// trail it is given between the buttons, that it shows the Ctrl+/ reminder and that its keyboard
+// trail it is given between the buttons, that it shows no Ctrl+/ reminder and that its keyboard
 // shortcuts button runs the Keyboard Shortcuts action and names Ctrl+/ in its tooltip.
 //
 
@@ -118,7 +118,7 @@ describe("TopBar", () => {
         expect(props.onToggleRightSidebar).not.toHaveBeenCalled();
     });
 
-    test("shows the reminder of the key that shows the keyboard shortcuts", () => {
+    test("shows no reminder of the key that shows the keyboard shortcuts", () => {
         const { container } = render(createElement(TopBar, {
             isLeftSidebarMinimised: true,
             onToggleLeftSidebar: jest.fn(),
@@ -129,23 +129,16 @@ describe("TopBar", () => {
             themeSetting: "dark",
             onChooseThemeSetting: jest.fn(),
         }));
-        expect(container.querySelector("[data-id=\"top-bar-shortcuts-reminder\"]")?.textContent).toBe("Ctrl+/: Show hotkeys");
+        expect(container.querySelector("[data-id=\"top-bar-shortcuts-reminder\"]")).toBeNull();
+        expect(screen.queryByText("Ctrl+/: Show hotkeys")).toBeNull();
     });
 
-    test("puts the reminder between the breadcrumb trail and the keyboard shortcuts button", () => {
-        renderTopBar(false, false);
-        const reminder = screen.getByText("Ctrl+/: Show hotkeys");
-        expect(reminder.getAttribute("data-id")).toBe("top-bar-shortcuts-reminder");
-        expect(reminder.previousElementSibling?.getAttribute("data-id")).toBe("top-bar-trail");
-        expect(reminder.nextElementSibling?.getAttribute("data-id")).toBe("shortcuts-button");
-    });
-
-    test("puts the keyboard shortcuts button between the reminder and the theme menu's button", () => {
+    test("puts the keyboard shortcuts button between the breadcrumb trail and the theme menu's button", () => {
         renderTopBar(false, false);
         const button = screen.getByLabelText("Show keyboard shortcuts");
         expect(button.getAttribute("data-id")).toBe("shortcuts-button");
         expect(button.querySelector("svg[data-icon=\"keyboard\"]")).not.toBeNull();
-        expect(button.previousElementSibling?.getAttribute("data-id")).toBe("top-bar-shortcuts-reminder");
+        expect(button.previousElementSibling?.getAttribute("data-id")).toBe("top-bar-trail");
         expect(button.nextElementSibling?.getAttribute("data-id")).toBe("theme-button");
     });
 
@@ -193,16 +186,16 @@ describe("TopBar", () => {
         expect(content?.lastElementChild?.textContent).toBe("Ctrl+/");
     });
 
-    test("shows the breadcrumb trail between Graft's name and the reminder", () => {
+    test("shows the breadcrumb trail between Graft's name and the keyboard shortcuts button", () => {
         renderTopBar(false, false);
         const trailArea = screen.getByText("Repo explorer").closest("[data-id=\"top-bar-trail\"]");
         expect(trailArea).not.toBeNull();
         expect(trailArea?.textContent).toBe("graftRepo explorer");
         expect(trailArea?.previousElementSibling?.getAttribute("data-id")).toBe("top-bar-name");
-        expect(trailArea?.nextElementSibling?.getAttribute("data-id")).toBe("top-bar-shortcuts-reminder");
+        expect(trailArea?.nextElementSibling?.getAttribute("data-id")).toBe("shortcuts-button");
     });
 
-    test("holds only Graft's name, the breadcrumb trail, the reminder, the keyboard shortcuts button, the theme menu's button and the two sidebar buttons", () => {
+    test("holds only Graft's name, the breadcrumb trail, the keyboard shortcuts button, the theme menu's button and the two sidebar buttons", () => {
         const { container } = render(createElement(TopBar, {
             isLeftSidebarMinimised: false,
             onToggleLeftSidebar: jest.fn(),
@@ -216,7 +209,7 @@ describe("TopBar", () => {
         const topBar = container.querySelector("[data-id=\"top-bar\"]");
         expect(topBar?.querySelectorAll("button").length).toBe(4);
         expect(topBar?.querySelectorAll("a").length).toBe(0);
-        expect(topBar?.textContent).toBe("GraftgraftRepo explorerCtrl+/: Show hotkeys");
+        expect(topBar?.textContent).toBe("GraftgraftRepo explorer");
     });
 });
 

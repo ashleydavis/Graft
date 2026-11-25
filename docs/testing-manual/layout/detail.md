@@ -25,7 +25,7 @@ bun run macos
 ## Steps
 
 1. Wait for Graft's window to open on the welcome page. Check the left sidebar has a highlighted "Welcome" link and no "Repo explorer" link and the breadcrumb trail reads "Welcome" alone, because no repo is open. Choose File, then "Open repo", choose `/tmp/graft/test-repo`, then click "About" in the left sidebar.
-2. Check a top bar runs across the top of the window, holding only a menu button and the name "Graft" at its left, buttons at its right for the keyboard shortcuts, the theme and the right sidebar with "Ctrl+/: Show hotkeys" just before them and the breadcrumb trail between: "test-repo", a chevron, then "About" with a drop-down arrow, larger and bolder than "test-repo", like the name "Graft", and still inside the top bar.
+2. Check a top bar runs across the top of the window, holding only a menu button and the name "Graft" at its left, buttons at its right for the keyboard shortcuts, the theme and the right sidebar and the breadcrumb trail between, with no "Ctrl+/: Show hotkeys" text: "test-repo", a chevron, then "About" with a drop-down arrow, larger and bolder than "test-repo", like the name "Graft", and still inside the top bar.
 3. Check the left sidebar runs down the left under the top bar, with "Welcome" and "Repo explorer" links at its top in that order and "Help" and "About" links at its bottom, each with an icon. Check the About link is highlighted.
 4. Check the About page shows in the main content area, to the right of the left sidebar.
 5. Check the right sidebar is closed: the main content area reaches the right edge of the window.
@@ -44,7 +44,7 @@ bun run macos
 18. Click "Help" in the drop-down. Check the drop-down closes and the Help page still shows.
 19. Click "Help" in the trail, then "About". Check the About page shows and the trail ends with "About".
 20. Click "Welcome" in the left sidebar. Check the welcome page shows, the Welcome link is highlighted and the trail reads "Welcome" alone, plain text, larger and bolder, with no "test-repo" step even though the repo is open. Click "Help" in the left sidebar and check the trail starts with "test-repo" again, then click "Welcome" again. Check the welcome page shows again with the trail "Welcome" alone.
-21. Hover over the keyboard button just after "Ctrl+/: Show hotkeys". Check its tooltip is "Show keyboard shortcuts" followed by "Ctrl+/". Click it. Check the keyboard shortcuts overlay shows over the page. Press Escape to close it.
+21. Hover over the keyboard button just after the breadcrumb trail. Check its tooltip is "Show keyboard shortcuts" followed by "Ctrl+/". Click it. Check the keyboard shortcuts overlay shows over the page. Press Escape to close it.
 22. Hover over the button to the left of the right sidebar's button. Check it shows a half filled circle with a small chevron and its tooltip is "Theme: System. Choose a theme".
 23. Click it. Check a menu opens under it, headed "Theme", with rows for Light, Dark and System, each with its icon and a line saying what it does, and System highlighted.
 24. Press Escape. Check the menu closes and the theme does not change.

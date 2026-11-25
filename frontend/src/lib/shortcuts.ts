@@ -75,7 +75,7 @@ export function shortcutKeyNames(keys: string): string[] {
 //
 // The keys of the second shortcut that shows and closes the keyboard shortcuts overlay, as Graft
 // writes them on every platform. Ziggy's shortcut syntax refuses `/` as a key, so Graft matches
-// this one itself, and the overlay and the top bar's reminder show it from here.
+// this one itself, and the overlay, the top bar's tooltip and the Help page show it from here.
 //
 export const shortcutsOverlayCtrlKeys = "Ctrl+/";
 

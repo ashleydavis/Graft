@@ -1,7 +1,7 @@
 //
 // The top bar: the bar across the top of the window with Graft's name, the breadcrumb trail, the
-// reminder of the key that shows the keyboard shortcuts, the button that shows them, the theme menu
-// and the buttons that minimise and expand the left sidebar and slide the right sidebar in and out.
+// button that shows the keyboard shortcuts, the theme menu and the buttons that minimise and expand
+// the left sidebar and slide the right sidebar in and out.
 //
 
 import { faBars, faKeyboard, faTableColumns } from "@fortawesome/free-solid-svg-icons";
@@ -66,12 +66,9 @@ export interface ITopBarProps {
 // button and shows the theme in use. Each button's label and tooltip say what a click does, in
 // Graft's shared label tooltip.
 // The breadcrumb trail takes the free space between them, set off by a divider, so it says where
-// the user is without moving the buttons. After the trail the bar always shows "Ctrl+/: Show
-// hotkeys", to remind the user of the key that shows the keyboard shortcuts overlay. It is styled
-// as the style guide shows a shortcut beside a command: small, muted and in the code font, kept on
-// one line. Between the reminder and the theme menu's button sits the keyboard shortcuts button,
-// so the button is beside the reminder of its key. A click runs the Keyboard Shortcuts action, the
-// one `?` runs, whose handler the overlay registers, so the overlay opens the same way from both.
+// the user is without moving the buttons. Between the trail and the theme menu's button sits the
+// keyboard shortcuts button. A click runs the Keyboard Shortcuts action, the one `?` runs, whose
+// handler the overlay registers, so the overlay opens the same way from both.
 // Its tooltip is the shared tooltip with a shortcut, which names the button's action and Ctrl+/.
 //
 export function TopBar({ isLeftSidebarMinimised, onToggleLeftSidebar, isRightSidebarOpen, onToggleRightSidebar, trail, onNavigate, themeSetting, onChooseThemeSetting }: ITopBarProps): JSX.Element {
@@ -91,9 +88,6 @@ export function TopBar({ isLeftSidebarMinimised, onToggleLeftSidebar, isRightSid
             <div data-id="top-bar-trail" className="mx-[var(--space-2)] flex min-w-0 flex-1 items-center self-stretch border-l border-[var(--color-border)] my-[var(--space-2)] pl-[var(--space-4)]">
                 <BreadcrumbTrail steps={trail} onNavigate={onNavigate} />
             </div>
-            <span data-id="top-bar-shortcuts-reminder" className="shrink-0 select-none whitespace-nowrap font-[family-name:var(--font-mono)] text-[length:var(--text-sm)] text-[var(--color-text-muted)]">
-                {shortcutsOverlayCtrlKeys}: Show hotkeys
-            </span>
             <ShortcutTooltip label={shortcutsButtonLabel} shortcut={shortcutsOverlayCtrlKeys} dataId="shortcuts-button-tooltip">
                 <IconButton
                     data-id="shortcuts-button"

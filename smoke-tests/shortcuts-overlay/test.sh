@@ -9,8 +9,8 @@
 # Quit. Then `?` typed in the breadcrumb trail drop-down's search box types the character and leaves
 # the overlay closed. Ctrl+/, pressed with the key-down test command, shows the overlay from that
 # search box without typing, stays open while Ctrl+/ repeats, lists Ctrl+/, closes the overlay
-# from its own search box and shows it from the page. The top bar shows "Ctrl+/: Show hotkeys", and
-# a click on the top bar's keyboard shortcuts button shows the overlay. See test.md.
+# from its own search box and shows it from the page. The top bar shows no "Ctrl+/: Show hotkeys"
+# reminder, and a click on the top bar's keyboard shortcuts button shows the overlay. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -195,8 +195,8 @@ fi
 press_key Escape
 wait_for_missing_element shortcuts-overlay 30
 
-# The top bar reminds the user of Ctrl+/.
-wait_for_text top-bar-shortcuts-reminder "Ctrl+/: Show hotkeys" 30
+# The top bar runs from the breadcrumb trail straight to the keyboard shortcuts button, with no reminder of Ctrl+/.
+wait_for_missing_element top-bar-shortcuts-reminder 30
 
 # A click on the top bar's keyboard shortcuts button shows the overlay with an empty search box and
 # every shortcut. Escape closes it.
