@@ -3,12 +3,13 @@
 // that it queues the commit details task for the commit, shows that it is loading, then shows the
 // "Commit details" row above the changed files, with each file's change type and line counts in
 // its tooltip, and leaves the commit's message and facts to the "Commit details" pane, or shows why
-// they could not be read, and that clicking the row, a file or the close button reports it. It
-// checks the row and each changed file are MaterialUI ListItemButtons with the selected one set as
-// selected and the open one marked open, that the pane reports the commit it read and that its
-// border is in the style guide's active pane colour while it is active, and that the pane's
-// scrolling area scrolls to show the selected row each time the selection changes. It checks a
-// changed file's pinnable file tooltip pins with P and closes with Escape. It also checks the
+// they could not be read, and that clicking the row, a file or the close button reports it. Given
+// another commit, it stays drawn, reads that commit and drops the result read for the commit
+// before. It checks the row and each changed file are MaterialUI ListItemButtons with the selected
+// one set as selected and the open one marked open, that the pane reports the commit it read and
+// that its border is in the style guide's active pane colour while it is active, and that the
+// pane's scrolling area scrolls to show the selected row each time the selection changes. It checks
+// a changed file's pinnable file tooltip pins with P and closes with Escape. It also checks the
 // colour, name and meaning of each change type and the text of the line counts.
 // It checks the maximise button reports a click, sits before the close button and the card fills
 // the repo explorer while maximised.
@@ -24,7 +25,7 @@ import { ICommitJson } from "../../../../lib/commits";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { COMMIT_DETAILS_PATH } from "../../../../lib/repo-explorer";
-import { CommitDetailsPane, FileTip, lineCountsText, IVerticalEdges, scrollRowIntoView, scrollTopShowingRow, statusColorClass, statusTip } from "../../../../pages/repo-explorer/components/commit-details-pane";
+import { CommitDetailsPane, FileTip, ICommitDetailsPaneProps, lineCountsText, IVerticalEdges, scrollRowIntoView, scrollTopShowingRow, statusColorClass, statusTip } from "../../../../pages/repo-explorer/components/commit-details-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
 
@@ -123,8 +124,16 @@ const commitHash = "1111111111111111111111111111111111111111";
 // Ends the task the pane queued, as the backend does, with the result.
 //
 function completeTask(ziggy: FakeTaskZiggy, result: ITaskCompletedEvent["result"]): void {
-    const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[0][0];
-    const onTaskCompleted = (ziggy.onTaskCompleted as jest.Mock).mock.calls[0][0];
+    completeTaskAt(ziggy, 0, result);
+}
+
+//
+// Ends the task the pane queued at the index of window.ziggy's addTask calls, as the backend does,
+// with the result.
+//
+function completeTaskAt(ziggy: FakeTaskZiggy, index: number, result: ITaskCompletedEvent["result"]): void {
+    const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[index][0];
+    const onTaskCompleted = (ziggy.onTaskCompleted as jest.Mock).mock.calls[index][0];
     act(() => {
         onTaskCompleted({
             taskId: task.taskId,
@@ -223,7 +232,14 @@ function renderPane(selectedPath: string | undefined, onSelectFile: jest.Mock, o
 // Makes the pane renderPane renders, so a test can render it again with another selected file.
 //
 function paneElement(selectedPath: string | undefined, onSelectFile: jest.Mock, onClose: jest.Mock, isActive: boolean, onReadCommit: jest.Mock): ReactElement {
-    return createElement(CommitDetailsPane, {
+    return createElement(CommitDetailsPane, paneProps(selectedPath, onSelectFile, onClose, isActive, onReadCommit));
+}
+
+//
+// Makes the props paneElement gives the pane, so a test can render it again with another commit.
+//
+function paneProps(selectedPath: string | undefined, onSelectFile: jest.Mock, onClose: jest.Mock, isActive: boolean, onReadCommit: jest.Mock): ICommitDetailsPaneProps {
+    return {
         repoPath: "/repo",
         hash: commitHash,
         selectedPath,
@@ -237,7 +253,7 @@ function paneElement(selectedPath: string | undefined, onSelectFile: jest.Mock, 
         onReadCommit,
         onClose,
         width: undefined,
-    });
+    };
 }
 
 //
@@ -450,6 +466,44 @@ describe("CommitDetailsPane", () => {
         renderPane(undefined, jest.fn(), onClose, false, jest.fn());
         fireEvent.click(elementWithDataId("commit-details-close"));
         expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    test("stays drawn when given another commit, reads it and drops the result read for the commit before", () => {
+        const ziggy = installFakeTaskZiggy();
+        const onReadFiles = jest.fn();
+        const otherHash = "3333333333333333333333333333333333333333";
+        const { rerender } = render(paneElement(undefined, jest.fn(), jest.fn(), false, onReadFiles));
+        completeTask(ziggy, succeededResult([], ""));
+        const pane = elementWithDataId("commit-details-pane");
+        onReadFiles.mockClear();
+        rerender(createElement(CommitDetailsPane, {
+            ...paneProps(undefined, jest.fn(), jest.fn(), false, onReadFiles),
+            hash: otherHash,
+        }));
+        expect(elementWithDataId("commit-details-pane")).toBe(pane);
+        expect(elementWithDataId("commit-details-heading").textContent).toBe("Commit3333333");
+        expect(screen.getByText("Loading the commit.").getAttribute("data-id")).toBe("commit-details-loading");
+        const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[1][0];
+        expect(task.data).toEqual({
+            repoPath: "/repo",
+            hash: otherHash,
+        });
+        rerender(createElement(CommitDetailsPane, {
+            ...paneProps(undefined, jest.fn(), jest.fn(), false, onReadFiles),
+            hash: commitHash,
+        }));
+        completeTaskAt(ziggy, 1, succeededResult([], ""));
+        expect(screen.getByText("Loading the commit.").getAttribute("data-id")).toBe("commit-details-loading");
+        expect(onReadFiles).not.toHaveBeenCalled();
+        completeTaskAt(ziggy, 2, {
+            taskId: "",
+            status: "failed",
+            errorMessage: "Running git log failed.",
+            type: "commit-details",
+            inputs: null,
+        });
+        expect(screen.getByText("Running git log failed.").getAttribute("data-id")).toBe("commit-details-error");
+        expect(elementWithDataId("commit-details-pane")).toBe(pane);
     });
 
     test("says why the commit could not be read when the task failed", () => {

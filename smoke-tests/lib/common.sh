@@ -599,6 +599,42 @@ bounds_of() {
 }
 
 #
+# Prints the distance in pixels of the element's left edge from the window's left edge, which
+# changes when the page scrolls sideways. Usage: left_edge_of <data-id>
+#
+left_edge_of() {
+    local answer
+    answer="$(control "{\"command\":\"left-edge\",\"dataId\":\"$1\"}")"
+    if [ "$(printf '%s' "$answer" | jq -r '.ok')" != "true" ]; then
+        fail "left-edge $1 failed: $answer"
+    fi
+    printf '%s' "$answer" | jq -r '.value'
+}
+
+#
+# Waits until the element's left edge has stayed where it is for two readings a second apart, so a
+# smooth sideways scroll has ended, and prints where it is.
+# Usage: wait_for_left_edge_to_settle <data-id>
+#
+wait_for_left_edge_to_settle() {
+    local waited=0
+    local last
+    local edge
+    last="$(left_edge_of "$1")"
+    while [ "$waited" -lt "$WAIT_TIMEOUT_SECONDS" ]; do
+        sleep 1
+        waited=$((waited + 1))
+        edge="$(left_edge_of "$1")"
+        if [ "$edge" = "$last" ]; then
+            printf '%s' "$edge"
+            return 0
+        fi
+        last="$edge"
+    done
+    fail "the left edge of $1 never stopped moving. It was last at $last"
+}
+
+#
 # Scrolls the element with the data-id to the end of its content, as a user does with the mouse
 # wheel or the scroll bar. Usage: scroll_to_end <data-id>
 #

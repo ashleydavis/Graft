@@ -12,7 +12,8 @@ import { closingPaneId, paneAnimationClass, REDUCED_MOTION_QUERY } from "../../.
 //
 export interface IAnimatedPaneProps {
     // Names the open pane, or is undefined while the pane is closed. A pane with a new name is
-    // drawn afresh and fades in again, as when another commit's details open.
+    // drawn afresh and fades in again. The same name keeps the column, so its content changes in
+    // place.
     openId: string | undefined;
 
     // Whether another pane is maximised, which hides this pane's column. The pane stays drawn,

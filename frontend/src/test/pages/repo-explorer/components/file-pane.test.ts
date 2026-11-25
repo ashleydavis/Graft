@@ -2,9 +2,10 @@
 // Tests the file pane: renders it with a fake window.ziggy made of Jest mocks and checks that it
 // queues the file diff task for the file, shows only the file's name in its title, shows that it
 // is loading, then shows the diff's lines numbered and coloured by kind, each hunk's lines in a
-// group of their own, or says why it could not be read. It checks that the close button reports
-// it and that the pane's border is in the style guide's active pane colour while it is active,
-// with the card kept to its border.
+// group of their own, or says why it could not be read. Given another file, it stays drawn, reads
+// that file's diff and drops the diff read for the file before. It checks that the close button
+// reports it and that the pane's border is in the style guide's active pane colour while it is
+// active, with the card kept to its border.
 // It checks the maximise button reports a click, sits before the close button and the card fills
 // the repo explorer while maximised.
 // It checks the collapse button and the strip drawn while the pane is collapsed.
@@ -73,8 +74,16 @@ async function hoverTitle(fileName: string): Promise<string | undefined> {
 // Ends the task the pane queued, as the backend does, with the result.
 //
 function completeTask(ziggy: FakeTaskZiggy, result: ITaskCompletedEvent["result"]): void {
-    const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[0][0];
-    const onTaskCompleted = (ziggy.onTaskCompleted as jest.Mock).mock.calls[0][0];
+    completeTaskAt(ziggy, 0, result);
+}
+
+//
+// Ends the task the pane queued at the index of window.ziggy's addTask calls, as the backend does,
+// with the result.
+//
+function completeTaskAt(ziggy: FakeTaskZiggy, index: number, result: ITaskCompletedEvent["result"]): void {
+    const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[index][0];
+    const onTaskCompleted = (ziggy.onTaskCompleted as jest.Mock).mock.calls[index][0];
     act(() => {
         onTaskCompleted({
             taskId: task.taskId,
@@ -84,6 +93,21 @@ function completeTask(ziggy: FakeTaskZiggy, result: ITaskCompletedEvent["result"
             },
         });
     });
+}
+
+//
+// Makes the result of a file diff task that read the diff.
+//
+function diffResult(diff: string): ITaskCompletedEvent["result"] {
+    return {
+        taskId: "",
+        status: "succeeded",
+        outputs: {
+            diff,
+        },
+        type: "file-diff",
+        inputs: null,
+    };
 }
 
 //
@@ -263,6 +287,46 @@ describe("FilePane", () => {
             inputs: null,
         });
         expect(screen.getByText("Running git diff-tree failed.").getAttribute("data-id")).toBe("file-diff-error");
+    });
+
+    test("stays drawn when given another file, reads its diff and drops the diff read for the file before", () => {
+        const ziggy = installFakeTaskZiggy();
+        const props = {
+            repoPath: "/repo",
+            hash: commitHash,
+            file: modifiedFile("notes.txt"),
+            isActive: false,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            onClose: jest.fn(),
+        };
+        const { rerender } = render(createElement(FilePane, props));
+        completeTask(ziggy, diffResult("+The second note.\n"));
+        const pane = document.querySelector("[data-id=\"file-pane\"]");
+        rerender(createElement(FilePane, {
+            ...props,
+            file: modifiedFile("README.md"),
+        }));
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBe(pane);
+        expect(document.querySelector("[data-id=\"file-pane-path\"]")?.textContent).toBe("README.md");
+        expect(screen.getByText("Loading the diff.").getAttribute("data-id")).toBe("file-diff-loading");
+        const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[1][0];
+        expect(task.data).toEqual({
+            repoPath: "/repo",
+            hash: commitHash,
+            path: "README.md",
+        });
+        rerender(createElement(FilePane, {
+            ...props,
+            file: modifiedFile("docs/guide.md"),
+        }));
+        completeTaskAt(ziggy, 1, diffResult("+# Test repo\n"));
+        expect(screen.getByText("Loading the diff.").getAttribute("data-id")).toBe("file-diff-loading");
+        completeTaskAt(ziggy, 2, diffResult("+The guide.\n"));
+        expect(document.querySelector("[data-id=\"file-diff\"]")?.textContent).toContain("The guide.");
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBe(pane);
     });
 
     test("reports that the user closed it", () => {

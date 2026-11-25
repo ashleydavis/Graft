@@ -83,7 +83,9 @@ export interface ICommitDetailsPaneProps {
 // Reads the commit's details and changed files with the commit details task and shows them in a
 // rounded card headed "Commit" and the commit's short hash, with a button that maximises the pane
 // and restores it and a button that closes the pane. It shows that it is loading until the task
-// ends and what went wrong when the commit could not be read. It is 450 pixels wide, or the width
+// ends and what went wrong when the commit could not be read. When another commit is given it
+// stays drawn and reads that commit in the same way, and drops the result of the read it started
+// for the commit before, so only the commit it shows now lands. It is 450 pixels wide, or the width
 // its resize handle set, and fills the repo explorer while the pane is maximised. The card's border
 // is in the style guide's active pane colour while the pane is active. The page's AnimatedPane
 // column animates it as it opens and closes. While it is collapsed it draws the strip with
@@ -95,11 +97,17 @@ export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isAc
     const [error, setError] = useState<string | undefined>(undefined);
 
     useEffect(() => {
+        let isCurrent = true;
+        setDetails(undefined);
+        setError(undefined);
         readCommitDetails({
             taskId: `commit-details-${Date.now()}-${Math.random()}`,
             repoPath,
             hash,
         }, result => {
+            if (!isCurrent) {
+                return;
+            }
             if (result.ok) {
                 setDetails(result.value);
                 onReadCommit(result.value);
@@ -108,6 +116,9 @@ export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isAc
                 setError(result.error.message);
             }
         });
+        return () => {
+            isCurrent = false;
+        };
     }, [repoPath, hash]);
 
     if (isCollapsed) {

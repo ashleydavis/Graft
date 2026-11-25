@@ -5,7 +5,7 @@
 // reduced motion setting is on.
 //
 
-import { CHANGES_LINK, COMMITS_LINK, IRepoExplorerState, linkBranch, tagNameOfLink } from "./repo-explorer";
+import { CHANGES_LINK, COMMIT_DETAILS_PATH, COMMITS_LINK, IRepoExplorerState, linkBranch, tagNameOfLink } from "./repo-explorer";
 
 //
 // The media query that matches while the system's reduced motion setting is on. The panes read it
@@ -45,6 +45,21 @@ export function paneAnimationClass(isClosing: boolean, isReducedMotion: boolean)
 }
 
 //
+// The name of the commit details pane's column while a commit is open, whichever commit it is.
+//
+export const COMMIT_DETAILS_PANE_ID = "commit-details";
+
+//
+// The name of the file pane's column while a commit's file is open, whichever file it is.
+//
+export const FILE_PANE_ID = "file";
+
+//
+// The name of the file pane's column while the "Commit details" pane is open in it.
+//
+export const COMMIT_INFO_PANE_ID = "commit-info";
+
+//
 // The names of the repo explorer's open panes, one per pane after the repo details pane, each
 // undefined while its pane is closed. Each pane's column animates from its name: it opens when the
 // name appears, closes when it goes and opens afresh when it changes.
@@ -54,11 +69,14 @@ export interface IOpenPaneIds {
     // a branch is open, so another branch's pane opens afresh.
     commitPane: string | undefined;
 
-    // The open commit's hash, so another commit's details open afresh.
+    // The commit details pane's name while a commit is open. It stays the same when another commit
+    // opens, so the column stays open and only its content changes.
     commitDetailsPane: string | undefined;
 
-    // The open commit's hash and the open file's path, so another file's diff opens afresh. The
-    // "Commit details" pane opens in the same column, under COMMIT_DETAILS_PATH as its path.
+    // The file pane's name while a commit's file is open. It stays the same when another file
+    // opens, so the column stays open and only the diff changes. The "Commit details" pane opens in
+    // the same column, under COMMIT_DETAILS_PATH as its path, with a name of its own, so it opens
+    // afresh in a file pane's place.
     filePane: string | undefined;
 
     // The changes pane's name while the Changes link is open.
@@ -81,7 +99,7 @@ export interface IOpenPaneIds {
 export function openPaneIds(explorer: IRepoExplorerState, hasOpenChange: boolean): IOpenPaneIds {
     const ids: IOpenPaneIds = {
         commitPane: undefined,
-        commitDetailsPane: explorer.openHash,
+        commitDetailsPane: undefined,
         filePane: undefined,
         changesPane: undefined,
         workingFilePane: undefined,
@@ -94,8 +112,9 @@ export function openPaneIds(explorer: IRepoExplorerState, hasOpenChange: boolean
         ids.commitPane = explorer.openLink;
     }
     if (explorer.openHash !== undefined) {
+        ids.commitDetailsPane = COMMIT_DETAILS_PANE_ID;
         if (explorer.openPath !== undefined) {
-            ids.filePane = `${explorer.openHash} ${explorer.openPath}`;
+            ids.filePane = explorer.openPath === COMMIT_DETAILS_PATH ? COMMIT_INFO_PANE_ID : FILE_PANE_ID;
         }
     }
     if (explorer.openLink === CHANGES_LINK) {

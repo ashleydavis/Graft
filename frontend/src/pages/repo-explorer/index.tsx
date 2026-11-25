@@ -82,7 +82,10 @@ export function RepoExplorerPage(): JSX.Element {
 // closes the file pane and closing a pane closes the panes to its right. Dates are shown in the
 // browser's own locale and time zone. When a pane opens, the page scrolls sideways to bring it into
 // view, because the newest pane is the one the user wants to read and it can open beyond the right
-// edge of the window. While the page is shown it handles the arrow keys, Page Up, Page Down, Enter, Escape, M and C itself,
+// edge of the window. It scrolls only when a pane opens or closes, which is when a pane's name in
+// openPaneIds changes. Opening another commit or another of its files keeps that pane's name, so
+// its column stays open, the pane inside it stays drawn and reads the new commit or diff itself,
+// and the page stays where it is. While the page is shown it handles the arrow keys, Page Up, Page Down, Enter, Escape, M and C itself,
 // on the document in the capture phase, so the key reaches it before a focused row's own Enter
 // handling and the page does not also scroll. It leaves the keys to a text box, link, button, menu
 // or dialog that has the focus. Ctrl+C (Cmd+C on macOS) copies the active pane's selected item in
@@ -377,12 +380,6 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     }, [explorer.openHash]);
 
     useEffect(() => {
-        if (explorer.openLink) {
-            scrollLastPaneIntoView(columnsRef.current);
-        }
-    }, [explorer.openLink, explorer.openHash, explorer.openPath, explorer.openChange]);
-
-    useEffect(() => {
         if (explorer.maximisedPaneIndex !== undefined) {
             wasMaximisedRef.current = true;
             return;
@@ -478,6 +475,12 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
         setExplorer(state => toggleCollapsedPane(state, paneIndex));
     }
 
+    useEffect(() => {
+        if (explorer.openLink) {
+            scrollLastPaneIntoView(columnsRef.current);
+        }
+    }, [paneIds.commitPane, paneIds.commitDetailsPane, paneIds.filePane, paneIds.changesPane, paneIds.workingFilePane, paneIds.tagPane]);
+
     return (
         <main ref={pageRef} tabIndex={-1} data-id="repo-explorer-page" className={`graft-page-in outline-none flex h-full ${pageWidthClass(explorer.maximisedPaneIndex !== undefined)} flex-col gap-4 bg-[var(--color-bg)] p-6`}>
             <div ref={columnsRef} data-id="repo-explorer-columns" onClickCapture={onColumnsClickCapture} className="flex min-h-0 flex-1 items-stretch gap-3">
@@ -519,7 +522,6 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                     {explorer.openHash !== undefined && (
                         <>
                             <CommitDetailsPane
-                                key={explorer.openHash}
                                 repoPath={repoPath}
                                 hash={explorer.openHash}
                                 selectedPath={explorer.selectedPath}
@@ -549,7 +551,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                         <CommitInfoPane commit={openCommit} isActive={explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} dateFormat={dateFormat} onClose={() => setExplorer(closeFilePane)} />
                     )}
                     {explorer.openHash !== undefined && openChangedFile !== undefined && (
-                        <FilePane key={`${explorer.openHash} ${explorer.openPath}`} repoPath={repoPath} hash={explorer.openHash} file={openChangedFile} isActive={explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} onClose={() => setExplorer(closeFilePane)} />
+                        <FilePane repoPath={repoPath} hash={explorer.openHash} file={openChangedFile} isActive={explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} onClose={() => setExplorer(closeFilePane)} />
                     )}
                 </AnimatedPane>
                 <AnimatedPane openId={paneIds.changesPane} isHidden={isPaneHidden(1)} isMaximised={explorer.maximisedPaneIndex === 1} isGrowing={false}>

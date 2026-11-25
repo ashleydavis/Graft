@@ -13,8 +13,8 @@ import { takePerfMarks } from "./perf-marks";
 //
 export interface ITestCommand {
     // What to do: ready, click, double-click, focus, type, key-down, hover, unhover, get-value,
-    // get-text, width, exists, in-view, in-view-of, bounds, scroll-to-end, insert, viewport,
-    // perf-marks, drop-file or run-task.
+    // get-text, width, exists, in-view, in-view-of, left-edge, bounds, scroll-to-end, insert,
+    // viewport, perf-marks, drop-file or run-task.
     command: string;
 
     // The data-id of the element to act on.
@@ -78,8 +78,9 @@ export interface IElementFinder {
 
 //
 // Where an element's left and right edges are, in pixels from the left edge of the window, which
-// the in-view command reads to check the element is inside the window and the bounds command
-// returns to a smoke test.
+// the in-view command reads to check the element is inside the window, the bounds command
+// returns to a smoke test and the left-edge command reports, so a smoke test can check the page
+// has not scrolled sideways.
 //
 export interface IHorizontalBounds {
     // The distance of the element's left edge from the window's left edge.
@@ -241,6 +242,12 @@ export function performTestCommand(finder: IElementFinder, command: ITestCommand
     }
     if (command.command === "in-view-of") {
         return inViewOfResult(finder, element, command.dataId, command.containerDataId);
+    }
+    if (command.command === "left-edge") {
+        return {
+            ok: true,
+            value: String(Math.round(element.getBoundingClientRect().left)),
+        };
     }
     return { ok: false, error: `Unknown test command ${command.command}.` };
 }

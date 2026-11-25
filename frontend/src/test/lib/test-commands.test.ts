@@ -492,6 +492,21 @@ describe("performTestCommand", () => {
         });
     });
 
+    test("left-edge reports the element's left edge, rounded to a whole pixel", () => {
+        expect(performTestCommand(makeFinder(makePlacedElement("", undefined, {
+            left: -120.4,
+            right: 300,
+            top: 0,
+            bottom: 20,
+        })), {
+            command: "left-edge",
+            dataId: "target",
+        })).toEqual({
+            ok: true,
+            value: "-120",
+        });
+    });
+
     test("in-view-of succeeds when the element is inside the container and fails when it is not", () => {
         expect(performTestCommand(makeListFinder(placedRow(150, 180)), {
             command: "in-view-of",

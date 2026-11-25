@@ -27,8 +27,9 @@
 // width saved in the state file, and that the panes open at their saved widths.
 // Each pane after the repo details pane fades in as it opens, and as it closes stays drawn, inert,
 // in a column that fades and narrows until its animation ends, while the keys and clicks still act
-// on the other panes. Under reduced motion the columns have an empty animation class and a closed
-// pane goes at once.
+// on the other panes. Opening another commit or file keeps the commit details pane's or the file
+// pane's column, so only its content changes. Under reduced motion the columns have an empty
+// animation class and a closed pane goes at once.
 // Each pane's maximise button and M make the pane fill the page with the other panes hidden, still
 // drawn, and restore them. M is left to a text box and to a press with a modifier held. The
 // maximised pane stays active, its keys work, and closing it puts the other panes back. Hiding
@@ -1763,17 +1764,51 @@ describe("RepoExplorerPage pane animation", () => {
         expect(scrollIntoView.mock.contexts).toEqual([columnOf("commit-details-pane")]);
     });
 
-    test("draws another commit's details afresh, so they fade in again", async () => {
+    test("keeps the commit details pane's column open as another commit opens, by click or with Down and Up", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
         pressKey("Enter");
-        const firstColumn = columnOf("commit-details-pane");
+        completeCommitDetails(ziggy, 1);
+        const column = columnOf("commit-details-pane");
+        scrollIntoView.mockClear();
         pressKey("ArrowLeft");
         pressKey("ArrowDown");
+        expect(isSelected(`commit-${secondCommitJson.hash}`)).toBe(true);
+        expect(elementWithDataId("commit-details-loading").textContent).toBe("Loading the commit.");
+        expect(columnOf("commit-details-pane")).toBe(column);
+        pressKey("ArrowUp");
+        expect(columnOf("commit-details-pane")).toBe(column);
+        fireEvent.click(elementWithDataId(`commit-${secondCommitJson.hash}`));
+        expect(columnOf("commit-details-pane")).toBe(column);
+        expect(column.className).toContain("graft-pane-in");
+        expect(column.className).not.toContain("graft-pane-out");
+        expect(column.hasAttribute("inert")).toBe(false);
+        expect(scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    test("keeps the file pane's column open as another file opens, by click or with Down and Up", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
         pressKey("Enter");
-        expect(columnOf("commit-details-pane")).not.toBe(firstColumn);
-        expect(columnOf("commit-details-pane").className).toContain("graft-pane-in");
+        completeCommitDetails(ziggy, 1);
+        pressKey("Enter");
+        const column = columnOf("file-pane");
+        scrollIntoView.mockClear();
+        pressKey("ArrowLeft");
+        pressKey("ArrowDown");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
+        expect(columnOf("file-pane")).toBe(column);
+        pressKey("ArrowUp");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
+        expect(columnOf("file-pane")).toBe(column);
+        fireEvent.click(elementWithDataId("changed-file-notes.txt"));
+        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
+        expect(columnOf("file-pane")).toBe(column);
+        expect(scrollIntoView).not.toHaveBeenCalled();
+        expect(column.className).toContain("graft-pane-in");
+        expect(column.hasAttribute("inert")).toBe(false);
     });
 
     test("closes the commit pane as the Changes link opens the changes pane in its place", async () => {

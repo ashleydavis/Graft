@@ -53,19 +53,27 @@ export interface IFilePaneProps {
 
 //
 // Reads the file's diff in the commit with the file diff task and shows it in the file diff card,
-// with the commit details pane's file tooltip on its title.
+// with the commit details pane's file tooltip on its title. When another file or commit is given it
+// stays drawn and reads that diff in the same way, and drops the result of the read it started
+// before, so only the diff it shows now lands.
 //
 export function FilePane({ repoPath, hash, file, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IFilePaneProps): JSX.Element {
     const [diff, setDiff] = useState<string | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
 
     useEffect(() => {
+        let isCurrent = true;
+        setDiff(undefined);
+        setError(undefined);
         readFileDiff({
             taskId: `file-diff-${Date.now()}-${Math.random()}`,
             repoPath,
             hash,
             path: file.path,
         }, result => {
+            if (!isCurrent) {
+                return;
+            }
             if (result.ok) {
                 setDiff(result.value);
             }
@@ -73,6 +81,9 @@ export function FilePane({ repoPath, hash, file, isActive, isMaximised, onToggle
                 setError(result.error.message);
             }
         });
+        return () => {
+            isCurrent = false;
+        };
     }, [repoPath, hash, file.path]);
 
     return <FileDiffCard repoPath={repoPath} path={file.path} tip={pinButton => <FileTip file={file} pinButton={pinButton} />} diff={diff} error={error} isActive={isActive} isMaximised={isMaximised} onToggleMaximise={onToggleMaximise} isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} />;

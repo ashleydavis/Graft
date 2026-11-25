@@ -4,8 +4,8 @@
 // the names of the open panes the columns animate from, worked out from the explorer's state.
 //
 
-import { closingPaneId, openPaneIds, paneAnimationClass } from "../../lib/pane-animation";
-import { branchLink, changeKey, CHANGES_LINK, COMMITS_LINK, initialRepoExplorerState, IRepoExplorerState, tagLink } from "../../lib/repo-explorer";
+import { closingPaneId, COMMIT_DETAILS_PANE_ID, COMMIT_INFO_PANE_ID, FILE_PANE_ID, openPaneIds, paneAnimationClass } from "../../lib/pane-animation";
+import { branchLink, changeKey, CHANGES_LINK, COMMIT_DETAILS_PATH, COMMITS_LINK, initialRepoExplorerState, IRepoExplorerState, tagLink } from "../../lib/repo-explorer";
 
 describe("closingPaneId", () => {
     test("closes the pane that was open when no pane takes its place", () => {
@@ -50,7 +50,7 @@ describe("openPaneIds", () => {
         });
     });
 
-    test("names the commit pane, the open commit and the open file while the Commits link is open", () => {
+    test("names the commit pane, the commit details pane and the file pane while the Commits link, a commit and a file are open", () => {
         const explorer: IRepoExplorerState = {
             ...initialRepoExplorerState,
             openLink: COMMITS_LINK,
@@ -59,8 +59,8 @@ describe("openPaneIds", () => {
         };
         expect(openPaneIds(explorer, false)).toEqual({
             commitPane: COMMITS_LINK,
-            commitDetailsPane: "abc",
-            filePane: "abc src/a.ts",
+            commitDetailsPane: COMMIT_DETAILS_PANE_ID,
+            filePane: FILE_PANE_ID,
             changesPane: undefined,
             workingFilePane: undefined,
             tagPane: undefined,
@@ -75,7 +75,7 @@ describe("openPaneIds", () => {
         };
         expect(openPaneIds(explorer, false)).toEqual({
             commitPane: branchLink("feature/x"),
-            commitDetailsPane: "abc",
+            commitDetailsPane: COMMIT_DETAILS_PANE_ID,
             filePane: undefined,
             changesPane: undefined,
             workingFilePane: undefined,
@@ -84,6 +84,52 @@ describe("openPaneIds", () => {
             ...explorer,
             openLink: branchLink("main"),
         }, false).commitPane).toBe(branchLink("main"));
+    });
+
+    test("names the file pane's column apart while the \"Commit details\" pane is open in it, so it opens afresh in a file pane's place", () => {
+        const explorer: IRepoExplorerState = {
+            ...initialRepoExplorerState,
+            openLink: COMMITS_LINK,
+            openHash: "abc",
+            openPath: COMMIT_DETAILS_PATH,
+        };
+        expect(openPaneIds(explorer, false).filePane).toBe(COMMIT_INFO_PANE_ID);
+        expect(openPaneIds({
+            ...explorer,
+            openPath: "src/a.ts",
+        }, false).filePane).toBe(FILE_PANE_ID);
+    });
+
+    test("keeps the commit details pane's and the file pane's names as another commit or file opens, so their columns stay open", () => {
+        const explorer: IRepoExplorerState = {
+            ...initialRepoExplorerState,
+            openLink: COMMITS_LINK,
+            openHash: "abc",
+            openPath: "src/a.ts",
+        };
+        const ids = openPaneIds(explorer, false);
+        const otherCommitIds = openPaneIds({
+            ...explorer,
+            openHash: "def",
+        }, false);
+        const otherFileIds = openPaneIds({
+            ...explorer,
+            openPath: "src/b.ts",
+        }, false);
+        expect(otherCommitIds.commitDetailsPane).toBe(ids.commitDetailsPane);
+        expect(otherCommitIds.filePane).toBe(ids.filePane);
+        expect(otherFileIds.commitDetailsPane).toBe(ids.commitDetailsPane);
+        expect(otherFileIds.filePane).toBe(ids.filePane);
+    });
+
+    test("names the commit details pane but no file pane while a commit is open with no file", () => {
+        const explorer: IRepoExplorerState = {
+            ...initialRepoExplorerState,
+            openLink: COMMITS_LINK,
+            openHash: "abc",
+        };
+        expect(openPaneIds(explorer, false).commitDetailsPane).toBe(COMMIT_DETAILS_PANE_ID);
+        expect(openPaneIds(explorer, false).filePane).toBeUndefined();
     });
 
     test("names no file pane while no commit is open", () => {
