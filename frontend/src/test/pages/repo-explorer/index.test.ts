@@ -5,7 +5,8 @@
 // loading, then lists the commits or says why they could not be read. It also checks the columns:
 // clicking a commit opens the commit details pane and highlights the commit, clicking a changed
 // file opens the file pane and highlights the file and each pane closes, the commit pane with the
-// panes to its right, and that the page scrolls each pane that opens into view.
+// panes to its right, and that the page scrolls each pane that opens into view, and each pane that
+// Left, Escape or a click makes active, by the least distance or to a wide pane's left edge.
 // It presses the repo explorer's keys on the page and checks how they move the selection, change
 // the active pane, open and close panes, and that they are left alone in a text box, outside the
 // page and with Ctrl held. Ctrl+C copies the active pane's selected item, a commit's full hash or a
@@ -65,7 +66,7 @@ import { ITrailStep } from "../../../lib/breadcrumb-trail";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime } from "../../../lib/date-format";
 import { REDUCED_MOTION_QUERY } from "../../../lib/pane-animation";
-import { pageWidthClass, RepoExplorerPage, scrollLastPaneIntoView, scrollPaneIntoView } from "../../../pages/repo-explorer";
+import { IHorizontalEdges, pageWidthClass, paneScrollDistance, RepoExplorerPage, scrollLastPaneIntoView, scrollPaneIntoView, scrollPaneIntoViewAtOnce } from "../../../pages/repo-explorer";
 import { openColumnClass } from "../../../pages/repo-explorer/components/animated-pane";
 import { maximisedPaneClasses } from "../../../pages/repo-explorer/components/pane-width";
 import { ok, err } from "../../../lib/result";
@@ -116,8 +117,17 @@ const setActivePane = jest.fn();
 //
 let layout: IFakeListLayout;
 
+//
+// The page scrolls the area it is drawn in sideways to bring the active pane into view. jsdom lays
+// out no page, so the tests put a Jest mock on every element that records the element it was
+// called on and the distance.
+//
+const scrollBy = jest.fn();
+Element.prototype.scrollBy = scrollBy;
+
 beforeEach(() => {
     scrollIntoView.mockClear();
+    scrollBy.mockClear();
     setPaneSteps.mockClear();
     setActivePane.mockClear();
     layout = installFakeListLayout();
@@ -1866,6 +1876,271 @@ describe("scrollLastPaneIntoView", () => {
 });
 
 //
+// Makes the element report the edges as its place in the window, in place of jsdom, which lays
+// out no page and reports every edge at 0.
+//
+function placeElement(element: Element, edges: IHorizontalEdges): void {
+    jest.spyOn(element, "getBoundingClientRect").mockReturnValue({
+        x: edges.left,
+        y: 0,
+        width: edges.right - edges.left,
+        height: 100,
+        top: 0,
+        right: edges.right,
+        bottom: 100,
+        left: edges.left,
+        toJSON(): string {
+            return JSON.stringify(edges);
+        },
+    });
+}
+
+describe("paneScrollDistance", () => {
+    //
+    // The scrolling area the panes are drawn in, 640 pixels wide, beside a 260 pixel sidebar.
+    //
+    const area = {
+        left: 260,
+        right: 900,
+    };
+
+    test("scrolls left by as much as a pane cut off on the left sits past the area's left edge", () => {
+        expect(paneScrollDistance({
+            left: 100,
+            right: 400,
+        }, area)).toBe(-160);
+    });
+
+    test("scrolls right by as much as a pane cut off on the right sits past the area's right edge", () => {
+        expect(paneScrollDistance({
+            left: 700,
+            right: 1000,
+        }, area)).toBe(100);
+    });
+
+    test("brings the left edge of a pane wider than the area to the area's left edge", () => {
+        expect(paneScrollDistance({
+            left: 400,
+            right: 1200,
+        }, area)).toBe(140);
+        expect(paneScrollDistance({
+            left: 100,
+            right: 1000,
+        }, area)).toBe(-160);
+    });
+
+    test("leaves a pane already in view where it is", () => {
+        expect(paneScrollDistance({
+            left: 300,
+            right: 800,
+        }, area)).toBe(0);
+        expect(paneScrollDistance(area, area)).toBe(0);
+    });
+});
+
+describe("scrollPaneIntoView", () => {
+    test("scrolls the scroller smoothly by the distance that shows the open pane at the index", () => {
+        const scroller = document.createElement("div");
+        const columns = document.createElement("div");
+        const firstPane = document.createElement("section");
+        const secondPane = document.createElement("section");
+        columns.append(firstPane, secondPane);
+        scroller.append(columns);
+        placeElement(scroller, {
+            left: 260,
+            right: 900,
+        });
+        placeElement(secondPane, {
+            left: 100,
+            right: 400,
+        });
+        scrollPaneIntoView({
+            scroller,
+            columns,
+        }, 1);
+        expect(scrollBy.mock.contexts).toEqual([scroller]);
+        expect(scrollBy).toHaveBeenCalledWith({
+            left: -160,
+            top: 0,
+            behavior: "smooth",
+        });
+    });
+
+    test("passes over a closing pane, whose column is inert, when it counts the open panes", () => {
+        const scroller = document.createElement("div");
+        const columns = document.createElement("div");
+        const closingPane = document.createElement("section");
+        closingPane.setAttribute("inert", "");
+        const openPane = document.createElement("section");
+        columns.append(closingPane, openPane);
+        placeElement(scroller, {
+            left: 0,
+            right: 500,
+        });
+        placeElement(openPane, {
+            left: 400,
+            right: 600,
+        });
+        scrollPaneIntoView({
+            scroller,
+            columns,
+        }, 0);
+        expect(scrollBy).toHaveBeenCalledWith({
+            left: 100,
+            top: 0,
+            behavior: "smooth",
+        });
+    });
+
+    test("scrolls nothing when the pane is already in view", () => {
+        const scroller = document.createElement("div");
+        const columns = document.createElement("div");
+        const pane = document.createElement("section");
+        columns.append(pane);
+        placeElement(scroller, {
+            left: 0,
+            right: 500,
+        });
+        placeElement(pane, {
+            left: 100,
+            right: 400,
+        });
+        scrollPaneIntoView({
+            scroller,
+            columns,
+        }, 0);
+        expect(scrollBy).not.toHaveBeenCalled();
+    });
+
+    test("scrolls nothing when the scroller or the columns are not drawn or there is no pane at the index", () => {
+        const columns = document.createElement("div");
+        scrollPaneIntoView({
+            scroller: undefined,
+            columns,
+        }, 0);
+        scrollPaneIntoView({
+            scroller: null,
+            columns,
+        }, 0);
+        scrollPaneIntoView({
+            scroller: document.createElement("div"),
+            columns: null,
+        }, 0);
+        scrollPaneIntoView({
+            scroller: document.createElement("div"),
+            columns,
+        }, 0);
+        expect(scrollBy).not.toHaveBeenCalled();
+    });
+});
+
+describe("RepoExplorerPage active pane scroll", () => {
+    //
+    // Opens the commit details pane of the first commit with the keys, makes it the active pane and
+    // places the commit pane off the left edge of the area the page is drawn in, as in a window too
+    // narrow for every open pane, then clears the scrolls opening the panes made.
+    //
+    async function openWithCommitPaneOffLeft(ziggy: FakeTaskZiggy): Promise<void> {
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("Enter");
+        completeCommitDetails(ziggy, 1);
+        expect(activePaneIds()).toEqual(["commit-details-pane"]);
+        placeElement(scrollerOfPage(), {
+            left: 260,
+            right: 900,
+        });
+        placeElement(columnOf("commit-pane"), {
+            left: -400,
+            right: 200,
+        });
+        scrollBy.mockClear();
+    }
+
+    //
+    // Finds the element around the repo explorer page, which scrolls it sideways in the app's
+    // layout.
+    //
+    function scrollerOfPage(): HTMLElement {
+        const scroller = elementWithDataId("repo-explorer-page").parentElement;
+        expect(scroller).not.toBeNull();
+
+        //
+        // The cast is safe because the expect above fails the test on null, and a type guard
+        // cannot narrow it because Jest's expect does not narrow the type.
+        //
+        return scroller as HTMLElement;
+    }
+
+    //
+    // Checks the page scrolled the area it is drawn in left, smoothly, by as much as the commit
+    // pane sits past its left edge.
+    //
+    function expectCommitPaneScrolledIntoView(): void {
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+        expect(scrollBy.mock.contexts).toEqual([scrollerOfPage()]);
+        expect(scrollBy).toHaveBeenCalledWith({
+            left: -660,
+            top: 0,
+            behavior: "smooth",
+        });
+    }
+
+    test("Left scrolls the commit pane back into view when it becomes active", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openWithCommitPaneOffLeft(ziggy);
+        pressKey("ArrowLeft");
+        expectCommitPaneScrolledIntoView();
+    });
+
+    test("Escape scrolls the commit pane back into view once, as the last open pane, when it closes the pane to its right", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openWithCommitPaneOffLeft(ziggy);
+        scrollIntoView.mockClear();
+        pressKey("Escape");
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+        expect(scrollIntoView.mock.contexts).toEqual([columnOf("commit-pane")]);
+        expect(scrollBy).not.toHaveBeenCalled();
+    });
+
+    test("scrolls only the pane that opens when a click opens a pane and makes another pane active", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openWithCommitPaneOffLeft(ziggy);
+        pressKey("ArrowLeft");
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+        placeElement(columnOf("commit-details-pane"), {
+            left: 100,
+            right: 550,
+        });
+        scrollIntoView.mockClear();
+        scrollBy.mockClear();
+        fireEvent.click(elementWithDataId("changed-file-README.md"));
+        expect(activePaneIds()).toEqual(["commit-details-pane"]);
+        expect(scrolledDataIds()).toEqual(["file-pane"]);
+        expect(scrollBy).not.toHaveBeenCalled();
+    });
+
+    test("a click in the commit pane scrolls it back into view when it becomes active", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openWithCommitPaneOffLeft(ziggy);
+        fireEvent.click(elementWithDataId("commit-pane"));
+        expectCommitPaneScrolledIntoView();
+    });
+
+    test("leaves the page where it is when the pane that becomes active is already in view", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openWithCommitPaneOffLeft(ziggy);
+        placeElement(columnOf("commit-pane"), {
+            left: 300,
+            right: 800,
+        });
+        pressKey("ArrowLeft");
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+        expect(scrollBy).not.toHaveBeenCalled();
+    });
+});
+
+//
 // The working tree's changes as the working changes task gives them: notes.txt modified and
 // unstaged and old.txt deleted and staged.
 //
@@ -2596,14 +2871,14 @@ describe("pageWidthClass", () => {
     });
 });
 
-describe("scrollPaneIntoView", () => {
+describe("scrollPaneIntoViewAtOnce", () => {
     test("scrolls the pane at the index into view at once", () => {
         const columns = document.createElement("div");
         const first = document.createElement("section");
         const second = document.createElement("section");
         columns.append(first, second);
         scrollIntoView.mockClear();
-        scrollPaneIntoView(columns, 1);
+        scrollPaneIntoViewAtOnce(columns, 1);
         expect(scrollIntoView.mock.contexts).toEqual([second]);
         expect(scrollIntoView).toHaveBeenCalledWith({
             behavior: "instant",
@@ -2614,8 +2889,8 @@ describe("scrollPaneIntoView", () => {
 
     test("scrolls nothing with no columns or no pane at the index", () => {
         scrollIntoView.mockClear();
-        scrollPaneIntoView(null, 0);
-        scrollPaneIntoView(document.createElement("div"), 0);
+        scrollPaneIntoViewAtOnce(null, 0);
+        scrollPaneIntoViewAtOnce(document.createElement("div"), 0);
         expect(scrollIntoView).not.toHaveBeenCalled();
     });
 });

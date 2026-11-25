@@ -9,9 +9,10 @@
 // pane, opens the branch pane in place of the commit pane, with only that branch's commits.
 // Clicking a tag under its Tags heading opens the tag pane in place of the other panes. The arrow
 // keys, Page Up, Page Down, Enter and Escape move through the panes as in the column view of macOS
-// Finder. Clicking anywhere in a pane makes it the active pane. Each pane's maximise button, or M,
-// makes the pane fill the page with the other panes hidden, and restores them. Each pane's collapse
-// button, or C, folds it into a narrow strip with its title down it.
+// Finder. Clicking anywhere in a pane makes it the active pane, and the page scrolls sideways to
+// bring the active pane into view. Each pane's maximise button, or M, makes the pane fill the page
+// with the other panes hidden, and restores them. Each pane's collapse button, or C, folds it into
+// a narrow strip with its title down it.
 //
 
 import { JSX, MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -94,7 +95,13 @@ export function RepoExplorerPage(): JSX.Element {
 // the left sidebar's link or Ctrl+1 opened it, while the focus would otherwise stay on the link
 // outside the page. It takes the focus and sets up the key listener with the items just drawn as
 // React draws them (in layout effects), before the browser paints, so a key pressed as soon as the
-// page or its items show acts on them. It reads the working tree's changes when the Changes link
+// page or its items show acts on them. When Left, Escape, a click or any other change makes another
+// pane active, the page scrolls sideways to bring the whole of that pane into view, because the
+// keys act on the active pane and a pane the user moves back to can be off the left edge of the
+// window. When a pane opens or closes in the same change, the page scrolls only to the last open
+// pane, because two smooth scrolls at once stop each other and the pane that just opened is the one
+// the user wants to read. It keeps which panes were open when it last scrolled, as JSON of the open
+// panes' ids, to tell the two apart. It reads the working tree's changes when the Changes link
 // opens the changes pane and again after each stage and unstage, so the lists show what git holds.
 // The changed file's pane is keyed by the number of reads, so its diff is read afresh with the
 // lists. The Commit button commits the staged files with the summary and the description in the
@@ -399,7 +406,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
             return;
         }
         wasMaximisedRef.current = false;
-        scrollPaneIntoView(columnsRef.current, explorer.activePaneIndex);
+        scrollPaneIntoViewAtOnce(columnsRef.current, explorer.activePaneIndex);
     }, [explorer.maximisedPaneIndex]);
 
     useLayoutEffect(() => {
@@ -486,11 +493,23 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
         setExplorer(state => toggleCollapsedPane(state, paneIndex));
     }
 
+    const openPanes = JSON.stringify(paneIds);
+    const scrolledOpenPanes = useRef(openPanes);
+
     useEffect(() => {
-        if (explorer.openLink) {
-            scrollLastPaneIntoView(columnsRef.current);
+        const isOpenPanesChange = scrolledOpenPanes.current !== openPanes;
+        scrolledOpenPanes.current = openPanes;
+        if (isOpenPanesChange) {
+            if (explorer.openLink) {
+                scrollLastPaneIntoView(columnsRef.current);
+                return;
+            }
         }
-    }, [paneIds.commitPane, paneIds.commitDetailsPane, paneIds.filePane, paneIds.changesPane, paneIds.workingFilePane, paneIds.tagPane]);
+        scrollPaneIntoView({
+            scroller: pageRef.current?.parentElement,
+            columns: columnsRef.current,
+        }, explorer.activePaneIndex);
+    }, [openPanes, explorer.activePaneIndex]);
 
     return (
         <main ref={pageRef} tabIndex={-1} data-id="repo-explorer-page" className={`graft-page-in outline-none flex h-full ${pageWidthClass(explorer.maximisedPaneIndex !== undefined)} flex-col gap-4 bg-[var(--color-bg)] p-6`}>
@@ -641,7 +660,7 @@ export function scrollLastPaneIntoView(columns: HTMLElement | null): void {
 // pane the keys act on is in view after the panes are restored. The columns
 // are null only before React has drawn them, when there is no pane to show.
 //
-export function scrollPaneIntoView(columns: HTMLElement | null, paneIndex: number): void {
+export function scrollPaneIntoViewAtOnce(columns: HTMLElement | null, paneIndex: number): void {
     if (!columns) {
         return;
     }
@@ -667,4 +686,68 @@ export function pageWidthClass(isMaximised: boolean): string {
         return "w-full";
     }
     return "w-max min-w-full";
+}
+
+//
+// Where an element's left and right edges are, in pixels from the window's left edge, as
+// getBoundingClientRect gives them. scrollPaneIntoView reads a pane's and the scrolling area's
+// edges across to work out how far to scroll.
+//
+export interface IHorizontalEdges {
+    // The distance of the element's left edge from the window's left edge.
+    left: number;
+
+    // The distance of the element's right edge from the window's left edge.
+    right: number;
+}
+
+//
+// Works out how far to scroll the area sideways, in pixels, to show the whole pane: left, as a
+// negative distance, by as much as the pane sits past the area's left edge, or right by as much as
+// it sits past the area's right edge, so the page moves by the least amount. A pane wider than the
+// area has its left edge brought to the area's left edge, where its title and the start of its rows
+// are. A pane already in view gives 0, so the page stays where it is.
+//
+export function paneScrollDistance(pane: IHorizontalEdges, area: IHorizontalEdges): number {
+    if (pane.left < area.left) {
+        return pane.left - area.left;
+    }
+    if (area.right - area.left < pane.right - pane.left) {
+        return pane.left - area.left;
+    }
+    if (area.right < pane.right) {
+        return pane.right - area.right;
+    }
+    return 0;
+}
+
+//
+// Scrolls the scroller, the app layout's area the page is drawn in, smoothly sideways by
+// paneScrollDistance, so the whole of the open pane at the index shows when it becomes active, as
+// scrollLastPaneIntoView scrolls a pane that opens. It counts only the open panes, passing over a
+// closing pane, whose column is inert while it animates, because the active pane's index counts
+// the open panes. It leaves the page where it is when the pane is already in view. The scroller
+// and the columns are missing only before React has drawn them, when there is no pane to show.
+//
+export function scrollPaneIntoView(elements: { scroller: HTMLElement | null | undefined; columns: HTMLElement | null }, paneIndex: number): void {
+    const { scroller, columns } = elements;
+    if (!scroller) {
+        return;
+    }
+    if (!columns) {
+        return;
+    }
+    const pane = columns.querySelectorAll(":scope > :not([inert])").item(paneIndex);
+    if (!pane) {
+        return;
+    }
+    const distance = paneScrollDistance(pane.getBoundingClientRect(), scroller.getBoundingClientRect());
+    if (distance === 0) {
+        return;
+    }
+    scroller.scrollBy({
+        left: distance,
+        top: 0,
+        behavior: "smooth",
+    });
 }
