@@ -85,7 +85,7 @@ export function useSavedSwitch(stateKey: string, description: string): [boolean,
 // is open or not, so closing a pane or the sidebar or moving to another page loses none, and the
 // right sidebar shows the commands of the active pane, or of the page that is open while the page
 // has no active pane. It holds the keyboard shortcuts
-// overlay, so `?` shows it over every page, and the command palette, so Ctrl+Shift+P shows it over
+// overlay, so Ctrl+/ shows it over every page, and the command palette, so Ctrl+Shift+P shows it over
 // every page. It keeps the active pane the page sets through ActivePaneContext and works out the
 // selected pane or page from it and the page the router shows, so the command palette lists that
 // pane or page's commands first, the keyboard shortcuts overlay lists its keys first and the right

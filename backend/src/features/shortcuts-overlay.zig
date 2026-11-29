@@ -6,14 +6,13 @@
 const ziggy = @import("ziggy");
 
 //
-// Keyboard Shortcuts shows the keyboard shortcuts overlay, or closes it when it is open. Its
-// shortcut is `?`, which Ziggy runs in the frontend and leaves to a focused text box, so typing a
-// `?` in a text box types it.
+// Keyboard Shortcuts shows the keyboard shortcuts overlay, or closes it when it is open. The top
+// bar's keyboard shortcuts button runs it. Its key is Ctrl+/, which Ziggy's shortcut syntax
+// refuses, so the overlay matches Ctrl+/ itself.
 //
 pub const actions: []const ziggy.action.Action = &.{
     .{
         .name = "toggle-shortcuts-overlay",
         .label = "Keyboard Shortcuts",
-        .shortcut = "?",
     },
 };

@@ -1,7 +1,7 @@
 //
 // Tests the Help page: renders it and checks it shows its heading, the line saying what it holds,
 // the Pages section with each of Graft's pages and the Moving between pages section with each way
-// to move between them, the `?` and Ctrl+/ keys among them as key caps.
+// to move between them, the Ctrl+/ key among them as key caps and no `?` key.
 //
 
 import { render, screen } from "@testing-library/react";
@@ -72,23 +72,18 @@ describe("HelpPage", () => {
         expectEntry(container, "help-left-sidebar", "Left sidebar", "Repo explorer is at the top while a repo is open. Help and About are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again.");
         expectEntry(container, "help-breadcrumb-trail", "Breadcrumb trail", "The top bar shows the open repo and the page you are on. On the Help and About pages, click the page's name to switch between them.");
         expectEntry(container, "help-file-menu", "File menu", "Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page.");
-        expectEntry(container, "help-keyboard", "Keyboard", "Press ? or Ctrl+/ to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. In a text box, press Ctrl+/, because ? types a question mark there.");
+        expectEntry(container, "help-keyboard", "Keyboard", "Press Ctrl+/ to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. It works in a text box too.");
     });
 
-    test("shows the ? key of the keyboard shortcuts overlay as a key cap", () => {
-        const { container } = render(createElement(HelpPage));
-        expectKeyCaps(container, "help-shortcuts-key", ["?"]);
-    });
-
-    test("shows Ctrl+/, the other key of the keyboard shortcuts overlay, as key caps", () => {
+    test("shows Ctrl+/, the key of the keyboard shortcuts overlay, as key caps", () => {
         const { container } = render(createElement(HelpPage));
         expectKeyCaps(container, "help-shortcuts-ctrl-key", ["Ctrl", "/"]);
     });
 
-    test("gives Ctrl+/ as the key that works from a text box, where ? types a question mark", () => {
+    test("shows no other key caps in the Keyboard entry, so ? is not named", () => {
         const { container } = render(createElement(HelpPage));
-        expectKeyCaps(container, "help-shortcuts-text-box-key", ["Ctrl", "/"]);
-        expectKeyCaps(container, "help-shortcuts-text-box-question-key", ["?"]);
+        const caps = Array.from(container.querySelectorAll("[data-id=\"help-keyboard-text\"] kbd")).map(cap => cap.textContent);
+        expect(caps).toEqual(["Ctrl", "/"]);
     });
 
     test("shows the heading, the description and its sections only", () => {

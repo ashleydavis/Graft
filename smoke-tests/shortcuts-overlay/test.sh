@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 
 #
-# Starts the real app with remote control on and presses keys as a user does: `?` shows the
-# keyboard shortcuts overlay, which lists Open repo's shortcut first, under the General heading,
-# with the focus in its search box. `?` typed there types the character, filters the list to the Keyboard Shortcuts action and
-# leaves the overlay open. Escape closes it. A click outside the overlay closes it, and so does a
-# click on its close button. Typing "quit" in the search box filters the list to
-# Quit. Then `?` typed in the breadcrumb trail drop-down's search box types the character and leaves
-# the overlay closed. Ctrl+/, pressed with the key-down test command, shows the overlay from that
-# search box without typing, stays open while Ctrl+/ repeats, lists Ctrl+/, closes the overlay
-# from its own search box and shows it from the page. The top bar shows no "Ctrl+/: Show hotkeys"
-# reminder, and a click on the top bar's keyboard shortcuts button shows the overlay. See test.md.
+# Starts the real app with remote control on and presses keys as a user does: `?` on the page
+# leaves the keyboard shortcuts overlay closed. Ctrl+/, pressed with the key-down test command,
+# shows the overlay, which lists Open repo's shortcut first, under the General heading, and Ctrl+/
+# as the Keyboard Shortcuts action's keys, with the focus in its search box. `?` typed there types
+# the character, matches no shortcut and leaves the overlay open. Escape closes it. A click outside
+# the overlay closes it, and so does a click on its close button. Typing "quit" in the search box
+# filters the list to Quit. Then `?` typed in the breadcrumb trail drop-down's search box types the
+# character and leaves the overlay closed. Ctrl+/ shows the overlay from that search box without
+# typing, stays open while Ctrl+/ repeats, closes the overlay from its own search box and shows it
+# from the page. The top bar shows no "Ctrl+/: Show hotkeys" reminder, and a click on the top bar's
+# keyboard shortcuts button shows the overlay. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -90,14 +91,22 @@ start_app_on_start_page
 open_repo_with_button "$repo"
 open_sidebar_page about
 
-# `?` shows the overlay, which lists the shortcuts from Ziggy's action list in one group headed
-# General, because the About page has no keys of its own.
+# `?` on the page is no shortcut, so the overlay stays closed. The wait is longer than the overlay's
+# opening transition, so an overlay it showed is on the page.
 press_key "?"
+sleep 1
+expect_missing shortcuts-overlay "the keyboard shortcuts overlay showed when ? was pressed on the page"
+
+# Ctrl+/ shows the overlay, which lists the shortcuts from Ziggy's action list in one group headed
+# General, because the About page has no keys of its own, with Ctrl+/ under the Keyboard Shortcuts
+# action's label.
+press_ctrl_slash about-page
 wait_for_element shortcuts-overlay 30
 wait_for_text shortcuts-overlay-title "Keyboard shortcuts" 30
 wait_for_text shortcut-open-repo-label "Open repo" 30
 wait_for_text shortcut-open-repo-keys "$open_repo_keys" 30
-wait_for_text shortcut-toggle-shortcuts-overlay-keys "?" 30
+wait_for_text shortcut-toggle-shortcuts-overlay-label "Keyboard Shortcuts" 30
+wait_for_text shortcut-toggle-shortcuts-overlay-keys "Ctrl+/" 30
 wait_for_element shortcut-quit 30
 first_row="$(control '{"command":"get-text","dataId":"shortcuts-overlay-columns"}' | jq -r '.value')"
 case "$first_row" in
@@ -108,14 +117,13 @@ case "$first_row" in
         ;;
 esac
 
-# The search box has the focus, so `?` types into it, filters the list to the shortcut whose keys
-# are ? and leaves the overlay open.
+# The search box has the focus, so `?` types into it. No shortcut's label or keys hold a ?, so the
+# list matches none, and the overlay stays open.
 press_key "?"
 if [ "$(search_value)" != "?" ]; then
     fail "the overlay's search box did not type the ?. It holds: $(search_value)"
 fi
-wait_for_missing_element shortcut-open-repo 30
-wait_for_element shortcut-toggle-shortcuts-overlay 30
+wait_for_text shortcuts-overlay-no-match "No shortcut matches \"?\"." 30
 wait_for_element shortcuts-overlay 30
 
 # Escape closes the overlay.
@@ -123,19 +131,19 @@ press_key Escape
 wait_for_missing_element shortcuts-overlay 30
 
 # A click outside the overlay closes it.
-press_key "?"
+press_ctrl_slash about-page
 wait_for_element shortcuts-overlay-outside 30
 click shortcuts-overlay-outside
 wait_for_missing_element shortcuts-overlay 30
 
 # A click on the close button at the right of the title closes the overlay.
-press_key "?"
+press_ctrl_slash about-page
 wait_for_element shortcuts-overlay-close 30
 click shortcuts-overlay-close
 wait_for_missing_element shortcuts-overlay 30
 
 # Typing a label in the search box filters the list to the shortcuts it matches.
-press_key "?"
+press_ctrl_slash about-page
 wait_for_element shortcuts-overlay-search 30
 press_key q
 press_key u
@@ -176,10 +184,6 @@ repeat_ctrl_slash shortcuts-overlay-search
 sleep 1
 wait_for_element shortcuts-overlay-search 30
 
-# The overlay lists Ctrl+/ straight after `?`, under the Keyboard Shortcuts action's label.
-wait_for_text shortcut-toggle-shortcuts-overlay-ctrl-label "Keyboard Shortcuts" 30
-wait_for_text shortcut-toggle-shortcuts-overlay-ctrl-keys "Ctrl+/" 30
-
 # Ctrl+/ in the overlay's own search box closes the overlay and types nothing there.
 press_ctrl_slash shortcuts-overlay-search
 wait_for_missing_element shortcuts-overlay 30
@@ -195,7 +199,7 @@ fi
 press_key Escape
 wait_for_missing_element shortcuts-overlay 30
 
-# The top bar runs from the breadcrumb trail straight to the keyboard shortcuts button, with no reminder of Ctrl+/.
+# The top bar runs from the breadcrumb trail straight to the keyboard shortcuts button.
 wait_for_missing_element top-bar-shortcuts-reminder 30
 
 # A click on the top bar's keyboard shortcuts button shows the overlay with an empty search box and

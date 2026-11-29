@@ -3,8 +3,8 @@
 #
 # Starts the real app with remote control on and no repo open, presses Open repo's shortcut
 # CmdOrCtrl+O as a user does and checks the repo explorer shows the test repo given to the folder
-# picker. Then `?` shows the keyboard shortcuts overlay and the test checks it lists Open repo with
-# its shortcut. See test.md.
+# picker. Then the top bar's keyboard shortcuts button shows the keyboard shortcuts overlay and
+# the test checks it lists Open repo with its shortcut. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -32,7 +32,7 @@ open_commit_pane
 wait_for_text commit-list "Add the readme" 30
 wait_for_text breadcrumb-repo "shortcut-repo" 30
 
-press_key "?"
+click shortcuts-button
 wait_for_element shortcuts-overlay 30
 wait_for_text shortcut-open-repo-label "Open repo" 30
 wait_for_text shortcut-open-repo-keys "$open_repo_keys" 30

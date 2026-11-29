@@ -5,8 +5,8 @@
 # zoom in, Ctrl+Minus zooms out and Ctrl+0 puts it back to the actual size, then the View menu's
 # Zoom In, Zoom Out and Actual Size items do the same. After each it waits until the area the
 # frontend is drawn in has the size of that zoom and Graft's state file holds its zoom level. Then
-# `?` shows the keyboard shortcuts overlay and it checks the overlay lists the zoom actions
-# with their keys. See test.md.
+# the top bar's keyboard shortcuts button shows the keyboard shortcuts overlay and it checks the
+# overlay lists the zoom actions with their keys. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -123,7 +123,7 @@ wait_for_saved_state zoom.level 1
 wait_for_viewport "$actual_size"
 
 # The overlay lists the zoom actions from Ziggy's action list.
-press_key "?"
+click shortcuts-button
 wait_for_element shortcuts-overlay 30
 wait_for_text shortcut-zoom-in-step-label "Zoom In" 30
 wait_for_text shortcut-zoom-in-step-keys "$zoom_in_keys" 30

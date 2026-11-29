@@ -3,9 +3,9 @@
 #
 # Starts the real app with remote control on, opens the Help page from the left sidebar and checks
 # its heading, the line saying what it holds, the Pages section with each of Graft's pages and the
-# Moving between pages section with each way to move between them all show, the Keyboard entry
-# naming `?` and Ctrl+/ as key caps and Ctrl+/ as the key that works from a text box. It opens a
-# test repo first, so the left sidebar shows every link the page names.
+# Moving between pages section with each way to move between them all show. It checks the Keyboard
+# entry shows Ctrl+/ as key caps and as the key that works from a text box. It checks the entry
+# names no `?`. It opens a test repo first, so the left sidebar shows every link the page names.
 # See test.md.
 #
 
@@ -36,9 +36,11 @@ wait_for_text help-breadcrumb-trail-text "The top bar shows the open repo and th
 wait_for_text help-file-menu-term "File menu" 30
 wait_for_text help-file-menu-text "Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page." 30
 wait_for_text help-keyboard-term "Keyboard" 30
-wait_for_text help-shortcuts-key "?" 30
 wait_for_text help-shortcuts-ctrl-key "Ctrl+/" 30
-wait_for_text help-keyboard-text "to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. In a text box, press" 30
-wait_for_text help-shortcuts-text-box-key "Ctrl+/" 30
-wait_for_text help-shortcuts-text-box-question-key "?" 30
-wait_for_text help-keyboard-text "types a question mark there." 30
+wait_for_text help-keyboard-text "to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. It works in a text box too." 30
+keyboard_text="$(text_of help-keyboard-text)"
+case "$keyboard_text" in
+    *"?"*)
+        fail "the Keyboard entry still names ?. It shows: $keyboard_text"
+        ;;
+esac

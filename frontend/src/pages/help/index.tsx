@@ -11,10 +11,10 @@ import { HelpEntry } from "./components/help-entry";
 //
 // Shows the heading "Help", a line saying what the page holds, then a section of Graft's pages
 // and what each is for, read from PAGE_HELP, which the right sidebar's Help pane also reads, and a
-// section of the ways to move between them. The keyboard section names `?` and Ctrl+/, the keys of
-// the keyboard shortcuts overlay, and says only Ctrl+/ works from a text box. It leaves every other
-// key to the overlay, which shows each in the platform's own form, Ctrl on Linux and Windows and
-// Cmd on macOS. Ctrl+/ is Ctrl+/ on every platform. The page is
+// section of the ways to move between them. The keyboard section names Ctrl+/, the key of the
+// keyboard shortcuts overlay, as the key that works from a text box too. It leaves every other key
+// to the overlay, which shows each in the platform's own form, Ctrl on Linux and Windows and Cmd on
+// macOS. Ctrl+/ is Ctrl+/ on every platform. The page is
 // laid out as the About page is, with the style guide's page title and section heading sizes, so
 // Graft's pages about the app look the same.
 //
@@ -56,7 +56,7 @@ export function HelpPage(): JSX.Element {
                         Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page.
                     </HelpEntry>
                     <HelpEntry term="Keyboard" dataId="help-keyboard">
-                        Press <KeyCaps keys="?" dataId="help-shortcuts-key" /> or <KeyCaps keys={shortcutsOverlayCtrlKeys} dataId="help-shortcuts-ctrl-key" /> to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. In a text box, press <KeyCaps keys={shortcutsOverlayCtrlKeys} dataId="help-shortcuts-text-box-key" />, because <KeyCaps keys="?" dataId="help-shortcuts-text-box-question-key" /> types a question mark there.
+                        Press <KeyCaps keys={shortcutsOverlayCtrlKeys} dataId="help-shortcuts-ctrl-key" /> to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. It works in a text box too.
                     </HelpEntry>
                 </dl>
             </section>

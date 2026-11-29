@@ -1,14 +1,14 @@
 //
 // Tests Graft's actions, each found by its name. It checks Open repo is declared with the shortcut
-// CmdOrCtrl+O, the Keyboard Shortcuts action with the shortcut `?`, the Command Palette action with
+// CmdOrCtrl+O, the Keyboard Shortcuts action with no shortcut, the Command Palette action with
 // the shortcut CmdOrCtrl+Shift+P, the Repo Explorer action with the shortcut `CmdOrCtrl+1`, Zoom
 // In, Zoom Out and Actual Size with the usual zoom keys and New window with the shortcut
 // CmdOrCtrl+N. It checks every action's shortcut is clear of the web view's own keys. It checks
-// running Keyboard Shortcuts, Command Palette and Repo Explorer, as their shortcuts and the
-// frontend do, sends the frontend the action event naming each, and that the File menu's New
-// window item and its shortcut send the frontend New window's action event. Each running test
-// starts the backend with Ziggy's fake native app and sends the system message the native app or
-// the frontend would.
+// running Keyboard Shortcuts, as the frontend does, and Command Palette and Repo Explorer, as their
+// shortcuts and the frontend do, sends the frontend the action event naming each, and that the
+// File menu's New window item and its shortcut send the frontend New window's action event. Each
+// running test starts the backend with Ziggy's fake native app and sends the system message the
+// native app or the frontend would.
 //
 
 const std = @import("std");
@@ -119,12 +119,10 @@ test "Open repo is an action with the shortcut CmdOrCtrl+O" {
     });
 }
 
-test "Keyboard Shortcuts is an action with the shortcut ?" {
-    try expect_action(.{
-        .name = "toggle-shortcuts-overlay",
-        .label = "Keyboard Shortcuts",
-        .shortcut = "?",
-    });
+test "Keyboard Shortcuts is an action with no shortcut" {
+    const action = find_action("toggle-shortcuts-overlay") orelse return error.ActionMissing;
+    try std.testing.expectEqualStrings("Keyboard Shortcuts", action.label);
+    try std.testing.expect(action.shortcut == null);
 }
 
 test "Zoom In, Zoom Out and Actual Size are actions with the usual zoom keys" {
@@ -191,14 +189,6 @@ test "Repo Explorer is an action with the shortcut CmdOrCtrl+1" {
 
 test "Graft's app declares the actions" {
     try std.testing.expectEqual(actions.actions.ptr, app.app.actions.ptr);
-}
-
-test "the shortcut of Keyboard Shortcuts sends the frontend the action event naming it" {
-    try expect_action_event(.{
-        .message = "{\"kind\":\"system\",\"id\":1,\"name\":\"menu-action\"," ++
-            "\"data\":{\"action\":\"toggle-shortcuts-overlay\"}}",
-        .event = shortcuts_overlay_event,
-    });
 }
 
 test "the frontend running Keyboard Shortcuts sends it the action event naming it" {

@@ -1,12 +1,13 @@
 //
 // Tests the keyboard shortcuts overlay: renders it with a fake window.ziggy that keeps the action
-// handler it registers and gives an action list, runs the Keyboard Shortcuts action as Ziggy does
-// for the `?` shortcut, presses Escape, clicks outside the overlay and clicks its close button,
-// then checks when the overlay shows and when it has gone. It checks the overlay lists the
-// shortcuts of the action list in one column, that its search box has the focus and filters them
-// and that a list Ziggy cannot read is reported. It presses Ctrl+/ on the page, in a text box and in the search box and checks
-// it opens and closes the overlay without typing, and that Ctrl+Shift+/ leaves it closed. It holds
-// Ctrl+/ with its repeats sent as keyups and keydowns with `repeat` false, as WebKitGTK sends
+// handler it registers and gives an action list, runs the Keyboard Shortcuts action as the top
+// bar's keyboard shortcuts button does, presses Escape, clicks outside the overlay and clicks its
+// close button, then checks when the overlay shows and when it has gone. It checks the overlay
+// lists the shortcuts of the action list in one column, with Ctrl+/ as the Keyboard Shortcuts
+// action's keys, that its search box has the focus and filters them and that a list Ziggy cannot
+// read is reported. It presses Ctrl+/ on the page, in a text box and in the search box and checks
+// it opens and closes the overlay without typing, and that Ctrl+Shift+/ and `?` leave it closed. It
+// holds Ctrl+/ with its repeats sent as keyups and keydowns with `repeat` false, as WebKitGTK sends
 // them on some Linux desktops, and checks the overlay opens once and stays open, and that releasing
 // Control, a key with Control up or the window losing the focus allow the next Ctrl+/. It also
 // checks the handler and the Ctrl+/ listeners are removed when the overlay goes. With an active
@@ -43,7 +44,7 @@ const graftActions: IActionInfo[] = [
     {
         name: "toggle-shortcuts-overlay",
         label: "Keyboard Shortcuts",
-        shortcut: "?",
+        shortcut: null,
     },
     {
         name: "about",
@@ -164,9 +165,9 @@ function makeActions(count: number): IActionInfo[] {
 }
 
 //
-// Runs the Keyboard Shortcuts action as Ziggy does when the user presses `?`.
+// Runs the Keyboard Shortcuts action as the top bar's keyboard shortcuts button does.
 //
-async function pressQuestionMark(ziggy: IFakeActionZiggy): Promise<void> {
+async function runShortcutsAction(ziggy: IFakeActionZiggy): Promise<void> {
     await act(async () => {
         await ziggy.runRegisteredAction(shortcutsOverlayAction);
     });
@@ -235,15 +236,14 @@ describe("ShortcutsOverlay", () => {
 
     test("the action shows the overlay with its title and the shortcuts of Ziggy's action list, starting with Ctrl+O", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(overlayElement("shortcuts-overlay")).not.toBeUndefined();
         expect(overlayElement("shortcuts-overlay-title")?.textContent).toBe("Keyboard shortcuts");
-        expect(shownShortcuts()).toEqual(["shortcut-open-repo", "shortcut-toggle-shortcuts-overlay", "shortcut-toggle-shortcuts-overlay-ctrl", "shortcut-quit"]);
+        expect(shownShortcuts()).toEqual(["shortcut-open-repo", "shortcut-toggle-shortcuts-overlay", "shortcut-quit"]);
         expect(overlayElement("shortcut-open-repo-label")?.textContent).toBe("Open repo");
         expect(overlayElement("shortcut-open-repo-keys")?.textContent).toBe("Ctrl+O");
-        expect(overlayElement("shortcut-toggle-shortcuts-overlay-keys")?.textContent).toBe("?");
-        expect(overlayElement("shortcut-toggle-shortcuts-overlay-ctrl-label")?.textContent).toBe("Keyboard Shortcuts");
-        expect(overlayElement("shortcut-toggle-shortcuts-overlay-ctrl-keys")?.textContent).toBe("Ctrl+/");
+        expect(overlayElement("shortcut-toggle-shortcuts-overlay-label")?.textContent).toBe("Keyboard Shortcuts");
+        expect(overlayElement("shortcut-toggle-shortcuts-overlay-keys")?.textContent).toBe("Ctrl+/");
         expect(overlayElement("shortcut-quit-label")?.textContent).toBe("Quit");
         expect(overlayElement("shortcuts-overlay-no-match")).toBeUndefined();
         expect(overlayElement("shortcuts-overlay-error")).toBeUndefined();
@@ -252,20 +252,20 @@ describe("ShortcutsOverlay", () => {
     test("lists every shortcut in one column, however many there are", async () => {
         const actions = makeActions(20);
         const ziggy = await renderShortcutsOverlayWith(actions);
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(overlayElement("shortcuts-overlay-columns")?.querySelectorAll("ul").length).toBe(1);
         expect(shownShortcuts()).toEqual(actions.map(action => `shortcut-${action.name}`));
     });
 
     test("the search box has the focus when the overlay opens", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(document.activeElement).toBe(overlayElement("shortcuts-overlay-search"));
     });
 
     test("the search box has spelling correction off", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         const search = overlayElement("shortcuts-overlay-search");
         expect(search?.getAttribute("spellcheck")).toBe("false");
         expect(search?.getAttribute("autocorrect")).toBe("off");
@@ -273,37 +273,37 @@ describe("ShortcutsOverlay", () => {
 
     test("typing in the search box filters the shortcuts by label", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("open");
         expect(shownShortcuts()).toEqual(["shortcut-open-repo"]);
     });
 
     test("typing in the search box filters the shortcuts by keys", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("ctrl+q");
         expect(shownShortcuts()).toEqual(["shortcut-quit"]);
     });
 
-    test("a ? typed in the search box is kept, filters to the ? shortcut and leaves the overlay open", async () => {
+    test("a ? typed in the search box is kept, matches no shortcut and leaves the overlay open", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("?");
         expect((overlayElement("shortcuts-overlay-search") as HTMLInputElement | undefined)?.value).toBe("?");
-        expect(shownShortcuts()).toEqual(["shortcut-toggle-shortcuts-overlay"]);
+        expect(shownShortcuts()).toEqual([]);
         expect(overlayElement("shortcuts-overlay")).not.toBeUndefined();
     });
 
     test("a / typed in the search box filters to the Ctrl+/ shortcut", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("/");
-        expect(shownShortcuts()).toEqual(["shortcut-toggle-shortcuts-overlay-ctrl"]);
+        expect(shownShortcuts()).toEqual(["shortcut-toggle-shortcuts-overlay"]);
     });
 
     test("a search that matches no shortcut says so", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("branch");
         expect(shownShortcuts()).toEqual([]);
         expect(overlayElement("shortcuts-overlay-no-match")?.textContent).toBe("No shortcut matches \"branch\".");
@@ -311,18 +311,18 @@ describe("ShortcutsOverlay", () => {
 
     test("the search is cleared once the overlay has closed", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("open");
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         await waitForClosedOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect((overlayElement("shortcuts-overlay-search") as HTMLInputElement | undefined)?.value).toBe("");
-        expect(shownShortcuts()).toEqual(["shortcut-open-repo", "shortcut-toggle-shortcuts-overlay", "shortcut-toggle-shortcuts-overlay-ctrl", "shortcut-quit"]);
+        expect(shownShortcuts()).toEqual(["shortcut-open-repo", "shortcut-toggle-shortcuts-overlay", "shortcut-quit"]);
     });
 
     test("an action list Ziggy cannot read is reported in the overlay", async () => {
         const ziggy = await renderShortcutsOverlayWith(new Error("UnknownSystemMessage"));
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(overlayElement("shortcuts-overlay-error")?.textContent).toBe("Graft could not read its keyboard shortcuts from Ziggy: Error: UnknownSystemMessage. Ziggy's log has the details.");
         expect(overlayElement("shortcuts-overlay-no-match")).toBeUndefined();
         expect(shownShortcuts()).toEqual([]);
@@ -330,16 +330,16 @@ describe("ShortcutsOverlay", () => {
 
     test("running the action again closes the overlay, and a third time shows it again", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
+        await runShortcutsAction(ziggy);
         await waitForClosedOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(overlayElement("shortcuts-overlay-search")).not.toBeUndefined();
     });
 
     test("Escape in the search box closes the overlay", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("?");
         const search = overlayElement("shortcuts-overlay-search");
         expect(search).not.toBeUndefined();
@@ -353,7 +353,7 @@ describe("ShortcutsOverlay", () => {
 
     test("a click outside the overlay closes it and clears the search", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("open");
         const outside = overlayElement("shortcuts-overlay-outside");
         expect(outside).not.toBeUndefined();
@@ -362,13 +362,13 @@ describe("ShortcutsOverlay", () => {
             fireEvent.click(outside ?? document.body);
         });
         await waitForClosedOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(overlayElement("shortcuts-overlay-search")).toHaveProperty("value", "");
     });
 
     test("a click inside the overlay leaves it open", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         const list = overlayElement("shortcuts-overlay-columns");
         expect(list).not.toBeUndefined();
         act(() => {
@@ -388,7 +388,7 @@ describe("ShortcutsOverlay", () => {
 
     test("the title row has a close button at its right with a Close tooltip", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         const title = overlayElement("shortcuts-overlay-title");
         const close = overlayElement("shortcuts-overlay-close");
         expect(close).not.toBeUndefined();
@@ -404,7 +404,7 @@ describe("ShortcutsOverlay", () => {
 
     test("a click on the close button closes the overlay and clears the search", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("open");
         const close = overlayElement("shortcuts-overlay-close");
         expect(close).not.toBeUndefined();
@@ -412,9 +412,9 @@ describe("ShortcutsOverlay", () => {
             fireEvent.click(close ?? document.body);
         });
         await waitForClosedOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(overlayElement("shortcuts-overlay-search")).toHaveProperty("value", "");
-        expect(shownShortcuts()).toEqual(["shortcut-open-repo", "shortcut-toggle-shortcuts-overlay", "shortcut-toggle-shortcuts-overlay-ctrl", "shortcut-quit"]);
+        expect(shownShortcuts()).toEqual(["shortcut-open-repo", "shortcut-toggle-shortcuts-overlay", "shortcut-quit"]);
     });
 
     test("Ctrl+/ on the page shows the overlay and keeps the key from doing anything else", async () => {
@@ -488,7 +488,7 @@ describe("ShortcutsOverlay", () => {
 
     test("Ctrl+/ in the overlay's search box closes the overlay and types nothing", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("open");
         const search = overlayElement("shortcuts-overlay-search");
         expect(search).not.toBeUndefined();
@@ -511,7 +511,7 @@ describe("ShortcutsOverlay", () => {
         expect(overlayElement("shortcuts-overlay")).toBeUndefined();
     });
 
-    test("? without Control is left to Ziggy, so the overlay's own listener does nothing with it", async () => {
+    test("? on the page leaves the overlay closed and the key to its default", async () => {
         await renderShortcutsOverlay();
         let wasNotPrevented = false;
         act(() => {
@@ -550,7 +550,7 @@ describe("ShortcutsOverlay", () => {
 
     test("with no active pane lists the shortcuts in one group headed General", async () => {
         const ziggy = await renderShortcutsOverlay();
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(shownGroups()).toEqual(["shortcut-group-general"]);
         expect(overlayElement("shortcut-group-general-title")?.textContent).toBe("General");
         expect(overlayElement("shortcut-group-general")?.getAttribute("aria-label")).toBe("General");
@@ -558,7 +558,7 @@ describe("ShortcutsOverlay", () => {
 
     test("lists the commit pane's keys first, under its name, then the General group", async () => {
         const { ziggy } = await renderShortcutsOverlayForPane("commit-pane");
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(shownGroups()).toEqual(["shortcut-group-commit-pane", "shortcut-group-general"]);
         expect(overlayElement("shortcut-group-commit-pane-title")?.textContent).toBe("Commit pane");
         expect(shownShortcuts()).toEqual([
@@ -576,7 +576,6 @@ describe("ShortcutsOverlay", () => {
             "shortcut-commit-pane-c",
             "shortcut-open-repo",
             "shortcut-toggle-shortcuts-overlay",
-            "shortcut-toggle-shortcuts-overlay-ctrl",
             "shortcut-quit",
         ]);
         expect(overlayElement("shortcut-commit-pane-arrowup-label")?.textContent).toBe("Select the commit above");
@@ -587,7 +586,7 @@ describe("ShortcutsOverlay", () => {
     test("another active pane puts its group first", async () => {
         const { ziggy, setPaneOrPage } = await renderShortcutsOverlayForPane("commit-pane");
         setPaneOrPage("file-pane");
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         expect(shownGroups()).toEqual(["shortcut-group-file-pane", "shortcut-group-general"]);
         expect(overlayElement("shortcut-group-file-pane-title")?.textContent).toBe("File pane");
         expect(shownShortcuts().slice(0, 2)).toEqual(["shortcut-file-pane-arrowleft", "shortcut-file-pane-escape"]);
@@ -597,7 +596,7 @@ describe("ShortcutsOverlay", () => {
 
     test("the search filters every group and hides a group with no match", async () => {
         const { ziggy } = await renderShortcutsOverlayForPane("commit-pane");
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("ENTER");
         expect(shownGroups()).toEqual(["shortcut-group-commit-pane"]);
         expect(shownShortcuts()).toEqual(["shortcut-commit-pane-enter"]);
@@ -610,7 +609,7 @@ describe("ShortcutsOverlay", () => {
 
     test("a search that matches no shortcut in any group says so", async () => {
         const { ziggy } = await renderShortcutsOverlayForPane("commit-pane");
-        await pressQuestionMark(ziggy);
+        await runShortcutsAction(ziggy);
         typeSearch("branch");
         expect(shownGroups()).toEqual([]);
         expect(overlayElement("shortcuts-overlay-no-match")?.textContent).toBe("No shortcut matches \"branch\".");

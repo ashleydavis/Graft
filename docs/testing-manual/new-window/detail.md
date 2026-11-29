@@ -32,7 +32,7 @@ bun run macos
 6. In the first window, press Ctrl+N (Command+N on macOS). Check a third Graft window opens on the welcome page.
 7. Check each window is a process of its own: on Linux run `pgrep -a graft` and check it lists three processes.
 8. Close the third window. Check the first and second windows are still open and respond to clicks. On Linux check `pgrep -a graft` lists two processes.
-9. In the second window, press `?`. Check the keyboard shortcuts overlay lists "New window" with Ctrl+N (Command+N on macOS). Press Escape.
+9. In the second window, press Ctrl+/. Check the keyboard shortcuts overlay lists "New window" with Ctrl+N (Command+N on macOS). Press Escape.
 10. Close the other windows.
 
 ## Expected result

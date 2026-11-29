@@ -172,7 +172,7 @@ describe("TopBar", () => {
         renderTopBar(false, false);
         fireEvent.click(screen.getByLabelText("Show keyboard shortcuts"));
         await waitFor(() => {
-            expect(consoleError).toHaveBeenCalledWith("Graft could not run the toggle-shortcuts-overlay action from the top bar's keyboard shortcuts button: Error: the action is unknown. The keyboard shortcuts overlay did not open, so look at Ziggy's log for why the action failed. Ctrl+/ and ? still open it.");
+            expect(consoleError).toHaveBeenCalledWith("Graft could not run the toggle-shortcuts-overlay action from the top bar's keyboard shortcuts button: Error: the action is unknown. The keyboard shortcuts overlay did not open, so look at Ziggy's log for why the action failed. Ctrl+/ still opens it.");
         });
         consoleError.mockRestore();
     });
@@ -218,7 +218,7 @@ describe("reportShortcutsButtonFailure", () => {
         const consoleError = jest.spyOn(console, "error").mockImplementation(() => {
         });
         reportShortcutsButtonFailure("the bridge closed");
-        expect(consoleError).toHaveBeenCalledWith("Graft could not run the toggle-shortcuts-overlay action from the top bar's keyboard shortcuts button: the bridge closed. The keyboard shortcuts overlay did not open, so look at Ziggy's log for why the action failed. Ctrl+/ and ? still open it.");
+        expect(consoleError).toHaveBeenCalledWith("Graft could not run the toggle-shortcuts-overlay action from the top bar's keyboard shortcuts button: the bridge closed. The keyboard shortcuts overlay did not open, so look at Ziggy's log for why the action failed. Ctrl+/ still opens it.");
         consoleError.mockRestore();
     });
 });

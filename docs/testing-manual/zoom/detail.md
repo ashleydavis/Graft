@@ -26,7 +26,7 @@ On macOS, press Command in place of Ctrl in every step.
 4. Press Ctrl+Minus. Check everything gets smaller by one step.
 5. Press Ctrl+0. Check the window is back to its normal size.
 6. Open the View menu. Check it lists Zoom In, Zoom Out and Actual Size, each with its keys. Choose Zoom In and check everything gets bigger. Choose Zoom Out and check it is back to its normal size.
-7. Press `?`. Check the keyboard shortcuts overlay lists Zoom In, Zoom Out and Actual Size with their keys. Press Escape.
+7. Press Ctrl+/. Check the keyboard shortcuts overlay lists Zoom In, Zoom Out and Actual Size with their keys. Press Escape.
 8. Press Ctrl+Plus twice, then close the window. Open Graft again and check it starts zoomed in by two steps.
 9. Press Ctrl+0, close the window and open Graft again. Check it starts at its normal size.
 10. Close the window.

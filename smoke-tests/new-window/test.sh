@@ -4,10 +4,10 @@
 # Starts the real app with remote control on and no repo open, opens a new window from the File
 # menu's New window item and another with its shortcut CmdOrCtrl+N. It checks each new window is
 # a running process of its own and opens on the welcome page with no repo open. It closes the last
-# window and checks its process ends and the other two keep running. Then `?` shows the keyboard
-# shortcuts overlay and the test checks it lists New window with its shortcut. It reaches each new
-# window through the remote control server, with the window's number added to its commands. See
-# test.md.
+# window and checks its process ends and the other two keep running. Then the top bar's keyboard
+# shortcuts button shows the keyboard shortcuts overlay and the test checks it lists New window
+# with its shortcut. It reaches each new window through the remote control server, with the
+# window's number added to its commands. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -153,7 +153,7 @@ wait_for_window_ready 2
 wait_for_welcome_page 2
 
 # The keyboard shortcuts overlay lists New window with its shortcut.
-press_key "?"
+click shortcuts-button
 wait_for_element shortcuts-overlay 30
 wait_for_text shortcut-new-window-label "New window" 30
 wait_for_text shortcut-new-window-keys "$new_window_keys" 30

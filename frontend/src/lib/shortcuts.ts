@@ -73,8 +73,8 @@ export function shortcutKeyNames(keys: string): string[] {
 }
 
 //
-// The keys of the second shortcut that shows and closes the keyboard shortcuts overlay, as Graft
-// writes them on every platform. Ziggy's shortcut syntax refuses `/` as a key, so Graft matches
+// The keys of the shortcut that shows and closes the keyboard shortcuts overlay, as Graft writes
+// them on every platform. Ziggy's shortcut syntax refuses `/` as a key, so Graft matches
 // this one itself, and the overlay, the top bar's tooltip and the Help page show it from here.
 //
 export const shortcutsOverlayCtrlKeys = "Ctrl+/";
@@ -147,24 +147,21 @@ export function isControlReleased(event: IControlKeyEvent): boolean {
 }
 
 //
-// Works out the shortcuts the overlay lists: the shortcuts given, with Ctrl+/ in a row of its own
-// straight after the row of the action it runs, with that row's label. Its name is the action's
-// name with "-ctrl" added, so the row has a data-id of its own. A list without the action comes
-// back with the same rows.
+// Works out the shortcuts the overlay lists from window.ziggy.listActions: the actions that have a
+// shortcut, as actionShortcuts picks them, with the action of the name given Ctrl+/ as its keys.
+// Ziggy's shortcut syntax refuses `/`, so Graft matches Ctrl+/ itself and the overlay lists it in
+// the action's place in Ziggy's order.
 //
-export function overlayShortcuts(shortcuts: IShortcut[], actionName: string): IShortcut[] {
-    const result: IShortcut[] = [];
-    for (const shortcut of shortcuts) {
-        result.push(shortcut);
-        if (shortcut.name === actionName) {
-            result.push({
-                name: `${actionName}-ctrl`,
-                label: shortcut.label,
-                keys: shortcutsOverlayCtrlKeys,
-            });
+export function overlayShortcuts(actions: IActionInfo[], actionName: string): IShortcut[] {
+    return actionShortcuts(actions.map(action => {
+        if (action.name === actionName) {
+            return {
+                ...action,
+                shortcut: shortcutsOverlayCtrlKeys,
+            };
         }
-    }
-    return result;
+        return action;
+    }));
 }
 
 //

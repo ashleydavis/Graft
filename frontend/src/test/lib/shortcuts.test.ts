@@ -1,6 +1,6 @@
 //
 // Tests what the keyboard shortcuts overlay lists: the actions with a shortcut picked from Ziggy's
-// action list, the Ctrl+/ row added after the Keyboard Shortcuts action and the shortcuts a search
+// action list, Ctrl+/ given to the Keyboard Shortcuts action and the shortcuts a search
 // matches by label or keys. Also tests which key presses are Ctrl+/ and which key events show
 // Control released, the groups listed for each active pane and the search across the groups.
 //
@@ -26,7 +26,7 @@ function makeShortcut(name: string, label: string, keys: string): IShortcut {
 //
 const listedShortcuts: IShortcut[] = [
     makeShortcut("open-repo", "Open repo", "Ctrl+O"),
-    makeShortcut("toggle-shortcuts-overlay", "Keyboard Shortcuts", "?"),
+    makeShortcut("toggle-shortcuts-overlay", "Keyboard Shortcuts", "Ctrl+/"),
     makeShortcut("quit", "Quit", "Ctrl+Q"),
     makeShortcut("zoom-in", "Zoom In", "Ctrl+Plus"),
 ];
@@ -74,8 +74,8 @@ describe("matchingShortcuts", () => {
         expect(matchingShortcuts(listedShortcuts, "ctrl+q")).toEqual([listedShortcuts[2]]);
     });
 
-    test("a question mark matches the shortcut whose keys are ?", () => {
-        expect(matchingShortcuts(listedShortcuts, "?")).toEqual([listedShortcuts[1]]);
+    test("a slash matches the shortcut whose keys are Ctrl+/", () => {
+        expect(matchingShortcuts(listedShortcuts, "/")).toEqual([listedShortcuts[1]]);
     });
 
     test("matches by label and by keys together, in the list's order", () => {
@@ -188,18 +188,46 @@ describe("isControlReleased", () => {
 });
 
 describe("overlayShortcuts", () => {
-    test("adds Ctrl+/ straight after the action's row, with its label", () => {
-        expect(overlayShortcuts(listedShortcuts, "toggle-shortcuts-overlay")).toEqual([
+    //
+    // Actions like those Ziggy lists for Graft, with the Keyboard Shortcuts action, which has no
+    // shortcut of Ziggy's, and an action with no shortcut at all.
+    //
+    const actions: IActionInfo[] = [
+        {
+            name: "open-repo",
+            label: "Open repo",
+            shortcut: "Ctrl+O",
+        },
+        {
+            name: "toggle-shortcuts-overlay",
+            label: "Keyboard Shortcuts",
+            shortcut: null,
+        },
+        {
+            name: "no-shortcut",
+            label: "No shortcut",
+            shortcut: null,
+        },
+        {
+            name: "quit",
+            label: "Quit",
+            shortcut: "Ctrl+Q",
+        },
+    ];
+
+    test("lists the action Ctrl+/ in its place in Ziggy's order, with its label, and leaves out actions with no shortcut", () => {
+        expect(overlayShortcuts(actions, "toggle-shortcuts-overlay")).toEqual([
             makeShortcut("open-repo", "Open repo", "Ctrl+O"),
-            makeShortcut("toggle-shortcuts-overlay", "Keyboard Shortcuts", "?"),
-            makeShortcut("toggle-shortcuts-overlay-ctrl", "Keyboard Shortcuts", "Ctrl+/"),
+            makeShortcut("toggle-shortcuts-overlay", "Keyboard Shortcuts", "Ctrl+/"),
             makeShortcut("quit", "Quit", "Ctrl+Q"),
-            makeShortcut("zoom-in", "Zoom In", "Ctrl+Plus"),
         ]);
     });
 
-    test("leaves a list without the action as it is", () => {
-        expect(overlayShortcuts(listedShortcuts, "not-listed")).toEqual(listedShortcuts);
+    test("lists only the actions with a shortcut when the action is not in the list", () => {
+        expect(overlayShortcuts(actions, "not-listed")).toEqual([
+            makeShortcut("open-repo", "Open repo", "Ctrl+O"),
+            makeShortcut("quit", "Quit", "Ctrl+Q"),
+        ]);
     });
 });
 

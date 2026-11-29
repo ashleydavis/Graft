@@ -8,14 +8,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Dialog, DialogTitle, IconButton, List, ListSubheader } from "@mui/material";
 import { Fragment, JSX, useEffect, useState } from "react";
 import { PaneOrPage } from "../lib/active-pane";
-import { actionShortcuts, isControlReleased, isShortcutsOverlayCtrlKey, IShortcut, matchingGroups, overlayShortcuts, shortcutGroups, shortcutKeyNames } from "../lib/shortcuts";
+import { isControlReleased, isShortcutsOverlayCtrlKey, IShortcut, matchingGroups, overlayShortcuts, shortcutGroups, shortcutKeyNames } from "../lib/shortcuts";
 import { LabelTooltip } from "./tooltip";
 
 //
 // The name of the backend's Keyboard Shortcuts action (backend/src/features/shortcuts-overlay.zig),
-// whose shortcut is `?`. The overlay registers its handler under this name and removes it under
-// the same name. Ctrl+/ is matched by the overlay itself and listed under this name with "-ctrl"
-// added.
+// which the top bar's keyboard shortcuts button runs. The overlay registers its handler under this
+// name and removes it under the same name. Ziggy's shortcut syntax refuses `/`, so the overlay
+// matches Ctrl+/ itself and lists it under this name.
 //
 export const shortcutsOverlayAction = "toggle-shortcuts-overlay";
 
@@ -71,20 +71,19 @@ export interface IShortcutsOverlayProps {
 // focus when the overlay opens. What is typed there filters every group by label or keys and hides
 // a group with no match. Each row is a ShortcutRow. The search box is a plain input styled with
 // Tailwind, because a MaterialUI TextField on the page takes the padding and borders off the
-// overlay and MaterialUI's other components. It registers the handler of the Keyboard Shortcuts action, so Ziggy runs it
-// when the user presses `?` outside a text box: the handler opens the overlay when it is closed and
-// closes it when it is open. The search box is a text box, so `?` typed there types a question
-// mark. Escape, a click outside the overlay and the close button at the right of the title close
+// overlay and MaterialUI's other components. It registers the handler of the Keyboard Shortcuts action, which the top
+// bar's keyboard shortcuts button runs: the handler opens the overlay when it is closed and closes
+// it when it is open. Escape, a click outside the overlay and the close button at the right of the title close
 // the overlay, as the style guide's overlay does. The search is cleared each time the overlay
 // closes. The handler is removed when the overlay goes, so a later overlay can register it again.
 // When the list cannot be read, the overlay shows why in its place.
-// Ctrl+/ also opens and closes the overlay, from anywhere in the window and from a text box too.
+// Ctrl+/ opens and closes the overlay, from anywhere in the window and from a text box too.
 // Ziggy's shortcut syntax refuses `/` as a key, so the overlay listens for Ctrl+/ itself, on the
 // window in the capture phase so it hears the key before any element does, and keeps the key from
 // doing anything else, so a text box with the focus keeps its text. Ctrl+/ opens or closes the
 // overlay once each time Control is held, so holding the keys long enough to repeat leaves the
-// overlay as the first press left it. The list shows Ctrl+/ in a row of its own after the Keyboard
-// Shortcuts action's `?`.
+// overlay as the first press left it. The list shows Ctrl+/ as the Keyboard Shortcuts action's
+// keys.
 //
 export function ShortcutsOverlay({ paneOrPage }: IShortcutsOverlayProps): JSX.Element {
     const [isOpen, setOpen] = useState(false);
@@ -95,7 +94,7 @@ export function ShortcutsOverlay({ paneOrPage }: IShortcutsOverlayProps): JSX.El
     useEffect(() => {
         window.ziggy.listActions()
             .then(actions => {
-                setShortcuts(overlayShortcuts(actionShortcuts(actions), shortcutsOverlayAction));
+                setShortcuts(overlayShortcuts(actions, shortcutsOverlayAction));
             })
             .catch(error => {
                 setListError(String(error));

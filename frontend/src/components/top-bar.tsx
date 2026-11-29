@@ -26,7 +26,7 @@ export const shortcutsButtonLabel = "Show keyboard shortcuts";
 // with what to look at, because the button has no other way to report it.
 //
 export function reportShortcutsButtonFailure(error: unknown): void {
-    console.error(`Graft could not run the ${shortcutsOverlayAction} action from the top bar's keyboard shortcuts button: ${String(error)}. The keyboard shortcuts overlay did not open, so look at Ziggy's log for why the action failed. ${shortcutsOverlayCtrlKeys} and ? still open it.`);
+    console.error(`Graft could not run the ${shortcutsOverlayAction} action from the top bar's keyboard shortcuts button: ${String(error)}. The keyboard shortcuts overlay did not open, so look at Ziggy's log for why the action failed. ${shortcutsOverlayCtrlKeys} still opens it.`);
 }
 
 //
@@ -67,8 +67,8 @@ export interface ITopBarProps {
 // Graft's shared label tooltip.
 // The breadcrumb trail takes the free space between them, set off by a divider, so it says where
 // the user is without moving the buttons. Between the trail and the theme menu's button sits the
-// keyboard shortcuts button. A click runs the Keyboard Shortcuts action, the one `?` runs, whose
-// handler the overlay registers, so the overlay opens the same way from both.
+// keyboard shortcuts button. A click runs the Keyboard Shortcuts action, whose handler the overlay
+// registers.
 // Its tooltip is the shared tooltip with a shortcut, which names the button's action and Ctrl+/.
 //
 export function TopBar({ isLeftSidebarMinimised, onToggleLeftSidebar, isRightSidebarOpen, onToggleRightSidebar, trail, onNavigate, themeSetting, onChooseThemeSetting }: ITopBarProps): JSX.Element {
