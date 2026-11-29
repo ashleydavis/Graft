@@ -1,8 +1,8 @@
 //
 // Tests the working file pane: renders it with a fake window.ziggy made of Jest mocks and checks
 // that it queues the working file diff task for the file and its list, shows the file's name alone
-// and that it is loading, then the diff or why it could not be read, and that the close button
-// reports it.
+// and that it is loading, then the diff or why it could not be read, in the card and in an error
+// toast, and that the close button reports it.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised.
 // It checks the collapse button and the strip drawn while the pane is collapsed.
@@ -16,6 +16,7 @@ import { IWorkingFile } from "../../../../lib/working-changes";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { shownChangeText, WorkingFilePane, workingStatusTip } from "../../../../pages/repo-explorer/components/working-file-pane";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
+import { ToastProvider } from "../../../../components/toasts";
 
 //
 // Ends the task the pane queued, as the backend does, with the result.
@@ -36,22 +37,24 @@ function completeTask(ziggy: FakeTaskZiggy, result: ITaskCompletedEvent["result"
 
 //
 // Renders the pane for the untracked file docs/new.txt in the unstaged list, with the close
-// callback.
+// callback, inside a ToastProvider as in the app, so a failed read shows its error toast.
 //
 function renderPane(onClose: jest.Mock): void {
-    render(createElement(WorkingFilePane, {
-        repoPath: "/repo",
-        file: {
-            status: "?",
-            path: "docs/new.txt",
-        },
-        isStaged: false,
-        isActive: true,
-        isMaximised: false,
-        onToggleMaximise: jest.fn(),
-        isCollapsed: false,
-        onToggleCollapse: jest.fn(),
-        onClose,
+    render(createElement(ToastProvider, {
+        children: createElement(WorkingFilePane, {
+            repoPath: "/repo",
+            file: {
+                status: "?",
+                path: "docs/new.txt",
+            },
+            isStaged: false,
+            isActive: true,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            onClose,
+        }),
     }));
 }
 
@@ -87,7 +90,7 @@ describe("WorkingFilePane", () => {
         expect(document.querySelector("[data-line=\"added\"]")).not.toBeNull();
     });
 
-    test("says why the diff could not be read when the task failed", () => {
+    test("says why the diff could not be read when the task failed, in the card and in an error toast", () => {
         const ziggy = installFakeTaskZiggy();
         renderPane(jest.fn());
         completeTask(ziggy, {
@@ -98,6 +101,7 @@ describe("WorkingFilePane", () => {
             inputs: null,
         });
         expect(document.querySelector("[data-id=\"file-diff-error\"]")?.textContent).toBe("Running git diff failed.");
+        expect(document.querySelector("[data-id=\"error-toast-text\"]")?.textContent).toBe("Running git diff failed.");
     });
 
     test("reports a click on its close button", () => {

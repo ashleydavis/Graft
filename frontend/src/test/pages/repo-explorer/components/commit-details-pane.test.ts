@@ -3,13 +3,14 @@
 // that it queues the commit details task for the commit, shows that it is loading, then shows the
 // "Commit details" row above the changed files, with each file's change type and line counts in
 // its tooltip, and leaves the commit's message and facts to the "Commit details" pane, or shows why
-// they could not be read, and that clicking the row, a file or the close button reports it. Given
-// another commit, it stays drawn, reads that commit and drops the result read for the commit
-// before. It checks the row and each changed file are MaterialUI ListItemButtons with the selected
-// one set as selected and the open one marked open, that the pane reports the commit it read and
-// that its border is in the style guide's active pane colour while it is active, and that the
-// pane's scrolling area scrolls to show the selected row each time the selection changes. It checks
-// a changed file's pinnable file tooltip pins with P and closes with Escape. It also checks the
+// they could not be read, in the pane and in an error toast, and that clicking the row, a file or
+// the close button reports it. Given another commit, it stays drawn, reads that commit and drops
+// the result read for the commit before. It checks the row and each changed file are MaterialUI
+// ListItemButtons with the selected one set as selected and the open one marked open, that the
+// pane reports the commit it read and that its border is in the style guide's active pane colour
+// while it is active, and that the pane's scrolling area scrolls to show the selected row each time
+// the selection changes. It checks a changed file's pinnable file tooltip pins with P and closes
+// with Escape. It also checks the
 // colour, name and meaning of each change type and the text of the line counts.
 // It checks the maximise button reports a click, sits before the close button and the card fills
 // the repo explorer while maximised.
@@ -28,6 +29,7 @@ import { COMMIT_DETAILS_PATH } from "../../../../lib/repo-explorer";
 import { CommitDetailsPane, FileTip, ICommitDetailsPaneProps, lineCountsText, IVerticalEdges, scrollRowIntoView, scrollTopShowingRow, statusColorClass, statusTip } from "../../../../pages/repo-explorer/components/commit-details-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
+import { ToastProvider } from "../../../../components/toasts";
 
 //
 // Where the tests place the pane's scrolling area and each changed file's row, by data-id, in
@@ -506,9 +508,11 @@ describe("CommitDetailsPane", () => {
         expect(elementWithDataId("commit-details-pane")).toBe(pane);
     });
 
-    test("says why the commit could not be read when the task failed", () => {
+    test("says why the commit could not be read when the task failed, in the pane and in an error toast", () => {
         const ziggy = installFakeTaskZiggy();
-        renderPane(undefined, jest.fn(), jest.fn(), false, jest.fn());
+        render(createElement(ToastProvider, {
+            children: paneElement(undefined, jest.fn(), jest.fn(), false, jest.fn()),
+        }));
         completeTask(ziggy, {
             taskId: "",
             status: "failed",
@@ -516,7 +520,8 @@ describe("CommitDetailsPane", () => {
             type: "commit-details",
             inputs: null,
         });
-        expect(screen.getByText("Running git log failed.").getAttribute("data-id")).toBe("commit-details-error");
+        expect(document.querySelector("[data-id=\"commit-details-error\"]")?.textContent).toBe("Running git log failed.");
+        expect(document.querySelector("[data-id=\"error-toast-text\"]")?.textContent).toBe("Running git log failed.");
     });
 });
 

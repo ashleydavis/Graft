@@ -11,4 +11,5 @@ The manual test steps for every top-level feature of Graft. See [README.md](READ
 - [shortcuts-overlay](shortcuts-overlay/index.md): the keyboard shortcuts overlay, which Ctrl+/ shows and Ctrl+/ or Escape closes.
 - [command-palette](command-palette/index.md): the command palette, which Ctrl+Shift+P shows over every page, with the commands of the active pane or the page shown listed first.
 - [zoom](zoom/index.md): zooming the window with the keys and the View menu, and starting at the saved zoom.
+- [toasts](toasts/index.md): the error toasts at the bottom left of the window, which show why a Git operation failed.
 - [layout](layout/index.md): the top bar with the breadcrumb trail and the theme menu, the left and right sidebars and the main content area every page shows in.

@@ -2,10 +2,10 @@
 // Tests the file pane: renders it with a fake window.ziggy made of Jest mocks and checks that it
 // queues the file diff task for the file, shows only the file's name in its title, shows that it
 // is loading, then shows the diff's lines numbered and coloured by kind, each hunk's lines in a
-// group of their own, or says why it could not be read. Given another file, it stays drawn, reads
-// that file's diff and drops the diff read for the file before. It checks that the close button
-// reports it and that the pane's border is in the style guide's active pane colour while it is
-// active, with the card kept to its border.
+// group of their own, or says why it could not be read, in the card and in an error toast. Given
+// another file, it stays drawn, reads that file's diff and drops the diff read for the file before.
+// It checks that the close button reports it and that the pane's border is in the style guide's
+// active pane colour while it is active, with the card kept to its border.
 // It checks the maximise button reports a click, sits before the close button and the card fills
 // the repo explorer while maximised.
 // It checks the collapse button and the strip drawn while the pane is collapsed.
@@ -21,6 +21,7 @@ import { activeFlatPaneClasses } from "../../../../pages/repo-explorer/component
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { FilePane } from "../../../../pages/repo-explorer/components/file-pane";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
+import { ToastProvider } from "../../../../components/toasts";
 
 //
 // The hash of the commit that changed the file.
@@ -111,19 +112,22 @@ function diffResult(diff: string): ITaskCompletedEvent["result"] {
 }
 
 //
-// Renders the pane for notes.txt in the commit, active or not, with the close callback.
+// Renders the pane for notes.txt in the commit, active or not, with the close callback, inside a
+// ToastProvider as in the app, so a failed read shows its error toast.
 //
 function renderPane(onClose: jest.Mock, isActive: boolean): void {
-    render(createElement(FilePane, {
-        repoPath: "/repo",
-        hash: commitHash,
-        file: modifiedFile("notes.txt"),
-        isActive,
-        isMaximised: false,
-        onToggleMaximise: jest.fn(),
-        isCollapsed: false,
-        onToggleCollapse: jest.fn(),
-        onClose,
+    render(createElement(ToastProvider, {
+        children: createElement(FilePane, {
+            repoPath: "/repo",
+            hash: commitHash,
+            file: modifiedFile("notes.txt"),
+            isActive,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            onClose,
+        }),
     }));
 }
 
@@ -276,7 +280,7 @@ describe("FilePane", () => {
         expect(Array.from(hunkGroups[0].children).map(row => row.getAttribute("data-line"))).toEqual(["deleted", "added", "context"]);
     });
 
-    test("says why the diff could not be read when the task failed", () => {
+    test("says why the diff could not be read when the task failed, in the card and in an error toast", () => {
         const ziggy = installFakeTaskZiggy();
         renderPane(jest.fn(), false);
         completeTask(ziggy, {
@@ -286,7 +290,8 @@ describe("FilePane", () => {
             type: "file-diff",
             inputs: null,
         });
-        expect(screen.getByText("Running git diff-tree failed.").getAttribute("data-id")).toBe("file-diff-error");
+        expect(document.querySelector("[data-id=\"file-diff-error\"]")?.textContent).toBe("Running git diff-tree failed.");
+        expect(document.querySelector("[data-id=\"error-toast-text\"]")?.textContent).toBe("Running git diff-tree failed.");
     });
 
     test("stays drawn when given another file, reads its diff and drops the diff read for the file before", () => {

@@ -6,6 +6,7 @@
 //
 
 import { JSX, ReactNode, useEffect, useState } from "react";
+import { useToasts } from "../../../components/toasts";
 import { codeField, CopyTip } from "../../../components/tooltip";
 import { readWorkingFileDiff } from "../../../lib/file-diff";
 import { IWorkingFile } from "../../../lib/working-changes";
@@ -48,11 +49,13 @@ export interface IWorkingFilePaneProps {
 //
 // Reads the file's staged or unstaged diff with the working file diff task and shows it in the
 // file diff card. The repo explorer page keys the pane by the file's row and each read of the
-// changes, so the diff is read afresh after every stage and unstage.
+// changes, so the diff is read afresh after every stage and unstage. When it could not be read,
+// the card shows why and an error toast shows it as well.
 //
 export function WorkingFilePane({ repoPath, file, isStaged, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IWorkingFilePaneProps): JSX.Element {
     const [diff, setDiff] = useState<string | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
+    const { showError } = useToasts();
 
     useEffect(() => {
         readWorkingFileDiff({
@@ -67,6 +70,7 @@ export function WorkingFilePane({ repoPath, file, isStaged, isActive, isMaximise
             }
             else {
                 setError(result.error.message);
+                showError(result.error.message);
             }
         });
     }, [repoPath, file.path, file.status, isStaged]);

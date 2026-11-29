@@ -26,6 +26,7 @@ import { useRepo } from "./repo-context";
 import { RightSidebar } from "./right-sidebar";
 import { ShortcutsOverlay } from "./shortcuts-overlay";
 import { useThemeSetting } from "./app-theme";
+import { ToastProvider } from "./toasts";
 import { TopBar } from "./top-bar";
 
 //
@@ -89,9 +90,10 @@ export function useSavedSwitch(stateKey: string, description: string): [boolean,
 // every page. It keeps the active pane the page sets through ActivePaneContext and works out the
 // selected pane or page from it and the page the router shows, so the command palette lists that
 // pane or page's commands first, the keyboard shortcuts overlay lists its keys first and the right
-// sidebar's Help pane shows its help under the Git commands panel. It calls the hook of each feature
-// whose action works on every page, one line per feature, because the layout is inside both the
-// router and the open repo's context for as long as the window is open.
+// sidebar's Help pane shows its help under the Git commands panel. It holds the error toasts, so
+// every page shows a failed Git operation's error at the bottom left of the window. It calls the
+// hook of each feature whose action works on every page, one line per feature, because the layout
+// is inside both the router and the open repo's context for as long as the window is open.
 //
 export function AppLayout(): JSX.Element {
     const [isLeftSidebarMinimised, toggleLeftSidebar] = useSavedSwitch(leftSidebarMinimisedStateKey, "whether the left sidebar is minimised");
@@ -122,37 +124,39 @@ export function AppLayout(): JSX.Element {
     }, []);
 
     return (
-        <div data-id="app-layout" className="flex h-screen flex-col overflow-hidden">
-            <TopBar
-                isLeftSidebarMinimised={isLeftSidebarMinimised}
-                onToggleLeftSidebar={toggleLeftSidebar}
-                isRightSidebarOpen={isRightSidebarOpen}
-                onToggleRightSidebar={toggleRightSidebar}
-                trail={pageTrail(location.pathname, repoPath, paneSteps)}
-                onNavigate={path => openPage(navigate, path)}
-                themeSetting={theme.setting}
-                onChooseThemeSetting={theme.onChooseSetting}
-            />
-            <div className="flex min-h-0 flex-1">
-                <LeftSidebar isMinimised={isLeftSidebarMinimised} isRepoOpen={Boolean(repoPath)} />
-                <div data-id="main-content" className="@container min-w-0 flex-1 overflow-auto">
-                    <PaneTrailContext.Provider value={{
-                        setPaneSteps,
-                    }}>
-                        <ActivePaneContext.Provider value={{
-                            setActivePane,
+        <ToastProvider>
+            <div data-id="app-layout" className="flex h-screen flex-col overflow-hidden">
+                <TopBar
+                    isLeftSidebarMinimised={isLeftSidebarMinimised}
+                    onToggleLeftSidebar={toggleLeftSidebar}
+                    isRightSidebarOpen={isRightSidebarOpen}
+                    onToggleRightSidebar={toggleRightSidebar}
+                    trail={pageTrail(location.pathname, repoPath, paneSteps)}
+                    onNavigate={path => openPage(navigate, path)}
+                    themeSetting={theme.setting}
+                    onChooseThemeSetting={theme.onChooseSetting}
+                />
+                <div className="flex min-h-0 flex-1">
+                    <LeftSidebar isMinimised={isLeftSidebarMinimised} isRepoOpen={Boolean(repoPath)} />
+                    <div data-id="main-content" className="@container min-w-0 flex-1 overflow-auto">
+                        <PaneTrailContext.Provider value={{
+                            setPaneSteps,
                         }}>
-                            <Outlet />
-                        </ActivePaneContext.Provider>
-                    </PaneTrailContext.Provider>
+                            <ActivePaneContext.Provider value={{
+                                setActivePane,
+                            }}>
+                                <Outlet />
+                            </ActivePaneContext.Provider>
+                        </PaneTrailContext.Provider>
+                    </div>
+                    <RightSidebar isOpen={isRightSidebarOpen}>
+                        <GitCommandsPanel commands={selectedGitCommands(gitCommandHistory, location.pathname, activePane)} isPane={activePane !== undefined} />
+                        <HelpPane help={viewHelp(selectedPaneOrPage(location.pathname, activePane))} />
+                    </RightSidebar>
                 </div>
-                <RightSidebar isOpen={isRightSidebarOpen}>
-                    <GitCommandsPanel commands={selectedGitCommands(gitCommandHistory, location.pathname, activePane)} isPane={activePane !== undefined} />
-                    <HelpPane help={viewHelp(selectedPaneOrPage(location.pathname, activePane))} />
-                </RightSidebar>
+                <ShortcutsOverlay paneOrPage={paneOrPage} />
+                <CommandPalette paneOrPage={paneOrPage} />
             </div>
-            <ShortcutsOverlay paneOrPage={paneOrPage} />
-            <CommandPalette paneOrPage={paneOrPage} />
-        </div>
+        </ToastProvider>
     );
 }

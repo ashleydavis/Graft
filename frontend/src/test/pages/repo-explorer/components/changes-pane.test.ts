@@ -1,16 +1,16 @@
 //
 // Tests the changes pane: renders it with changes and checks that it shows the header's summary,
 // the unstaged list above the staged list with their counts and rows, the stage and unstage
-// buttons, what it shows while the changes load, when they could not be read, when a stage failed
-// and when there are none, that each row and button reports its file, that a button's click does
-// not select its row and that the pane marks the selected and open rows and its active border. It
+// buttons, what it shows while the changes load, when they could not be read and when there are
+// none, that each row and button reports its file, that a button's click does not select its row
+// and that the pane marks the selected and open rows and its active border. It
 // checks the collapse button and the strip drawn while the pane is collapsed. It checks the stage
 // button's tooltip shows what the button does and what that means and a row's path shows the full
 // path in a tooltip. It checks the commit section under the lists: the Summary box above the
 // Description box, each reporting its changes, the Commit button counts the staged files, is
 // disabled while the summary is empty, no file is staged or a commit is being made, with a tooltip
-// that names what is missing, shows a spinner and "Committing" while a commit is being made,
-// reports its click once enabled and shows why the last commit failed with git's line breaks.
+// that names what is missing, shows a spinner and "Committing" while a commit is being made and
+// reports its click once enabled.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised, and keeps its own width otherwise. It checks the close button with its Close tooltip
 // at the right of the header reports a close.
@@ -59,7 +59,6 @@ const changes: IWorkingChanges = {
 interface IRenderOptions {
     changes: IWorkingChanges | undefined;
     error?: string;
-    stageError?: string;
     selectedKey?: string;
     openKey?: string;
     isActive?: boolean;
@@ -69,7 +68,6 @@ interface IRenderOptions {
     onToggleStaged?: jest.Mock;
     commitSummary?: string;
     commitDescription?: string;
-    commitError?: string;
     isCommitting?: boolean;
     onCommitSummaryChange?: jest.Mock;
     onCommitDescriptionChange?: jest.Mock;
@@ -87,7 +85,6 @@ function renderPane(options: IRenderOptions): void {
         repoPath: "/repo",
         changes: options.changes,
         error: options.error,
-        stageError: options.stageError,
         selectedKey: options.selectedKey,
         openKey: options.openKey,
         isActive: options.isActive ?? false,
@@ -99,7 +96,6 @@ function renderPane(options: IRenderOptions): void {
         onToggleStaged: options.onToggleStaged ?? jest.fn(),
         commitSummary: options.commitSummary ?? "",
         commitDescription: options.commitDescription ?? "",
-        commitError: options.commitError,
         isCommitting: options.isCommitting ?? false,
         onCommitSummaryChange: options.onCommitSummaryChange ?? jest.fn(),
         onCommitDescriptionChange: options.onCommitDescriptionChange ?? jest.fn(),
@@ -272,15 +268,6 @@ describe("ChangesPane", () => {
             error: "Running git status failed.",
         });
         expect(elementWithDataId("changes-error").textContent).toBe("Running git status failed.");
-    });
-
-    test("shows why the last stage or unstage did not happen above the lists", () => {
-        renderPane({
-            changes,
-            stageError: "Running git add failed.",
-        });
-        expect(elementWithDataId("changes-stage-error").textContent).toBe("Running git add failed.");
-        expect(elementWithDataId("changes-unstaged-list")).not.toBeNull();
     });
 
     test("shows a close button with a Close tooltip at the right of its header that reports a close", async () => {
@@ -472,18 +459,6 @@ describe("ChangesPane commit section", () => {
         expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
     });
 
-    test("shows why the last commit failed with git's line breaks, above the Commit button", () => {
-        renderPane({
-            changes,
-            commitSummary: "Add the notes",
-            commitError: "Git did not make the commit:\nThe pre-commit hook found a problem.",
-        });
-        const error = elementWithDataId("commit-error");
-        expect(error.textContent).toBe("Git did not make the commit:\nThe pre-commit hook found a problem.");
-        expect(error.className).toContain("whitespace-pre-wrap");
-        expect(error.nextElementSibling?.contains(commitButton())).toBe(true);
-    });
-
     test("shows in the Commit button's tooltip that a summary is missing", async () => {
         renderPane({
             changes,
@@ -514,12 +489,6 @@ describe("ChangesPane commit section", () => {
         expect(tooltip.textContent).toBe("Commit the staged changesMakes a commit of the staged files with this summary and description.");
     });
 
-    test("shows no error while the last commit has not failed", () => {
-        renderPane({
-            changes,
-        });
-        expect(document.querySelector("[data-id=\"commit-error\"]")).toBeNull();
-    });
 });
 
 describe("changesSummary", () => {

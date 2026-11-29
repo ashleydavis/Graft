@@ -4,7 +4,10 @@
 // page.
 //
 
+import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { Components, Theme, TypographyVariantsOptions } from "@mui/material/styles";
+import { createElement } from "react";
 
 //
 // Adds the style guide's Paper variants: "dialog", the surface of a dialog, and "overlay", the
@@ -623,6 +626,65 @@ export const graftComponents: Components<Omit<Theme, "components">> = {
                 "&:hover": {
                     color: "var(--color-text)",
                 },
+            },
+        },
+    },
+    MuiAlert: {
+        //
+        // An error message's icon comes from the same icon set as the rest of Graft.
+        //
+        defaultProps: {
+            iconMapping: {
+                error: createElement(FontAwesomeIcon, {
+                    icon: faCircleXmark,
+                }),
+            },
+        },
+        //
+        // An error message has a background tinted with the danger colour, the danger colour on
+        // its icon and the main text colour on its text, as the style guide marks an error toast.
+        //
+        variants: [
+            {
+                props: {
+                    severity: "error",
+                },
+                style: {
+                    backgroundColor: "var(--color-danger-subtle)",
+                    border: "none",
+                    "& .MuiAlert-icon": {
+                        color: "var(--color-danger)",
+                    },
+                },
+            },
+        ],
+        styleOverrides: {
+            root: {
+                fontFamily: "var(--font-sans)",
+                fontSize: "var(--text-md)",
+                lineHeight: "var(--leading-normal)",
+                color: "var(--color-text)",
+                borderRadius: "var(--radius-md)",
+                padding: "var(--space-2) var(--space-3)",
+                gap: "var(--space-2)",
+                alignItems: "flex-start",
+            },
+            icon: {
+                marginRight: 0,
+                padding: 0,
+                fontSize: "var(--icon-md)",
+                lineHeight: "var(--leading-normal)",
+                height: "calc(var(--text-md) * var(--leading-normal))",
+                alignItems: "center",
+                opacity: 1,
+            },
+            message: {
+                padding: 0,
+                minWidth: 0,
+            },
+            action: {
+                padding: 0,
+                marginRight: 0,
             },
         },
     },

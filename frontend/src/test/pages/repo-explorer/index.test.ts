@@ -20,9 +20,11 @@
 // file's pane and makes the repo details pane active. The commit section commits the staged files
 // with the typed summary and description, showing "Committing" and a spinner in the Commit button
 // until the commit task ends, clears them and reads the changes again, or shows git's error text
-// and keeps them. It checks the page puts a step in the breadcrumb trail for each open pane as
-// panes open and close, and takes them out when it closes, and that it sets the layout's active
-// pane as the active pane changes and clears it when it closes. It checks each pane with a pane to
+// in an error toast and keeps them. A failed read of the commits or the changes shows its error in
+// the pane's error row and in an error toast, and a failed stage in a toast alone. It checks the
+// page puts a step in the breadcrumb trail for each open pane as panes open and close, and takes
+// them out when it closes, and that it sets the layout's active pane as the active pane changes and
+// clears it when it closes. It checks each pane with a pane to
 // its right has a resize handle, which the keys and a double-click on it resize and reset with the
 // width saved in the state file, and that the panes open at their saved widths.
 // Each pane after the repo details pane fades in as it opens, and as it closes stays drawn, inert,
@@ -56,6 +58,7 @@ import type { IAddTask, ITaskCompletedEvent } from "ziggy";
 import { ActivePaneContext } from "../../../components/active-pane";
 import { PaneTrailContext } from "../../../components/pane-trail";
 import { RepoProvider, useRepo } from "../../../components/repo-context";
+import { ToastProvider } from "../../../components/toasts";
 import { ITrailStep } from "../../../lib/breadcrumb-trail";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime } from "../../../lib/date-format";
@@ -232,8 +235,10 @@ function renderRepoExplorerPage(repoPath: string | undefined): void {
                     value: {
                         setActivePane,
                     },
-                    children: createElement(RouterProvider, {
-                        router,
+                    children: createElement(ToastProvider, {
+                        children: createElement(RouterProvider, {
+                            router,
+                        }),
                     }),
                 }),
             }),
@@ -626,7 +631,10 @@ describe("RepoExplorerPage", () => {
             type: "commits",
             inputs: null,
         });
-        expect((await screen.findByText("Running git log failed.")).getAttribute("data-id")).toBe("commits-error");
+        expect((await screen.findByText("Running git log failed.", {
+            selector: "[data-id=\"commits-error\"]",
+        })).textContent).toBe("Running git log failed.");
+        expect(elementWithDataId("error-toast-text").textContent).toBe("Running git log failed.");
     });
 
     test("opens the commit details pane to the right of the commit pane when a commit is clicked", async () => {
@@ -1510,7 +1518,8 @@ describe("RepoExplorerPage commit pages", () => {
                 },
             });
         });
-        expect(screen.getByText("Running git log failed.").getAttribute("data-id")).toBe("commits-error");
+        expect(elementWithDataId("commits-error").textContent).toBe("Running git log failed.");
+        expect(elementWithDataId("error-toast-text").textContent).toBe("Running git log failed.");
         expect(screen.getByText("Commit 49")).toBeTruthy();
         scrollCommitListToEnd();
         expect(paneTaskCount(ziggy)).toBe(2);
@@ -1915,7 +1924,10 @@ describe("RepoExplorerPage changes pane", () => {
             type: "working-changes",
             inputs: null,
         });
-        expect((await screen.findByText("Running git status failed.")).getAttribute("data-id")).toBe("changes-error");
+        expect((await screen.findByText("Running git status failed.", {
+            selector: "[data-id=\"changes-error\"]",
+        })).textContent).toBe("Running git status failed.");
+        expect(elementWithDataId("error-toast-text").textContent).toBe("Running git status failed.");
     });
 
     test("opens a changed file's pane with its unstaged diff when its row is clicked", async () => {
@@ -2025,7 +2037,7 @@ describe("RepoExplorerPage changes pane", () => {
         expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
     });
 
-    test("shows why a file was not staged and keeps the lists", async () => {
+    test("shows why a file was not staged in an error toast and keeps the lists", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);
         fireEvent.click(elementWithDataId("stage-notes.txt"));
@@ -2043,7 +2055,8 @@ describe("RepoExplorerPage changes pane", () => {
                 },
             });
         });
-        expect(elementWithDataId("changes-stage-error").textContent).toBe("Running git add failed.");
+        expect(elementWithDataId("error-toast-text").textContent).toBe("Running git add failed.");
+        expect(elementWithDataId("changes-pane").textContent).not.toContain("Running git add failed.");
         expect(elementWithDataId("change-unstaged-notes.txt")).not.toBeNull();
         expect(paneTaskCount(ziggy)).toBe(2);
     });
@@ -2133,7 +2146,7 @@ describe("RepoExplorerPage commit section", () => {
         });
         expect(await screen.findByText("Staged (0)")).not.toBeNull();
         expect(elementWithDataId("commit-button").textContent).toBe("Nothing to commit");
-        expect(document.querySelector("[data-id=\"commit-error\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"error-toast\"]")).toBeNull();
     });
 
     test("commits with an empty description when the user wrote only a summary", async () => {
@@ -2148,7 +2161,7 @@ describe("RepoExplorerPage commit section", () => {
         });
     });
 
-    test("shows git's error text when the commit fails, keeps the summary and the description and clears the error on the next commit", async () => {
+    test("shows git's error text in an error toast when the commit fails, keeps the summary and the description and shows no error in the changes pane", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);
         typeInCommitBox("commit-summary", "Remove the old file");
@@ -2170,19 +2183,14 @@ describe("RepoExplorerPage commit section", () => {
                 },
             });
         });
-        expect(elementWithDataId("commit-error").textContent).toBe("Git did not make the commit:\nThe pre-commit hook found a problem.");
+        expect(elementWithDataId("error-toast-text").textContent).toBe("Git did not make the commit:\nThe pre-commit hook found a problem.");
+        expect(elementWithDataId("changes-pane").textContent).not.toContain("The pre-commit hook found a problem.");
         expect(elementWithDataId("commit-summary")).toHaveProperty("value", "Remove the old file");
         expect(elementWithDataId("commit-description")).toHaveProperty("value", "The new file replaces it.");
         expect(elementWithDataId("commit-button")).toHaveProperty("disabled", false);
         expect(elementWithDataId("commit-button").textContent).toBe("Commit 1 file");
         expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
         expect(paneTaskCount(ziggy)).toBe(2);
-
-        fireEvent.click(elementWithDataId("commit-button"));
-        completeTaskAt(ziggy, 2, {
-            summary: "Remove the old file",
-        });
-        expect(document.querySelector("[data-id=\"commit-error\"]")).toBeNull();
     });
 });
 

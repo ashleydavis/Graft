@@ -38,9 +38,6 @@ export interface IChangesPaneProps {
     // Why the changes could not be read, or undefined.
     error: string | undefined;
 
-    // Why the last stage or unstage did not happen, or undefined.
-    stageError: string | undefined;
-
     // The key of the selected row, as changeKey makes it, or undefined.
     selectedKey: string | undefined;
 
@@ -75,9 +72,6 @@ export interface IChangesPaneProps {
     // The commit's description as the user has written it so far.
     commitDescription: string;
 
-    // Why the last commit was not made, with git's own error text, or undefined.
-    commitError: string | undefined;
-
     // Whether a commit is being made, so the Commit button waits for it to end.
     isCommitting: boolean;
 
@@ -108,7 +102,7 @@ export interface IChangesPaneProps {
 // the style guide's Commit pane sits under its Changes pane. While it is collapsed it draws the
 // strip with "Changes" down it in its place.
 //
-export function ChangesPane({ repoPath, changes, error, stageError, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, commitError, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onClose, width }: IChangesPaneProps): JSX.Element {
+export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onClose, width }: IChangesPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Changes" title="Changes" paneDataId="changes-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -130,13 +124,10 @@ export function ChangesPane({ repoPath, changes, error, stageError, selectedKey,
                     <CloseButton paneLabel="Changes" dataId="changes-close" onClose={onClose} />
                 </>
             )} />
-            {stageError !== undefined && (
-                <p data-id="changes-stage-error" className="m-2 mb-0 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[length:var(--text-sm)] text-[var(--color-text)]">{stageError}</p>
-            )}
             <div className="flex min-h-0 flex-1 flex-col">
                 <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
             </div>
-            <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} error={commitError} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} />
+            <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} />
         </section>
     );
 }
@@ -430,9 +421,6 @@ export interface ICommitSectionProps {
     // How many files are staged, which the Commit button counts.
     stagedCount: number;
 
-    // Why the last commit was not made, with git's own error text, or undefined.
-    error: string | undefined;
-
     // Whether a commit is being made, so the Commit button waits for it to end.
     isCommitting: boolean;
 
@@ -453,10 +441,9 @@ export interface ICommitSectionProps {
 // the staged files and is disabled while the summary is empty or no file is staged, with a tooltip
 // that names what is missing. The description is optional. While a commit is being made the button
 // is disabled and shows a spinner and "Committing", so the user sees the commit is under way while a
-// pre-commit hook runs. Why the last commit failed shows between the Description box and the
-// button, keeping git's line breaks, so a hook's output reads as git wrote it.
+// pre-commit hook runs.
 //
-export function CommitSection({ summary, description, stagedCount, error, isCommitting, onSummaryChange, onDescriptionChange, onCommit }: ICommitSectionProps): JSX.Element {
+export function CommitSection({ summary, description, stagedCount, isCommitting, onSummaryChange, onDescriptionChange, onCommit }: ICommitSectionProps): JSX.Element {
     const tip = commitTip(summary, stagedCount);
     return (
         <section data-id="commit-section" aria-label="Commit the staged files" className="flex flex-none flex-col gap-[var(--space-4)] border-t border-[var(--color-border)] px-[var(--space-3)] pb-[var(--space-3)] pt-[var(--space-4)]">
@@ -487,9 +474,6 @@ export function CommitSection({ summary, description, stagedCount, error, isComm
                     },
                 }}
             />
-            {error !== undefined && (
-                <p data-id="commit-error" className="max-h-[160px] overflow-auto whitespace-pre-wrap rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[length:var(--text-sm)] text-[var(--color-text)]">{error}</p>
-            )}
             <DetailTooltip title={tip.title} detail={tip.detail}>
                 <span className="block">
                     <ProgressButton dataId="commit-button" text={commitButtonText(stagedCount)} runningText="Committing" isRunning={isCommitting} isDisabled={!canCommit(summary, stagedCount)} fullWidth={true} onClick={onCommit} />

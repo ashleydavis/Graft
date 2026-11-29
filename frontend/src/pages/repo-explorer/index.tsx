@@ -19,6 +19,7 @@ import { useActivePane } from "../../components/active-pane";
 import { copyText } from "../../lib/clipboard";
 import { usePaneTrail } from "../../components/pane-trail";
 import { useRepo } from "../../components/repo-context";
+import { useToasts } from "../../components/toasts";
 import { repoExplorerActivePane } from "../../lib/active-pane";
 import { explorerPaneSteps } from "../../lib/breadcrumb-trail";
 import { commitStagedFiles } from "../../lib/commit";
@@ -130,11 +131,9 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     }, [openCommit, changedFiles]);
     const [changes, setChanges] = useState<IWorkingChanges | undefined>(undefined);
     const [changesError, setChangesError] = useState<string | undefined>(undefined);
-    const [stageError, setStageError] = useState<string | undefined>(undefined);
     const [changesReadCount, setChangesReadCount] = useState(0);
     const [commitSummary, setCommitSummary] = useState("");
     const [commitDescription, setCommitDescription] = useState("");
-    const [commitError, setCommitError] = useState<string | undefined>(undefined);
     const [isCommitting, setIsCommitting] = useState(false);
     const [branches, setBranches] = useState<IBranch[] | undefined>(undefined);
     const [branchesError, setBranchesError] = useState<string | undefined>(undefined);
@@ -150,6 +149,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     const openTagName = tagNameOfLink(explorer.openLink);
     const { setPaneSteps } = usePaneTrail();
     const { setActivePane } = useActivePane();
+    const { showError } = useToasts();
     const repoDetailsWidth = usePaneWidth("repoDetails");
     const commitsWidth = usePaneWidth("commits");
     const commitDetailsWidth = usePaneWidth("commitDetails");
@@ -236,6 +236,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
         }, result => {
             if (!result.ok) {
                 setChangesError(result.error.message);
+                showError(result.error.message);
                 return;
             }
             setChanges(result.value);
@@ -247,7 +248,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     //
     // Stages a file in the unstaged list or unstages a file in the staged list, then reads the
     // changes again with the file's selection and open pane following it to the other list. When
-    // git refuses, the changes pane shows why.
+    // git refuses, an error toast shows why.
     //
     function onToggleStaged(file: IWorkingFile, isStaged: boolean): void {
         toggleFileStaged({
@@ -257,18 +258,17 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
             isStaged,
         }, result => {
             if (!result.ok) {
-                setStageError(result.error.message);
+                showError(result.error.message);
                 return;
             }
-            setStageError(undefined);
             readChanges(state => followMovedChange(state, changeKey(isStaged, file.path), changeKey(!isStaged, file.path)));
         });
     }
 
     //
     // Commits the staged files with the summary and the description, then clears both and reads
-    // the changes again. When git refuses, the commit section shows git's reason and keeps the
-    // summary and the description, so the user can fix the problem and commit again.
+    // the changes again. When git refuses, an error toast shows git's reason and the summary and
+    // the description stay in their boxes, so the user can fix the problem and commit again.
     //
     function onCommit(): void {
         setIsCommitting(true);
@@ -280,10 +280,9 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
         }, result => {
             setIsCommitting(false);
             if (!result.ok) {
-                setCommitError(result.error.message);
+                showError(result.error.message);
                 return;
             }
-            setCommitError(undefined);
             setCommitSummary("");
             setCommitDescription("");
             readChanges(state => state);
@@ -306,8 +305,6 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     useEffect(() => {
         setChanges(undefined);
         setChangesError(undefined);
-        setStageError(undefined);
-        setCommitError(undefined);
         if (!isChangesOpen) {
             return;
         }
@@ -318,7 +315,8 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     // Reads the page of commits the start names, or the first page for undefined, from the open
     // branch when the branch pane is open, and adds it to the pages once the commits task ends.
     // The pages record the task's id, so a page read before the commit pane closed and opened
-    // again is dropped.
+    // again is dropped. A page that could not be read shows its error in a toast as well as in the
+    // commit pane's error row.
     //
     function readPage(start: ICommitPageStart | undefined): void {
         const taskId = `commits-${Date.now()}-${Math.random()}`;
@@ -329,7 +327,12 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
             pageSize: COMMIT_PAGE_SIZE,
             start,
             branch: openBranch,
-        }, result => setCommitPages(pages => commitPagesAfterRead(pages, taskId, result)));
+        }, result => {
+            if (!result.ok) {
+                showError(result.error.message);
+            }
+            setCommitPages(pages => commitPagesAfterRead(pages, taskId, result));
+        });
     }
 
     //
@@ -561,7 +564,6 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                                 repoPath={repoPath}
                                 changes={changes}
                                 error={changesError}
-                                stageError={stageError}
                                 selectedKey={explorer.selectedChange}
                                 openKey={explorer.openChange}
                                 isActive={explorer.activePaneIndex === 1}
@@ -573,7 +575,6 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                                 onToggleStaged={onToggleStaged}
                                 commitSummary={commitSummary}
                                 commitDescription={commitDescription}
-                                commitError={commitError}
                                 isCommitting={isCommitting}
                                 onCommitSummaryChange={setCommitSummary}
                                 onCommitDescriptionChange={setCommitDescription}

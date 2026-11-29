@@ -6,6 +6,7 @@
 //
 
 import { JSX, ReactNode, useEffect, useState } from "react";
+import { useToasts } from "../../../components/toasts";
 import { PinnableTooltip } from "../../../components/tooltip";
 import { IChangedFile } from "../../../lib/commit-details";
 import { DiffLineKind, IDiffHunk, IDiffLine, parseDiffLines, splitDiffHunks } from "../../../lib/diff-lines";
@@ -55,11 +56,13 @@ export interface IFilePaneProps {
 // Reads the file's diff in the commit with the file diff task and shows it in the file diff card,
 // with the commit details pane's file tooltip on its title. When another file or commit is given it
 // stays drawn and reads that diff in the same way, and drops the result of the read it started
-// before, so only the diff it shows now lands.
+// before, so only the diff it shows now lands. When it could not be read, the card shows why and an
+// error toast shows it as well.
 //
 export function FilePane({ repoPath, hash, file, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IFilePaneProps): JSX.Element {
     const [diff, setDiff] = useState<string | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
+    const { showError } = useToasts();
 
     useEffect(() => {
         let isCurrent = true;
@@ -79,6 +82,7 @@ export function FilePane({ repoPath, hash, file, isActive, isMaximised, onToggle
             }
             else {
                 setError(result.error.message);
+                showError(result.error.message);
             }
         });
         return () => {

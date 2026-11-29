@@ -4,13 +4,15 @@
 # Creates a test repo of the smoke test's own, changes notes.txt in it and adds later.txt. Starts
 # the real app with remote control on, opens the repo with the welcome page's Open repo button,
 # opens the changes pane with the repo details pane's Changes link, stages notes.txt and types a
-# summary and a description. It checks a pre-commit hook that fails shows git's error text and
-# makes no commit. It replaces the hook with one that waits for a file the test creates, and checks
-# the Commit button shows "Committing" with a spinner and ignores clicks while the hook waits. Then
-# it checks the commit goes through once the file exists: the staged list empties while later.txt
-# stays unstaged, git's log holds the commit with the summary, a blank line and the description and
-# the commit pane shows it. Then it stages later.txt and commits with a summary alone and checks
-# git's log holds the summary as the whole message. See test.md.
+# summary and a description. It checks a pre-commit hook that fails shows git's error text in an
+# error toast, with the summary and the description kept in their boxes and no error in the commit
+# section, that the toast closes on Dismiss and that git makes no commit. It replaces the hook with
+# one that waits for a file the test creates, and checks the Commit button shows "Committing" with
+# a spinner and ignores clicks while the hook waits. Then it checks the commit goes through once the
+# file exists: the staged list empties while later.txt stays unstaged, git's log holds the commit
+# with the summary, a blank line and the description and the commit pane shows it. Then it stages
+# later.txt and commits with a summary alone and checks git's log holds the summary as the whole
+# message. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -69,7 +71,7 @@ click "stage-notes.txt"
 wait_for_element "change-staged-notes.txt" 30
 wait_for_text commit-button "Commit 1 file" 30
 
-# A pre-commit hook that fails: git makes no commit and the commit section shows its output.
+# A pre-commit hook that fails: git makes no commit and an error toast shows its output.
 mkdir -p "$repo/.git/hooks" || fail "could not create the test repo's hooks directory"
 printf '#!/bin/sh\necho "The pre-commit hook refused the commit." >&2\nexit 1\n' > "$repo/.git/hooks/pre-commit" || fail "could not write the pre-commit hook"
 chmod +x "$repo/.git/hooks/pre-commit" || fail "could not make the pre-commit hook executable"
@@ -77,9 +79,16 @@ chmod +x "$repo/.git/hooks/pre-commit" || fail "could not make the pre-commit ho
 type_text commit-summary "$summary"
 type_text commit-description "$description"
 click commit-button
-wait_for_element commit-error 30
-wait_for_text commit-error "Git did not make the commit:" 30
-wait_for_text commit-error "The pre-commit hook refused the commit." 30
+wait_for_text error-toast-text "Git did not make the commit:" 30
+wait_for_text error-toast-text "The pre-commit hook refused the commit." 30
+[ "$(value_of commit-summary)" = "$summary" ] || fail "the Summary box lost the summary when the commit failed"
+case "$(text_of commit-section)" in
+    *"The pre-commit hook refused the commit."*)
+        fail "the commit section shows the commit's error, which belongs in the toast alone"
+        ;;
+esac
+click error-toast-dismiss
+wait_for_missing_element error-toast 2
 wait_for_last_commit_message "Change the note
 
 The note now says what the second note is."
@@ -110,7 +119,7 @@ wait_for_text changes-staged-heading "Staged (0)" 30
 wait_for_text changes-summary "1 file, 0 staged" 30
 wait_for_text changes-staged-empty "Nothing staged yet." 30
 wait_for_element "change-unstaged-later.txt" 30
-wait_for_missing_element commit-error 30
+wait_for_missing_element error-toast 5
 wait_for_text commit-button "Nothing to commit" 30
 [ "$(value_of commit-summary)" = "" ] || fail "the Summary box still holds the summary after the commit"
 [ "$(value_of commit-description)" = "" ] || fail "the Description box still holds the description after the commit"

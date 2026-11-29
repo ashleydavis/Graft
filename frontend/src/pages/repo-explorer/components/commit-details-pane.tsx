@@ -8,6 +8,7 @@ import { faMessage } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { List, ListItemButton } from "@mui/material";
 import { JSX, ReactNode, useEffect, useRef, useState } from "react";
+import { useToasts } from "../../../components/toasts";
 import { codeField, CopyTip, PinnableTooltip } from "../../../components/tooltip";
 import { IChangedFile, ICommitDetails, readCommitDetails } from "../../../lib/commit-details";
 import { paneWidthStyle } from "../../../lib/pane-widths";
@@ -83,18 +84,20 @@ export interface ICommitDetailsPaneProps {
 // Reads the commit's details and changed files with the commit details task and shows them in a
 // rounded card headed "Commit" and the commit's short hash, with a button that maximises the pane
 // and restores it and a button that closes the pane. It shows that it is loading until the task
-// ends and what went wrong when the commit could not be read. When another commit is given it
-// stays drawn and reads that commit in the same way, and drops the result of the read it started
-// for the commit before, so only the commit it shows now lands. It is 450 pixels wide, or the width
-// its resize handle set, and fills the repo explorer while the pane is maximised. The card's border
-// is in the style guide's active pane colour while the pane is active. The page's AnimatedPane
-// column animates it as it opens and closes. While it is collapsed it draws the strip with
-// "Commit" and the short hash down it in its place, and still reads the commit, so the keys move
-// through its files and it shows them at once when it is restored.
+// ends and what went wrong when the commit could not be read, with the error in a toast as well.
+// When another commit is given it stays drawn and reads that commit in the same way, and drops the
+// result of the read it started for the commit before, so only the commit it shows now lands. It
+// is 450 pixels wide, or the width its resize handle set, and fills the repo explorer while the
+// pane is maximised. The card's border is in the style guide's active pane colour while the pane
+// is active. The page's AnimatedPane column animates it as it opens and closes. While it is
+// collapsed it draws the strip with "Commit" and the short hash down it in its place, and still
+// reads the commit, so the keys move through its files and it shows them at once when it is
+// restored.
 //
 export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectFile, onReadCommit, onClose, width }: ICommitDetailsPaneProps): JSX.Element {
     const [details, setDetails] = useState<ICommitDetails | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
+    const { showError } = useToasts();
 
     useEffect(() => {
         let isCurrent = true;
@@ -114,6 +117,7 @@ export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isAc
             }
             else {
                 setError(result.error.message);
+                showError(result.error.message);
             }
         });
         return () => {
