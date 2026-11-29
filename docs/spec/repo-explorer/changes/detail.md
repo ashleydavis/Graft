@@ -21,6 +21,7 @@ The changes pane is where the user gets the working tree's changes ready for the
 - Clicking Commit queues the commit task with the summary and the description as separate fields. It runs `git commit --message <summary>` through the Git interface function when the description has only white space, and `git commit --message <summary> --message <description>` otherwise, so git writes the description as the body after a blank line. The summary and the description are each one argument of their own, so git takes them as the user wrote them, line breaks and all. The commit task and the `commit` wrapper refuse a summary with only white space before git starts. When the commit is made the Summary and Description boxes empty and the pane reads the changes again, so the Staged list empties. The commit pane shows the new commit the next time it opens, because it reads the commits afresh each time.
 - When git refuses the commit, for example when a pre-commit hook fails, the commit section shows "Git did not make the commit:" followed by git's own error text between the Description box and the button, with git's line breaks kept. The summary and the description stay in their boxes so the user can fix the problem and commit again. The error goes away when the next commit is made and when the pane opens again.
 - Git runs with Graft's own environment, so a commit uses the user's git config, such as their name and email address, and their hooks, as git in their terminal does.
+- The changes pane has a close button (an X icon with a "Close" tooltip) at the right of its header, after the maximise button, as the commit pane has. A click closes the changes pane and the file pane to its right, as Escape in the changes pane does, and makes the repo details pane active with the Changes link still selected. The breadcrumb trail drops the steps of the panes that closed.
 - The keys move through the changes pane as through the other panes (see [keys](../keys/detail.md)): Down and Up move through the Unstaged rows then the Staged rows, Enter opens the selected row's file pane and makes it active and Escape closes the file pane, then the changes pane.
 - Every Git command the changes pane runs goes through the Git interface function, so the right sidebar's Git commands panel counts it in the total time and lists it while it is one of the two most recent of the pane that ran it, the changes pane or its file pane, as for the other panes. A commit with a description shows in the panel with both `--message` arguments.
 
@@ -45,6 +46,7 @@ The changes pane is where the user gets the working tree's changes ready for the
 - [x] The section follows the Graft style guide.
 - [x] Each row of the changes pane and the title bar of its file pane have the file path menu.
 - [x] A row's path shows its full text in a tooltip.
+- [x] The changes pane's close button closes it and the file pane to its right, makes the repo details pane active with the Changes link still selected and drops the closed panes' steps from the breadcrumb trail.
 
 ## Open questions
 

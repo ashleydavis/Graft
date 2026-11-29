@@ -16,10 +16,11 @@
 // with its panes, or with the message that no repo is open, because the breadcrumb trail names it.
 // Its Changes link opens the changes pane, which reads the working tree's changes, opens a changed
 // file's pane on a click or on Enter, and stages or unstages a file and reads the changes again,
-// with the file's pane following the file to the other list. The commit section commits the
-// staged files with the typed message, showing "Committing" and a spinner in the Commit button
-// until the commit task ends, clears it and reads the changes again, or shows git's error text and
-// keeps it. It checks the page puts a step in the breadcrumb trail for each open pane as
+// with the file's pane following the file to the other list. Its close button closes it and its
+// file's pane and makes the repo details pane active. The commit section commits the staged files
+// with the typed summary and description, showing "Committing" and a spinner in the Commit button
+// until the commit task ends, clears them and reads the changes again, or shows git's error text
+// and keeps them. It checks the page puts a step in the breadcrumb trail for each open pane as
 // panes open and close, and takes them out when it closes, and that it sets the layout's active
 // pane as the active pane changes and clears it when it closes. It checks each pane with a pane to
 // its right has a resize handle, which the keys and a double-click on it resize and reset with the
@@ -2045,6 +2046,19 @@ describe("RepoExplorerPage changes pane", () => {
         pressKey("Escape");
         expect(document.querySelector("[data-id=\"changes-pane\"]")).toBeNull();
         expect(isSelected("repo-details-changes")).toBe(true);
+    });
+
+    test("closes the changes pane and its file's pane with its close button and makes the repo details pane active", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        fireEvent.click(elementWithDataId("change-unstaged-notes.txt"));
+        expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-changes", "breadcrumb-pane-file"]);
+        fireEvent.click(elementWithDataId("changes-close"));
+        expect(document.querySelector("[data-id=\"changes-pane\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        expect(isSelected("repo-details-changes")).toBe(true);
+        expect(lastPaneStepIds()).toEqual([]);
     });
 });
 

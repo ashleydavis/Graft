@@ -22,7 +22,7 @@ import { openRowClass } from "./commit-list";
 import { FileIcon } from "./file-icon";
 import { FilePath } from "./file-path";
 import { FilePathMenu, filePathMenuRowStyle } from "./file-path-menu";
-import { collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
+import { CloseButton, collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
 import { paneWidthClass } from "./pane-width";
 
 //
@@ -90,6 +90,9 @@ export interface IChangesPaneProps {
     // Called when the user clicks the Commit button.
     onCommit(): void;
 
+    // Called when the user clicks the pane's close button.
+    onClose(): void;
+
     // The width its resize handle set, in pixels, or undefined for its usual width.
     width: number | undefined;
 }
@@ -99,13 +102,13 @@ export interface IChangesPaneProps {
 // are staged beside it in muted text, as the style guide's Changes pane is headed. The card is as
 // tall as the page's columns and never shrinks, as the other panes, and fills the repo explorer
 // while the pane is maximised. It is 420 pixels wide, or the width its resize handle set. The
-// header's button maximises the pane and restores it. Its border is in the style guide's active
-// pane colour while the pane is active. The page's AnimatedPane column animates it as it opens and
-// closes. The commit section sits at the bottom of the card, under the lists, as the style guide's
-// Commit pane sits under its Changes pane. While it is collapsed it draws the strip with "Changes"
-// down it in its place.
+// header's buttons maximise the pane and restore it, and close it. Its border is in the style
+// guide's active pane colour while the pane is active. The page's AnimatedPane column animates it
+// as it opens and closes. The commit section sits at the bottom of the card, under the lists, as
+// the style guide's Commit pane sits under its Changes pane. While it is collapsed it draws the
+// strip with "Changes" down it in its place.
 //
-export function ChangesPane({ repoPath, changes, error, stageError, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, commitError, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, width }: IChangesPaneProps): JSX.Element {
+export function ChangesPane({ repoPath, changes, error, stageError, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, commitError, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onClose, width }: IChangesPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Changes" title="Changes" paneDataId="changes-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -121,7 +124,12 @@ export function ChangesPane({ repoPath, changes, error, stageError, selectedKey,
     );
     return (
         <section data-id="changes-pane" aria-label="Changes" style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[420px]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
-            <PaneHeader title={title} titleDataId="changes-heading" collapseDataId="changes-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={<MaximiseButton isMaximised={isMaximised} dataId="changes-maximise" onToggleMaximise={onToggleMaximise} />} />
+            <PaneHeader title={title} titleDataId="changes-heading" collapseDataId="changes-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
+                <>
+                    <MaximiseButton isMaximised={isMaximised} dataId="changes-maximise" onToggleMaximise={onToggleMaximise} />
+                    <CloseButton paneLabel="Changes" dataId="changes-close" onClose={onClose} />
+                </>
+            )} />
             {stageError !== undefined && (
                 <p data-id="changes-stage-error" className="m-2 mb-0 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[length:var(--text-sm)] text-[var(--color-text)]">{stageError}</p>
             )}

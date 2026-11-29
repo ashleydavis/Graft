@@ -569,6 +569,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                                 onCommitSummaryChange={setCommitSummary}
                                 onCommitDescriptionChange={setCommitDescription}
                                 onCommit={onCommit}
+                                onClose={() => setExplorer(closeLinkPane)}
                                 width={paneWidthOf(1, changesWidth.width)}
                             />
                             {openChange !== undefined && hasResizeHandle(1) && (

@@ -522,9 +522,10 @@ export function closeCommitDetailsPane(state: IRepoExplorerState): IRepoExplorer
 
 //
 // Closes the pane the open link or branch opened, the commit pane, the branch pane, the changes
-// pane or the tag pane, and every pane to its right, as Escape and the commit pane's close button
-// do, and makes the repo details pane active. The link stays selected, and its pane opens afresh
-// when it opens again. Only the repo details pane stays collapsed, when it was.
+// pane or the tag pane, and every pane to its right, as Escape and the close buttons of the commit
+// pane and the changes pane do, and makes the repo details pane active. The link stays selected,
+// and its pane opens afresh when it opens again. Only the repo details pane stays collapsed, when
+// it was.
 //
 export function closeLinkPane(state: IRepoExplorerState): IRepoExplorerState {
     return keepOpenPanesCollapsed({

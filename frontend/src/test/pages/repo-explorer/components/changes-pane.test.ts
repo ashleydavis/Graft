@@ -12,7 +12,8 @@
 // that names what is missing, shows a spinner and "Committing" while a commit is being made,
 // reports its click once enabled and shows why the last commit failed with git's line breaks.
 // It checks the maximise button reports a click and the card fills the repo explorer while
-// maximised, and keeps its own width otherwise.
+// maximised, and keeps its own width otherwise. It checks the close button with its Close tooltip
+// at the right of the header reports a close.
 //
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -75,6 +76,7 @@ interface IRenderOptions {
     onCommit?: jest.Mock;
     isMaximised?: boolean;
     onToggleMaximise?: jest.Mock;
+    onClose?: jest.Mock;
 }
 
 //
@@ -102,6 +104,7 @@ function renderPane(options: IRenderOptions): void {
         onCommitSummaryChange: options.onCommitSummaryChange ?? jest.fn(),
         onCommitDescriptionChange: options.onCommitDescriptionChange ?? jest.fn(),
         onCommit: options.onCommit ?? jest.fn(),
+        onClose: options.onClose ?? jest.fn(),
         width: undefined,
     }));
 }
@@ -278,6 +281,22 @@ describe("ChangesPane", () => {
         });
         expect(elementWithDataId("changes-stage-error").textContent).toBe("Running git add failed.");
         expect(elementWithDataId("changes-unstaged-list")).not.toBeNull();
+    });
+
+    test("shows a close button with a Close tooltip at the right of its header that reports a close", async () => {
+        const onClose = jest.fn();
+        renderPane({
+            changes,
+            onClose,
+        });
+        const header = elementWithDataId("changes-heading").parentElement;
+        const closeButton = elementWithDataId("changes-close");
+        expect(header?.lastElementChild).toBe(closeButton);
+        expect(closeButton.getAttribute("aria-label")).toBe("Close changes");
+        fireEvent.mouseOver(screen.getByLabelText("Close changes"));
+        expect((await screen.findByRole("tooltip")).textContent).toBe("Close");
+        fireEvent.click(screen.getByLabelText("Close changes"));
+        expect(onClose).toHaveBeenCalledTimes(1);
     });
 
     test("draws its border in the style guide's active pane colour only while it is active", () => {

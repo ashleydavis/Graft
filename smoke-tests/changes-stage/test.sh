@@ -6,7 +6,8 @@
 # welcome page's Open repo button, opens the changes pane with the repo details pane's Changes link,
 # and checks the unstaged and staged lists, a file's diff, staging each file and unstaging one,
 # what git holds after each and the Git commands the right sidebar shows, then the keys that close
-# and open the panes. See test.md.
+# and open the panes, and the changes pane's close button, which closes it and its file pane. See
+# test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -141,3 +142,10 @@ press_key Enter
 wait_for_element file-pane 30
 wait_for_text file-pane-path "notes.txt" 30
 wait_for_text file-diff "The changed note." 30
+
+# The close button: with notes.txt's file pane open, it closes the changes pane and the file pane,
+# leaving the repo details pane alone.
+click changes-close
+wait_for_missing_element changes-pane 30
+wait_for_missing_element file-pane 30
+wait_for_element repo-details-pane 5
