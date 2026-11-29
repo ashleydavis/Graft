@@ -7,8 +7,9 @@
 
 import { faAnglesLeft, faAnglesRight, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Button, IconButton, List, ListItemButton, TextField } from "@mui/material";
+import { IconButton, List, ListItemButton, TextField } from "@mui/material";
 import { JSX, useEffect, useRef } from "react";
+import { ProgressButton } from "../../../components/progress-button";
 import { DetailTooltip, FullTextTooltip } from "../../../components/tooltip";
 import { canCommit, commitButtonText, commitTip } from "../../../lib/commit";
 import { paneWidthStyle } from "../../../lib/pane-widths";
@@ -441,14 +442,14 @@ export interface ICommitSectionProps {
 // Shows a one-line Summary box above a multi-line Description box, then the Commit button, across
 // the bottom of the changes pane, as the style guide's commit box lays them out. Git writes the
 // summary as the commit message's first line and the description as its body. The button counts
-// the staged files and is disabled while the summary is empty, no file is staged or a commit is
-// being made, with a tooltip that names what is missing. The description is optional. Why the last
-// commit failed shows between the Description box and the button, keeping git's line breaks, so a
-// hook's output reads as git wrote it.
+// the staged files and is disabled while the summary is empty or no file is staged, with a tooltip
+// that names what is missing. The description is optional. While a commit is being made the button
+// is disabled and shows a spinner and "Committing", so the user sees the commit is under way while a
+// pre-commit hook runs. Why the last commit failed shows between the Description box and the
+// button, keeping git's line breaks, so a hook's output reads as git wrote it.
 //
 export function CommitSection({ summary, description, stagedCount, error, isCommitting, onSummaryChange, onDescriptionChange, onCommit }: ICommitSectionProps): JSX.Element {
     const tip = commitTip(summary, stagedCount);
-    const isDisabled = isCommitting || !canCommit(summary, stagedCount);
     return (
         <section data-id="commit-section" aria-label="Commit the staged files" className="flex flex-none flex-col gap-[var(--space-4)] border-t border-[var(--color-border)] px-[var(--space-3)] pb-[var(--space-3)] pt-[var(--space-4)]">
             <TextField
@@ -483,9 +484,7 @@ export function CommitSection({ summary, description, stagedCount, error, isComm
             )}
             <DetailTooltip title={tip.title} detail={tip.detail}>
                 <span className="block">
-                    <Button data-id="commit-button" variant="contained" fullWidth={true} disabled={isDisabled} onClick={onCommit}>
-                        {commitButtonText(stagedCount)}
-                    </Button>
+                    <ProgressButton dataId="commit-button" text={commitButtonText(stagedCount)} runningText="Committing" isRunning={isCommitting} isDisabled={!canCommit(summary, stagedCount)} fullWidth={true} onClick={onCommit} />
                 </span>
             </DetailTooltip>
         </section>

@@ -5,10 +5,12 @@
 # the real app with remote control on, opens the repo with the welcome page's Open repo button,
 # opens the changes pane with the repo details pane's Changes link, stages notes.txt and types a
 # summary and a description. It checks a pre-commit hook that fails shows git's error text and
-# makes no commit, then that the commit goes through once the hook is gone: the staged list empties
-# while later.txt stays unstaged, git's log holds the commit with the summary, a blank line and the
-# description and the commit pane shows it. Then it stages later.txt and commits with a summary
-# alone and checks git's log holds the summary as the whole message. See test.md.
+# makes no commit. It replaces the hook with one that waits for a file the test creates, and checks
+# the Commit button shows "Committing" with a spinner and ignores clicks while the hook waits. Then
+# it checks the commit goes through once the file exists: the staged list empties while later.txt
+# stays unstaged, git's log holds the commit with the summary, a blank line and the description and
+# the commit pane shows it. Then it stages later.txt and commits with a summary alone and checks
+# git's log holds the summary as the whole message. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -85,12 +87,25 @@ wait_for_text changes-staged-heading "Staged (1)" 30
 [ "$(value_of commit-summary)" = "$summary" ] || fail "the Summary box lost the summary when the commit failed"
 [ "$(value_of commit-description)" = "$description" ] || fail "the Description box lost the description when the commit failed"
 
-# With the hook gone the commit goes through.
-rm "$repo/.git/hooks/pre-commit" || fail "could not remove the pre-commit hook"
+# A pre-commit hook that waits until the test creates the release file, so the test sees the
+# Commit button while the commit runs without depending on how long the commit takes. The hook
+# gives up after a minute, so a test that fails before creating the file leaves no git running.
+release="$ZIGGY_TEST_DIR/release-commit"
+printf '#!/bin/sh\nwaited=0\nwhile [ ! -f "%s" ] && [ "$waited" -lt 600 ]; do\n    sleep 0.1\n    waited=$((waited + 1))\ndone\n' "$release" > "$repo/.git/hooks/pre-commit" || fail "could not write the waiting pre-commit hook"
+commit_count="$(git -C "$repo" rev-list --count HEAD)" || fail "could not count the test repo's commits"
 click commit-button
+wait_for_text commit-button "Committing" 30
+wait_for_element commit-button-spinner 30
+
+# A click on the disabled button while the commit runs must start no second commit, which would
+# fail with git's error text or make a second commit.
+click commit-button
+touch "$release" || fail "could not create the release file"
 wait_for_last_commit_message "$summary
 
 $description"
+[ "$(git -C "$repo" rev-list --count HEAD)" = "$((commit_count + 1))" ] || fail "the commit made more than one commit"
+wait_for_missing_element commit-button-spinner 30
 wait_for_text changes-staged-heading "Staged (0)" 30
 wait_for_text changes-summary "1 file, 0 staged" 30
 wait_for_text changes-staged-empty "Nothing staged yet." 30

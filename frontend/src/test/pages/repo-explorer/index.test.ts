@@ -17,8 +17,9 @@
 // Its Changes link opens the changes pane, which reads the working tree's changes, opens a changed
 // file's pane on a click or on Enter, and stages or unstages a file and reads the changes again,
 // with the file's pane following the file to the other list. The commit section commits the
-// staged files with the typed message, clears it and reads the changes again, or shows git's error
-// text and keeps it. It checks the page puts a step in the breadcrumb trail for each open pane as
+// staged files with the typed message, showing "Committing" and a spinner in the Commit button
+// until the commit task ends, clears it and reads the changes again, or shows git's error text and
+// keeps it. It checks the page puts a step in the breadcrumb trail for each open pane as
 // panes open and close, and takes them out when it closes, and that it sets the layout's active
 // pane as the active pane changes and clears it when it closes. It checks each pane with a pane to
 // its right has a resize handle, which the keys and a double-click on it resize and reset with the
@@ -2074,9 +2075,12 @@ describe("RepoExplorerPage commit section", () => {
             description: "The new file replaces it.\nIts notes moved there.",
         });
         expect(elementWithDataId("commit-button")).toHaveProperty("disabled", true);
+        expect(elementWithDataId("commit-button").textContent).toBe("Committing");
+        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).not.toBeNull();
         completeTaskAt(ziggy, 1, {
             summary: "Remove the old file",
         });
+        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
         expect(elementWithDataId("commit-summary")).toHaveProperty("value", "");
         expect(elementWithDataId("commit-description")).toHaveProperty("value", "");
         expect(taskTypeAt(ziggy, 2)).toBe("working-changes");
@@ -2107,6 +2111,8 @@ describe("RepoExplorerPage commit section", () => {
         typeInCommitBox("commit-summary", "Remove the old file");
         typeInCommitBox("commit-description", "The new file replaces it.");
         fireEvent.click(elementWithDataId("commit-button"));
+        expect(elementWithDataId("commit-button").textContent).toBe("Committing");
+        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).not.toBeNull();
         const task: IAddTask = paneTask(ziggy, 1);
         const onTaskCompleted = paneTaskListener(ziggy, 1);
         act(() => {
@@ -2125,6 +2131,8 @@ describe("RepoExplorerPage commit section", () => {
         expect(elementWithDataId("commit-summary")).toHaveProperty("value", "Remove the old file");
         expect(elementWithDataId("commit-description")).toHaveProperty("value", "The new file replaces it.");
         expect(elementWithDataId("commit-button")).toHaveProperty("disabled", false);
+        expect(elementWithDataId("commit-button").textContent).toBe("Commit 1 file");
+        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
         expect(paneTaskCount(ziggy)).toBe(2);
 
         fireEvent.click(elementWithDataId("commit-button"));

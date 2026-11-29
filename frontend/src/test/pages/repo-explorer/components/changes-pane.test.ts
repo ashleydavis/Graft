@@ -9,8 +9,8 @@
 // path in a tooltip. It checks the commit section under the lists: the Summary box above the
 // Description box, each reporting its changes, the Commit button counts the staged files, is
 // disabled while the summary is empty, no file is staged or a commit is being made, with a tooltip
-// that names what is missing, reports its click once enabled and shows why the last commit failed
-// with git's line breaks.
+// that names what is missing, shows a spinner and "Committing" while a commit is being made,
+// reports its click once enabled and shows why the last commit failed with git's line breaks.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised, and keeps its own width otherwise.
 //
@@ -441,6 +441,16 @@ describe("ChangesPane commit section", () => {
             isCommitting: true,
         });
         expect(commitButton().disabled).toBe(true);
+        expect(commitButton().textContent).toBe("Committing");
+        expect(commitButton().querySelector("[data-id=\"commit-button-spinner\"]")?.getAttribute("aria-label")).toBe("Committing");
+    });
+
+    test("shows no spinner while no commit is being made", () => {
+        renderPane({
+            changes,
+            commitSummary: "Add the notes",
+        });
+        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
     });
 
     test("shows why the last commit failed with git's line breaks, above the Commit button", () => {
