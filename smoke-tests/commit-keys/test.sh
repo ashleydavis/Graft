@@ -5,14 +5,32 @@
 # that repo with the welcome page's Open repo button, opens the About page from the left sidebar and
 # presses keys as a user does: Left in the breadcrumb trail drop-down's search box moves its cursor,
 # Ctrl+1 opens the repo explorer, the arrow keys and Enter open the commit pane from the repo
-# details pane's Commits link, then a commit, Up and Down show another commit's details at once,
-# in the commit pane and in the commit details pane after Enter, a click in it or Right, Enter opens
-# one of its files, Escape closes the panes one at a time, Ctrl+1 returns to the repo
-# explorer from the Help page and Escape then Enter at once closes the commit pane and opens it
-# again while it animates. See test.md.
+# details pane's Commits link, then a commit, Up and Down in the commit pane show another commit's
+# details at once, Up and Down in the commit details pane after Enter, a click in it or Right open
+# no other commit, Enter opens one of its files, Escape closes the panes one at a time, Ctrl+1
+# returns to the repo explorer from the Help page and Escape then Enter at once closes the commit
+# pane and opens it again while it animates. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
+
+#
+# Waits two seconds after the keys and checks the commit details pane's heading still names "Change
+# the note" by its short hash, so the keys opened no other commit.
+# Usage: check_commit_stays <what the keys were>
+#
+check_commit_stays() {
+    sleep 2
+    local shown
+    shown="$(text_of commit-details-heading)"
+    case "$shown" in
+        *"${head_hash:0:7}"*)
+            ;;
+        *)
+            fail "$1 in the commit details pane opened another commit: $shown"
+            ;;
+    esac
+}
 
 repo="$ZIGGY_TEST_DIR/repo"
 "$ZIGGY_SMOKE_APP_DIR/scripts/test/create-test-repo.sh" "$repo" || fail "could not create the test repo at $repo"
@@ -67,31 +85,31 @@ wait_for_commit_heading "${notes_hash:0:7}"
 press_key Up
 wait_for_commit_heading "${head_hash:0:7}"
 
-# Enter makes the commit details pane active. With no file pane open, Down and Up there open the
-# commit below and above, as they do in the commit pane, and the commit details pane stays active.
+# Enter makes the commit details pane active. Down and Up there move only through the commit's one
+# changed file, so they open no other commit.
 press_key Enter
 wait_for_commit_heading "${head_hash:0:7}"
+wait_for_text changed-file-notes.txt "notes.txt" 30
 press_key Down
-wait_for_commit_heading "${notes_hash:0:7}"
 press_key Up
-wait_for_commit_heading "${head_hash:0:7}"
+check_commit_stays "Down and Up after Enter"
 
-# A click in the commit details pane makes it active, and Down there opens the commit below.
+# A click in the commit details pane makes it active, and Down there opens no other commit.
 press_key Left
 click commit-details-heading
 press_key Down
-wait_for_commit_heading "${notes_hash:0:7}"
+check_commit_stays "Down after a click"
 
-# Right from the commit pane makes the commit details pane active, and Up there opens the commit
-# above.
+# Right from the commit pane makes the commit details pane active, and Up there opens no other
+# commit.
 press_key Left
 press_key Right
 press_key Up
-wait_for_commit_heading "${head_hash:0:7}"
-wait_for_text changed-file-notes.txt "notes.txt" 30
+check_commit_stays "Up after Right"
 
-# The commit details pane is still active, so Enter opens its one changed file, which is selected
-# once the files are read.
+# Up left the "Commit details" row above the files selected, so Down selects the one changed file
+# and Enter opens it, as the commit details pane is still active.
+press_key Down
 press_key Enter
 wait_for_element file-pane 30
 wait_for_text file-pane-path "notes.txt" 30

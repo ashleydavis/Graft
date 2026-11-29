@@ -646,35 +646,38 @@ describe("moveSelection", () => {
         expect(moveSelection(commitsOpen, items, 1).selectedHash).toBe("aaa");
     });
 
-    test("opens the commit below or above in the commit details pane with no file open, keeping the commit details pane active", () => {
+    test("moves the selected file in the commit details pane with no file open, keeping the open commit and opening no file", () => {
         const down = moveSelection({
             ...detailsOpen,
             selectedPath: "README.md",
         }, items, 1);
         expect(down).toEqual({
             ...detailsOpen,
-            selectedHash: "ccc",
-            openHash: "ccc",
+            selectedPath: "notes.txt",
         });
-        const up = moveSelection(detailsOpen, items, -1);
+        const up = moveSelection(down, items, -1);
         expect(up).toEqual({
             ...detailsOpen,
-            selectedHash: "aaa",
-            openHash: "aaa",
+            selectedPath: "README.md",
         });
     });
 
-    test("leaves the first and last commit open in the commit details pane with no file open", () => {
+    test("selects the first file in the commit details pane with no file selected", () => {
+        expect(moveSelection(detailsOpen, items, -1)).toEqual({
+            ...detailsOpen,
+            selectedPath: "README.md",
+        });
+    });
+
+    test("keeps the first and last file selected in the commit details pane with no file open", () => {
         const first: IRepoExplorerState = {
             ...detailsOpen,
-            selectedHash: "aaa",
-            openHash: "aaa",
+            selectedPath: "README.md",
         };
         expect(moveSelection(first, items, -1)).toEqual(first);
         const last: IRepoExplorerState = {
             ...detailsOpen,
-            selectedHash: "ccc",
-            openHash: "ccc",
+            selectedPath: "notes.txt",
         };
         expect(moveSelection(last, items, 1)).toEqual(last);
     });
@@ -882,21 +885,25 @@ describe("explorerStateAfterKey", () => {
         expect(afterUp.openHash).toBe("aaa");
     });
 
-    test("Up and Down after Enter on a commit open the commit above or below and keep the commit details pane active", () => {
+    test("Up and Down after Enter on a commit move through the commit's files and keep the open commit", () => {
         const enter = explorerStateAfterKey({
             ...commitsOpen,
             selectedHash: "bbb",
         }, "Enter", items);
         expect(enter.activePaneIndex).toBe(2);
-        const afterUp = explorerStateAfterKey(enter, "ArrowUp", items);
-        expect(afterUp.selectedHash).toBe("aaa");
-        expect(afterUp.openHash).toBe("aaa");
-        expect(afterUp.activePaneIndex).toBe(2);
-        const afterDown = explorerStateAfterKey(afterUp, "ArrowDown", items);
+        const afterDown = explorerStateAfterKey({
+            ...enter,
+            selectedPath: "README.md",
+        }, "ArrowDown", items);
+        expect(afterDown.selectedPath).toBe("notes.txt");
+        expect(afterDown.openPath).toBeUndefined();
         expect(afterDown.selectedHash).toBe("bbb");
         expect(afterDown.openHash).toBe("bbb");
         expect(afterDown.activePaneIndex).toBe(2);
-        expect(explorerStateAfterKey(afterUp, "ArrowUp", items)).toEqual(afterUp);
+        const afterUp = explorerStateAfterKey(afterDown, "ArrowUp", items);
+        expect(afterUp.selectedPath).toBe("README.md");
+        expect(afterUp.openHash).toBe("bbb");
+        expect(afterUp.activePaneIndex).toBe(2);
     });
 
     test("Up and Down with a file open in the commit details pane still move through the commit's files", () => {
@@ -983,12 +990,16 @@ describe("explorerStateAfterKey", () => {
         expect(home.activePaneIndex).toBe(1);
     });
 
-    test("Home and End in the commit details pane with no file open open the first and last commit and keep the pane active", () => {
+    test("Home and End in the commit details pane with no file open select the first and last file, open no other commit and keep the pane active", () => {
         const end = explorerStateAfterKey(detailsOpen, "End", items);
-        expect(end.openHash).toBe("ccc");
+        expect(end.selectedPath).toBe("notes.txt");
+        expect(end.openPath).toBeUndefined();
+        expect(end.openHash).toBe(detailsOpen.openHash);
         expect(end.activePaneIndex).toBe(2);
-        const home = explorerStateAfterKey(detailsOpen, "Home", items);
-        expect(home.openHash).toBe("aaa");
+        const home = explorerStateAfterKey(end, "Home", items);
+        expect(home.selectedPath).toBe("README.md");
+        expect(home.openPath).toBeUndefined();
+        expect(home.openHash).toBe(detailsOpen.openHash);
         expect(home.activePaneIndex).toBe(2);
     });
 
@@ -1128,14 +1139,17 @@ describe("moveSelectionByPage", () => {
         expect(down.activePaneIndex).toBe(1);
     });
 
-    test("opens the commit a page away with the commit details pane active and no file open", () => {
+    test("moves the file selection a page away with the commit details pane active and no file open, and opens no other commit", () => {
         const down = moveSelectionByPage({
             ...commitsOpen,
             activePaneIndex: 2,
             selectedHash: "c1",
             openHash: "c1",
+            selectedPath: "f1",
         }, longItems, 1);
-        expect(down.openHash).toBe("c4");
+        expect(down.selectedPath).toBe("f4");
+        expect(down.openPath).toBeUndefined();
+        expect(down.openHash).toBe("c1");
         expect(down.activePaneIndex).toBe(2);
     });
 

@@ -600,13 +600,9 @@ export function targetPaneIndex(columns: Element, target: EventTarget): number |
 
 //
 // Moves the selection in the active pane one step, up for step -1 and down for step 1, or to the
-// first item for step -Infinity and the last for step Infinity. The file pane and the tag pane
+// first item for step -Infinity and the last for step Infinity. Up and Down, Home and End move only
+// through the active pane's own items, never through another pane's. The file pane and the tag pane
 // list no items, so the selection stays as it is there.
-//
-// With the commit details pane active and no file pane open, Up and Down open the commit above or
-// below and Home and End the first and last commit read, as they do in the commit pane, so the
-// commit details pane follows the keys after Enter, a click in it or Right. The commit details
-// pane stays active, so the next Up or Down moves on through the commits.
 //
 // In a commit's file list, while a file pane or the "Commit details" pane is open, the newly
 // selected row opens at once in its place, so the user can read one diff after another with Up and
@@ -636,13 +632,13 @@ export function moveSelection(state: IRepoExplorerState, items: IRepoExplorerIte
         return moveCommitSelection(state, items.commitHashes, step);
     }
     if (state.activePaneIndex === 2) {
+        const selectedPath = itemAfterMove(items.filePaths, state.selectedPath, step);
         if (state.openPath === undefined) {
             return {
-                ...moveCommitSelection(state, items.commitHashes, step),
-                activePaneIndex: 2,
+                ...state,
+                selectedPath,
             };
         }
-        const selectedPath = itemAfterMove(items.filePaths, state.selectedPath, step);
         if (selectedPath === undefined) {
             return state;
         }

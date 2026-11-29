@@ -46,11 +46,15 @@ export function paneAnimationClass(isClosing: boolean, isReducedMotion: boolean)
 
 //
 // The name of the commit details pane's column while a commit is open, whichever commit it is.
+// The value is the pane's own name, because the column animates only when its name appears, goes
+// or changes, so any fixed text keeps it open.
 //
 export const COMMIT_DETAILS_PANE_ID = "commit-details";
 
 //
-// The name of the file pane's column while a commit's file is open, whichever file it is.
+// The name of the file pane's column while a commit's file is open, whichever file it is. The
+// value is the pane's own name, because the column animates only when its name appears, goes or
+// changes, so any fixed text keeps it open.
 //
 export const FILE_PANE_ID = "file";
 

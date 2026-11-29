@@ -967,7 +967,7 @@ describe("RepoExplorerPage keys", () => {
         expect(activePaneIds()).toEqual(["commit-pane"]);
     });
 
-    test("Down and Up in the commit details pane open the commit below or above, and Enter opens the selected file", async () => {
+    test("Down and Up in the commit details pane move through the commit's files and open no other commit, and Enter opens the selected file", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
@@ -975,27 +975,21 @@ describe("RepoExplorerPage keys", () => {
         completeCommitDetails(ziggy, 1);
         expect(isSelected("changed-file-README.md")).toBe(true);
         pressKey("ArrowDown");
-        const downTask: IAddTask = paneTask(ziggy, 2);
-        expect(downTask.taskType).toBe("commit-details");
-        expect(downTask.data).toEqual({
-            repoPath: "/repo",
-            hash: secondCommitJson.hash,
-        });
-        expect(isSelected(`commit-${secondCommitJson.hash}`)).toBe(true);
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
+        expect(isSelected("changed-file-README.md")).toBe(false);
+        expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
+        expect(isSelected(`commit-${secondCommitJson.hash}`)).toBe(false);
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
+        pressKey("ArrowDown");
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
         pressKey("ArrowUp");
-        const upTask: IAddTask = paneTask(ziggy, 3);
-        expect(upTask.taskType).toBe("commit-details");
-        expect(upTask.data).toEqual({
-            repoPath: "/repo",
-            hash: commitJson.hash,
-        });
+        expect(isSelected("changed-file-README.md")).toBe(true);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
-        completeCommitDetails(ziggy, 3);
-        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(paneTaskCount(ziggy)).toBe(2);
         pressKey("Enter");
-        const fileTask: IAddTask = paneTask(ziggy, 4);
+        const fileTask: IAddTask = paneTask(ziggy, 2);
         expect(fileTask.taskType).toBe("file-diff");
         expect(fileTask.data).toEqual({
             repoPath: "/repo",
@@ -1038,7 +1032,7 @@ describe("RepoExplorerPage keys", () => {
         expect(elementWithDataId("commit-details-title").textContent).toBe("The first commit");
     });
 
-    test("Up at the first commit in the commit details pane leaves it open and reads it no more", async () => {
+    test("Up from the first file in the commit details pane selects the Commit details row and reads no other commit", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
@@ -1047,7 +1041,7 @@ describe("RepoExplorerPage keys", () => {
         pressKey("ArrowUp");
         expect(paneTaskCount(ziggy)).toBe(2);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
-        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(isSelected("commit-details-row")).toBe(true);
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
     });
 
