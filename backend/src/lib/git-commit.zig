@@ -1,6 +1,6 @@
 //
-// The `commit` wrapper: commits the staged files with the user's message through the Git interface
-// function, for the changes pane's Commit button.
+// The `commit` wrapper: commits the staged files with the user's summary and description through
+// the Git interface function, for the changes pane's Commit button.
 //
 
 const std = @import("std");
@@ -11,8 +11,8 @@ const assert = std.debug.assert;
 const TaskServices = ziggy.task_runner.TaskServices;
 
 //
-// What to commit: the repo and the commit message, in a struct because both are text and could be
-// mixed up.
+// What to commit: the repo, the summary and the description, in a struct because all three are
+// text and could be mixed up.
 //
 pub const CommitRequest = struct {
     //
@@ -21,15 +21,23 @@ pub const CommitRequest = struct {
     repo_path: []const u8,
 
     //
-    // The commit message as the user wrote it.
+    // The summary as the user wrote it, which git writes as the commit message's first line.
     //
-    message: []const u8,
+    summary: []const u8,
+
+    //
+    // The description as the user wrote it, which git writes as the commit message's body after a
+    // blank line. It is optional, so it may be empty or hold only white space.
+    //
+    description: []const u8,
 };
 
 //
-// Commits the staged files by running `git commit --message <message>` through `run_git`. The
-// message is one argument of its own, so git takes it as it is, whatever characters it holds. A
-// message with only white space is refused before git starts, as git would refuse it. When git
+// Commits the staged files by running `git commit --message <summary>` through `run_git`, with
+// `--message <description>` after it when the description has more than white space, so git
+// writes the description as the body after a blank line. The summary and the description are each
+// one argument of their own, so git takes them as they are, whatever characters they hold. A
+// summary with only white space is refused before git starts, as git would refuse it. When git
 // fails, such as when a hook refuses the commit, what it wrote goes to the task's log and the text
 // the frontend is sent holds git's own error text, allocated with the allocator, so the user sees
 // why. The function then returns error.GitCommitFailed. Every other error it returns, such as git
@@ -44,18 +52,28 @@ pub fn commit(
     request: CommitRequest,
 ) !void {
     assert(request.repo_path.len > 0);
-    if (std.mem.trim(u8, request.message, &std.ascii.whitespace).len == 0) {
-        services.fail_with("The commit task got an empty commit message, so no commit was " ++
-            "made. Write a message and commit again.");
-        return error.EmptyCommitMessage;
+    if (std.mem.trim(u8, request.summary, &std.ascii.whitespace).len == 0) {
+        services.fail_with("The commit task got an empty summary, so no commit was made. " ++
+            "Write a summary and commit again.");
+        return error.EmptyCommitSummary;
     }
-    assert(request.message.len > 0);
+    assert(request.summary.len > 0);
 
-    const args: []const []const u8 = &.{
+    var args: []const []const u8 = &.{
         "commit",
         "--message",
-        request.message,
+        request.summary,
     };
+    if (std.mem.trim(u8, request.description, &std.ascii.whitespace).len > 0) {
+        args = &.{
+            "commit",
+            "--message",
+            request.summary,
+            "--message",
+            request.description,
+        };
+    }
+    assert(args.len == 3 or args.len == 5);
     const result = run_git(io, services, allocator, .{
         .repo_path = request.repo_path,
         .args = args,

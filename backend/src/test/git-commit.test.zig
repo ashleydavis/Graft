@@ -1,9 +1,9 @@
 //
 // Tests the `commit` wrapper with the mock of the Git interface function in place of `git`: the
-// arguments it starts git with, the text the frontend is sent when git fails (git's own error
-// text, such as a hook's), the text sent when git cannot be started or the error text cannot be
-// allocated, the refusal of an empty message and that it frees everything when an allocation
-// fails.
+// arguments it starts git with for a summary alone and for a summary with a description, the text
+// the frontend is sent when git fails (git's own error text, such as a hook's), the text sent when
+// git cannot be started or the error text cannot be allocated, the refusal of an empty summary and
+// that it frees everything when an allocation fails.
 //
 
 const std = @import("std");
@@ -14,11 +14,12 @@ const git_mock = @import("git-mock.zig");
 const io = std.testing.io;
 
 //
-// The request to commit in the repo at "repo" with a message of two paragraphs.
+// The request to commit in the repo at "repo" with a summary and a description of two lines.
 //
 const commit_request: git_commit.CommitRequest = .{
     .repo_path = "repo",
-    .message = "Add the notes\n\nThe notes say what is next.",
+    .summary = "Add the notes",
+    .description = "The notes say what is next.\nThey list the open work.",
 };
 
 //
@@ -34,8 +35,8 @@ const mock_never_called = git_mock.mock_git(.{
 });
 
 //
-// Makes a mock of `git commit --message <message>` in the repo at "repo" that exits with the code
-// and writes the text to its standard output and standard error.
+// Makes a mock of `git commit --message <summary> --message <description>` in the repo at "repo"
+// that exits with the code and writes the text to its standard output and standard error.
 //
 fn commit_mock(
     comptime exit_code: ?u8,
@@ -48,12 +49,16 @@ fn commit_mock(
             "repo",
             "commit",
             "--message",
-            commit_request.message,
+            commit_request.summary,
+            "--message",
+            commit_request.description,
         },
         .expected_shown_args = &.{
             "commit",
             "--message",
-            commit_request.message,
+            commit_request.summary,
+            "--message",
+            commit_request.description,
         },
         .exit_code = exit_code,
         .stdout = stdout,
@@ -81,7 +86,60 @@ fn expect_commit_failure(comptime run_git: git_interface.RunGit, expected_text: 
     try std.testing.expectEqualStrings(expected_text, task.failure.?);
 }
 
-test "commit runs git commit with the message as one argument" {
+//
+// A mock of `git commit --message "Add the notes"` in the repo at "repo" that makes the commit,
+// for a commit with a summary alone.
+//
+const mock_summary_only = git_mock.mock_git(.{
+    .expected_args = &.{
+        "-C",
+        "repo",
+        "commit",
+        "--message",
+        "Add the notes",
+    },
+    .expected_shown_args = &.{
+        "commit",
+        "--message",
+        "Add the notes",
+    },
+    .exit_code = 0,
+    .stdout = "[main 1a2b3c4] Add the notes\n",
+    .stderr = "",
+    .start_error = null,
+});
+
+//
+// Commits with the description through the summary only mock and checks the commit is made.
+//
+fn expect_summary_only_commit(description: []const u8) !void {
+    var task = git_mock.mock_task();
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    try git_commit.commit(
+        io,
+        git_mock.mock_services(&task),
+        arena.allocator(),
+        mock_summary_only,
+        .{
+            .repo_path = "repo",
+            .summary = "Add the notes",
+            .description = description,
+        },
+    );
+    try std.testing.expectEqual(@as(?[]const u8, null), task.failure);
+}
+
+test "commit runs git commit with the summary as one argument when there is no description" {
+    try expect_summary_only_commit("");
+}
+
+test "commit leaves out a description of only white space" {
+    try expect_summary_only_commit(" \n\t");
+}
+
+test "commit runs git commit with the summary and the description as one argument each" {
     var task = git_mock.mock_task();
     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena.deinit();
@@ -117,24 +175,25 @@ test "commit sends that git gave no reason when git ends without exiting and wro
     );
 }
 
-test "commit refuses an empty message without starting git" {
+test "commit refuses a summary of only white space without starting git" {
     var task = git_mock.mock_task();
     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena.deinit();
 
-    try std.testing.expectError(error.EmptyCommitMessage, git_commit.commit(
+    try std.testing.expectError(error.EmptyCommitSummary, git_commit.commit(
         io,
         git_mock.mock_services(&task),
         arena.allocator(),
         mock_never_called,
         .{
             .repo_path = "repo",
-            .message = " \n\t",
+            .summary = " \n\t",
+            .description = "The notes say what is next.",
         },
     ));
     try std.testing.expectEqualStrings(
-        "The commit task got an empty commit message, so no commit was made. Write a message " ++
-            "and commit again.",
+        "The commit task got an empty summary, so no commit was made. Write a summary and " ++
+            "commit again.",
         task.failure.?,
     );
 }

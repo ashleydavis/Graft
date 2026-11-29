@@ -2,7 +2,7 @@
 // The changes pane: the column the repo details pane's Changes link opens, headed "Changes", with
 // the working tree's unstaged files and staged files in two lists, as the style guide's Commit
 // page lays them out, a button on each row that stages or unstages the whole file and the commit
-// section under the lists, with the commit message box and the Commit button.
+// section under the lists, with the Summary and Description boxes and the Commit button.
 //
 
 import { faAnglesLeft, faAnglesRight, faCheck } from "@fortawesome/free-solid-svg-icons";
@@ -68,8 +68,11 @@ export interface IChangesPaneProps {
     // staged list.
     onToggleStaged(file: IWorkingFile, isStaged: boolean): void;
 
-    // The commit message as the user has written it so far.
-    commitMessage: string;
+    // The commit's summary as the user has written it so far.
+    commitSummary: string;
+
+    // The commit's description as the user has written it so far.
+    commitDescription: string;
 
     // Why the last commit was not made, with git's own error text, or undefined.
     commitError: string | undefined;
@@ -77,8 +80,11 @@ export interface IChangesPaneProps {
     // Whether a commit is being made, so the Commit button waits for it to end.
     isCommitting: boolean;
 
-    // Called with the message each time the user changes it.
-    onCommitMessageChange(message: string): void;
+    // Called with the summary each time the user changes it.
+    onCommitSummaryChange(summary: string): void;
+
+    // Called with the description each time the user changes it.
+    onCommitDescriptionChange(description: string): void;
 
     // Called when the user clicks the Commit button.
     onCommit(): void;
@@ -98,7 +104,7 @@ export interface IChangesPaneProps {
 // Commit pane sits under its Changes pane. While it is collapsed it draws the strip with "Changes"
 // down it in its place.
 //
-export function ChangesPane({ repoPath, changes, error, stageError, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitMessage, commitError, isCommitting, onCommitMessageChange, onCommit, width }: IChangesPaneProps): JSX.Element {
+export function ChangesPane({ repoPath, changes, error, stageError, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, commitError, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, width }: IChangesPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Changes" title="Changes" paneDataId="changes-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -121,7 +127,7 @@ export function ChangesPane({ repoPath, changes, error, stageError, selectedKey,
             <div className="flex min-h-0 flex-1 flex-col">
                 <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
             </div>
-            <CommitSection message={commitMessage} stagedCount={stagedCount} error={commitError} isCommitting={isCommitting} onMessageChange={onCommitMessageChange} onCommit={onCommit} />
+            <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} error={commitError} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} />
         </section>
     );
 }
@@ -406,8 +412,11 @@ export function StageButton({ path, isStaged, onClick }: IStageButtonProps): JSX
 // What the commit section shows and what it reports.
 //
 export interface ICommitSectionProps {
-    // The commit message as the user has written it so far.
-    message: string;
+    // The commit's summary as the user has written it so far.
+    summary: string;
+
+    // The commit's description as the user has written it so far.
+    description: string;
 
     // How many files are staged, which the Commit button counts.
     stagedCount: number;
@@ -418,37 +427,54 @@ export interface ICommitSectionProps {
     // Whether a commit is being made, so the Commit button waits for it to end.
     isCommitting: boolean;
 
-    // Called with the message each time the user changes it.
-    onMessageChange(message: string): void;
+    // Called with the summary each time the user changes it.
+    onSummaryChange(summary: string): void;
+
+    // Called with the description each time the user changes it.
+    onDescriptionChange(description: string): void;
 
     // Called when the user clicks the Commit button.
     onCommit(): void;
 }
 
 //
-// Shows the commit message box and the Commit button below it, across the bottom of the changes
-// pane, as the style guide's Commit pane lays them out. The button counts the staged files and is
-// disabled while the message is empty, no file is staged or a commit is being made, with a tooltip
-// that names what is missing. Why the last commit failed shows between the box and the button,
-// keeping git's line breaks, so a hook's output reads as git wrote it.
+// Shows a one-line Summary box above a multi-line Description box, then the Commit button, across
+// the bottom of the changes pane, as the style guide's commit box lays them out. Git writes the
+// summary as the commit message's first line and the description as its body. The button counts
+// the staged files and is disabled while the summary is empty, no file is staged or a commit is
+// being made, with a tooltip that names what is missing. The description is optional. Why the last
+// commit failed shows between the Description box and the button, keeping git's line breaks, so a
+// hook's output reads as git wrote it.
 //
-export function CommitSection({ message, stagedCount, error, isCommitting, onMessageChange, onCommit }: ICommitSectionProps): JSX.Element {
-    const tip = commitTip(message, stagedCount);
-    const isDisabled = isCommitting || !canCommit(message, stagedCount);
+export function CommitSection({ summary, description, stagedCount, error, isCommitting, onSummaryChange, onDescriptionChange, onCommit }: ICommitSectionProps): JSX.Element {
+    const tip = commitTip(summary, stagedCount);
+    const isDisabled = isCommitting || !canCommit(summary, stagedCount);
     return (
         <section data-id="commit-section" aria-label="Commit the staged files" className="flex flex-none flex-col gap-[var(--space-4)] border-t border-[var(--color-border)] px-[var(--space-3)] pb-[var(--space-3)] pt-[var(--space-4)]">
+            <TextField
+                size="small"
+                fullWidth={true}
+                label="Summary"
+                value={summary}
+                onChange={event => onSummaryChange(event.target.value)}
+                slotProps={{
+                    htmlInput: {
+                        "data-id": "commit-summary",
+                    },
+                }}
+            />
             <TextField
                 size="small"
                 fullWidth={true}
                 multiline={true}
                 minRows={4}
                 maxRows={10}
-                label="Commit message"
-                value={message}
-                onChange={event => onMessageChange(event.target.value)}
+                label="Description"
+                value={description}
+                onChange={event => onDescriptionChange(event.target.value)}
                 slotProps={{
                     htmlInput: {
-                        "data-id": "commit-message",
+                        "data-id": "commit-description",
                     },
                 }}
             />

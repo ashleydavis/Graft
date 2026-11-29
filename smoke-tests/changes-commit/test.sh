@@ -4,10 +4,11 @@
 # Creates a test repo of the smoke test's own, changes notes.txt in it and adds later.txt. Starts
 # the real app with remote control on, opens the repo with the welcome page's Open repo button,
 # opens the changes pane with the repo details pane's Changes link, stages notes.txt and types a
-# commit message. It checks a pre-commit hook that fails shows git's error text and makes no
-# commit, then that the commit goes through once the hook is gone: the staged list empties while
-# later.txt stays unstaged, git's log holds the commit with the whole message and the commit pane
-# shows it. See test.md.
+# summary and a description. It checks a pre-commit hook that fails shows git's error text and
+# makes no commit, then that the commit goes through once the hook is gone: the staged list empties
+# while later.txt stays unstaged, git's log holds the commit with the summary, a blank line and the
+# description and the commit pane shows it. Then it stages later.txt and commits with a summary
+# alone and checks git's log holds the summary as the whole message. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -29,9 +30,9 @@ repo="$ZIGGY_TEST_DIR/repo"
 printf 'The committed note.\n' > "$repo/notes.txt" || fail "could not change notes.txt"
 printf 'A note for later.\n' > "$repo/later.txt" || fail "could not create later.txt"
 
-message="Commit the note
-
-The note now says it is committed."
+summary="Commit the note"
+description="The note now says it is committed.
+It is ready to read."
 
 #
 # Waits until the message of the repo's newest commit is the text, and fails with what it was
@@ -71,7 +72,8 @@ mkdir -p "$repo/.git/hooks" || fail "could not create the test repo's hooks dire
 printf '#!/bin/sh\necho "The pre-commit hook refused the commit." >&2\nexit 1\n' > "$repo/.git/hooks/pre-commit" || fail "could not write the pre-commit hook"
 chmod +x "$repo/.git/hooks/pre-commit" || fail "could not make the pre-commit hook executable"
 
-type_text commit-message "$message"
+type_text commit-summary "$summary"
+type_text commit-description "$description"
 click commit-button
 wait_for_element commit-error 30
 wait_for_text commit-error "Git did not make the commit:" 30
@@ -80,24 +82,41 @@ wait_for_last_commit_message "Change the note
 
 The note now says what the second note is."
 wait_for_text changes-staged-heading "Staged (1)" 30
-[ "$(value_of commit-message)" = "$message" ] || fail "the commit message box lost the message when the commit failed"
+[ "$(value_of commit-summary)" = "$summary" ] || fail "the Summary box lost the summary when the commit failed"
+[ "$(value_of commit-description)" = "$description" ] || fail "the Description box lost the description when the commit failed"
 
 # With the hook gone the commit goes through.
 rm "$repo/.git/hooks/pre-commit" || fail "could not remove the pre-commit hook"
 click commit-button
-wait_for_last_commit_message "$message"
+wait_for_last_commit_message "$summary
+
+$description"
 wait_for_text changes-staged-heading "Staged (0)" 30
 wait_for_text changes-summary "1 file, 0 staged" 30
 wait_for_text changes-staged-empty "Nothing staged yet." 30
 wait_for_element "change-unstaged-later.txt" 30
 wait_for_missing_element commit-error 30
 wait_for_text commit-button "Nothing to commit" 30
-[ "$(value_of commit-message)" = "" ] || fail "the commit message box still holds the message after the commit"
+[ "$(value_of commit-summary)" = "" ] || fail "the Summary box still holds the summary after the commit"
+[ "$(value_of commit-description)" = "" ] || fail "the Description box still holds the description after the commit"
 [ "$(git -C "$repo" status --porcelain)" = "?? later.txt" ] || fail "git lists other changes than later.txt after the commit"
 wait_for_text git-command-0-text "git status --porcelain=v1 --untracked-files=all --no-renames" 30
-wait_for_text git-command-1-text "git commit --message 'Commit the note" 30
+wait_for_text git-command-1-text "git commit --message 'Commit the note' --message 'The note now says it is committed." 30
 
 # The commit pane lists the new commit first.
 hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the new commit's hash"
 open_commit_pane
 wait_for_text "commit-$hash" "Commit the note" 30
+
+# A commit with a summary alone has the summary as its whole message.
+click repo-details-changes
+wait_for_element "change-unstaged-later.txt" 30
+click "stage-later.txt"
+wait_for_element "change-staged-later.txt" 30
+wait_for_text commit-button "Commit 1 file" 30
+type_text commit-summary "Add the later note"
+click commit-button
+wait_for_last_commit_message "Add the later note"
+wait_for_text changes-summary "none" 30
+[ "$(value_of commit-summary)" = "" ] || fail "the Summary box still holds the summary after the second commit"
+wait_for_text git-command-1-text "git commit --message 'Add the later note'" 30

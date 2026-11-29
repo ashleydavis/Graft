@@ -6,10 +6,11 @@
 // not select its row and that the pane marks the selected and open rows and its active border. It
 // checks the collapse button and the strip drawn while the pane is collapsed. It checks the stage
 // button's tooltip shows what the button does and what that means and a row's path shows the full
-// path in a tooltip. It checks the commit section under the lists: the message box reports each
-// change, the Commit button counts
-// the staged files, is disabled while the message is empty, no file is staged or a commit is being
-// made, reports its click once enabled and shows why the last commit failed with git's line breaks.
+// path in a tooltip. It checks the commit section under the lists: the Summary box above the
+// Description box, each reporting its changes, the Commit button counts the staged files, is
+// disabled while the summary is empty, no file is staged or a commit is being made, with a tooltip
+// that names what is missing, reports its click once enabled and shows why the last commit failed
+// with git's line breaks.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised, and keeps its own width otherwise.
 //
@@ -52,7 +53,7 @@ const changes: IWorkingChanges = {
 
 //
 // What a test renders the pane with, each left out taking a value of nothing selected or open,
-// no errors, an inactive pane, an empty commit message and no commit being made.
+// no errors, an inactive pane, an empty summary and description and no commit being made.
 //
 interface IRenderOptions {
     changes: IWorkingChanges | undefined;
@@ -65,10 +66,12 @@ interface IRenderOptions {
     onToggleCollapse?: jest.Mock;
     onSelectChange?: jest.Mock;
     onToggleStaged?: jest.Mock;
-    commitMessage?: string;
+    commitSummary?: string;
+    commitDescription?: string;
     commitError?: string;
     isCommitting?: boolean;
-    onCommitMessageChange?: jest.Mock;
+    onCommitSummaryChange?: jest.Mock;
+    onCommitDescriptionChange?: jest.Mock;
     onCommit?: jest.Mock;
     isMaximised?: boolean;
     onToggleMaximise?: jest.Mock;
@@ -92,10 +95,12 @@ function renderPane(options: IRenderOptions): void {
         onToggleCollapse: options.onToggleCollapse ?? jest.fn(),
         onSelectChange: options.onSelectChange ?? jest.fn(),
         onToggleStaged: options.onToggleStaged ?? jest.fn(),
-        commitMessage: options.commitMessage ?? "",
+        commitSummary: options.commitSummary ?? "",
+        commitDescription: options.commitDescription ?? "",
         commitError: options.commitError,
         isCommitting: options.isCommitting ?? false,
-        onCommitMessageChange: options.onCommitMessageChange ?? jest.fn(),
+        onCommitSummaryChange: options.onCommitSummaryChange ?? jest.fn(),
+        onCommitDescriptionChange: options.onCommitDescriptionChange ?? jest.fn(),
         onCommit: options.onCommit ?? jest.fn(),
         width: undefined,
     }));
@@ -325,49 +330,84 @@ function commitButton(): HTMLButtonElement {
     return button as HTMLButtonElement;
 }
 
+//
+// Moves the pointer over the Commit button's wrapper, which holds the tooltip because a disabled
+// button gets no pointer events, and returns the tooltip once it shows.
+//
+async function hoverCommitButton(): Promise<HTMLElement> {
+    const wrapper = commitButton().parentElement;
+    expect(wrapper).not.toBeNull();
+    if (wrapper) {
+        fireEvent.mouseOver(wrapper);
+    }
+    return screen.findByRole("tooltip");
+}
+
 describe("ChangesPane commit section", () => {
-    test("shows the message box and the Commit button under the lists", () => {
+    test("shows a one-line Summary box above a multi-line Description box and the Commit button under the lists", () => {
         renderPane({
             changes,
-            commitMessage: "Add the notes",
+            commitSummary: "Add the notes",
+            commitDescription: "The notes say what is next.",
         });
         const pane = elementWithDataId("changes-pane");
         expect(pane.lastElementChild?.getAttribute("data-id")).toBe("commit-section");
-        expect(screen.getByLabelText("Commit message")).toBe(elementWithDataId("commit-message"));
-        expect(elementWithDataId("commit-message")).toHaveProperty("value", "Add the notes");
+        const summary = elementWithDataId("commit-summary");
+        const description = elementWithDataId("commit-description");
+        expect(screen.getByLabelText("Summary")).toBe(summary);
+        expect(screen.getByLabelText("Description")).toBe(description);
+        expect(summary.tagName).toBe("INPUT");
+        expect(description.tagName).toBe("TEXTAREA");
+        expect(summary).toHaveProperty("value", "Add the notes");
+        expect(description).toHaveProperty("value", "The notes say what is next.");
+        expect(summary.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(description.compareDocumentPosition(commitButton()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(document.querySelector("[data-id=\"commit-message\"]")).toBeNull();
         expect(commitButton().textContent).toBe("Commit 2 files");
         expect(commitButton().disabled).toBe(false);
     });
 
-    test("reports each change to the message", () => {
-        const onCommitMessageChange = jest.fn();
+    test("reports each change to the summary and to the description", () => {
+        const onCommitSummaryChange = jest.fn();
+        const onCommitDescriptionChange = jest.fn();
         renderPane({
             changes,
-            onCommitMessageChange,
+            onCommitSummaryChange,
+            onCommitDescriptionChange,
         });
-        fireEvent.change(elementWithDataId("commit-message"), {
+        fireEvent.change(elementWithDataId("commit-summary"), {
             target: {
                 value: "Fix the notes",
             },
         });
-        expect(onCommitMessageChange).toHaveBeenCalledWith("Fix the notes");
+        expect(onCommitSummaryChange).toHaveBeenCalledWith("Fix the notes");
+        expect(onCommitDescriptionChange).not.toHaveBeenCalled();
+        fireEvent.change(elementWithDataId("commit-description"), {
+            target: {
+                value: "The notes had a typo.\nIt is fixed.",
+            },
+        });
+        expect(onCommitDescriptionChange).toHaveBeenCalledWith("The notes had a typo.\nIt is fixed.");
+        expect(onCommitSummaryChange).toHaveBeenCalledTimes(1);
     });
 
-    test("reports a click on the Commit button once it is enabled", () => {
+    test("reports a click on the Commit button once it is enabled, with no description", () => {
         const onCommit = jest.fn();
         renderPane({
             changes,
-            commitMessage: "Add the notes",
+            commitSummary: "Add the notes",
             onCommit,
         });
+        expect(commitButton().disabled).toBe(false);
         fireEvent.click(commitButton());
         expect(onCommit).toHaveBeenCalledTimes(1);
     });
 
-    test("disables the Commit button while the message is empty or only white space", () => {
+    test("disables the Commit button while the summary is empty or only white space, whatever the description holds", () => {
         renderPane({
             changes,
-            commitMessage: " \n ",
+            commitSummary: "  ",
+            commitDescription: "The notes say what is next.",
         });
         expect(commitButton().disabled).toBe(true);
         expect(commitButton().textContent).toBe("Commit 2 files");
@@ -379,7 +419,7 @@ describe("ChangesPane commit section", () => {
                 unstaged: changes.unstaged,
                 staged: [],
             },
-            commitMessage: "Add the notes",
+            commitSummary: "Add the notes",
         });
         expect(commitButton().disabled).toBe(true);
         expect(commitButton().textContent).toBe("Nothing to commit");
@@ -388,7 +428,7 @@ describe("ChangesPane commit section", () => {
     test("disables the Commit button while the changes are read", () => {
         renderPane({
             changes: undefined,
-            commitMessage: "Add the notes",
+            commitSummary: "Add the notes",
         });
         expect(commitButton().disabled).toBe(true);
         expect(commitButton().textContent).toBe("Nothing to commit");
@@ -397,7 +437,7 @@ describe("ChangesPane commit section", () => {
     test("disables the Commit button while a commit is being made", () => {
         renderPane({
             changes,
-            commitMessage: "Add the notes",
+            commitSummary: "Add the notes",
             isCommitting: true,
         });
         expect(commitButton().disabled).toBe(true);
@@ -406,13 +446,43 @@ describe("ChangesPane commit section", () => {
     test("shows why the last commit failed with git's line breaks, above the Commit button", () => {
         renderPane({
             changes,
-            commitMessage: "Add the notes",
+            commitSummary: "Add the notes",
             commitError: "Git did not make the commit:\nThe pre-commit hook found a problem.",
         });
         const error = elementWithDataId("commit-error");
         expect(error.textContent).toBe("Git did not make the commit:\nThe pre-commit hook found a problem.");
         expect(error.className).toContain("whitespace-pre-wrap");
         expect(error.nextElementSibling?.contains(commitButton())).toBe(true);
+    });
+
+    test("shows in the Commit button's tooltip that a summary is missing", async () => {
+        renderPane({
+            changes,
+            commitDescription: "The notes say what is next.",
+        });
+        const tooltip = await hoverCommitButton();
+        expect(tooltip.textContent).toBe("Nothing to commit yetWrite a summary.");
+    });
+
+    test("shows in the Commit button's tooltip that no file is staged", async () => {
+        renderPane({
+            changes: {
+                unstaged: changes.unstaged,
+                staged: [],
+            },
+            commitSummary: "Add the notes",
+        });
+        const tooltip = await hoverCommitButton();
+        expect(tooltip.textContent).toBe("Nothing to commit yetStage a file to commit it.");
+    });
+
+    test("shows in the Commit button's tooltip that it commits the staged changes once it is enabled", async () => {
+        renderPane({
+            changes,
+            commitSummary: "Add the notes",
+        });
+        const tooltip = await hoverCommitButton();
+        expect(tooltip.textContent).toBe("Commit the staged changesMakes a commit of the staged files with this summary and description.");
     });
 
     test("shows no error while the last commit has not failed", () => {

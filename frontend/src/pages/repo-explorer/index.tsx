@@ -92,10 +92,10 @@ export function RepoExplorerPage(): JSX.Element {
 // page or its items show acts on them. It reads the working tree's changes when the Changes link
 // opens the changes pane and again after each stage and unstage, so the lists show what git holds.
 // The changed file's pane is keyed by the number of reads, so its diff is read afresh with the
-// lists. The Commit button commits the staged files with the message in the commit section, then
-// clears the message and reads the changes again, so the staged list empties. The commit pane
-// shows the new commit because it reads the commits afresh each time it opens. It puts a step
-// for each open pane in the breadcrumb trail each time a pane opens or closes, and takes them out
+// lists. The Commit button commits the staged files with the summary and the description in the
+// commit section, then clears both and reads the changes again, so the staged list empties. The
+// commit pane shows the new commit because it reads the commits afresh each time it opens. It puts
+// a step for each open pane in the breadcrumb trail as panes open and close, and takes them out
 // when the page closes, so the trail always ends with the rightmost pane. Every change to the
 // explorer's state goes through keepMaximisedPaneShown, so a maximised pane that closes or stops
 // being active puts the other panes back. While a pane is maximised the other panes stay drawn,
@@ -122,7 +122,8 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     const [changesError, setChangesError] = useState<string | undefined>(undefined);
     const [stageError, setStageError] = useState<string | undefined>(undefined);
     const [changesReadCount, setChangesReadCount] = useState(0);
-    const [commitMessage, setCommitMessage] = useState("");
+    const [commitSummary, setCommitSummary] = useState("");
+    const [commitDescription, setCommitDescription] = useState("");
     const [commitError, setCommitError] = useState<string | undefined>(undefined);
     const [isCommitting, setIsCommitting] = useState(false);
     const [branches, setBranches] = useState<IBranch[] | undefined>(undefined);
@@ -255,16 +256,17 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     }
 
     //
-    // Commits the staged files with the message, then clears the message and reads the changes
-    // again. When git refuses, the commit section shows git's reason and keeps the message, so the
-    // user can fix the problem and commit again.
+    // Commits the staged files with the summary and the description, then clears both and reads
+    // the changes again. When git refuses, the commit section shows git's reason and keeps the
+    // summary and the description, so the user can fix the problem and commit again.
     //
     function onCommit(): void {
         setIsCommitting(true);
         commitStagedFiles({
             taskId: `commit-${Date.now()}-${Math.random()}`,
             repoPath,
-            message: commitMessage,
+            summary: commitSummary,
+            description: commitDescription,
         }, result => {
             setIsCommitting(false);
             if (!result.ok) {
@@ -272,7 +274,8 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                 return;
             }
             setCommitError(undefined);
-            setCommitMessage("");
+            setCommitSummary("");
+            setCommitDescription("");
             readChanges(state => state);
         });
     }
@@ -559,10 +562,12 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                                 onToggleCollapse={() => onToggleCollapse(1)}
                                 onSelectChange={key => setExplorer(state => selectChange(state, key))}
                                 onToggleStaged={onToggleStaged}
-                                commitMessage={commitMessage}
+                                commitSummary={commitSummary}
+                                commitDescription={commitDescription}
                                 commitError={commitError}
                                 isCommitting={isCommitting}
-                                onCommitMessageChange={setCommitMessage}
+                                onCommitSummaryChange={setCommitSummary}
+                                onCommitDescriptionChange={setCommitDescription}
                                 onCommit={onCommit}
                                 width={paneWidthOf(1, changesWidth.width)}
                             />

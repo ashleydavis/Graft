@@ -1,6 +1,6 @@
 //
-// The commit task: the background task that commits the staged files with the user's message
-// through the `commit` wrapper, for the changes pane's Commit button.
+// The commit task: the background task that commits the staged files with the user's summary and
+// description through the `commit` wrapper, for the changes pane's Commit button.
 //
 
 const std = @import("std");
@@ -24,20 +24,25 @@ pub const CommitTaskRequest = struct {
     repoPath: []const u8,
 
     //
-    // The commit message as the user wrote it.
+    // The summary as the user wrote it, the commit message's first line.
     //
-    message: []const u8,
+    summary: []const u8,
+
+    //
+    // The description as the user wrote it, the commit message's body. It may be empty.
+    //
+    description: []const u8,
 };
 
 //
-// The result of the commit task: the message of the commit it made, an object so the frontend
+// The result of the commit task: the summary of the commit it made, an object so the frontend
 // reads a named field, as the stage file task's result is.
 //
 pub const CommitTaskResult = struct {
     //
-    // The message the commit was made with.
+    // The summary the commit was made with.
     //
-    message: []const u8,
+    summary: []const u8,
 };
 
 //
@@ -60,7 +65,7 @@ pub const CommitTaskHandler = fn (
 pub fn commit_task_handler(comptime run_git: git_interface.RunGit) CommitTaskHandler {
     return struct {
         //
-        // Commits the staged files of the payload's repo with its message.
+        // Commits the staged files of the payload's repo with its summary and description.
         //
         fn commit_task_handler_run(
             services: TaskServices,
@@ -75,11 +80,12 @@ pub fn commit_task_handler(comptime run_git: git_interface.RunGit) CommitTaskHan
 
             try git_commit.commit(io, services, allocator, run_git, .{
                 .repo_path = payload.repoPath,
-                .message = payload.message,
+                .summary = payload.summary,
+                .description = payload.description,
             });
-            assert(payload.message.len > 0);
+            assert(payload.summary.len > 0);
             return .{
-                .message = payload.message,
+                .summary = payload.summary,
             };
         }
     }.commit_task_handler_run;

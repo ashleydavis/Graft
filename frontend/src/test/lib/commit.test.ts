@@ -1,12 +1,12 @@
 //
 // Tests committing the staged files in the frontend: the commit task queued through a fake
 // window.ziggy made of Jest mocks, how the task's result is checked and turned into the commit's
-// message or into why no commit was made, including git's own error text, and what the Commit
-// button shows and whether it can commit for each message and count of staged files.
+// summary or into why no commit was made, including git's own error text, and what the Commit
+// button shows and whether it can commit for each summary and count of staged files.
 //
 
 import type { ITaskCompletedEvent, ITaskResult } from "ziggy";
-import { canCommit, commitButtonText, commitMessageFromTaskResult, commitStagedFiles, commitTip } from "../../lib/commit";
+import { canCommit, commitButtonText, commitSummaryFromTaskResult, commitStagedFiles, commitTip } from "../../lib/commit";
 import { installFakeTaskZiggy } from "../fake-ziggy";
 
 //
@@ -23,13 +23,14 @@ function succeededResult(outputs: ITaskResult["outputs"]): ITaskResult {
 }
 
 describe("commitStagedFiles", () => {
-    test("queues the commit task with the repo and the message and gives the message when it ends", () => {
+    test("queues the commit task with the repo, the summary and the description and gives the summary when it ends", () => {
         const ziggy = installFakeTaskZiggy();
         const onDone = jest.fn();
         commitStagedFiles({
             taskId: "t1",
             repoPath: "/repo",
-            message: "Add the notes\n\nThe notes say what is next.",
+            summary: "Add the notes",
+            description: "The notes say what is next.\nThey list the open work.",
         }, onDone);
         expect(ziggy.addTask).toHaveBeenCalledWith({
             taskId: "t1",
@@ -37,7 +38,8 @@ describe("commitStagedFiles", () => {
             source: "changes-pane",
             data: {
                 repoPath: "/repo",
-                message: "Add the notes\n\nThe notes say what is next.",
+                summary: "Add the notes",
+                description: "The notes say what is next.\nThey list the open work.",
             },
             priority: "interactive",
         });
@@ -52,20 +54,20 @@ describe("commitStagedFiles", () => {
         callback({
             taskId: "t1",
             result: succeededResult({
-                message: "Add the notes\n\nThe notes say what is next.",
+                summary: "Add the notes",
             }),
         });
         expect(ziggy.removeTaskCompletedListener).toHaveBeenCalledWith(callback);
         expect(onDone).toHaveBeenCalledWith({
             ok: true,
-            value: "Add the notes\n\nThe notes say what is next.",
+            value: "Add the notes",
         });
     });
 });
 
-describe("commitMessageFromTaskResult", () => {
+describe("commitSummaryFromTaskResult", () => {
     test("gives git's error text when the task failed", () => {
-        expect(commitMessageFromTaskResult({
+        expect(commitSummaryFromTaskResult({
             taskId: "t1",
             status: "failed",
             errorMessage: "Git did not make the commit:\nThe pre-commit hook found a problem.",
@@ -81,7 +83,7 @@ describe("commitMessageFromTaskResult", () => {
     });
 
     test("returns a text that the error has no description when the failed task gave none", () => {
-        expect(commitMessageFromTaskResult({
+        expect(commitSummaryFromTaskResult({
             taskId: "t1",
             status: "failed",
             type: "commit",
@@ -95,24 +97,27 @@ describe("commitMessageFromTaskResult", () => {
         });
     });
 
-    test("refuses a result that is not a commit's message", () => {
+    test("refuses a result that is not a commit's summary", () => {
         const unexpected = {
             ok: false,
             error: {
                 name: "UnexpectedOutput",
-                message: "The commit task gave a result that is not a commit's message. Graft's backend and frontend may be from different builds, so build Graft again.",
+                message: "The commit task gave a result that is not a commit's summary. Graft's backend and frontend may be from different builds, so build Graft again.",
             },
         };
-        expect(commitMessageFromTaskResult(succeededResult(null))).toEqual(unexpected);
-        expect(commitMessageFromTaskResult(succeededResult("Add the notes"))).toEqual(unexpected);
-        expect(commitMessageFromTaskResult(succeededResult({
-            message: 3,
+        expect(commitSummaryFromTaskResult(succeededResult(null))).toEqual(unexpected);
+        expect(commitSummaryFromTaskResult(succeededResult("Add the notes"))).toEqual(unexpected);
+        expect(commitSummaryFromTaskResult(succeededResult({
+            summary: 3,
+        }))).toEqual(unexpected);
+        expect(commitSummaryFromTaskResult(succeededResult({
+            message: "Add the notes",
         }))).toEqual(unexpected);
     });
 });
 
 describe("canCommit", () => {
-    test("commits only with a message of more than white space and at least one staged file", () => {
+    test("commits only with a summary of more than white space and at least one staged file", () => {
         expect(canCommit("Add the notes", 1)).toBe(true);
         expect(canCommit("Add the notes", 0)).toBe(false);
         expect(canCommit("", 2)).toBe(false);
@@ -136,11 +141,11 @@ describe("commitTip", () => {
         });
         expect(commitTip(" ", 2)).toEqual({
             title: "Nothing to commit yet",
-            detail: "Write a commit message.",
+            detail: "Write a summary.",
         });
         expect(commitTip("Add the notes", 2)).toEqual({
             title: "Commit the staged changes",
-            detail: "Makes a commit of the staged files with this message.",
+            detail: "Makes a commit of the staged files with this summary and description.",
         });
     });
 });

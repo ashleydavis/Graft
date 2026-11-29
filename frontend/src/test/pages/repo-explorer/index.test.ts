@@ -2048,33 +2048,37 @@ describe("RepoExplorerPage changes pane", () => {
 });
 
 //
-// Types the message into the commit section's message box, as a user does.
+// Types the text into the commit section's box with the data-id, the Summary box or the
+// Description box, as a user does.
 //
-function typeCommitMessage(message: string): void {
-    fireEvent.change(elementWithDataId("commit-message"), {
+function typeInCommitBox(dataId: string, text: string): void {
+    fireEvent.change(elementWithDataId(dataId), {
         target: {
-            value: message,
+            value: text,
         },
     });
 }
 
 describe("RepoExplorerPage commit section", () => {
-    test("commits the staged files with the message, clears the message and reads the changes again", async () => {
+    test("commits the staged files with the summary and the description, clears both and reads the changes again", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);
-        typeCommitMessage("Remove the old file");
+        typeInCommitBox("commit-summary", "Remove the old file");
+        typeInCommitBox("commit-description", "The new file replaces it.\nIts notes moved there.");
         expect(elementWithDataId("commit-button").textContent).toBe("Commit 1 file");
         fireEvent.click(elementWithDataId("commit-button"));
         expect(taskTypeAt(ziggy, 1)).toBe("commit");
         expect(paneTask(ziggy, 1).data).toEqual({
             repoPath: "/repo",
-            message: "Remove the old file",
+            summary: "Remove the old file",
+            description: "The new file replaces it.\nIts notes moved there.",
         });
         expect(elementWithDataId("commit-button")).toHaveProperty("disabled", true);
         completeTaskAt(ziggy, 1, {
-            message: "Remove the old file",
+            summary: "Remove the old file",
         });
-        expect(elementWithDataId("commit-message")).toHaveProperty("value", "");
+        expect(elementWithDataId("commit-summary")).toHaveProperty("value", "");
+        expect(elementWithDataId("commit-description")).toHaveProperty("value", "");
         expect(taskTypeAt(ziggy, 2)).toBe("working-changes");
         completeTaskAt(ziggy, 2, {
             unstaged: changesJson.unstaged,
@@ -2085,10 +2089,23 @@ describe("RepoExplorerPage commit section", () => {
         expect(document.querySelector("[data-id=\"commit-error\"]")).toBeNull();
     });
 
-    test("shows git's error text when the commit fails, keeps the message and clears the error on the next commit", async () => {
+    test("commits with an empty description when the user wrote only a summary", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);
-        typeCommitMessage("Remove the old file");
+        typeInCommitBox("commit-summary", "Remove the old file");
+        fireEvent.click(elementWithDataId("commit-button"));
+        expect(paneTask(ziggy, 1).data).toEqual({
+            repoPath: "/repo",
+            summary: "Remove the old file",
+            description: "",
+        });
+    });
+
+    test("shows git's error text when the commit fails, keeps the summary and the description and clears the error on the next commit", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        typeInCommitBox("commit-summary", "Remove the old file");
+        typeInCommitBox("commit-description", "The new file replaces it.");
         fireEvent.click(elementWithDataId("commit-button"));
         const task: IAddTask = paneTask(ziggy, 1);
         const onTaskCompleted = paneTaskListener(ziggy, 1);
@@ -2105,13 +2122,14 @@ describe("RepoExplorerPage commit section", () => {
             });
         });
         expect(elementWithDataId("commit-error").textContent).toBe("Git did not make the commit:\nThe pre-commit hook found a problem.");
-        expect(elementWithDataId("commit-message")).toHaveProperty("value", "Remove the old file");
+        expect(elementWithDataId("commit-summary")).toHaveProperty("value", "Remove the old file");
+        expect(elementWithDataId("commit-description")).toHaveProperty("value", "The new file replaces it.");
         expect(elementWithDataId("commit-button")).toHaveProperty("disabled", false);
         expect(paneTaskCount(ziggy)).toBe(2);
 
         fireEvent.click(elementWithDataId("commit-button"));
         completeTaskAt(ziggy, 2, {
-            message: "Remove the old file",
+            summary: "Remove the old file",
         });
         expect(document.querySelector("[data-id=\"commit-error\"]")).toBeNull();
     });
@@ -2343,10 +2361,10 @@ describe("RepoExplorerPage maximise", () => {
         textBox.remove();
     });
 
-    test("leaves M to the commit message box", async () => {
+    test("leaves M to the commit section's Summary box", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);
-        const messageBox = document.querySelector("[data-id=\"commit-message\"]");
+        const messageBox = document.querySelector("[data-id=\"commit-summary\"]");
         expect(messageBox).not.toBeNull();
         if (messageBox instanceof HTMLElement) {
             act(() => {
@@ -2626,7 +2644,7 @@ describe("RepoExplorerPage collapse", () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);
         act(() => {
-            fireEvent.keyDown(elementWithDataId("commit-message"), {
+            fireEvent.keyDown(elementWithDataId("commit-summary"), {
                 key: "c",
             });
         });

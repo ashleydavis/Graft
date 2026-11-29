@@ -5,9 +5,9 @@
 # real app with remote control on, opens the repo with the welcome page's Open repo button and
 # presses Ctrl+C (Cmd+C on macOS) through the native app as a user does: on a selected commit, a
 # selected file in the commit details pane, a pane with no item selected and both lists of the
-# changes pane, then in the commit message box. After each press it pastes the clipboard into the
-# keyboard shortcuts overlay's search box, or back into the commit message box, and checks what was
-# copied. See test.md.
+# changes pane, then in the commit section's Summary box. After each press it pastes the clipboard
+# into the keyboard shortcuts overlay's search box, or back into the Summary box, and checks what
+# was copied. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -98,12 +98,12 @@ press_key Down
 press_key CmdOrCtrl+C
 expect_clipboard "docs/new.txt"
 
-# In the commit message box, with docs/new.txt still selected in the changes pane, Ctrl+A and
+# In the Summary box, with docs/new.txt still selected in the changes pane, Ctrl+A and
 # Ctrl+C copy the text selected in the box. The test clears the box and Ctrl+V pastes the text back.
-type_text commit-message "Fix the copy key"
-focus_element commit-message
+type_text commit-summary "Fix the copy key"
+focus_element commit-summary
 press_key CmdOrCtrl+A
 press_key CmdOrCtrl+C
-type_text commit-message ""
+type_text commit-summary ""
 press_key CmdOrCtrl+V
-wait_for_value commit-message "Fix the copy key"
+wait_for_value commit-summary "Fix the copy key"

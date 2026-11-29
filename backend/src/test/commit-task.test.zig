@@ -29,8 +29,9 @@ fn declare_app(comptime run_git: git_interface.RunGit) ziggy.core.RegisteredApp 
 }
 
 //
-// Starts a backend of the app, queues the commit task with the message "Add the notes" in the
-// repo at "/repo" and waits for the message containing the text.
+// Starts a backend of the app, queues the commit task with the summary "Add the notes" and the
+// description "The notes say what is next." in the repo at "/repo" and waits for the message
+// containing the text.
 //
 fn expect_task_message(comptime run_git: git_interface.RunGit, expected_text: []const u8) !void {
     var native_app: FakeNativeApp = undefined;
@@ -50,14 +51,15 @@ fn expect_task_message(comptime run_git: git_interface.RunGit, expected_text: []
         std.testing.allocator,
         "{\"kind\":\"system\",\"name\":\"add-task\",\"data\":{\"taskId\":\"t1\"," ++
             "\"taskType\":\"commit\",\"source\":\"repo-explorer-page\"," ++
-            "\"data\":{\"repoPath\":\"/repo\",\"message\":\"Add the notes\"}}}",
+            "\"data\":{\"repoPath\":\"/repo\",\"summary\":\"Add the notes\"," ++
+            "\"description\":\"The notes say what is next.\"}}}",
     );
     try native_app.expectMessageContaining(io, std.testing.allocator, expected_text);
 }
 
 //
-// Makes a mock of `git commit --message "Add the notes"` that returns the exit code and the
-// standard error.
+// Makes a mock of `git commit --message "Add the notes" --message "The notes say what is next."`
+// that returns the exit code and the standard error.
 //
 fn commit_mock(comptime exit_code: ?u8, comptime stderr: []const u8) git_interface.RunGit {
     return git_mock.mock_git(.{
@@ -67,11 +69,15 @@ fn commit_mock(comptime exit_code: ?u8, comptime stderr: []const u8) git_interfa
             "commit",
             "--message",
             "Add the notes",
+            "--message",
+            "The notes say what is next.",
         },
         .expected_shown_args = &.{
             "commit",
             "--message",
             "Add the notes",
+            "--message",
+            "The notes say what is next.",
         },
         .exit_code = exit_code,
         .stdout = "",
@@ -80,10 +86,10 @@ fn commit_mock(comptime exit_code: ?u8, comptime stderr: []const u8) git_interfa
     });
 }
 
-test "the commit task commits and gives the message as its result" {
+test "the commit task commits and gives the summary as its result" {
     try expect_task_message(
         comptime commit_mock(0, ""),
-        "\"status\":\"succeeded\",\"outputs\":{\"message\":\"Add the notes\"}",
+        "\"status\":\"succeeded\",\"outputs\":{\"summary\":\"Add the notes\"}",
     );
 }
 
