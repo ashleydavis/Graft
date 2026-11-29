@@ -27,6 +27,8 @@ import { cancelCommit, commitStagedFiles } from "../../lib/commit";
 import { IChangedFile } from "../../lib/commit-details";
 import { canReadNextPage, COMMIT_PAGE_SIZE, commitPagesAfterRead, commitPagesReading, ICommitPages, nextPageStart, noCommitPages } from "../../lib/commit-pages";
 import { IBranch, readBranches } from "../../lib/branches";
+import { readBranchRefs } from "../../lib/branch-refs";
+import { allBranchesVisible, IBranchVisibility, visibleRefNames } from "../../lib/branch-visibility";
 import { ICommit, ICommitPageStart, readCommitPage } from "../../lib/commits";
 import { openPaneIds } from "../../lib/pane-animation";
 import { IHorizontalEdges, panesShown, PanesShown, paneScrollTarget } from "../../lib/pane-scroll";
@@ -39,6 +41,7 @@ import { AnimatedPane, openColumnClass } from "./components/animated-pane";
 import { ChangesPane } from "./components/changes-pane";
 import { CommitDetailsPane } from "./components/commit-details-pane";
 import { CommitInfoPane } from "./components/commit-info-pane";
+import { CommitListOptions } from "./components/commit-list-options";
 import { CommitPane } from "./components/commit-pane";
 import { FilePane } from "./components/file-pane";
 import { usePaneWidth } from "./components/pane-width-state";
@@ -151,12 +154,16 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     const [branchesError, setBranchesError] = useState<string | undefined>(undefined);
     const [tagNames, setTagNames] = useState<string[] | undefined>(undefined);
     const [tagsError, setTagsError] = useState<string | undefined>(undefined);
+    const [branchVisibility, setBranchVisibility] = useState<IBranchVisibility>(allBranchesVisible);
+    const [branchRefNames, setBranchRefNames] = useState<string[] | undefined>(undefined);
+    const [branchRefsError, setBranchRefsError] = useState<string | undefined>(undefined);
     const pageRef = useRef<HTMLElement>(null);
     const columnsRef = useRef<HTMLDivElement>(null);
     const wasMaximisedRef = useRef(false);
     const dateFormat = Intl.DateTimeFormat().resolvedOptions();
     const openBranch = linkBranch(explorer.openLink);
     const isCommitsOpen = explorer.openLink === COMMITS_LINK || openBranch !== undefined;
+    const shownRefNames = visibleRefNames(branchVisibility, branchRefNames ?? []);
     const isChangesOpen = explorer.openLink === CHANGES_LINK;
     const openTagName = tagNameOfLink(explorer.openLink);
     const { setPaneSteps } = usePaneTrail();
@@ -233,6 +240,25 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
             }
             setBranchesError(undefined);
             setBranches(result.value);
+        });
+    }
+
+    //
+    // Reads the full ref names of the repo's branches for the commit pane's options drop-down, or
+    // shows why they could not be read. The names read before stay listed until the new ones
+    // arrive, so the pages being read from the visible branches keep their ref names.
+    //
+    function readBranchRefList(): void {
+        setBranchRefsError(undefined);
+        readBranchRefs({
+            taskId: `branch-refs-${Date.now()}-${Math.random()}`,
+            repoPath,
+        }, result => {
+            if (!result.ok) {
+                setBranchRefsError(result.error.message);
+                return;
+            }
+            setBranchRefNames(result.value);
         });
     }
 
@@ -331,7 +357,8 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
 
     //
     // Reads the page of commits the start names, or the first page for undefined, from the open
-    // branch when the branch pane is open, and adds it to the pages once the commits task ends.
+    // branch when the branch pane is open, or else from the branches the commit pane's options
+    // leave visible, and adds it to the pages once the commits task ends.
     // The pages record the task's id, so a page read before the commit pane closed and opened
     // again is dropped. A page that could not be read shows its error in a toast as well as in the
     // commit pane's error row.
@@ -345,12 +372,36 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
             pageSize: COMMIT_PAGE_SIZE,
             start,
             branch: openBranch,
+            refNames: commitPaneRefNames(),
         }, result => {
             if (!result.ok) {
                 showError(result.error.message);
             }
             setCommitPages(pages => commitPagesAfterRead(pages, taskId, result));
         });
+    }
+
+    //
+    // Picks the ref names the commit pane's pages are read from: the visible branches while its
+    // options hide one, or undefined for every branch and HEAD, and always undefined in the branch
+    // pane, which reads its own branch.
+    //
+    function commitPaneRefNames(): string[] | undefined {
+        if (openBranch !== undefined) {
+            return undefined;
+        }
+        return shownRefNames;
+    }
+
+    //
+    // Makes the commit pane's options button and drop-down, or undefined in the branch pane, which
+    // shows one branch, so it has no branches to show or hide.
+    //
+    function commitListOptions(): JSX.Element | undefined {
+        if (openBranch !== undefined) {
+            return undefined;
+        }
+        return <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} onOpen={readBranchRefList} onChangeVisibility={setBranchVisibility} />;
     }
 
     //
@@ -364,12 +415,16 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     }
 
     useEffect(() => {
+        setBranchVisibility(allBranchesVisible);
+    }, [explorer.openLink]);
+
+    useEffect(() => {
         setCommitPages(noCommitPages);
         if (!isCommitsOpen) {
             return;
         }
         readPage(undefined);
-    }, [repoPath, explorer.openLink]);
+    }, [repoPath, explorer.openLink, JSON.stringify(shownRefNames)]);
 
     useEffect(() => {
         readBranchList();
@@ -538,6 +593,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                                 onNearEnd={readNextPage}
                                 onClose={() => setExplorer(closeLinkPane)}
                                 width={paneWidthOf(1, commitsWidth.width)}
+                                options={commitListOptions()}
                             />
                             {explorer.openHash !== undefined && hasResizeHandle(1) && (
                                 <ResizeHandle label="commit pane" dataId="commit-pane-resize-handle" limits={PANE_LIMITS.commits} onWidth={commitsWidth.changeWidth} onReset={commitsWidth.resetWidth} />

@@ -1166,3 +1166,192 @@ test "is_branch_name accepts a name and refuses an empty one or one starting wit
     try std.testing.expect(!git_log.is_branch_name(""));
     try std.testing.expect(!git_log.is_branch_name("--all"));
 }
+
+//
+// Reads the first page of the visible branches main and origin/main, with the mock checking git
+// is started with only those two refs, so a test fails when a hidden branch reaches git.
+//
+fn read_visible_branches_page(allocator: std.mem.Allocator) !void {
+    var task = git_mock.mock_task();
+    var arena = std.heap.ArenaAllocator.init(allocator);
+    defer arena.deinit();
+
+    const mock = comptime git_mock.mock_git(.{
+        .expected_args = &.{
+            "-C",
+            "repo",
+            "log",
+            "-z",
+            "--no-show-signature",
+            "--max-count=50",
+            format_arg,
+            "refs/heads/main",
+            "refs/remotes/origin/main",
+            "--",
+        },
+        .expected_shown_args = &.{
+            "log",
+            "--no-show-signature",
+            "--max-count=50",
+            "refs/heads/main",
+            "refs/remotes/origin/main",
+            "--",
+        },
+        .exit_code = 0,
+        .stdout = two_commits_output,
+        .stderr = "",
+        .start_error = null,
+    });
+    const page = try git_log.read_log_page(
+        io,
+        git_mock.mock_services(&task),
+        arena.allocator(),
+        mock,
+        .{
+            .repo_path = "repo",
+            .page_size = 50,
+            .start = null,
+            .refs = &.{
+                "refs/heads/main",
+                "refs/remotes/origin/main",
+            },
+        },
+    );
+    try std.testing.expectEqual(@as(usize, 2), page.commits.len);
+    try std.testing.expectEqualStrings(second_hash, page.commits[0].hash);
+}
+
+test "read_log_page passes git only the visible branches it is given, with -- after them" {
+    try read_visible_branches_page(std.testing.allocator);
+}
+
+test "read_log_page frees everything on a page of visible branches when an allocation fails" {
+    try std.testing.checkAllAllocationFailures(
+        std.testing.allocator,
+        read_visible_branches_page,
+        .{},
+    );
+}
+
+test "read_log_page reads a later page of the visible branches after --skip" {
+    var task = git_mock.mock_task();
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const mock = comptime git_mock.mock_git(.{
+        .expected_args = &.{
+            "-C",
+            "repo",
+            "log",
+            "-z",
+            "--no-show-signature",
+            "--max-count=10",
+            format_arg,
+            "--skip=10",
+            "refs/heads/other",
+            "--",
+        },
+        .expected_shown_args = &.{
+            "log",
+            "--no-show-signature",
+            "--max-count=10",
+            "--skip=10",
+            "refs/heads/other",
+            "--",
+        },
+        .exit_code = 0,
+        .stdout = two_commits_output,
+        .stderr = "",
+        .start_error = null,
+    });
+    const page = try git_log.read_log_page(
+        io,
+        git_mock.mock_services(&task),
+        arena.allocator(),
+        mock,
+        .{
+            .repo_path = "repo",
+            .page_size = 10,
+            .start = .{ .skip_count = 10 },
+            .refs = &.{"refs/heads/other"},
+        },
+    );
+    try std.testing.expectEqual(@as(usize, 2), page.commits.len);
+}
+
+test "read_log_page refuses an empty list of visible branches without starting git" {
+    var task = git_mock.mock_task();
+    try std.testing.expectError(error.InvalidRefs, git_log.read_log_page(
+        io,
+        git_mock.mock_services(&task),
+        std.testing.allocator,
+        refused_mock,
+        .{
+            .repo_path = "repo",
+            .page_size = 10,
+            .start = null,
+            .refs = &.{},
+        },
+    ));
+    try std.testing.expect(std.mem.indexOf(
+        u8,
+        task.failure.?,
+        "The commits of a list of branches were asked for with no branch",
+    ) != null);
+}
+
+test "read_log_page refuses a visible branch git could read as an option without starting git" {
+    var task = git_mock.mock_task();
+    try std.testing.expectError(error.InvalidRefs, git_log.read_log_page(
+        io,
+        git_mock.mock_services(&task),
+        std.testing.allocator,
+        refused_mock,
+        .{
+            .repo_path = "repo",
+            .page_size = 10,
+            .start = null,
+            .refs = &.{
+                "refs/heads/main",
+                "--all",
+            },
+        },
+    ));
+    try std.testing.expect(task.failure != null);
+}
+
+test "read_log_page refuses a branch and a list of visible branches at once" {
+    var task = git_mock.mock_task();
+    try std.testing.expectError(error.InvalidRefs, git_log.read_log_page(
+        io,
+        git_mock.mock_services(&task),
+        std.testing.allocator,
+        refused_mock,
+        .{
+            .repo_path = "repo",
+            .page_size = 10,
+            .start = null,
+            .branch = "main",
+            .refs = &.{"refs/heads/main"},
+        },
+    ));
+    try std.testing.expect(std.mem.indexOf(
+        u8,
+        task.failure.?,
+        "asked for by a branch and by a list of branches at once",
+    ) != null);
+}
+
+test "is_ref_list accepts refs and refuses an empty list or a ref starting with -" {
+    try std.testing.expect(git_log.is_ref_list(&.{"refs/heads/main"}));
+    try std.testing.expect(git_log.is_ref_list(&.{
+        "refs/heads/main",
+        "refs/remotes/origin/main",
+    }));
+    try std.testing.expect(!git_log.is_ref_list(&.{}));
+    try std.testing.expect(!git_log.is_ref_list(&.{
+        "refs/heads/main",
+        "",
+    }));
+    try std.testing.expect(!git_log.is_ref_list(&.{"--all"}));
+}

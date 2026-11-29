@@ -6,7 +6,8 @@
 // reports a close.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised.
-// It checks the collapse button and the strip drawn while the pane is collapsed.
+// It checks the collapse button and the strip drawn while the pane is collapsed, and that the
+// options it is given show in its header before the maximise button.
 //
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -74,6 +75,7 @@ function renderPane(isActive: boolean, onSelectCommit: jest.Mock, onClose: jest.
         onNearEnd: jest.fn(),
         onClose,
         width: undefined,
+        options: undefined,
     }));
     return container;
 }
@@ -106,6 +108,7 @@ describe("CommitPane", () => {
             isCollapsed: false,
             onToggleCollapse: jest.fn(),
             width: undefined,
+            options: undefined,
             dateFormat: {
                 locale: "en-US",
                 timeZone: "UTC",
@@ -117,6 +120,37 @@ describe("CommitPane", () => {
         const pane = container.querySelector("[data-id=\"commit-pane\"]");
         expect(pane?.getAttribute("aria-label")).toBe("feature/x");
         expect(pane?.querySelector("[data-id=\"commit-pane-heading\"]")?.textContent).toBe("feature/x");
+    });
+
+    test("shows the options it is given in its header, before the maximise button", () => {
+        const { container } = render(createElement(CommitPane, {
+            title: "Commits",
+            commits: [commit],
+            isLoading: false,
+            error: undefined,
+            hasReadLastPage: false,
+            selectedHash: undefined,
+            openHash: undefined,
+            isActive: false,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            width: undefined,
+            options: createElement("button", {
+                "data-id": "test-options",
+            }),
+            dateFormat: {
+                locale: "en-US",
+                timeZone: "UTC",
+            },
+            onSelectCommit: jest.fn(),
+            onNearEnd: jest.fn(),
+            onClose: jest.fn(),
+        }));
+        const options = container.querySelector("[data-id=\"test-options\"]");
+        expect(options).not.toBeNull();
+        expect(options?.nextElementSibling?.getAttribute("data-id")).toBe("commit-pane-maximise");
     });
 
     test("shows the selected commit as selected and the open commit as open", () => {
@@ -185,6 +219,7 @@ describe("CommitPane maximise button", () => {
             onNearEnd: jest.fn(),
             onClose: jest.fn(),
             width: undefined,
+            options: undefined,
         }));
         expect(container.querySelector("[data-id=\"commit-pane\"]")?.className).toContain(maximisedPaneClasses);
         expect(container.querySelector("[data-id=\"commit-pane-collapse\"]")).toBeNull();
@@ -219,6 +254,7 @@ describe("CommitPane collapse", () => {
             onNearEnd: jest.fn(),
             onClose: jest.fn(),
             width: undefined,
+            options: undefined,
         }));
         const collapse = container.querySelector<HTMLElement>("[data-id=\"commit-pane-collapse\"]");
         expect(collapse).not.toBeNull();
@@ -254,6 +290,7 @@ describe("CommitPane collapse", () => {
             onNearEnd: jest.fn(),
             onClose: jest.fn(),
             width: undefined,
+            options: undefined,
         }));
         expect(container.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
         expect(container.querySelector("[data-id=\"commit-list\"]")).toBeNull();

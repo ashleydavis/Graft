@@ -57,6 +57,7 @@ describe("readCommitPage", () => {
             pageSize: 50,
             start: undefined,
             branch: undefined,
+            refNames: undefined,
         }, onRead);
         expect(ziggy.addTask).toHaveBeenCalledWith({
             taskId: "t1",
@@ -67,6 +68,7 @@ describe("readCommitPage", () => {
                 pageSize: 50,
                 start: null,
                 branch: null,
+                refNames: null,
             },
             priority: "interactive",
         });
@@ -106,6 +108,7 @@ describe("readCommitPage later pages", () => {
                 skipCount: 100,
             },
             branch: undefined,
+            refNames: undefined,
         }, jest.fn());
         expect(ziggy.addTask).toHaveBeenCalledWith({
             taskId: "t2",
@@ -118,6 +121,7 @@ describe("readCommitPage later pages", () => {
                     skipCount: 100,
                 },
                 branch: null,
+                refNames: null,
             },
             priority: "interactive",
         });
@@ -135,6 +139,7 @@ describe("readCommitPage branch pages", () => {
                 skipCount: 50,
             },
             branch: "feature/x",
+            refNames: undefined,
         }, jest.fn());
         expect(ziggy.addTask).toHaveBeenCalledWith({
             taskId: "t4",
@@ -147,6 +152,7 @@ describe("readCommitPage branch pages", () => {
                     skipCount: 50,
                 },
                 branch: "feature/x",
+                refNames: null,
             },
             priority: "interactive",
         });
@@ -160,6 +166,7 @@ describe("readCommitPage branch pages", () => {
             pageSize: 50,
             start: undefined,
             branch: "feature/x",
+            refNames: undefined,
         }, jest.fn());
         expect(ziggy.addTask).toHaveBeenCalledWith({
             taskId: "t3",
@@ -170,6 +177,34 @@ describe("readCommitPage branch pages", () => {
                 pageSize: 50,
                 start: null,
                 branch: "feature/x",
+                refNames: null,
+            },
+            priority: "interactive",
+        });
+    });
+});
+
+describe("readCommitPage visible branch pages", () => {
+    test("queues the commits task with the full ref names of the visible branches", () => {
+        const ziggy = installFakeTaskZiggy();
+        readCommitPage({
+            taskId: "t5",
+            repoPath: "/repo",
+            pageSize: 50,
+            start: undefined,
+            branch: undefined,
+            refNames: ["refs/heads/main", "refs/remotes/origin/main"],
+        }, jest.fn());
+        expect(ziggy.addTask).toHaveBeenCalledWith({
+            taskId: "t5",
+            taskType: "commits",
+            source: "commit-pane",
+            data: {
+                repoPath: "/repo",
+                pageSize: 50,
+                start: null,
+                branch: null,
+                refNames: ["refs/heads/main", "refs/remotes/origin/main"],
             },
             priority: "interactive",
         });

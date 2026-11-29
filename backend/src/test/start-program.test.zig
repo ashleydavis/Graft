@@ -8,6 +8,7 @@
 const std = @import("std");
 const ziggy = @import("ziggy");
 const start_program = @import("../lib/start-program.zig");
+const test_environment = @import("test-environment.zig");
 
 const io = std.testing.io;
 
@@ -70,6 +71,21 @@ test "start_program runs the program with the GIT_DIR the thread's environment g
     try std.testing.expect(result.exit_code != null);
     try std.testing.expect(result.exit_code.? != 0);
     try std.testing.expect(std.mem.indexOf(u8, result.stderr, "graft-no-such-git-dir") != null);
+}
+
+test "start_program starts a program with the environment the thread was given" {
+    var tmp_dir = std.testing.tmpDir(.{});
+    defer tmp_dir.cleanup();
+    const environment = try test_environment.useTestEnvironment(std.testing.allocator, tmp_dir);
+    defer test_environment.freeTestEnvironment(std.testing.allocator, environment);
+
+    const result = try start_program.start_program(io, std.testing.allocator, &.{
+        "git",
+        "--version",
+    });
+    defer std.testing.allocator.free(result.stderr);
+
+    try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
 }
 
 test "start_program fails when the program is not on the PATH" {

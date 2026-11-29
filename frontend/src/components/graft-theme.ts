@@ -386,6 +386,63 @@ export const graftComponents: Components<Omit<Theme, "components">> = {
         },
     },
     //
+    // A switch is the style guide's: a small rounded track in the control border colour, the
+    // accent colour while on and the disabled colour while turned off, with a round thumb in the
+    // panel colour, or the colour on the accent while on.
+    //
+    MuiSwitch: {
+        styleOverrides: {
+            root: {
+                width: "36px",
+                height: "20px",
+                padding: 0,
+                //
+                // Room above and below keeps a column of switches apart.
+                //
+                margin: "var(--space-1) var(--space-2) var(--space-1) var(--space-1)",
+                "& .MuiSwitch-switchBase.Mui-focusVisible .MuiSwitch-thumb": {
+                    outline: "var(--focus-ring-width) solid var(--color-focus)",
+                    outlineOffset: "var(--focus-ring-offset)",
+                },
+            },
+            track: {
+                borderRadius: "var(--radius-full)",
+                backgroundColor: "var(--color-border-control)",
+                opacity: 1,
+                ".Mui-checked.Mui-checked + &": {
+                    backgroundColor: "var(--color-accent)",
+                    opacity: 1,
+                },
+                ".Mui-disabled.Mui-disabled + &": {
+                    backgroundColor: "var(--color-disabled)",
+                    opacity: 1,
+                },
+            },
+            thumb: {
+                width: "16px",
+                height: "16px",
+                borderRadius: "var(--radius-full)",
+                backgroundColor: "var(--color-panel)",
+                boxShadow: "none",
+            },
+            switchBase: {
+                padding: "2px",
+                "&.Mui-checked": {
+                    transform: "translateX(16px)",
+                },
+                "&.Mui-checked .MuiSwitch-thumb": {
+                    backgroundColor: "var(--color-on-accent)",
+                },
+                "&.Mui-disabled .MuiSwitch-thumb": {
+                    backgroundColor: "var(--color-text-disabled)",
+                },
+                "&:hover": {
+                    backgroundColor: "transparent",
+                },
+            },
+        },
+    },
+    //
     // A menu has a spacing step above its first item and below its last, and half a step at each
     // side.
     //

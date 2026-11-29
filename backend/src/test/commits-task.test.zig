@@ -434,3 +434,105 @@ test "the commits task reads a listed branch's later page after --skip" {
         "\"status\":\"succeeded\",\"outputs\":{\"commits\":[{\"hash\":\"" ++ commit_hash,
     );
 }
+
+//
+// The call to `git for-each-ref` the commits task makes for a page of the visible branches,
+// answered with main, other and origin/main, so the task finds the ref names it is sent among the
+// repo's branches.
+//
+const branch_refs_call: git_mock.MockGitOptions = .{
+    .expected_args = &.{
+        "-C",
+        "/repo",
+        "for-each-ref",
+        "--sort=refname",
+        "--format=%(refname) %(symref)",
+        "refs/heads/",
+        "refs/remotes/",
+    },
+    .expected_shown_args = &.{
+        "for-each-ref",
+        "--sort=refname",
+        "--format=%(refname) %(symref)",
+        "refs/heads/",
+        "refs/remotes/",
+    },
+    .exit_code = 0,
+    .stdout = "refs/heads/main \nrefs/heads/other \nrefs/remotes/origin/main \n",
+    .stderr = "",
+    .start_error = null,
+};
+
+test "the commits task reads a page of only the visible branches it is sent" {
+    const mock = comptime git_mock.mock_git_calls(&.{
+        branch_refs_call,
+        .{
+            .expected_args = &.{
+                "-C",
+                "/repo",
+                "log",
+                "-z",
+                "--no-show-signature",
+                "--max-count=50",
+                format_arg,
+                "--skip=50",
+                "refs/heads/main",
+                "refs/remotes/origin/main",
+                "--",
+            },
+            .expected_shown_args = &.{
+                "log",
+                "--no-show-signature",
+                "--max-count=50",
+                "--skip=50",
+                "refs/heads/main",
+                "refs/remotes/origin/main",
+                "--",
+            },
+            .exit_code = 0,
+            .stdout = one_commit_output,
+            .stderr = "",
+            .start_error = null,
+        },
+    });
+    try expect_task_message(
+        mock,
+        "{\"repoPath\":\"/repo\",\"pageSize\":50,\"start\":{\"skipCount\":50}," ++
+            "\"branch\":null,\"refNames\":[\"refs/heads/main\",\"refs/remotes/origin/main\"]}",
+        "\"status\":\"succeeded\",\"outputs\":{\"commits\":[{\"hash\":\"" ++ commit_hash,
+    );
+}
+
+test "the commits task refuses a visible branch git does not list without running git log" {
+    const mock = comptime git_mock.mock_git_calls(&.{branch_refs_call});
+    try expect_task_refused(
+        mock,
+        "{\"repoPath\":\"/repo\",\"pageSize\":50,\"refNames\":[\"refs/heads/main\",\"--all\"]}",
+        "The commits of a branch the repo does not have were asked for.",
+    );
+}
+
+test "the commits task refuses an empty list of visible branches without running git log" {
+    const mock = comptime git_mock.mock_git_calls(&.{branch_refs_call});
+    try expect_task_refused(
+        mock,
+        "{\"repoPath\":\"/repo\",\"pageSize\":50,\"refNames\":[]}",
+        "The commits of a list of branches were asked for with no branch",
+    );
+}
+
+test "the commits task fails when the branches cannot be read for a page of visible branches" {
+    const mock = comptime git_mock.mock_git(.{
+        .expected_args = branch_refs_call.expected_args,
+        .expected_shown_args = branch_refs_call.expected_shown_args,
+        .exit_code = 128,
+        .stdout = "",
+        .stderr = "fatal: not a git repository\n",
+        .start_error = null,
+    });
+    try expect_task_message(
+        mock,
+        "{\"repoPath\":\"/repo\",\"pageSize\":50,\"refNames\":[\"refs/heads/main\"]}",
+        "Running git for-each-ref failed, so the repo's branches could not be read.",
+    );
+}

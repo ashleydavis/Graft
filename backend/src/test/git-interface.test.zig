@@ -2426,3 +2426,50 @@ test "the log wrapper's branch page lists only the branch's commits when a tag h
     try std.testing.expectEqual(@as(usize, 1), commits.len);
     try std.testing.expectEqualStrings("The first commit", commits[0].title);
 }
+
+test "the branch refs command lists local and remote-tracking branches and leaves out origin/HEAD" {
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    try init_repo(&directory);
+    try commit(&directory, "The first commit");
+    try run_git_successfully(&.{
+        "-C",
+        directory.path(),
+        "branch",
+        "feature/x",
+    });
+    try run_git_successfully(&.{
+        "-C",
+        directory.path(),
+        "update-ref",
+        "refs/remotes/origin/main",
+        "HEAD",
+    });
+    try run_git_successfully(&.{
+        "-C",
+        directory.path(),
+        "symbolic-ref",
+        "refs/remotes/origin/HEAD",
+        "refs/remotes/origin/main",
+    });
+
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const args = try std.mem.concat(arena.allocator(), []const u8, &.{
+        &.{
+            "-C",
+            directory.path(),
+        },
+        git_branch.read_branch_refs_args,
+    });
+    const result = try git_interface.start_git(io, arena.allocator(), args);
+    try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
+    const ref_names = try git_branch.parse_branch_ref_output(arena.allocator(), result.stdout);
+    try std.testing.expectEqual(@as(usize, 3), ref_names.len);
+    try std.testing.expectEqualStrings("refs/heads/feature/x", ref_names[0]);
+    try std.testing.expectEqualStrings("refs/heads/main", ref_names[1]);
+    try std.testing.expectEqualStrings("refs/remotes/origin/main", ref_names[2]);
+}

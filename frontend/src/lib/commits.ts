@@ -121,6 +121,10 @@ export interface ICommitPageRequest {
     // The name of the local branch whose commits the branch pane reads, on every page, or undefined
     // for the commit pane.
     branch: string | undefined;
+
+    // The full ref names of the branches the commit pane shows, on every page while its options
+    // drop-down hides a branch, or undefined to read every branch and HEAD.
+    refNames: string[] | undefined;
 }
 
 //
@@ -138,7 +142,8 @@ export interface ICommitPageStart {
 // queues the commits task as interactive, because the user is waiting on it, and calls onRead with
 // the commits or with why they could not be read once the task ends. The first page sends start as
 // null, which the task reads as skipping no commits. A request with no branch sends branch as
-// null.
+// null, and one with no ref names sends refNames as null, which the task reads as every branch and
+// HEAD.
 //
 export function readCommitPage(request: ICommitPageRequest, onRead: (result: Result<ICommit[], IReadCommitsError>) => void): void {
     function onTaskCompleted(event: ITaskCompletedEvent): void {
@@ -160,6 +165,10 @@ export function readCommitPage(request: ICommitPageRequest, onRead: (result: Res
     if (request.branch !== undefined) {
         branch = request.branch;
     }
+    let refNames: string[] | null = null;
+    if (request.refNames !== undefined) {
+        refNames = request.refNames;
+    }
     const task: IAddTask = {
         taskId: request.taskId,
         taskType: "commits",
@@ -169,6 +178,7 @@ export function readCommitPage(request: ICommitPageRequest, onRead: (result: Res
             pageSize: request.pageSize,
             start,
             branch,
+            refNames,
         },
         priority: "interactive",
     };

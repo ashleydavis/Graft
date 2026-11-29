@@ -4,7 +4,7 @@
 // closes it. It never shrinks, so the panes that open to its right never hide or cut it off.
 //
 
-import { JSX } from "react";
+import { JSX, ReactNode } from "react";
 import { ICommit } from "../../../lib/commits";
 import { IDateFormatOptions } from "../../../lib/date-format";
 import { paneWidthStyle } from "../../../lib/pane-widths";
@@ -68,6 +68,10 @@ export interface ICommitPaneProps {
 
     // The width its resize handle set, in pixels, or undefined for its usual width.
     width: number | undefined;
+
+    // The options button the header shows before the maximise button, or undefined for none, as
+    // in the branch pane, which shows one branch.
+    options: ReactNode | undefined;
 }
 
 //
@@ -76,11 +80,11 @@ export interface ICommitPaneProps {
 // style guide's commit explorer shows it. Once its resize handle sets a width, the card takes that
 // width. The list scrolls inside the card below its header when it is taller than the card. While
 // the pane is maximised the card fills the repo explorer instead. The card's border is in the style
-// guide's active pane colour while the pane is active. The header's buttons maximise the pane and
-// restore it, and close it. While it is collapsed it draws the strip with "Commits" down it in its
-// place.
+// guide's active pane colour while the pane is active. The header's buttons open the options, when
+// the pane has them, maximise the pane and restore it, and close it. While it is collapsed it draws
+// the strip with "Commits" down it in its place.
 //
-export function CommitPane({ title, commits, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width }: ICommitPaneProps): JSX.Element {
+export function CommitPane({ title, commits, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, options }: ICommitPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel={title} title={title} paneDataId="commit-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -88,6 +92,7 @@ export function CommitPane({ title, commits, isLoading, error, hasReadLastPage, 
         <section data-id="commit-pane" aria-label={title} style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[min(850px,calc(100cqw-var(--space-6)*2))]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
             <PaneHeader title={title} titleDataId="commit-pane-heading" collapseDataId="commit-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
+                    {options}
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-pane-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel={title} dataId="commit-pane-close" onClose={onClose} />
                 </>

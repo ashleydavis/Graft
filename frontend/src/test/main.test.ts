@@ -140,6 +140,7 @@ describe("main", () => {
                 pageSize: 50,
                 start: null,
                 branch: null,
+                refNames: null,
             },
         }));
         expect(elementWithDataId("breadcrumb-repo")?.textContent).toBe("welcome");
@@ -178,6 +179,7 @@ describe("main", () => {
                 pageSize: 50,
                 start: null,
                 branch: null,
+                refNames: null,
             },
         }));
         expect(elementWithDataId("breadcrumb-repo")?.textContent).toBe("graft");

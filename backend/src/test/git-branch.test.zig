@@ -268,3 +268,209 @@ test "is_listed_branch finds only a name among the branches" {
     try std.testing.expect(!git_branch.is_listed_branch(branches, "--all"));
     try std.testing.expect(!git_branch.is_listed_branch(branches, ""));
 }
+
+//
+// The arguments `read_branch_refs` starts git with for the repo at "repo".
+//
+const branch_ref_args: []const []const u8 = &.{
+    "-C",
+    "repo",
+    "for-each-ref",
+    "--sort=refname",
+    "--format=%(refname) %(symref)",
+    "refs/heads/",
+    "refs/remotes/",
+};
+
+//
+// The arguments the help panel is given to show for the same command, which are the arguments git
+// runs with, because none of them is there only for the parser.
+//
+const branch_ref_shown_args: []const []const u8 = &.{
+    "for-each-ref",
+    "--sort=refname",
+    "--format=%(refname) %(symref)",
+    "refs/heads/",
+    "refs/remotes/",
+};
+
+//
+// What `git for-each-ref` writes for a repo with the local branches feature/x and main, the
+// remote-tracking branch origin/main and the symbolic ref origin/HEAD pointing at it.
+//
+const branch_refs_output = "refs/heads/feature/x \nrefs/heads/main \n" ++
+    "refs/remotes/origin/HEAD refs/remotes/origin/main\nrefs/remotes/origin/main \n";
+
+//
+// Makes a mock of the branch refs call that returns the output and the exit code.
+//
+fn branch_ref_mock(comptime output: []const u8, comptime exit_code: ?u8) git_interface.RunGit {
+    return git_mock.mock_git(.{
+        .expected_args = branch_ref_args,
+        .expected_shown_args = branch_ref_shown_args,
+        .exit_code = exit_code,
+        .stdout = output,
+        .stderr = "",
+        .start_error = null,
+    });
+}
+
+//
+// Reads `branch_refs_output` with the allocator and checks every branch is listed by its full ref
+// name and the symbolic ref is left out. The names are allocated in an arena over the allocator,
+// as a task's are.
+//
+fn read_test_branch_refs(allocator: std.mem.Allocator) !void {
+    var task = git_mock.mock_task();
+    var arena = std.heap.ArenaAllocator.init(allocator);
+    defer arena.deinit();
+
+    const branch_refs = try git_branch.read_branch_refs(
+        io,
+        git_mock.mock_services(&task),
+        arena.allocator(),
+        branch_ref_mock(branch_refs_output, 0),
+        "repo",
+    );
+    try std.testing.expectEqual(@as(usize, 3), branch_refs.refNames.len);
+    try std.testing.expectEqualStrings("refs/heads/feature/x", branch_refs.refNames[0]);
+    try std.testing.expectEqualStrings("refs/heads/main", branch_refs.refNames[1]);
+    try std.testing.expectEqualStrings("refs/remotes/origin/main", branch_refs.refNames[2]);
+}
+
+test "read_branch_refs lists each local and remote-tracking branch and leaves out symbolic refs" {
+    try read_test_branch_refs(std.testing.allocator);
+}
+
+test "read_branch_refs frees everything when an allocation fails" {
+    try std.testing.checkAllAllocationFailures(std.testing.allocator, read_test_branch_refs, .{});
+}
+
+test "read_branch_refs lists no branches when git lists none, as in a repo with no commits" {
+    var task = git_mock.mock_task();
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const branch_refs = try git_branch.read_branch_refs(
+        io,
+        git_mock.mock_services(&task),
+        arena.allocator(),
+        branch_ref_mock("", 0),
+        "repo",
+    );
+    try std.testing.expectEqual(@as(usize, 0), branch_refs.refNames.len);
+}
+
+test "read_branch_refs refuses an empty repo path without starting git" {
+    var task = git_mock.mock_task();
+    const mock = comptime git_mock.mock_git(.{
+        .expected_args = &.{},
+        .expected_shown_args = &.{},
+        .exit_code = 0,
+        .stdout = "",
+        .stderr = "",
+        .start_error = error.GitStartedWhenItShouldNotBe,
+    });
+    try std.testing.expectError(error.InvalidRepoPath, git_branch.read_branch_refs(
+        io,
+        git_mock.mock_services(&task),
+        std.testing.allocator,
+        mock,
+        "",
+    ));
+    try std.testing.expect(std.mem.indexOf(u8, task.failure.?, "The repo path is empty.") != null);
+}
+
+test "read_branch_refs fails with GitBranchFailed and a description when git exits with an error" {
+    var task = git_mock.mock_task();
+    try std.testing.expectError(error.GitBranchFailed, git_branch.read_branch_refs(
+        io,
+        git_mock.mock_services(&task),
+        std.testing.allocator,
+        branch_ref_mock("", 128),
+        "repo",
+    ));
+    try std.testing.expect(std.mem.indexOf(
+        u8,
+        task.failure.?,
+        "Running git for-each-ref failed, so the repo's branches could not be read.",
+    ) != null);
+}
+
+test "read_branch_refs refuses output it cannot read and describes the error" {
+    var task = git_mock.mock_task();
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    try std.testing.expectError(error.UnexpectedGitBranchOutput, git_branch.read_branch_refs(
+        io,
+        git_mock.mock_services(&task),
+        arena.allocator(),
+        branch_ref_mock("refs/tags/v1 \n", 0),
+        "repo",
+    ));
+    try std.testing.expect(std.mem.indexOf(
+        u8,
+        task.failure.?,
+        "Git for-each-ref wrote output Graft could not read",
+    ) != null);
+}
+
+test "read_branch_refs passes up the error when git cannot be started" {
+    var task = git_mock.mock_task();
+    const mock = comptime git_mock.mock_git(.{
+        .expected_args = branch_ref_args,
+        .expected_shown_args = branch_ref_shown_args,
+        .exit_code = 0,
+        .stdout = "",
+        .stderr = "",
+        .start_error = error.FileNotFound,
+    });
+    try std.testing.expectError(error.FileNotFound, git_branch.read_branch_refs(
+        io,
+        git_mock.mock_services(&task),
+        std.testing.allocator,
+        mock,
+        "repo",
+    ));
+}
+
+test "parse_branch_ref_output refuses output that does not end with a newline" {
+    try std.testing.expectError(
+        error.UnexpectedGitBranchOutput,
+        git_branch.parse_branch_ref_output(std.testing.allocator, "refs/heads/main "),
+    );
+}
+
+test "parse_branch_ref_output frees the list when a line has no space after the ref name" {
+    try std.testing.expectError(
+        error.UnexpectedGitBranchOutput,
+        git_branch.parse_branch_ref_output(std.testing.allocator, "refs/heads/main \nbad\n"),
+    );
+}
+
+test "is_branch_ref_name accepts a branch's full ref name only" {
+    try std.testing.expect(git_branch.is_branch_ref_name("refs/heads/main"));
+    try std.testing.expect(git_branch.is_branch_ref_name("refs/remotes/origin/main"));
+    try std.testing.expect(!git_branch.is_branch_ref_name("refs/heads/"));
+    try std.testing.expect(!git_branch.is_branch_ref_name("refs/remotes/"));
+    try std.testing.expect(!git_branch.is_branch_ref_name("refs/tags/v1"));
+    try std.testing.expect(!git_branch.is_branch_ref_name("refs/heads/a b"));
+    try std.testing.expect(!git_branch.is_branch_ref_name("--all"));
+}
+
+test "is_listed_branch_ref finds only a ref name among the branch refs" {
+    const branch_refs: git_branch.BranchRefs = .{
+        .refNames = &.{
+            "refs/heads/main",
+            "refs/remotes/origin/main",
+        },
+    };
+    try std.testing.expect(git_branch.is_listed_branch_ref(branch_refs, "refs/heads/main"));
+    try std.testing.expect(git_branch.is_listed_branch_ref(
+        branch_refs,
+        "refs/remotes/origin/main",
+    ));
+    try std.testing.expect(!git_branch.is_listed_branch_ref(branch_refs, "main"));
+    try std.testing.expect(!git_branch.is_listed_branch_ref(branch_refs, ""));
+}

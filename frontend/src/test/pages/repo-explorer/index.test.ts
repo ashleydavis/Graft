@@ -52,6 +52,9 @@
 // that a click, or Down and Enter, on a tag opens the tag pane in place of any other pane, that the
 // keys move between the repo details pane and the tag pane, that Escape and the close button close
 // it and that tags that could not be read show why.
+// The commit pane's options drop-down reads the repo's branches when it opens, hiding a branch,
+// showing only one and showing them all read the list afresh from the visible branches, its error
+// shows, the branch pane has no options and the pane shows every branch again each time it opens.
 //
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -639,6 +642,7 @@ describe("RepoExplorerPage", () => {
             pageSize: 50,
             start: null,
             branch: null,
+            refNames: null,
         });
     });
 
@@ -654,6 +658,7 @@ describe("RepoExplorerPage", () => {
             pageSize: 50,
             start: null,
             branch: null,
+            refNames: null,
         });
     });
 
@@ -1538,6 +1543,7 @@ describe("RepoExplorerPage commit pages", () => {
                 skipCount: 50,
             },
             branch: null,
+            refNames: null,
         });
         expect(document.querySelector("[data-id=\"commits-placeholder\"]")).not.toBeNull();
         expect(screen.getByText("Commit 49")).toBeTruthy();
@@ -1555,6 +1561,7 @@ describe("RepoExplorerPage commit pages", () => {
                 skipCount: 100,
             },
             branch: null,
+            refNames: null,
         });
     });
 
@@ -1649,6 +1656,7 @@ describe("RepoExplorerPage commit pages", () => {
             repoPath: "/repo",
             pageSize: 50,
             branch: null,
+            refNames: null,
             start: {
                 skipCount: 50,
             },
@@ -3533,6 +3541,7 @@ describe("RepoExplorerPage branches", () => {
             pageSize: 50,
             start: null,
             branch: "feature/x",
+            refNames: null,
         });
         const paneIds = paneElements().map(pane => pane.getAttribute("data-id"));
         expect(paneIds).toEqual(["repo-details-pane", "commit-pane"]);
@@ -3575,6 +3584,7 @@ describe("RepoExplorerPage branches", () => {
                 skipCount: 50,
             },
             branch: "feature/x",
+            refNames: null,
         });
     });
 
@@ -3731,5 +3741,135 @@ describe("RepoExplorerPage tags", () => {
         renderRepoExplorerPage("/repos/graft");
         expect((await screen.findByText("Running git for-each-ref failed.")).getAttribute("data-id")).toBe("repo-details-tags-error");
         expect(elementWithDataId("repo-details-tags").children.length).toBe(0);
+    });
+});
+
+//
+// Shows the repo explorer page, opens the commit pane and lists the commit, then opens the commit
+// pane's options drop-down and ends its branch refs task with main and other.
+//
+async function openBranchOptions(ziggy: FakeTaskZiggy): Promise<void> {
+    renderRepoExplorerPage("/repo");
+    await clickCommitsLink();
+    await findCommitsPlaceholder();
+    completeTaskAt(ziggy, 0, {
+        commits: [commitJson],
+    });
+    await screen.findByText("The first commit");
+    fireEvent.click(elementWithDataId("commit-pane-options"));
+    expect(taskTypeAt(ziggy, 1)).toBe("branch-refs");
+    expect(taskDataAt(ziggy, 1)).toEqual({
+        repoPath: "/repo",
+    });
+    completeTaskAt(ziggy, 1, {
+        refNames: ["refs/heads/main", "refs/heads/other"],
+    });
+    await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-toggle-refs/heads/other\"]")).not.toBeNull());
+}
+
+describe("RepoExplorerPage commit list options", () => {
+    test("hiding a branch reads the list afresh from the visible branches, and showing them all reads every branch", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openBranchOptions(ziggy);
+        fireEvent.click(elementWithDataId("commit-pane-options-toggle-refs/heads/other"));
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(3));
+        expect(taskTypeAt(ziggy, 2)).toBe("commits");
+        expect(taskDataAt(ziggy, 2)).toEqual({
+            repoPath: "/repo",
+            pageSize: 50,
+            start: null,
+            branch: null,
+            refNames: ["refs/heads/main"],
+        });
+
+        fireEvent.click(elementWithDataId("commit-pane-options-show-all"));
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(4));
+        expect(taskDataAt(ziggy, 3)).toEqual({
+            repoPath: "/repo",
+            pageSize: 50,
+            start: null,
+            branch: null,
+            refNames: null,
+        });
+    });
+
+    test("Show only this branch reads the list from the selected branch alone", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openBranchOptions(ziggy);
+        fireEvent.click(elementWithDataId("commit-pane-options-branch-refs/heads/other"));
+        fireEvent.click(elementWithDataId("commit-pane-options-show-only"));
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(3));
+        expect(taskDataAt(ziggy, 2)).toEqual({
+            repoPath: "/repo",
+            pageSize: 50,
+            start: null,
+            branch: null,
+            refNames: ["refs/heads/other"],
+        });
+    });
+
+    test("opening the drop-down again reads the branches afresh and keeps the ones read before listed", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openBranchOptions(ziggy);
+        fireEvent.keyDown(screen.getByRole("dialog"), {
+            key: "Escape",
+        });
+        await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-menu\"]")).toBeNull());
+        fireEvent.click(elementWithDataId("commit-pane-options"));
+        expect(taskTypeAt(ziggy, 2)).toBe("branch-refs");
+        expect(document.querySelector("[data-id=\"commit-pane-options-toggle-refs/heads/main\"]")).not.toBeNull();
+    });
+
+    test("shows why the branches could not be read", async () => {
+        const ziggy = installFakeTaskZiggy();
+        renderRepoExplorerPage("/repo");
+        await clickCommitsLink();
+        await findCommitsPlaceholder();
+        fireEvent.click(elementWithDataId("commit-pane-options"));
+        expect(taskTypeAt(ziggy, 1)).toBe("branch-refs");
+        const task = paneTask(ziggy, 1);
+        act(() => {
+            paneTaskListener(ziggy, 1)({
+                taskId: task.taskId,
+                result: {
+                    taskId: task.taskId,
+                    status: "failed",
+                    errorMessage: "Running git for-each-ref failed.",
+                    type: "branch-refs",
+                    inputs: null,
+                },
+            });
+        });
+        expect((await screen.findByText("Running git for-each-ref failed.")).getAttribute("data-id")).toBe("commit-pane-options-error");
+    });
+
+    test("closing the commit pane shows every branch again when it opens next", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openBranchOptions(ziggy);
+        fireEvent.click(elementWithDataId("commit-pane-options-toggle-refs/heads/other"));
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(3));
+        fireEvent.keyDown(screen.getByRole("dialog"), {
+            key: "Escape",
+        });
+        await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-menu\"]")).toBeNull());
+        fireEvent.click(elementWithDataId("commit-pane-close"));
+        await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull());
+        await clickCommitsLink();
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(4));
+        expect(taskDataAt(ziggy, 3)).toEqual({
+            repoPath: "/repo",
+            pageSize: 50,
+            start: null,
+            branch: null,
+            refNames: null,
+        });
+    });
+
+    test("the branch pane has no options button", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoBranches(ziggy);
+        fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
+        await findCommitsPlaceholder();
+        expect(document.querySelector("[data-id=\"commit-pane-options\"]")).toBeNull();
     });
 });

@@ -40,6 +40,13 @@ pub const CommitsTaskRequest = struct {
     // sends null or leaves it out for the commit pane, so it defaults to null.
     //
     branch: ?[]const u8 = null,
+
+    //
+    // The full ref names of the branches the commit pane shows, sent on every page while its
+    // options drop-down hides a branch. The frontend sends null or leaves it out to read every
+    // branch and HEAD, so it defaults to null.
+    //
+    refNames: ?[]const []const u8 = null,
 };
 
 //
@@ -75,9 +82,9 @@ pub const CommitsTaskHandler = fn (
 pub fn commits_task_handler(comptime run_git: git_interface.RunGit) CommitsTaskHandler {
     return struct {
         //
-        // Reads the page of commits the payload names, in the task's arena. A branch's name
-        // comes from the frontend, so the handler first reads the repo's branches and passes the
-        // name to git only when git listed it.
+        // Reads the page of commits the payload names, in the task's arena. A branch's name and
+        // the ref names come from the frontend, so the handler first reads the repo's branches
+        // and passes each name to git only when git listed it.
         //
         fn commits_task_handler_run(
             services: TaskServices,
@@ -112,11 +119,29 @@ pub fn commits_task_handler(comptime run_git: git_interface.RunGit) CommitsTaskH
                 }
                 assert(branch.len > 0);
             }
+            if (payload.refNames) |ref_names| {
+                const branch_refs = try git_branch.read_branch_refs(
+                    io,
+                    services,
+                    allocator,
+                    run_git,
+                    payload.repoPath,
+                );
+                for (ref_names) |ref_name| {
+                    if (!git_branch.is_listed_branch_ref(branch_refs, ref_name)) {
+                        services.fail_with("The commits of a branch the repo does not have " ++
+                            "were asked for. The branch may have been deleted or renamed, so " ++
+                            "choose Show all branches in the commit pane's options.");
+                        return error.UnlistedBranch;
+                    }
+                }
+            }
             const page = try git_log.read_log_page(io, services, allocator, run_git, .{
                 .repo_path = payload.repoPath,
                 .page_size = payload.pageSize,
                 .start = start,
                 .branch = payload.branch,
+                .refs = payload.refNames,
             });
             assert(page.commits.len <= payload.pageSize);
             return page;
