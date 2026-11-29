@@ -16,6 +16,7 @@ import { ITestCommand, ITestResult, performTestCommand, runTaskCommand, testResu
 import { AboutPage } from "./pages/about";
 import { RepoExplorerPage } from "./pages/repo-explorer";
 import { HelpPage } from "./pages/help";
+import { TreeViewPage } from "./pages/tree-view";
 import { WelcomePage } from "./pages/welcome";
 
 //
@@ -26,9 +27,9 @@ const splashBackground = "#14171A";
 //
 // Makes the router that picks the page to show. Every page shows in the main content area of the
 // app's layout. The app opens on the welcome page, which is shown while no repo is open and opens
-// one. The About page, the repo explorer page and the Help page sit beside it. The history is kept
-// in memory, because the web view loads the frontend from the app's own address, whose path is the
-// file index.html and not a page of Graft's. The layout and the pages read the open repo from
+// one. The About page, the repo explorer page, the Help page and the Tree view page sit beside
+// it. The history is kept in memory, because the web view loads the frontend from the app's own
+// address, whose path is the file index.html and not a page of Graft's. The layout and the pages read the open repo from
 // RepoProvider, which startApp puts around the router.
 //
 export function createAppRouter(): AnyRouter {
@@ -55,12 +56,18 @@ export function createAppRouter(): AnyRouter {
         path: "/help",
         component: HelpPage,
     });
+    const treeViewRoute = createRoute({
+        getParentRoute: () => rootRoute,
+        path: "/tree-view",
+        component: TreeViewPage,
+    });
     return createRouter({
         routeTree: rootRoute.addChildren([
             welcomeRoute,
             aboutRoute,
             repoExplorerRoute,
             helpRoute,
+            treeViewRoute,
         ]),
         history: createMemoryHistory({
             initialEntries: ["/"],

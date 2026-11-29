@@ -1,34 +1,11 @@
 //
-// A sample tree for the tree view's tests: a directory with a subdirectory and a file, a run of
-// directories that each hold only the next one and files at the top, given out of order so the
-// tests check the tree sorts them.
+// A sample tree for the tree view's tests, built from the Tree view page's sample items: a
+// directory with a subdirectory and a file, a run of directories that each hold only the next one
+// and files at the top, given out of order so the tests check the tree sorts them.
 //
 
+import { sampleDirectory, sampleFile } from "../lib/sample-tree";
 import { ITreeItem } from "../lib/tree-rows";
-
-//
-// Makes a file item at `path`, named after the last part of the path.
-//
-export function sampleFile(path: string): ITreeItem {
-    return {
-        path,
-        name: path.slice(path.lastIndexOf("/") + 1),
-        isDirectory: false,
-        items: [],
-    };
-}
-
-//
-// Makes a directory item at `path` holding `items`, named after the last part of the path.
-//
-export function sampleDirectory(path: string, items: ITreeItem[]): ITreeItem {
-    return {
-        path,
-        name: path.slice(path.lastIndexOf("/") + 1),
-        isDirectory: true,
-        items,
-    };
-}
 
 //
 // Makes the sample tree:

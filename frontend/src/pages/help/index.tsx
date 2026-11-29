@@ -47,10 +47,10 @@ export function HelpPage(): JSX.Element {
                 </h2>
                 <dl className="flex flex-col gap-[var(--space-3)]">
                     <HelpEntry term="Left sidebar" dataId="help-left-sidebar">
-                        Repo explorer is at the top while a repo is open. Help and About are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again.
+                        Repo explorer is at the top while a repo is open. Help, About and Tree view are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again.
                     </HelpEntry>
                     <HelpEntry term="Breadcrumb trail" dataId="help-breadcrumb-trail">
-                        The top bar shows the open repo and the page you are on. On the Help and About pages, click the page's name to switch between them.
+                        The top bar shows the open repo and the page you are on. On the Help, About and Tree view pages, click the page's name to switch between them.
                     </HelpEntry>
                     <HelpEntry term="File menu" dataId="help-file-menu">
                         Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page.

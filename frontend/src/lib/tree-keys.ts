@@ -85,8 +85,8 @@ export function treeKeyAction(event: ITreeKeyEvent): TreeKeyAction | undefined {
 
 //
 // Returns the row Up or Down selects from `selected`, `step` rows up or down among `paths`,
-// staying on the first or last row at the ends. With no row selected, or a selected row that no
-// longer shows, it selects the first row. It returns undefined for a tree with no rows.
+// staying on the first or last row at the ends. With no row selected, or a selected row that is
+// hidden now, it selects the first row. It returns undefined for a tree with no rows.
 //
 export function rowAfterMove(paths: string[], selected: string | undefined, step: number): string | undefined {
     const index = paths.indexOf(selected ?? "");

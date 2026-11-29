@@ -26,7 +26,7 @@ bun run macos
 
 1. Wait for Graft's window to open on the welcome page. Check the left sidebar has a highlighted "Welcome" link and no "Repo explorer" link and the breadcrumb trail reads "Welcome" alone, because no repo is open. Choose File, then "Open repo", choose `/tmp/graft/test-repo`, then click "About" in the left sidebar.
 2. Check a top bar runs across the top of the window, holding only a menu button and the name "Graft" at its left, buttons at its right for the keyboard shortcuts, the theme and the right sidebar and the breadcrumb trail between: "test-repo", a chevron, then "About" with a drop-down arrow, larger and bolder than "test-repo", like the name "Graft", and still inside the top bar. Check no "Ctrl+/: Show hotkeys" text shows.
-3. Check the left sidebar runs down the left under the top bar, with "Welcome" and "Repo explorer" links at its top in that order and "Help" and "About" links at its bottom, each with an icon. Check the About link is highlighted.
+3. Check the left sidebar runs down the left under the top bar, with "Welcome" and "Repo explorer" links at its top in that order and "Help", "About" and "Tree view" links at its bottom, each with an icon. Check the About link is highlighted.
 4. Check the About page shows in the main content area, to the right of the left sidebar.
 5. Check the right sidebar is closed: the main content area reaches the right edge of the window.
 6. Click the "Repo explorer" link in the left sidebar. Check the repo explorer page shows in the main content area, the Repo explorer link is highlighted and the trail reads "test-repo" then "Repo explorer", both plain text, with "Repo explorer" larger and bolder than "test-repo", so the top bar reads "Graft", "test-repo", then "Repo explorer". Click the repo details pane's "Commits" link and check the trail gains a "Commits" step after "Repo explorer". Click the commit "Change the note" and check the trail gains its first seven hash characters, with the full hash in the step's tooltip. Click "notes.txt" in the commit details pane and check the trail ends with "notes.txt", in the main text colour, and "Repo explorer" stays larger and bolder. Close the file pane and check the "notes.txt" step goes. Click the commit details pane's "Commit details" row and check the trail ends with a "Commit details" step after the hash step. Close the "Commit details" pane and check the step goes. Change `/tmp/graft/test-repo/notes.txt` in a text editor and save it, then click the repo details pane's "Changes" link. Check the trail reads "test-repo", "Repo explorer", "Changes". Click "notes.txt" in the changes pane and check the trail ends with "notes.txt".
@@ -38,9 +38,9 @@ bun run macos
 12. Click the same button again. Check the right sidebar slides back out. Hover the menu button and the right sidebar's button and check each tooltip opens below its button with what a click does, in the same grey box, colours and font and after the same short wait as every other tooltip in Graft.
 13. Hover over "test-repo" in the trail. Check its tooltip is "/tmp/graft/test-repo".
 14. Click "Help" in the left sidebar. Check the Help page shows and the trail ends with "Help".
-15. Click "Help" in the trail. Check a drop-down opens under it with a search box, "Help" highlighted and "About".
+15. Click "Help" in the trail. Check a drop-down opens under it with a search box, "Help" highlighted, "About" and "Tree view".
 16. Type "ab" in the search box. Check only "About" is listed. Type "zz". Check it says "No page matches "zz".".
-17. Press Escape. Check the drop-down closes. Click "Help" in the trail again and check both pages are listed.
+17. Press Escape. Check the drop-down closes. Click "Help" in the trail again and check all three pages are listed.
 18. Click "Help" in the drop-down. Check the drop-down closes and the Help page still shows.
 19. Click "Help" in the trail, then "About". Check the About page shows and the trail ends with "About".
 20. Click "Welcome" in the left sidebar. Check the welcome page shows, the Welcome link is highlighted and the trail reads "Welcome" alone, plain text, larger and bolder, with no "test-repo" step even though the repo is open. Click "Help" in the left sidebar and check the trail starts with "test-repo" again, then click "Welcome" again. Check the welcome page shows again with the trail "Welcome" alone.
@@ -70,7 +70,7 @@ bun run macos
 
 Every page shows in the main content area, between the left sidebar and the right sidebar, under the top bar.
 
-The top bar's breadcrumb trail names the open repo and the page shown, with the page's step larger and bolder as its title. On the repo explorer page it has a step for each open pane after the page's step, up to the rightmost. On the Help and About pages its drop-down switches between them.
+The top bar's breadcrumb trail names the open repo and the page shown, with the page's step larger and bolder as its title. On the repo explorer page it has a step for each open pane after the page's step, up to the rightmost. On the Help, About and Tree view pages its drop-down switches between them.
 
 The trail stays on one line inside the top bar at every window size. When it has too little room it keeps its first and last steps, collapses the steps after the first into a "…" button whose list shows them and cuts text short with an ellipsis when even that does not fit. Widening the window brings the collapsed steps back.
 

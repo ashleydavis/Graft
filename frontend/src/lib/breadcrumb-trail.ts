@@ -71,6 +71,11 @@ const APP_GROUP_PAGES: IGroupPage[] = [
         path: "/about",
         id: "about",
     },
+    {
+        label: "Tree view",
+        path: "/tree-view",
+        id: "tree-view",
+    },
 ];
 
 //
@@ -175,8 +180,8 @@ export function collapsedStepCount(widths: ITrailWidths, trailWidthPx: number): 
 // welcome page and the repo explorer page each have no sibling to switch to, so their step is
 // plain text too. The repo explorer page's step stands for its repo details pane, and the pane
 // steps the page gives, one for each pane open to the right of it, follow it, so the trail ends
-// with the rightmost pane. The Help and About pages share the app's group, so their step is a
-// drop-down of both. Any other path gets the repo step only.
+// with the rightmost pane. The Help, About and Tree view pages share the app's group, so their
+// step is a drop-down of all three. Any other path gets the repo step only.
 //
 export function pageTrail(pathname: string, repoPath: string | undefined, paneSteps: ITrailStep[]): ITrailStep[] {
     const repoSteps: ITrailStep[] = [];

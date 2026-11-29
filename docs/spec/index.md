@@ -13,4 +13,4 @@ Every top-level feature of Graft. See [README.md](README.md) for how the spec is
 - [zoom](zoom/index.md): zooming the window with Ctrl+Plus, Ctrl+Minus, Ctrl+0 and the View menu, which Graft saves and starts at.
 - [toasts](toasts/index.md): the error toasts at the bottom left of the window, which show why a Git operation failed and close themselves after a few seconds or on Dismiss.
 - [layout](layout/index.md): the top bar with the breadcrumb trail and the theme menu, the left and right sidebars and the main content area every page shows in.
-- [tree-view](tree-view/index.md): the tree view every tree in Graft draws with, with guide lines, +/- toggles, merged single directories, Expand all and Collapse all and the tree keys.
+- [tree-view](tree-view/index.md): the tree view every tree in Graft draws with, with guide lines, +/- toggles, merged single directories, Expand all and Collapse all and the tree keys, and the Tree view page that shows it on a sample project.

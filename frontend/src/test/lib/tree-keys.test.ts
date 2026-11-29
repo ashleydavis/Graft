@@ -75,7 +75,7 @@ describe("rowAfterMove", () => {
         expect(rowAfterMove(paths, "three", 1)).toBe("three");
     });
 
-    test("selects the first row with no row selected or a selected row that no longer shows", () => {
+    test("selects the first row with no row selected or a selected row that is hidden now", () => {
         expect(rowAfterMove(paths, undefined, 1)).toBe("one");
         expect(rowAfterMove(paths, undefined, -1)).toBe("one");
         expect(rowAfterMove(paths, "hidden", 1)).toBe("one");

@@ -28,11 +28,13 @@ wait_for_text help-help-term "Help" 30
 wait_for_text help-help-text "This page." 30
 wait_for_text help-about-term "About" 30
 wait_for_text help-about-text "What Graft is, its version and where to find out more." 30
+wait_for_text help-tree-view-term "Tree view" 30
+wait_for_text help-tree-view-text "Shows how Graft's trees look and work on a sample project, so you can try them out." 30
 wait_for_text help-moving-heading "Moving between pages" 30
 wait_for_text help-left-sidebar-term "Left sidebar" 30
-wait_for_text help-left-sidebar-text "Repo explorer is at the top while a repo is open. Help and About are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again." 30
+wait_for_text help-left-sidebar-text "Repo explorer is at the top while a repo is open. Help, About and Tree view are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again." 30
 wait_for_text help-breadcrumb-trail-term "Breadcrumb trail" 30
-wait_for_text help-breadcrumb-trail-text "The top bar shows the open repo and the page you are on. On the Help and About pages, click the page's name to switch between them." 30
+wait_for_text help-breadcrumb-trail-text "The top bar shows the open repo and the page you are on. On the Help, About and Tree view pages, click the page's name to switch between them." 30
 wait_for_text help-file-menu-term "File menu" 30
 wait_for_text help-file-menu-text "Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page." 30
 wait_for_text help-keyboard-term "Keyboard" 30

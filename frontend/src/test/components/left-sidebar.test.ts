@@ -1,7 +1,8 @@
 //
 // Tests the left sidebar: renders it expanded and minimised, with a repo open or none, in a router
-// with a welcome page, an About page, a repo explorer page and a Help page and checks its width,
-// which links it shows with which labels, where they go and which one is highlighted.
+// with a welcome page, an About page, a repo explorer page, a Help page and a Tree view page and
+// checks its width, which links it shows with which labels, where they go and which one is
+// highlighted.
 //
 
 import { act, render, screen } from "@testing-library/react";
@@ -53,8 +54,13 @@ async function renderLeftSidebar(isMinimised: boolean, isRepoOpen: boolean): Pro
         path: "/help",
         component: () => createElement("p", null, "The Help page"),
     });
+    const treeViewRoute = createRoute({
+        getParentRoute: () => rootRoute,
+        path: "/tree-view",
+        component: () => createElement("p", null, "The Tree view page"),
+    });
     const router = createRouter({
-        routeTree: rootRoute.addChildren([welcomeRoute, aboutRoute, repoExplorerRoute, helpRoute]),
+        routeTree: rootRoute.addChildren([welcomeRoute, aboutRoute, repoExplorerRoute, helpRoute, treeViewRoute]),
         history: createMemoryHistory({
             initialEntries: ["/about"],
         }),
@@ -83,6 +89,7 @@ describe("LeftSidebar", () => {
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link-label")?.textContent).toBe("Repo explorer");
         expect(elementWithDataId(container, "left-sidebar-help-link-label")?.textContent).toBe("Help");
         expect(elementWithDataId(container, "left-sidebar-about-link-label")?.textContent).toBe("About");
+        expect(elementWithDataId(container, "left-sidebar-tree-view-link-label")?.textContent).toBe("Tree view");
     });
 
     test("narrows to a strip of icons with no names while minimised", async () => {
@@ -94,10 +101,12 @@ describe("LeftSidebar", () => {
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link-label")).toBeUndefined();
         expect(elementWithDataId(container, "left-sidebar-about-link-label")).toBeUndefined();
         expect(elementWithDataId(container, "left-sidebar-help-link-label")).toBeUndefined();
+        expect(elementWithDataId(container, "left-sidebar-tree-view-link-label")).toBeUndefined();
         expect(elementWithDataId(container, "left-sidebar-welcome-link")?.querySelector("svg[data-icon=\"house\"]")).not.toBeNull();
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")?.querySelector("svg[data-icon=\"code-commit\"]")).not.toBeNull();
         expect(elementWithDataId(container, "left-sidebar-help-link")?.querySelector("svg[data-icon=\"circle-question\"]")).not.toBeNull();
         expect(elementWithDataId(container, "left-sidebar-about-link")?.querySelector("svg[data-icon=\"circle-info\"]")).not.toBeNull();
+        expect(elementWithDataId(container, "left-sidebar-tree-view-link")?.querySelector("svg[data-icon=\"folder-tree\"]")).not.toBeNull();
         expect(sidebar?.textContent).toBe("");
     });
 
@@ -110,20 +119,22 @@ describe("LeftSidebar", () => {
         expect(elementWithDataId(container, "left-sidebar-about-link")?.getAttribute("aria-label")).toBe("About");
         expect(elementWithDataId(container, "left-sidebar-help-link")?.getAttribute("aria-label")).toBe("Help");
         expect(elementWithDataId(container, "left-sidebar-help-link")?.getAttribute("aria-label")).toBe("Help");
+        expect(elementWithDataId(container, "left-sidebar-tree-view-link")?.getAttribute("aria-label")).toBe("Tree view");
     });
 
-    test("links to the welcome page, the repo explorer page, the Help page and the About page", async () => {
+    test("links to the welcome page, the repo explorer page, the Help page, the About page and the Tree view page", async () => {
         const container = await renderLeftSidebar(false, true);
         expect(elementWithDataId(container, "left-sidebar-welcome-link")?.getAttribute("href")).toBe("/");
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")?.getAttribute("href")).toBe("/repo-explorer");
         expect(elementWithDataId(container, "left-sidebar-help-link")?.getAttribute("href")).toBe("/help");
         expect(elementWithDataId(container, "left-sidebar-about-link")?.getAttribute("href")).toBe("/about");
+        expect(elementWithDataId(container, "left-sidebar-tree-view-link")?.getAttribute("href")).toBe("/tree-view");
     });
 
     test("holds only the links to the pages Graft has", async () => {
         const container = await renderLeftSidebar(false, true);
         const sidebar = elementWithDataId(container, "left-sidebar");
-        expect(sidebar?.querySelectorAll("a").length).toBe(4);
+        expect(sidebar?.querySelectorAll("a").length).toBe(5);
         expect(sidebar?.querySelectorAll("button").length).toBe(0);
     });
 
@@ -133,19 +144,21 @@ describe("LeftSidebar", () => {
         expect(elementWithDataId(expanded, "left-sidebar-welcome-link")).not.toBeUndefined();
         expect(elementWithDataId(expanded, "left-sidebar-help-link")).not.toBeUndefined();
         expect(elementWithDataId(expanded, "left-sidebar-about-link")).not.toBeUndefined();
-        expect(elementWithDataId(expanded, "left-sidebar")?.querySelectorAll("a").length).toBe(3);
+        expect(elementWithDataId(expanded, "left-sidebar-tree-view-link")).not.toBeUndefined();
+        expect(elementWithDataId(expanded, "left-sidebar")?.querySelectorAll("a").length).toBe(4);
         expanded.remove();
         const minimised = await renderLeftSidebar(true, false);
         expect(elementWithDataId(minimised, "left-sidebar-repo-explorer-link")).toBeUndefined();
         expect(elementWithDataId(minimised, "left-sidebar-welcome-link")).not.toBeUndefined();
-        expect(elementWithDataId(minimised, "left-sidebar")?.querySelectorAll("a").length).toBe(3);
+        expect(elementWithDataId(minimised, "left-sidebar")?.querySelectorAll("a").length).toBe(4);
     });
 
-    test("puts the Help link above the About link, apart from the commits link", async () => {
+    test("puts the Help link above the About link and the About link above the Tree view link, apart from the commits link", async () => {
         const container = await renderLeftSidebar(false, true);
         const helpLink = elementWithDataId(container, "left-sidebar-help-link");
         expect(helpLink?.parentElement).toBe(elementWithDataId(container, "left-sidebar-about-link")?.parentElement);
         expect(helpLink?.nextElementSibling).toBe(elementWithDataId(container, "left-sidebar-about-link"));
+        expect(elementWithDataId(container, "left-sidebar-about-link")?.nextElementSibling).toBe(elementWithDataId(container, "left-sidebar-tree-view-link"));
         expect(helpLink?.parentElement).not.toBe(elementWithDataId(container, "left-sidebar-repo-explorer-link")?.parentElement);
     });
 

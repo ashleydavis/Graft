@@ -54,6 +54,15 @@ Every tree in Graft, such as the directory browser and the lists of files, is dr
 - A expands every directory when all are collapsed and collapses them all otherwise.
 - A key held with Ctrl, Alt, Cmd or Shift leaves the tree as it was, as the style guide's `directoryKeyAction` does.
 
+### Tree view page
+
+- The Tree view page shows the tree view on a sample project, so the user can try out Graft's trees in the running app.
+- The left sidebar's "Tree view" link, at its bottom under "About", opens the page, whether or not a repo is open. Its icon is a folder tree.
+- The page shows the heading "Tree view" and under it: "Every tree in Graft looks and works like this one. Try it out on this sample project: click a row and use the toggles, Expand all and Collapse all, Up and Down, E or Space, F, U and A."
+- Under that it shows the tree view on the sample project with every directory open. The sample project has directories nested a few deep, files beside directories at the top and runs of directories that each hold only the next one ("backend/src/lib" and "frontend/src").
+- Tree view is one of the pages about the app with Help and About, so its trail is the open repo, then a drop-down of Help, About and Tree view.
+- The page is laid out as the Help and About pages are, with the style guide's page title size.
+
 ### Look
 
 - The tree view uses the style guide's tokens, so it shows in Graft's light and dark themes.
@@ -69,6 +78,7 @@ Every tree in Graft, such as the directory browser and the lists of files, is dr
 - [x] The rows are `ListItemButton`s with the style guide's hover and selected colours, and a click selects a row.
 - [x] Up, Down, E, Space, F, U and A do what the Keys section above sets out, only while the tree has the keyboard focus and with no Ctrl, Alt, Cmd or Shift held.
 - [x] The tree shows in the light and dark themes.
+- [x] The left sidebar's Tree view link opens the Tree view page, which shows the tree view on the sample project with every directory open.
 
 ## Open questions
 

@@ -12,7 +12,7 @@ Check every test passes.
 
 ## Start Graft
 
-Then build and run Graft with the command for your platform, and open a page that shows a tree:
+Then build and run Graft with the command for your platform:
 
 ```bash
 bun run linux
@@ -28,7 +28,7 @@ bun run macos
 
 ## Steps
 
-On each page with a tree:
+Click "Tree view" at the bottom of the left sidebar. Check the Tree view page shows the heading "Tree view", the line under it and the sample project's tree with every directory open, and the breadcrumb trail ends with "Tree view". Then, on the Tree view page and on each other page with a tree:
 
 1. Check each directory's subdirectories show before its files, both in name order.
 2. Check the guide lines join each row to its directory: a junction beside an item with more items after it, a corner beside the last item and a line down where an outer directory carries on.
@@ -46,4 +46,4 @@ On each page with a tree:
 
 ## Expected result
 
-The tree shows its items in order with guide lines, opens and closes directories with the toggles, Expand all, Collapse all and the keys, focuses on a directory with F and goes back up with U. It shows in both themes.
+The left sidebar's Tree view link opens the Tree view page with the sample project's tree. The tree shows its items in order with guide lines, opens and closes directories with the toggles, Expand all, Collapse all and the keys, focuses on a directory with F and goes back up with U. It shows in both themes.

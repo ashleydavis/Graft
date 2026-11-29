@@ -58,6 +58,12 @@ describe("pageTrail", () => {
                         dataId: "breadcrumb-option-about",
                         isSelected: true,
                     },
+                    {
+                        label: "Tree view",
+                        path: "/tree-view",
+                        dataId: "breadcrumb-option-tree-view",
+                        isSelected: false,
+                    },
                 ],
             },
         ]);
@@ -69,7 +75,17 @@ describe("pageTrail", () => {
         expect(trail[0].label).toBe("graft");
         expect(trail[1].label).toBe("Help");
         expect(trail[1].dataId).toBe("breadcrumb-page");
-        expect(trail[1].options.map(option => option.isSelected)).toEqual([true, false]);
+        expect(trail[1].options.map(option => option.isSelected)).toEqual([true, false, false]);
+    });
+
+    test("the Tree view page's trail is the repo, then Tree view as a drop-down of the app's pages with Tree view ticked", () => {
+        const trail = pageTrail("/tree-view", "/repos/graft", []);
+        expect(trail.length).toBe(2);
+        expect(trail[0].label).toBe("graft");
+        expect(trail[1].label).toBe("Tree view");
+        expect(trail[1].dataId).toBe("breadcrumb-page");
+        expect(trail[1].options.map(option => option.label)).toEqual(["Help", "About", "Tree view"]);
+        expect(trail[1].options.map(option => option.isSelected)).toEqual([false, false, true]);
     });
 
     test("the repo explorer page's trail is the repo, then Repo explorer as plain text, because it has no sibling", () => {

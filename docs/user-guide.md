@@ -28,7 +28,7 @@ Graft shows a splash screen with its icon while it starts.
 
 Every page shows in the main content area in the middle of the window.
 
-A top bar runs across the top, with Graft's name and the breadcrumb trail, which names the open repo and the page you are on. On the repo explorer it also names each open pane, up to the rightmost, such as the commit and the file you opened. The welcome page is Graft's start page, the same whichever repo is open, so its trail names only the page. On the Help and About pages, click the page's name in the trail to switch between them. When the window is too narrow for the whole trail, it keeps its first and last steps and shows a "…" button in place of the steps between: click it to see those steps in a list, which closes when you press Escape or click outside it. A step with too little room is cut short with an ellipsis: hover over it to see its full text. Widen the window to bring the steps back.
+A top bar runs across the top, with Graft's name and the breadcrumb trail, which names the open repo and the page you are on. On the repo explorer it also names each open pane, up to the rightmost, such as the commit and the file you opened. The welcome page is Graft's start page, the same whichever repo is open, so its trail names only the page. On the Help, About and Tree view pages, click the page's name in the trail to switch between them. When the window is too narrow for the whole trail, it keeps its first and last steps and shows a "…" button in place of the steps between: click it to see those steps in a list, which closes when you press Escape or click outside it. A step with too little room is cut short with an ellipsis: hover over it to see its full text. Widen the window to bring the steps back.
 
 The left sidebar has a link to each page. Each page's section below gives where its link is. The menu button at the left of the top bar minimises the left sidebar to a strip of icons and expands it again.
 
@@ -66,7 +66,11 @@ Click **About** at the bottom of the left sidebar to open the About page, which 
 
 ### Help page
 
-Click **Help** at the bottom of the left sidebar to open the Help page. Under "Pages" it lists what each of Graft's pages is for: the welcome page, the repo explorer, Help and About. Under "Moving between pages" it explains the left sidebar, the breadcrumb trail, the **File** menu's **Open repo** and **New window** items and the Ctrl+/ key, which lists Graft's keyboard shortcuts and works in a text box too.
+Click **Help** at the bottom of the left sidebar to open the Help page. Under "Pages" it lists what each of Graft's pages is for: the welcome page, the repo explorer, Help, About and Tree view. Under "Moving between pages" it explains the left sidebar, the breadcrumb trail, the **File** menu's **Open repo** and **New window** items and the Ctrl+/ key, which lists Graft's keyboard shortcuts and works in a text box too.
+
+### Tree view page
+
+Click **Tree view** at the bottom of the left sidebar to try out Graft's tree view on a sample project. Every tree in Graft looks and works the same way. Each directory shows its subdirectories before its files, both in name order, with guide lines joining each row to its directory. A run of directories that each hold only the next one shows as one row, such as "frontend/src". Click a row to select it. Click the +/- toggle on a directory's tree line to close or open it, and **Expand all** and **Collapse all** above the tree to open or close every directory. With the tree selected, Up and Down move the selection, E or Space opens or closes the selected directory, F focuses the tree on it, U goes back to the directory above and A expands or collapses every directory.
 
 ### Repo explorer page
 

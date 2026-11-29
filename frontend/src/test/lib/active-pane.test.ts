@@ -40,6 +40,7 @@ describe("selectedPaneOrPage", () => {
         expect(selectedPaneOrPage("/", undefined)).toBe("welcome-page");
         expect(selectedPaneOrPage("/about", "commit-pane")).toBe("about-page");
         expect(selectedPaneOrPage("/help", undefined)).toBe("help-page");
+        expect(selectedPaneOrPage("/tree-view", undefined)).toBe("tree-view-page");
     });
 
     test("is the active pane on the repo explorer page, or the page while it has none", () => {

@@ -5,11 +5,11 @@
 // The open-repo action opens another repo in its place and the links then change between the About
 // page and the repo explorer page. The Help page is on the router, with the trail following each
 // page and its drop-down opening the About page again. The left sidebar's Welcome link opens the
-// welcome page from the Help page before its About link opens the About page again. The smoke
-// tests' commands are performed only in test mode, and the run-task command sends its result once
-// its task ends. The splash screen covers the page until the native app reports the page is in
-// sight. Each test puts a fake made of Jest mocks on window.ziggy, where the frontend reaches the
-// backend.
+// welcome page from the Help page before its About link opens the About page again, and its Tree
+// view link opens the Tree view page. The smoke tests' commands are performed only in test mode,
+// and the run-task command sends its result once its task ends. The splash screen covers the page
+// until the native app reports the page is in sight. Each test puts a fake made of Jest mocks on
+// window.ziggy, where the frontend reaches the backend.
 //
 
 import { act, screen, waitFor } from "@testing-library/react";
@@ -236,6 +236,23 @@ describe("main", () => {
         });
         expect((await screen.findByText("About Graft")).getAttribute("data-id")).toBe("about-heading");
         expect(elementWithDataId("breadcrumb-repo")?.textContent).toBe("graft");
+    });
+
+    test("the Tree view page is on the router, the left sidebar's Tree view link opens it and the trail names it", async () => {
+        await screen.findByText("About Graft");
+        act(() => {
+            elementWithDataId("left-sidebar-tree-view-link")?.click();
+        });
+        expect((await screen.findByText("Tree view", {
+            selector: "h1",
+        })).getAttribute("data-id")).toBe("tree-view-heading");
+        expect(elementWithDataId("main-content")?.contains(elementWithDataId("tree-view-page") ?? null)).toBe(true);
+        expect(elementWithDataId("main-content")?.contains(elementWithDataId("sample-tree") ?? null)).toBe(true);
+        expect(elementWithDataId("breadcrumb-page")?.textContent).toBe("Tree view");
+        act(() => {
+            elementWithDataId("left-sidebar-about-link")?.click();
+        });
+        expect((await screen.findByText("About Graft")).getAttribute("data-id")).toBe("about-heading");
     });
 });
 

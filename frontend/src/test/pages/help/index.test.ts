@@ -54,11 +54,12 @@ describe("HelpPage", () => {
         expect(heading.tagName).toBe("H2");
         expect(heading.getAttribute("data-id")).toBe("help-pages-heading");
         expect(section?.contains(heading)).toBe(true);
-        expect(section?.querySelectorAll("dt")).toHaveLength(4);
+        expect(section?.querySelectorAll("dt")).toHaveLength(5);
         expectEntry(container, "help-welcome", "Welcome", "The page Graft starts on. Its Open repo button opens a local Git repo.");
         expectEntry(container, "help-repo-explorer", "Repo explorer", "Shows the open repo. Its Commits link lists the repo's commits.");
         expectEntry(container, "help-help", "Help", "This page.");
         expectEntry(container, "help-about", "About", "What Graft is, its version and where to find out more.");
+        expectEntry(container, "help-tree-view", "Tree view", "Shows how Graft's trees look and work on a sample project, so you can try them out.");
     });
 
     test("shows the Moving between pages section with each way to move between them", () => {
@@ -69,8 +70,8 @@ describe("HelpPage", () => {
         expect(heading.getAttribute("data-id")).toBe("help-moving-heading");
         expect(section?.contains(heading)).toBe(true);
         expect(section?.querySelectorAll("dt")).toHaveLength(4);
-        expectEntry(container, "help-left-sidebar", "Left sidebar", "Repo explorer is at the top while a repo is open. Help and About are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again.");
-        expectEntry(container, "help-breadcrumb-trail", "Breadcrumb trail", "The top bar shows the open repo and the page you are on. On the Help and About pages, click the page's name to switch between them.");
+        expectEntry(container, "help-left-sidebar", "Left sidebar", "Repo explorer is at the top while a repo is open. Help, About and Tree view are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again.");
+        expectEntry(container, "help-breadcrumb-trail", "Breadcrumb trail", "The top bar shows the open repo and the page you are on. On the Help, About and Tree view pages, click the page's name to switch between them.");
         expectEntry(container, "help-file-menu", "File menu", "Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page.");
         expectEntry(container, "help-keyboard", "Keyboard", "Press Ctrl+/ to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. It works in a text box too.");
     });

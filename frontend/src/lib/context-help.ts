@@ -9,7 +9,7 @@ import { PaneOrPage } from "./active-pane";
 //
 // The names of Graft's pages, among the names of the selected pane or page.
 //
-export type PageView = "welcome-page" | "repo-explorer-page" | "help-page" | "about-page";
+export type PageView = "welcome-page" | "repo-explorer-page" | "help-page" | "about-page" | "tree-view-page";
 
 //
 // The names of the repo explorer's panes, among the names of the selected pane or page.
@@ -84,6 +84,11 @@ export const PAGE_HELP: Record<PageView, IPageHelp> = {
         id: "about",
         name: "About",
         description: "What Graft is, its version and where to find out more.",
+    },
+    "tree-view-page": {
+        id: "tree-view",
+        name: "Tree view",
+        description: "Shows how Graft's trees look and work on a sample project, so you can try them out.",
     },
 };
 

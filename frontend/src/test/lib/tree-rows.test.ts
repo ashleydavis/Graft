@@ -7,7 +7,8 @@
 //
 
 import { compareNames, directoryPaths, isAtOrAbove, isLastInDirectory, ITreeRow, directoryItems, initialOpenDirectories, parentDirectory, rowHolding, shownRows, sortedItems, treeGuides, treeRows } from "../../lib/tree-rows";
-import { sampleDirectory, sampleFile, sampleTree } from "../sample-tree";
+import { sampleDirectory, sampleFile } from "../../lib/sample-tree";
+import { sampleTree } from "../sample-tree";
 
 //
 // Returns each row as "depth name" with a "/" after a directory, so a test can compare the whole

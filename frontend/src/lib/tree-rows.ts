@@ -133,7 +133,7 @@ export function treeRows(items: ITreeItem[]): ITreeRow[] {
 }
 
 //
-// Returns the rows without the rows inside a directory that is not open, `openDirectories` holding
+// Returns the rows without the rows inside a closed directory, `openDirectories` holding
 // the paths of the open directories. A closed directory's own row stays, so it can be opened again.
 //
 export function shownRows(rows: ITreeRow[], openDirectories: ReadonlySet<string>): ITreeRow[] {
