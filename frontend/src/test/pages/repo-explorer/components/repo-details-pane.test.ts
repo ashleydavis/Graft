@@ -12,6 +12,7 @@
 // It checks the Tags heading lists a row for each tag, the same kind of row as the links, that
 // clicking a tag reports its link, that a repo with no tags shows the heading alone and that tags
 // that could not be read show why.
+// In test mode it checks the pane records its performance marks, on a fake of window.performance.
 //
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -22,6 +23,7 @@ import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { RepoDetailsPane } from "../../../../pages/repo-explorer/components/repo-details-pane";
+import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
 //
 // The branches the pane lists in most tests: feature/x, then main, which is checked out.
@@ -488,5 +490,30 @@ describe("RepoDetailsPane collapse", () => {
             tagsError: "Running git for-each-ref failed.",
         });
         expect(elementIn(container, "repo-details-tags-error").textContent).toBe("Running git for-each-ref failed.");
+    });
+});
+
+describe("RepoDetailsPane performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records repo-details:shown once it is on the page, and repo-details:commits-clicked when the Commits link is clicked, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const onSelectLink = jest.fn();
+        const container = renderPane({
+            link: undefined,
+            isActive: false,
+            onSelectLink,
+        });
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "repo-details:shown",
+        ]);
+        fireEvent.click(elementIn(container, "repo-details-commits"));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "repo-details:shown",
+            "repo-details:commits-clicked",
+        ]);
+        expect(onSelectLink).toHaveBeenCalledWith(COMMITS_LINK);
     });
 });

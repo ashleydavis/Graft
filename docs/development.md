@@ -56,6 +56,7 @@ scripts/             The scripts to set up, build, run, package, clean and check
   test/              The scripts tests use, such as create-test-repo.sh, which creates a test repo in a known state.
 .githooks/           The Git pre-commit hook, which scripts/install-hooks.sh installs.
 smoke-tests/         The smoke tests: one directory per test, each with a test.sh. The helpers are in lib/.
+perf-tests/          The performance tests: one directory per scenario, each with a test.sh, and their results and budgets.
 .github/workflows/   The CI workflow and one release workflow per platform.
 .claude/commands/    The /ziggy: Claude Code commands that came with the template.
 what-changed.yaml    The files each check watches, for scripts/test-everything.sh.
@@ -89,6 +90,14 @@ bash smoke-tests/run-desktop.sh about-page        # One smoke test, by its direc
 The runner builds the app, then runs each `test.sh` in a hidden window, with its own temporary directory and a timeout.
 
 A smoke test that reads a repo creates its own with `scripts/test/create-test-repo.sh "$ZIGGY_TEST_DIR/repo"`, so each smoke test running in parallel reads a repo of its own. It opens the repo the way a user does, with `open_repo_with_button` from `smoke-tests/lib/common.sh`: the helper gives the folder picker the repo's path with remote control's `pick-answer` command (`answer_picker`), clicks the welcome page's Open repo button and waits for the repo explorer page. A smoke test of the File menu or the shortcut gives the picker its path with `answer_picker` and opens the repo that way. Graft always starts with no repo open. `./scripts/test/create-test-repo.sh` creates a test repo at `/tmp/graft/test-repo` to open with File, Open repo.
+
+### Performance tests
+
+```bash
+bun run test:perf
+```
+
+Runs the performance tests on Linux and prints the results at a glance. See [performance-tests.md](performance-tests.md).
 
 ### Git in the unit tests
 

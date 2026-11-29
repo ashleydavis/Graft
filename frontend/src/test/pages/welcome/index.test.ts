@@ -1,7 +1,8 @@
 //
 // Tests the welcome page: renders it and checks it shows Graft's mark, name, what Graft is and an
 // Open repo button that runs the open-repo action, the one the File menu's "Open repo" item runs.
-// A run that fails is logged. Each test puts a fake made of Jest mocks on window.ziggy, where the
+// A run that fails is logged. In test mode it checks the page records its performance marks, on a
+// fake of window.performance. Each test puts a fake made of Jest mocks on window.ziggy, where the
 // page runs the action.
 //
 
@@ -9,6 +10,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import { reportOpenRepoFailure, WelcomePage } from "../../../pages/welcome";
 import { installFakeZiggy } from "../../fake-ziggy";
+import { installFakePerformance, leaveTestMode } from "../../fake-performance";
 
 describe("WelcomePage", () => {
     test("shows Graft's name as its heading", () => {
@@ -91,5 +93,31 @@ describe("reportOpenRepoFailure", () => {
         expect(consoleError).toHaveBeenCalledTimes(1);
         expect(consoleError).toHaveBeenCalledWith("Graft could not run the open-repo action from the welcome page's Open repo button: the picker closed. No repo was opened, so look at the backend's log for why the action failed.");
         consoleError.mockRestore();
+    });
+});
+
+describe("WelcomePage performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records welcome:shown once it is on the page, and open-repo:clicked when the button is clicked, in test mode", async () => {
+        const fake = installFakePerformance(true);
+        installFakeZiggy({
+            runAction: jest.fn().mockResolvedValue(undefined),
+        });
+        render(createElement(WelcomePage));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "welcome:shown",
+        ]);
+        await act(async () => {
+            screen.getByRole("button", {
+                name: "Open repo",
+            }).click();
+        });
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "welcome:shown",
+            "open-repo:clicked",
+        ]);
     });
 });

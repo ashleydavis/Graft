@@ -54,6 +54,7 @@ Never run `scripts/test-everything.sh` with `--force`. Always run it without the
 - `bun run test`: the frontend's Jest unit tests.
 - `bun run test:zig`: builds the backend and runs its Zig unit tests.
 - `bun run test:smoke`: builds the app and runs the smoke tests in a hidden window, driving it through Ziggy's remote control server.
+- `bun run test:perf`: runs the performance tests on Linux and prints the results. They take several minutes, so they run on their own, outside the pre-commit hook.
 
 ## Configuration
 

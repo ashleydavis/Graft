@@ -3,7 +3,8 @@
 // performed on a fake element finder, and each result is checked, including every failure and how
 // a result is turned into JSON. The type command is also performed on a text box React controls,
 // to check React sees the typed value. The width command reads an element's width in whole pixels.
-// The run-task command queues a task on a fake window.ziggy.
+// The run-task command queues a task on a fake window.ziggy. The perf-marks command is performed on
+// a fake of window.performance.
 //
 
 import { render } from "@testing-library/react";
@@ -11,6 +12,8 @@ import { ChangeEvent, createElement } from "react";
 import type { ITaskCompletedEvent, ITaskResult } from "ziggy";
 import { elementInsideResult, elementInViewResult, elementWidthResult, IBounds, IElementFinder, IFoundElement, performTestCommand, runTaskCommand, testResultToJson } from "../../lib/test-commands";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../fake-ziggy";
+import { FAKE_MARK_STEP_MS, installFakePerformance, leaveTestMode } from "../fake-performance";
+import { recordPerfMark } from "../../lib/perf-marks";
 
 //
 // A fake element that records what was done to it.
@@ -803,5 +806,34 @@ describe("runTaskCommand", () => {
         });
         expect(ziggy.addTask).not.toHaveBeenCalled();
         expect(ziggy.onTaskCompleted).not.toHaveBeenCalled();
+    });
+});
+
+describe("performTestCommand perf-marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("returns the marks recorded since the last call as JSON, without an element, and clears them", () => {
+        installFakePerformance(true);
+        recordPerfMark("welcome:shown");
+        const finder = makeFinder(makeElement("", undefined));
+        expect(performTestCommand(finder, {
+            command: "perf-marks",
+        })).toEqual({
+            ok: true,
+            value: JSON.stringify([
+                {
+                    name: "welcome:shown",
+                    epochMs: performance.timeOrigin + FAKE_MARK_STEP_MS,
+                },
+            ]),
+        });
+        expect(performTestCommand(finder, {
+            command: "perf-marks",
+        })).toEqual({
+            ok: true,
+            value: "[]",
+        });
     });
 });

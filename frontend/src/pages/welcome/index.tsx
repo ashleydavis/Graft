@@ -6,8 +6,9 @@
 import { faCodeBranch, faFolderOpen } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Avatar, Button } from "@mui/material";
-import { JSX } from "react";
+import { JSX, useEffect } from "react";
 import { openRepoActionName } from "../../lib/open-repo";
+import { recordPerfMark } from "../../lib/perf-marks";
 
 //
 // Logs that the welcome page's Open repo button could not run the open-repo action, with what to
@@ -24,9 +25,13 @@ export function reportOpenRepoFailure(error: unknown): void {
 // main content area, because it is all the page holds. The button runs the open-repo action, the
 // one the File menu's "Open repo" item runs, so both open a repo the same way: the action's
 // handler, which the layout registers, shows the directory picker and opens the directory chosen on
-// the repo explorer page.
+// the repo explorer page. In test mode it records the performance marks welcome:shown once it is
+// on the page and open-repo:clicked when the button is clicked, which the performance tests time.
 //
 export function WelcomePage(): JSX.Element {
+    useEffect(() => {
+        recordPerfMark("welcome:shown");
+    }, []);
     return (
         <main data-id="welcome-page" className="graft-page-in flex min-h-full flex-col items-center justify-center gap-[var(--space-6)] p-[var(--space-8)] text-center">
             <Avatar data-id="welcome-icon">
@@ -46,6 +51,7 @@ export function WelcomePage(): JSX.Element {
                 size="large"
                 startIcon={<FontAwesomeIcon icon={faFolderOpen} />}
                 onClick={() => {
+                    recordPerfMark("open-repo:clicked");
                     window.ziggy.runAction(openRepoActionName).catch(reportOpenRepoFailure);
                 }}
             >

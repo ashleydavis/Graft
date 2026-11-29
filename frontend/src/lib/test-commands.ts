@@ -1,9 +1,11 @@
 import type { IAddTask, IJsonObject, IJsonValue, ITaskCompletedEvent } from "ziggy";
+import { takePerfMarks } from "./perf-marks";
 
 //
-// The commands the remote control connection forwards to the frontend, performed on the frontend's DOM by data-id. The frontend
-// replies to each with a result. These exist only so the smoke tests can drive the real app, and the backend sends them only in
-// the app was started with --remote-control.
+// The commands the remote control connection forwards to the frontend, performed on the
+// frontend's DOM by data-id. The frontend returns a result for each. These exist only so the smoke
+// tests and performance tests can drive the real app, and the backend sends them only when the app
+// was started with --remote-control.
 //
 
 //
@@ -12,7 +14,7 @@ import type { IAddTask, IJsonObject, IJsonValue, ITaskCompletedEvent } from "zig
 export interface ITestCommand {
     // What to do: ready, click, double-click, focus, type, key-down, hover, unhover, get-value,
     // get-text, width, exists, in-view, in-view-of, bounds, scroll-to-end, insert, viewport,
-    // drop-file or run-task.
+    // perf-marks, drop-file or run-task.
     command: string;
 
     // The data-id of the element to act on.
@@ -144,6 +146,13 @@ export function performTestCommand(finder: IElementFinder, command: ITestCommand
         return {
             ok: true,
             value: `${finder.windowWidth}x${finder.windowHeight}`,
+        };
+    }
+    if (command.command === "perf-marks") {
+        // The marks go as JSON text, because a result's value is text.
+        return {
+            ok: true,
+            value: JSON.stringify(takePerfMarks()),
         };
     }
     if (command.dataId === undefined) {

@@ -115,6 +115,7 @@ Graft's UI grows one small piece at a time, one ticket at a time. Each page, but
 - Several instances run at once, each a separate process with one window. Anything Graft keeps on disk must allow for that.
 - Graft runs on Linux, Windows and macOS (Intel and Apple silicon).
 - The smoke tests drive the release build itself, started with `--remote-control`. Without that option the app opens no remote control connection.
+- Only in test mode, which `--remote-control` turns on, does the frontend record performance marks with the web view's `performance.mark`. The `perf-marks` remote control command returns them, so the performance tests time Graft from inside it.
 
 ## Similar products
 

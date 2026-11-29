@@ -9,6 +9,7 @@ import { Rect, useVirtualizer, VirtualItem } from "@tanstack/react-virtual";
 import { JSX, useEffect, useRef } from "react";
 import { codeField, CopyTip, ICopyField, multilineField, PinnableTooltip, textField } from "../../../components/tooltip";
 import { isNearEnd } from "../../../lib/commit-pages";
+import { recordPerfMark } from "../../../lib/perf-marks";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime, formatIsoDate, IDateFormatOptions } from "../../../lib/date-format";
 import { RefBadges } from "./ref-badges";
@@ -211,7 +212,9 @@ export function listEndRow(commitCount: number, isLoading: boolean, error: strin
 // view, so the selected row stays in sight as the arrow keys move it. Above the scrolling area a
 // header row names the columns, Message, Author, Date and Hash, each lined up with its column in
 // the rows and styled as the style guide's table header, so it stays in view as the list scrolls.
-// Over the badges' column it leaves a blank space of the same width.
+// Over the badges' column it leaves a blank space of the same width. In test mode it records the
+// performance mark commit-list:rows-shown when its first rows are on the page, which the
+// performance tests time.
 //
 export function CommitList({ commits, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -228,6 +231,13 @@ export function CommitList({ commits, isLoading, error, hasReadLastPage, selecte
     const rows = virtualizer.getVirtualItems();
     const lastDrawnIndex = lastRowIndex(rows);
     const endRow = listEndRow(commits.length, isLoading, error, hasReadLastPage);
+    const hasRows = 0 < rows.length;
+
+    useEffect(() => {
+        if (hasRows) {
+            recordPerfMark("commit-list:rows-shown");
+        }
+    }, [hasRows]);
 
     useEffect(() => {
         if (lastDrawnIndex === undefined) {

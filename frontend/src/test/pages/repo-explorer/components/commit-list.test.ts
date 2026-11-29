@@ -10,6 +10,8 @@
 // selected commit's row into view. It checks the title, author, date and short hash each show their
 // fields in a pinnable tooltip. It checks the fields of a title's tooltip with and without a
 // description.
+// In test mode it checks the list records its performance mark once its first rows are drawn, on
+// a fake of window.performance.
 //
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
@@ -17,6 +19,7 @@ import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
 import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, hashColumnClasses, LATER_PAGE_PLACEHOLDER_ROW_COUNT, lastRowIndex, listEndRow, openRowClass, openRowClasses, placeholderRowCount, placeholderTitleWidth, scrollAreaHeightPx, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
 import { FAKE_LIST_HEIGHT_PX, IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
+import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
 //
 // A commit to list, with HEAD, a branch and a tag pointing at it.
@@ -525,5 +528,25 @@ describe("titleWeightClass", () => {
     test("makes the open commit's title bold and the rest normal", () => {
         expect(titleWeightClass(true)).toBe("font-[var(--weight-bold)]");
         expect(titleWeightClass(false)).toBe("font-[var(--weight-normal)]");
+    });
+});
+
+describe("CommitList performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records commit-list:rows-shown once, when its first rows are on the page, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const { rerender } = render(createElement(CommitList, listProps([], jest.fn())));
+        expect(fake.marks).toEqual([]);
+        rerender(createElement(CommitList, listProps(makeCommits(3), jest.fn())));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "commit-list:rows-shown",
+        ]);
+        rerender(createElement(CommitList, listProps(makeCommits(4), jest.fn())));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "commit-list:rows-shown",
+        ]);
     });
 });

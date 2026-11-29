@@ -1,0 +1,23 @@
+# run.sh
+
+Runs Graft's performance tests on Linux and prints the results at a glance. `bun run test:perf` runs it for every scenario.
+
+It generates the performance test repos into the project's `tmp/perf-test-repos/` with `scripts/test/generate-perf-test-repos.sh` when they are missing or were made by another version of the generator (it keeps the generator's sha256 beside them in `generator.sha256`). It builds Graft for Linux once, then runs each directory here that holds a `test.sh`, one after another, each with a temporary directory of its own and a timeout of `PERF_SCENARIO_TIMEOUT_SECONDS`. Each scenario appends its results lines to `perf-tests/results.jsonl`. At the end it prints the results for this machine with `scripts/test/show-perf-results.sh` and checks no process it started is still running.
+
+Graft's start time is read from `/proc`, so it runs on Linux only and exits with 2 elsewhere.
+
+## How it is invoked
+
+```bash
+bun run test:perf
+./perf-tests/run.sh all
+./perf-tests/run.sh startup
+```
+
+With no argument it prints its usage and exits with 2.
+
+## Arguments
+
+- `all` or a scenario name: `all` runs every scenario. A scenario name, the name of its directory here, runs that scenario alone. An unknown name prints the usage and exits with 2.
+
+It exits with 0 when every scenario passed, and with 1 when one failed, the repos or Graft could not be built or a process it started was left running or could not be stopped. A failed assertion, which is a bug in the script, prints a message that starts with `Assertion failed in run.sh` and exits with 3.

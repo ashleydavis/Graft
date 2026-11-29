@@ -34,7 +34,8 @@
     "setup": "bash ./scripts/setup.sh",
     "compile:zig": "bash ./scripts/zig-packages.sh build && bash ./scripts/zig-packages.sh cross",
     "test:zig": "bash ./scripts/zig-packages.sh test && what-changed baseline capture test-zig",
-    "test:smoke": "bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke"
+    "test:smoke": "bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke",
+    "test:perf": "bash ./perf-tests/run.sh all"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

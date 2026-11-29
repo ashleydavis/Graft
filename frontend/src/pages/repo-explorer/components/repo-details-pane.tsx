@@ -8,11 +8,12 @@
 import { faCodeBranch, faCodeCommit, faPenToSquare, faTag, IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Chip, List, ListItemButton } from "@mui/material";
-import { JSX } from "react";
+import { JSX, useEffect } from "react";
 import { FullTextTooltip } from "../../../components/tooltip";
 import { IBranch } from "../../../lib/branches";
 import { repoName } from "../../../lib/breadcrumb-trail";
 import { paneWidthStyle } from "../../../lib/pane-widths";
+import { recordPerfMark } from "../../../lib/perf-marks";
 import { branchLink, CHANGES_LINK, COMMITS_LINK, tagLink } from "../../../lib/repo-explorer";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
@@ -88,9 +89,13 @@ export interface IRepoDetailsPaneProps {
 // is 360 pixels wide, or the width its resize handle set. The card's border is in the style
 // guide's active pane colour while the pane is active. The header's button maximises the pane and
 // restores it. While it is collapsed it draws the strip with "Repo" and the repo's name down it in
-// its place.
+// its place. In test mode it records the performance mark repo-details:shown once it is on the
+// page, which the performance tests time.
 //
 export function RepoDetailsPane({ repoPath, branches, branchesError, selectedLink, openLink, isActive, isMaximised, onToggleMaximise, isHidden, isCollapsed, onToggleCollapse, tagNames, tagsError, onSelectLink, width }: IRepoDetailsPaneProps): JSX.Element {
+    useEffect(() => {
+        recordPerfMark("repo-details:shown");
+    }, []);
     const name = repoName(repoPath);
     if (isCollapsed && !isHidden) {
         return <CollapsedStrip paneLabel="Repo details" title={`Repo ${name}`} paneDataId="repo-details-pane" isActive={isActive} onRestore={onToggleCollapse} />;
@@ -266,7 +271,8 @@ export interface ILinkRowProps {
 // Shows one link as a row with its icon and text. The row is a MaterialUI ListItemButton, as the
 // rows of the other panes are, so the keys move to it and open it as they do a commit or a file:
 // it shows the selected background while selected and a bar at its left edge while its pane is
-// open.
+// open. In test mode a click records the performance mark repo-details:<link>-clicked, such as
+// repo-details:commits-clicked, which the performance tests time the link's pane from.
 //
 export function LinkRow({ link, label, icon, dataId, selectedLink, openLink, onSelectLink }: ILinkRowProps): JSX.Element {
     const isOpen = openLink === link;
@@ -281,7 +287,10 @@ export function LinkRow({ link, label, icon, dataId, selectedLink, openLink, onS
             aria-label={label}
             selected={selectedLink === link}
             aria-current={current}
-            onClick={() => onSelectLink(link)}
+            onClick={() => {
+                recordPerfMark(`repo-details:${link}-clicked`);
+                onSelectLink(link);
+            }}
             className={`flex items-center gap-2 px-2 text-[length:var(--text-md)] ${openRowClass(isOpen)}`}
         >
             <span className="flex w-[var(--space-6)] shrink-0 items-center text-[length:var(--icon-md)] text-[var(--color-text-muted)]">
