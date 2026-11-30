@@ -3,14 +3,15 @@
 // details" and shows the commit's title in bold, its description when there is one, its author,
 // committer, dates, hash and parents, that the close button reports it and that its border is in
 // the style guide's active pane colour while it is active. It also checks the copy buttons of the
-// title, the description and the hash, and the parents' label and text.
+// title, the description and the hash, the parents' label and text, and the Refs row of the
+// branches pointing at the commit.
 //
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
-import { CommitInfoPane, parentSeparator, parentsLabel } from "../../../../pages/repo-explorer/components/commit-info-pane";
+import { branchRefs, CommitInfoPane, parentSeparator, parentsLabel, refsLabel } from "../../../../pages/repo-explorer/components/commit-info-pane";
 
 //
 // The hash of the commit the pane shows.
@@ -33,6 +34,17 @@ function commitWith(parentHashes: string[], description: string): ICommit {
         committerDate: new Date("2026-01-03T09:00:01Z"),
         title: "Change the note",
         description,
+    };
+}
+
+//
+// Builds the commit the pane shows, with no parents or description and the refs as git log's %D
+// names them.
+//
+function commitWithRefs(refs: string[]): ICommit {
+    return {
+        ...commitWith([], ""),
+        refs,
     };
 }
 
@@ -277,5 +289,59 @@ describe("parentSeparator", () => {
         expect(parentSeparator(0)).toBe("");
         expect(parentSeparator(1)).toBe("  ");
         expect(parentSeparator(2)).toBe("  ");
+    });
+});
+
+describe("CommitInfoPane refs", () => {
+    test("starts the facts with a Ref row for one branch", () => {
+        renderPane(commitWithRefs(["feature"]), false, jest.fn());
+        const refs = elementWithDataId("commit-details-refs");
+        expect(refs.previousElementSibling?.textContent).toBe("Ref");
+        expect(refs.textContent).toBe("feature");
+        expect(refs.parentElement?.firstElementChild?.textContent).toBe("Ref");
+    });
+
+    test("labels several branches Refs and draws each in git's order as the commit list does, with its kind's icon", () => {
+        renderPane(commitWithRefs(["HEAD -> main", "origin/main", "feature"]), false, jest.fn());
+        const refs = elementWithDataId("commit-details-refs");
+        expect(refs.previousElementSibling?.textContent).toBe("Refs");
+        const chips = Array.from(refs.querySelectorAll(".MuiChip-root"));
+        expect(chips.map(chip => chip.textContent)).toEqual(["main", "origin/main", "feature"]);
+        expect(chips[0].className).toContain("MuiChip-current");
+        expect(chips[0].querySelector("svg")?.getAttribute("data-icon")).toBe("code-branch");
+        expect(chips[1].className).toContain("MuiChip-remote");
+        expect(chips[1].querySelector("svg")?.getAttribute("data-icon")).toBe("cloud");
+        expect(chips[2].className).toContain("MuiChip-branch");
+        expect(chips[2].querySelector("svg")?.getAttribute("data-icon")).toBe("code-branch");
+    });
+
+    test("wraps the badges onto more lines when they do not fit", () => {
+        renderPane(commitWithRefs(["main", "feature"]), false, jest.fn());
+        expect(elementWithDataId("commit-details-refs").firstElementChild?.className).toContain("flex-wrap");
+    });
+
+    test("has no Refs row for a commit no branch points at", () => {
+        renderPane(commitWithRefs([]), false, jest.fn());
+        expect(document.querySelector("[data-id=\"commit-details-refs\"]")).toBeNull();
+    });
+
+    test("has no Refs row for a commit only tags and a detached HEAD point at", () => {
+        renderPane(commitWithRefs(["HEAD", "tag: v1.0"]), false, jest.fn());
+        expect(document.querySelector("[data-id=\"commit-details-refs\"]")).toBeNull();
+    });
+});
+
+describe("branchRefs", () => {
+    test("keeps the local and remote branches in git's order and leaves out tags and a detached HEAD", () => {
+        expect(branchRefs(["HEAD", "tag: v1.0", "origin/main", "main", "tag: v2.0"])).toEqual(["origin/main", "main"]);
+        expect(branchRefs(["HEAD -> main", "feature"])).toEqual(["HEAD -> main", "feature"]);
+        expect(branchRefs([])).toEqual([]);
+    });
+});
+
+describe("refsLabel", () => {
+    test("labels one branch Ref and several Refs", () => {
+        expect(refsLabel(["main"])).toBe("Ref");
+        expect(refsLabel(["main", "feature"])).toBe("Refs");
     });
 });

@@ -1,7 +1,7 @@
 //
 // The "Commit details" pane: the column that opens to the right of the commit details pane, in the
 // place a file's diff opens, when its "Commit details" row is opened, with the commit's full
-// message, author, committer, dates, hash and parents.
+// message, the branches pointing at it, author, committer, dates, hash and parents.
 //
 
 import { Fragment, JSX, ReactNode } from "react";
@@ -13,6 +13,7 @@ import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { fileCardWidthClass } from "./file-pane";
 import { CloseButton, collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
+import { RefBadge, refBadge } from "./ref-badges";
 
 
 //
@@ -45,10 +46,11 @@ export interface ICommitInfoPaneProps {
 }
 
 //
-// Shows the commit in a rounded card headed "Commit details", with a button that maximises the pane and restores it and a button that closes the pane,
-// as the style guide's full commit details pane lays it out: the commit's title in bold, its
-// description muted under it when the message has more than a title, then its facts in a column
-// of labels and a column of values: who wrote it and when, who made it and when, its hash and its
+// Shows the commit in a rounded card headed "Commit details", with a button that maximises the
+// pane and restores it and a button that closes the pane, as the style guide's full commit details
+// pane lays it out: the commit's title in bold, its description muted under it when the message
+// has more than a title, then its facts in a column of labels and a column of values: the branches
+// pointing at it when there are any, who wrote it and when, who made it and when, its hash and its
 // parents. The title, the description and the full hash each have a copy button at their right,
 // as in the style guide. The card is as wide as the file pane's card, whose place it takes. Its
 // border is in the style guide's active pane colour while the pane is active. The page's
@@ -82,6 +84,7 @@ export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise
                         )}
                     </div>
                     <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2">
+                        <BranchesFact refs={commit.refs} />
                         <Fact label="Authored" dataId="commit-details-author">
                             <PersonAndDate name={commit.authorName} email={commit.authorEmail} date={formatDateTime(commit.authorDate, dateFormat)} dataId="commit-details-author-name" />
                         </Fact>
@@ -128,6 +131,53 @@ export function Fact({ label, dataId, children }: IFactProps): JSX.Element {
             <dt className="text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{label}</dt>
             <dd data-id={dataId} className="min-w-0 text-[length:var(--text-sm)] text-[var(--color-text)]">{children}</dd>
         </>
+    );
+}
+
+//
+// Picks the refs that are branches, local and remote, from a commit's refs as git log's %D names
+// them, in git's order, so the branches fact can draw a badge for each. It drops tags and a
+// detached "HEAD", which names the checked-out commit rather than a branch.
+//
+export function branchRefs(refs: string[]): string[] {
+    return refs.filter(gitRef => gitRef !== "HEAD" && refBadge(gitRef).kind !== "tag");
+}
+
+//
+// Picks the label of the branches fact: "Ref" for one branch and "Refs" for several.
+//
+export function refsLabel(branches: string[]): string {
+    if (branches.length === 1) {
+        return "Ref";
+    }
+    return "Refs";
+}
+
+//
+// What the branches fact shows.
+//
+export interface IBranchesFactProps {
+    // The commit's refs as git log's %D names them, in git's order.
+    refs: string[];
+}
+
+//
+// Shows the branches pointing at the commit as the first of its facts, labelled "Ref" or "Refs",
+// each as the commit list draws its badge, wrapping onto more lines when they do not fit, as the
+// style guide's commit details do. It returns undefined when no branch points at the commit, so
+// the facts then start with "Authored".
+//
+export function BranchesFact({ refs }: IBranchesFactProps): JSX.Element | undefined {
+    const branches = branchRefs(refs);
+    if (branches.length === 0) {
+        return undefined;
+    }
+    return (
+        <Fact label={refsLabel(branches)} dataId="commit-details-refs">
+            <span className="flex flex-wrap gap-[var(--space-1)]">
+                {branches.map(gitRef => <RefBadge key={gitRef} gitRef={gitRef} />)}
+            </span>
+        </Fact>
     );
 }
 
