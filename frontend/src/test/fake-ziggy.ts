@@ -6,10 +6,11 @@
 import type { IZiggyBridge } from "ziggy";
 
 //
-// The calls of window.ziggy that queue a task and report its end, which a fake makes of Jest mocks,
-// with the state file calls the repo explorer page reads and saves its panes' widths with.
+// The calls of window.ziggy that queue a task, cancel tasks and report a task's end, which a fake
+// makes of Jest mocks, with the state file calls the repo explorer page reads and saves its panes'
+// widths with.
 //
-export type FakeTaskZiggy = Pick<IZiggyBridge, "addTask" | "onTaskCompleted" | "removeTaskCompletedListener" | "getState" | "setState">;
+export type FakeTaskZiggy = Pick<IZiggyBridge, "addTask" | "cancelTasks" | "onTaskCompleted" | "removeTaskCompletedListener" | "getState" | "setState">;
 
 //
 // Makes the fake window.ziggy and returns it.
@@ -30,6 +31,7 @@ export function installFakeZiggy<TFake extends Partial<IZiggyBridge>>(fake: TFak
 export function installFakeTaskZiggy(): FakeTaskZiggy {
     return installFakeZiggy({
         addTask: jest.fn(),
+        cancelTasks: jest.fn(),
         onTaskCompleted: jest.fn(),
         removeTaskCompletedListener: jest.fn(),
         getState: jest.fn().mockResolvedValue(undefined),

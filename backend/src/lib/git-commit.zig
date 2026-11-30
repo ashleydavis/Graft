@@ -40,9 +40,11 @@ pub const CommitRequest = struct {
 // summary with only white space is refused before git starts, as git would refuse it. When git
 // fails, such as when a hook refuses the commit, what it wrote goes to the task's log and the text
 // the frontend is sent holds git's own error text, allocated with the allocator, so the user sees
-// why. The function then returns error.GitCommitFailed. Every other error it returns, such as git
-// failing to start or an allocation failing, reaches the user as text of its own, in place of
-// the error's bare name.
+// why. The function then returns error.GitCommitFailed. When the user cancels the commit, the
+// Git interface function stops git and its hooks and the function returns error.Cancelled with no
+// text, so Ziggy reports the task as cancelled and the frontend shows no error. Every other error
+// it returns, such as git failing to start or an allocation failing, reaches the user as text of
+// its own, in place of the error's bare name.
 //
 pub fn commit(
     io: std.Io,
@@ -78,6 +80,9 @@ pub fn commit(
         .repo_path = request.repo_path,
         .args = args,
     }) catch |err| {
+        if (err == error.Cancelled) {
+            return err;
+        }
         services.fail_with("Graft could not run git commit. Check that git is installed and " ++
             "on the PATH, then check the commit pane for the commit before committing again.");
         return err;

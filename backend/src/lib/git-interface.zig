@@ -2,13 +2,17 @@
 // The Git interface: the one function that starts `git`. Every Git operation in Graft goes through
 // it, so a test can give the code above it a mock in its place, and it sends the frontend an
 // event naming each command it ran and how long it took, so the help panel shows every Git command
-// Graft runs.
+// Graft runs. It stops git, and every process git started, when the task running it is
+// cancelled.
 //
 
+const builtin = @import("builtin");
 const std = @import("std");
 const ziggy = @import("ziggy");
 
 const assert = std.debug.assert;
+const native_os = builtin.os.tag;
+const windows = std.os.windows;
 const TaskServices = ziggy.task_runner.TaskServices;
 
 //
@@ -80,8 +84,9 @@ pub const GitCommandEvent = struct {
 
 //
 // The type of the Git interface function: starts `git`, sends the frontend the command and how
-// long it took, and reports how it ended. A plain function pointer, so the code that runs Git
-// takes `run_git` itself as an argument, and a unit test passes a mock instead.
+// long it took, and reports how it ended, or returns error.Cancelled when the task was cancelled.
+// A plain function pointer, so the code that runs Git takes `run_git` itself as an argument, and a
+// unit test passes a mock instead.
 //
 pub const RunGit = *const fn (
     io: std.Io,
@@ -94,9 +99,10 @@ pub const RunGit = *const fn (
 // The Git interface function. Starts `git -C <repo>` with the command's arguments through
 // `start_git`, timing it on the awake clock, which never jumps when the system time is changed.
 // Then it sends the task's event naming the command as the help panel shows it, with how long git
-// ran, so the event is sent once the duration is known. Everything it allocates for the event is
-// freed before it returns. When the event cannot be sent, it frees git's output and returns the
-// error.
+// ran, so the event is sent once the duration is known. A command the task's cancel stopped is
+// sent too, so the help panel lists it, and then the function returns error.Cancelled. Everything
+// it allocates for the event is freed before it returns. When the event cannot be sent, it frees
+// git's output and returns the error.
 //
 pub fn run_git(
     io: std.Io,
@@ -116,7 +122,21 @@ pub fn run_git(
     assert(argv.len == command.args.len + 2);
     const started = std.Io.Clock.awake.now(io);
 
-    const result = try start_git(io, allocator, argv);
+    const result = start_git(io, services, allocator, argv) catch |err| {
+        if (err == error.Cancelled) {
+            try send_git_command_event(
+                io,
+                services,
+                allocator,
+                command,
+                elapsed_milliseconds(.{
+                    .start = started,
+                    .end = std.Io.Clock.awake.now(io),
+                }),
+            );
+        }
+        return err;
+    };
     errdefer allocator.free(result.stdout);
     errdefer allocator.free(result.stderr);
 
@@ -365,17 +385,44 @@ pub fn is_plain_shell_word(word: []const u8) bool {
 }
 
 //
+// How long `start_git` waits for git to write more before it checks again whether the task was
+// cancelled. A tenth of a second stops a cancelled git as soon as a person sees, and the check
+// reads only the messages already waiting for the worker, so each check is quick while git runs.
+//
+const cancel_check_interval_ms = 100;
+
+//
+// The bytes `start_git` makes room for before each read of git's output, as the standard
+// library's `std.process.run` does, so a read never has a buffer too small to make progress.
+//
+const git_output_reserve = 64;
+
+//
+// What `start_git` holds so it can end git and every process git started, such as a hook: a job
+// object on Windows, which the processes git starts join too. On Linux and macOS it is `void`,
+// because git leads a process group of its own, whose id is git's own process id.
+//
+const GitJob = switch (native_os) {
+    .windows => windows.HANDLE,
+    else => void,
+};
+
+//
 // Starts `git` (found on PATH) with the arguments, waits for it to end and reports its exit code,
-// standard output and standard error. Git runs with Graft's own environment, so it reads the
-// user's git config from their home directory and the variables that set the author of a commit,
-// as git in the user's terminal does. A thread Ziggy gave an environment of its own (a test's)
-// passes that one. Any other thread passes a copy of the process's environment, because a spawn
-// given no environment starts git with an empty one on Linux and macOS. A `git` that exits with an
-// error still returns its result, and the caller reads the exit code, because what a failure means
-// depends on the command. The function returns an error when it fails to start `git`.
+// standard output and standard error. Git runs with the environment `git_environ_map` picks. Git
+// and every process it starts, such as a hook, run in a process group of their own on Linux and
+// macOS, or in a job object on Windows, so a cancel ends all of them. While it waits it checks
+// whether the task was cancelled each time git writes and at least every tenth of a second. When
+// it was, it ends git and the processes git started (`stop_git`), waits for them to end and
+// returns error.Cancelled, Ziggy's own error for a cancelled task, so the caller gets the cancel in
+// place of a partial result.
+// A `git` that exits with an error still returns its result, and the caller reads the exit code,
+// because what a failure means depends on the command. It returns an error when it fails to
+// start `git`.
 //
 pub fn start_git(
     io: std.Io,
+    services: TaskServices,
     allocator: std.mem.Allocator,
     args: []const []const u8,
 ) anyerror!GitResult {
@@ -390,29 +437,227 @@ pub fn start_git(
     var arena_state = std.heap.ArenaAllocator.init(allocator);
     defer arena_state.deinit();
 
-    var process_environ: std.process.Environ.Map = undefined;
-    var environ_map: *const std.process.Environ.Map = undefined;
-    if (ziggy.utils.process_env.getEnvironMap()) |thread_environ| {
-        environ_map = thread_environ;
-    } else {
-        process_environ = try ziggy.new_instance.process_environ_map(arena_state.allocator());
-        environ_map = &process_environ;
-    }
-    const result = try std.process.run(allocator, io, .{
-        .argv = argv,
-        .stdout_limit = .unlimited,
-        .stderr_limit = .unlimited,
-        .cwd = .inherit,
-        .environ_map = environ_map,
-        .create_no_window = true,
-        .timeout = .none,
+    const environ_map = try git_environ_map(arena_state.allocator());
+
+    var child = try spawn_git(io, argv, environ_map);
+    defer child.kill(io);
+
+    const job = try contain_git(&child);
+    defer release_git_job(job);
+
+    var multi_reader_buffer: std.Io.File.MultiReader.Buffer(2) = undefined;
+    var multi_reader: std.Io.File.MultiReader = undefined;
+    multi_reader.init(allocator, io, multi_reader_buffer.toStreams(), &.{
+        child.stdout.?,
+        child.stderr.?,
     });
-    const exit_code: ?u8 = if (result.term == .exited) result.term.exited else null;
-    if (exit_code != null) assert(result.term == .exited);
+    defer multi_reader.deinit();
+
+    //
+    // The loop has no fixed bound, because git runs for as long as its command and hooks take. It
+    // ends when git and every process holding its output closes it, which a cancel brings about.
+    //
+    var is_stopped = false;
+    while (true) {
+        if (!is_stopped) {
+            if (services.isCancelled(io, allocator)) {
+                try stop_git(&child, job);
+                is_stopped = true;
+            }
+        }
+        multi_reader.fill(git_output_reserve, .{
+            .duration = .{
+                .raw = .fromMilliseconds(cancel_check_interval_ms),
+                .clock = .awake,
+            },
+        }) catch |err| switch (err) {
+            error.EndOfStream => break,
+            error.Timeout => continue,
+            else => return err,
+        };
+    }
+    try multi_reader.checkAnyError();
+
+    const term = try child.wait(io);
+    assert(child.id == null);
+    if (is_stopped) {
+        return error.Cancelled;
+    }
+
+    const stdout = try allocator.dupe(u8, multi_reader.reader(0).buffered());
+    errdefer allocator.free(stdout);
+
+    const stderr = try allocator.dupe(u8, multi_reader.reader(1).buffered());
+    var exit_code: ?u8 = null;
+    if (term == .exited) {
+        exit_code = term.exited;
+    }
     assert(argv.len == args.len + 1);
     return .{
         .exit_code = exit_code,
-        .stdout = result.stdout,
-        .stderr = result.stderr,
+        .stdout = stdout,
+        .stderr = stderr,
     };
 }
+
+//
+// Picks the environment `start_git` runs git with: Graft's own, so git reads the user's git
+// config from their home directory and the variables that set the author of a commit, as git in
+// the user's terminal does. A thread Ziggy gave an environment of its own (a test's) gets that
+// one. Any other thread gets a copy of the process's environment, allocated with the arena,
+// because a spawn given no environment starts git with an empty one on Linux and macOS.
+//
+pub fn git_environ_map(arena: std.mem.Allocator) !*const std.process.Environ.Map {
+    if (ziggy.utils.process_env.getEnvironMap()) |thread_environ| {
+        return thread_environ;
+    }
+    const process_environ = try arena.create(std.process.Environ.Map);
+    process_environ.* = try ziggy.new_instance.process_environ_map(arena);
+    assert(process_environ.count() > 0);
+    return process_environ;
+}
+
+//
+// Starts git with its standard input closed and its standard output and standard error piped
+// back, with no console window on Windows. On Linux and macOS git leads a new process group, which
+// the processes it starts join. On Windows git starts suspended, so `contain_git` can put it in a
+// job object before it starts any process of its own.
+//
+fn spawn_git(
+    io: std.Io,
+    argv: []const []const u8,
+    environ_map: *const std.process.Environ.Map,
+) !std.process.Child {
+    assert(argv.len > 1);
+    assert(std.mem.eql(u8, argv[0], "git"));
+
+    if (native_os == .windows) {
+        return try std.process.spawn(io, .{
+            .argv = argv,
+            .cwd = .inherit,
+            .environ_map = environ_map,
+            .expand_arg0 = .no_expand,
+            .progress_node = .none,
+            .stdin = .ignore,
+            .stdout = .pipe,
+            .stderr = .pipe,
+            .request_resource_usage_statistics = false,
+            .uid = null,
+            .gid = null,
+            .pgid = null,
+            .start_suspended = true,
+            .create_no_window = true,
+            .disable_aslr = false,
+        });
+    } else {
+        return try std.process.spawn(io, .{
+            .argv = argv,
+            .cwd = .inherit,
+            .environ_map = environ_map,
+            .expand_arg0 = .no_expand,
+            .progress_node = .none,
+            .stdin = .ignore,
+            .stdout = .pipe,
+            .stderr = .pipe,
+            .request_resource_usage_statistics = false,
+            .uid = null,
+            .gid = null,
+            .pgid = 0,
+            .start_suspended = false,
+            .create_no_window = true,
+            .disable_aslr = false,
+        });
+    }
+}
+
+//
+// Makes sure `stop_git` can end git and every process git starts. On Windows it puts the suspended
+// git in a new job object, which every process git starts joins, then lets git run. On Linux and
+// macOS git already leads its own process group, so it returns at once.
+//
+fn contain_git(child: *const std.process.Child) !GitJob {
+    assert(child.id != null);
+
+    if (native_os == .windows) {
+        const job = CreateJobObjectW(null, null) orelse {
+            return error.GitJobNotCreated;
+        };
+        errdefer windows.CloseHandle(job);
+
+        if (!AssignProcessToJobObject(job, child.id.?).toBool()) {
+            return error.GitJobNotAssigned;
+        }
+        if (windows.ntdll.NtResumeThread(child.thread_handle, null) != .SUCCESS) {
+            return error.GitNotResumed;
+        }
+        return job;
+    } else {
+        return {};
+    }
+}
+
+//
+// Ends git and every process git started, such as a hook. On Linux and macOS it sends SIGTERM to
+// git's process group, so git removes its lock files, such as `.git/index.lock`, as it ends, and a
+// hook ends with it. On Windows it ends every process in git's job object.
+//
+fn stop_git(child: *const std.process.Child, job: GitJob) !void {
+    assert(child.id != null);
+
+    if (native_os == .windows) {
+        if (!TerminateJobObject(job, 1).toBool()) {
+            return error.GitNotStopped;
+        }
+    } else {
+        //
+        // A process id of 0 would send the signal to Graft's own process group.
+        //
+        assert(child.id.? > 0);
+        std.posix.kill(-child.id.?, .TERM) catch |err| switch (err) {
+            //
+            // Git and every process in its group have ended already, which is what stopping them
+            // brings about, so there is no process left to stop.
+            //
+            error.ProcessNotFound => {},
+            else => return err,
+        };
+    }
+}
+
+//
+// Frees what `contain_git` made: closes the job object's handle on Windows. The processes in the
+// job keep running until they end or `stop_git` ends them.
+//
+fn release_git_job(job: GitJob) void {
+    if (native_os == .windows) {
+        windows.CloseHandle(job);
+    } else {
+        assert(@TypeOf(job) == void);
+    }
+}
+
+//
+// Windows' CreateJobObjectW, declared here for `contain_git`: makes the job object it puts git in.
+//
+extern "kernel32" fn CreateJobObjectW(
+    attributes: ?*windows.SECURITY_ATTRIBUTES,
+    name: ?windows.LPCWSTR,
+) callconv(.winapi) ?windows.HANDLE;
+
+//
+// Windows' AssignProcessToJobObject, declared here for `contain_git`: puts git in its job object,
+// so the processes git starts join it too.
+//
+extern "kernel32" fn AssignProcessToJobObject(
+    job: windows.HANDLE,
+    process: windows.HANDLE,
+) callconv(.winapi) windows.BOOL;
+
+//
+// Windows' TerminateJobObject, declared here for `stop_git`: ends every process in git's job
+// object when the task is cancelled.
+//
+extern "kernel32" fn TerminateJobObject(
+    job: windows.HANDLE,
+    exit_code: windows.UINT,
+) callconv(.winapi) windows.BOOL;

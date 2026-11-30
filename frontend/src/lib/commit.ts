@@ -1,13 +1,25 @@
 //
 // Commits the staged files for the frontend: queues the backend's commit task, which runs git
-// commit with the user's summary and description, and works out what the changes pane's Commit
-// button shows.
+// commit with the user's summary and description, cancels it and works out what the changes pane's
+// Commit button shows.
 //
 
 import type { IAddTask, ITaskCompletedEvent, ITaskResult } from "ziggy";
-import { IReadCommitsError } from "./commits";
 import { CHANGES_PANE } from "./panes";
 import { err, ok, Result } from "./result";
+
+//
+// Why the commit task made no commit: TaskFailed when it failed, with git's own error text,
+// Cancelled when the user cancelled it and UnexpectedOutput when its result was not a commit's
+// summary.
+//
+export interface ICommitError {
+    // Which of the reasons it is.
+    name: "TaskFailed" | "Cancelled" | "UnexpectedOutput";
+
+    // What went wrong and what to do, ready to show the user.
+    message: string;
+}
 
 //
 // Which repo to commit in, the summary, the description and the id to queue the task under.
@@ -32,7 +44,7 @@ export interface ICommitRequest {
 // interactive, because the user is waiting on it, and calls onDone with the commit's summary or
 // with why no commit was made, which holds git's own error text, once the task ends.
 //
-export function commitStagedFiles(request: ICommitRequest, onDone: (result: Result<string, IReadCommitsError>) => void): void {
+export function commitStagedFiles(request: ICommitRequest, onDone: (result: Result<string, ICommitError>) => void): void {
     function onTaskCompleted(event: ITaskCompletedEvent): void {
         if (event.taskId !== request.taskId) {
             return;
@@ -57,11 +69,28 @@ export function commitStagedFiles(request: ICommitRequest, onDone: (result: Resu
 }
 
 //
-// Turns the result of the commit task into the summary of the commit it made, or into why it made
-// none.
+// Cancels the commit task while it runs, through Ziggy's task cancelling. The backend then stops
+// git and the hooks it started, and the task ends as cancelled. The commit task runs under the
+// changes pane's name, so the Git commands panel lists its command with the pane's, and the cancel
+// names that source.
 //
-export function commitSummaryFromTaskResult(result: ITaskResult): Result<string, IReadCommitsError> {
+export function cancelCommit(): void {
+    window.ziggy.cancelTasks(CHANGES_PANE);
+}
+
+//
+// Turns the result of the commit task into the summary of the commit it made, or into why it made
+// none: a Cancelled error when the user cancelled it, which Ziggy reports as failed with the
+// message "Cancelled".
+//
+export function commitSummaryFromTaskResult(result: ITaskResult): Result<string, ICommitError> {
     if (result.status === "failed") {
+        if (result.errorMessage === "Cancelled") {
+            return err({
+                name: "Cancelled",
+                message: "The commit was cancelled, so no commit was made.",
+            });
+        }
         return err({
             name: "TaskFailed",
             message: result.errorMessage ?? "The commit failed with no description of the error. Graft's log has the details.",

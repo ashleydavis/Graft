@@ -22,7 +22,7 @@ import { useRepo } from "../../components/repo-context";
 import { useToasts } from "../../components/toasts";
 import { repoExplorerActivePane } from "../../lib/active-pane";
 import { explorerPaneSteps } from "../../lib/breadcrumb-trail";
-import { commitStagedFiles } from "../../lib/commit";
+import { cancelCommit, commitStagedFiles } from "../../lib/commit";
 import { IChangedFile } from "../../lib/commit-details";
 import { canReadNextPage, COMMIT_PAGE_SIZE, commitPagesAfterRead, commitPagesReading, ICommitPages, nextPageStart, noCommitPages } from "../../lib/commit-pages";
 import { IBranch, readBranches } from "../../lib/branches";
@@ -99,10 +99,11 @@ export function RepoExplorerPage(): JSX.Element {
 // The changed file's pane is keyed by the number of reads, so its diff is read afresh with the
 // lists. The Commit button commits the staged files with the summary and the description in the
 // commit section, then clears both and reads the changes again, so the staged list empties. The
-// commit pane shows the new commit because it reads the commits afresh each time it opens. It puts
-// a step for each open pane in the breadcrumb trail as panes open and close, and takes them out
-// when the page closes, so the trail always ends with the rightmost pane. Every change to the
-// explorer's state goes through keepMaximisedPaneShown, so a maximised pane that closes or stops
+// commit pane shows the new commit because it reads the commits afresh each time it opens. The
+// Cancel button cancels a running commit, which keeps the summary and the description and reads the
+// changes again. It puts a step for each open pane in the breadcrumb trail as panes open and close,
+// and takes them out when the page closes, so the trail always ends with the rightmost pane.
+// Every change to the explorer's state goes through keepMaximisedPaneShown, so a maximised pane that closes or stops
 // being active puts the other panes back. While a pane is maximised the other panes stay drawn,
 // hidden, so they come back as they were, and the page is as wide as the window, so the maximised
 // pane fills it. Its maximise button gives the focus back to the page, so the keys work at once.
@@ -268,7 +269,9 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     //
     // Commits the staged files with the summary and the description, then clears both and reads
     // the changes again. When git refuses, an error toast shows git's reason and the summary and
-    // the description stay in their boxes, so the user can fix the problem and commit again.
+    // the description stay in their boxes, so the user can fix the problem and commit again. When
+    // the user cancels the commit, no error toast shows, the summary and the description stay in
+    // their boxes and the changes are read again, so the lists show what git holds after the cancel.
     //
     function onCommit(): void {
         setIsCommitting(true);
@@ -280,6 +283,10 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
         }, result => {
             setIsCommitting(false);
             if (!result.ok) {
+                if (result.error.name === "Cancelled") {
+                    readChanges(state => state);
+                    return;
+                }
                 showError(result.error.message);
                 return;
             }
@@ -580,6 +587,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                                 onCommitDescriptionChange={setCommitDescription}
                                 onCommit={onCommit}
                                 onClose={() => setExplorer(closeLinkPane)}
+                                onCancelCommit={cancelCommit}
                                 width={paneWidthOf(1, changesWidth.width)}
                             />
                             {openChange !== undefined && hasResizeHandle(1) && (

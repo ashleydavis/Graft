@@ -2,12 +2,13 @@
 // The changes pane: the column the repo details pane's Changes link opens, headed "Changes", with
 // the working tree's unstaged files and staged files in two lists, as the style guide's Commit
 // page lays them out, a button on each row that stages or unstages the whole file and the commit
-// section under the lists, with the Summary and Description boxes and the Commit button.
+// section under the lists, with the Summary and Description boxes, the Commit button and, while a
+// commit runs, the Cancel button.
 //
 
 import { faAnglesLeft, faAnglesRight, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { IconButton, List, ListItemButton, TextField } from "@mui/material";
+import { Button, IconButton, List, ListItemButton, TextField } from "@mui/material";
 import { JSX, useEffect, useRef } from "react";
 import { ProgressButton } from "../../../components/progress-button";
 import { DetailTooltip, FullTextTooltip } from "../../../components/tooltip";
@@ -87,6 +88,9 @@ export interface IChangesPaneProps {
     // Called when the user clicks the pane's close button.
     onClose(): void;
 
+    // Called when the user clicks the Cancel button while a commit runs.
+    onCancelCommit(): void;
+
     // The width its resize handle set, in pixels, or undefined for its usual width.
     width: number | undefined;
 }
@@ -102,7 +106,7 @@ export interface IChangesPaneProps {
 // the style guide's Commit pane sits under its Changes pane. While it is collapsed it draws the
 // strip with "Changes" down it in its place.
 //
-export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onClose, width }: IChangesPaneProps): JSX.Element {
+export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onCancelCommit, onClose, width }: IChangesPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Changes" title="Changes" paneDataId="changes-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -127,7 +131,7 @@ export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, is
             <div className="flex min-h-0 flex-1 flex-col">
                 <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
             </div>
-            <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} />
+            <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} onCancel={onCancelCommit} />
         </section>
     );
 }
@@ -432,6 +436,9 @@ export interface ICommitSectionProps {
 
     // Called when the user clicks the Commit button.
     onCommit(): void;
+
+    // Called when the user clicks the Cancel button while a commit runs.
+    onCancel(): void;
 }
 
 //
@@ -441,9 +448,10 @@ export interface ICommitSectionProps {
 // the staged files and is disabled while the summary is empty or no file is staged, with a tooltip
 // that names what is missing. The description is optional. While a commit is being made the button
 // is disabled and shows a spinner and "Committing", so the user sees the commit is under way while a
-// pre-commit hook runs.
+// pre-commit hook runs, and the Cancel button shows beside it, so a commit held up by a slow hook
+// can be stopped. The Cancel button is hidden the rest of the time.
 //
-export function CommitSection({ summary, description, stagedCount, isCommitting, onSummaryChange, onDescriptionChange, onCommit }: ICommitSectionProps): JSX.Element {
+export function CommitSection({ summary, description, stagedCount, isCommitting, onSummaryChange, onDescriptionChange, onCommit, onCancel }: ICommitSectionProps): JSX.Element {
     const tip = commitTip(summary, stagedCount);
     return (
         <section data-id="commit-section" aria-label="Commit the staged files" className="flex flex-none flex-col gap-[var(--space-4)] border-t border-[var(--color-border)] px-[var(--space-3)] pb-[var(--space-3)] pt-[var(--space-4)]">
@@ -474,11 +482,20 @@ export function CommitSection({ summary, description, stagedCount, isCommitting,
                     },
                 }}
             />
-            <DetailTooltip title={tip.title} detail={tip.detail}>
-                <span className="block">
-                    <ProgressButton dataId="commit-button" text={commitButtonText(stagedCount)} runningText="Committing" isRunning={isCommitting} isDisabled={!canCommit(summary, stagedCount)} fullWidth={true} onClick={onCommit} />
-                </span>
-            </DetailTooltip>
+            <div className="flex gap-[var(--space-2)]">
+                <DetailTooltip title={tip.title} detail={tip.detail}>
+                    <span className="block min-w-0 flex-1">
+                        <ProgressButton dataId="commit-button" text={commitButtonText(stagedCount)} runningText="Committing" isRunning={isCommitting} isDisabled={!canCommit(summary, stagedCount)} fullWidth={true} onClick={onCommit} />
+                    </span>
+                </DetailTooltip>
+                {isCommitting && (
+                    <DetailTooltip title="Cancel the commit" detail="Stops the commit and the hooks it runs, such as a slow pre-commit hook. No commit is made and the staged files stay staged.">
+                        <Button data-id="commit-cancel" variant="outlined" onClick={onCancel}>
+                            Cancel
+                        </Button>
+                    </DetailTooltip>
+                )}
+            </div>
         </section>
     );
 }

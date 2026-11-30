@@ -2,8 +2,9 @@
 // Tests the `commit` wrapper with the mock of the Git interface function in place of `git`: the
 // arguments it starts git with for a summary alone and for a summary with a description, the text
 // the frontend is sent when git fails (git's own error text, such as a hook's), the text sent when
-// git cannot be started or the error text cannot be allocated, the refusal of an empty summary and
-// that it frees everything when an allocation fails.
+// git cannot be started or the error text cannot be allocated, that a cancelled commit returns the
+// cancel with no text, the refusal of an empty summary and that it frees everything when an
+// allocation fails.
 //
 
 const std = @import("std");
@@ -223,6 +224,29 @@ test "commit sends what to check when git cannot be started" {
             "check the commit pane for the commit before committing again.",
         task.failure.?,
     );
+}
+
+test "commit returns the cancel with no error text when the commit is cancelled" {
+    var task = git_mock.mock_task();
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+
+    const mock_cancelled = comptime git_mock.mock_git(.{
+        .expected_args = &.{},
+        .expected_shown_args = &.{},
+        .exit_code = 0,
+        .stdout = "",
+        .stderr = "",
+        .start_error = error.Cancelled,
+    });
+    try std.testing.expectError(error.Cancelled, git_commit.commit(
+        io,
+        git_mock.mock_services(&task),
+        arena.allocator(),
+        mock_cancelled,
+        commit_request,
+    ));
+    try std.testing.expectEqual(@as(?[]const u8, null), task.failure);
 }
 
 test "commit sends that git made no commit when its error text cannot be allocated" {

@@ -83,11 +83,53 @@ fn delete_test_directory(directory: *const TestDirectory) void {
 }
 
 //
-// Runs git with `start_git`, frees what it wrote and fails the test when it
+// Runs git for a test's own setup and checks, outside any task, with the environment
+// `git_environ_map` picks, as `start_git` runs it, and returns its exit code and what it wrote,
+// which the caller frees with the allocator. `start_git` checks its task's services for a cancel
+// as git runs, so the tests of `start_git` itself run it in a task.
+//
+fn run_test_git(allocator: std.mem.Allocator, args: []const []const u8) !git_interface.GitResult {
+    assert(args.len > 0);
+
+    const argv = try allocator.alloc([]const u8, args.len + 1);
+    defer allocator.free(argv);
+
+    argv[0] = "git";
+    @memcpy(argv[1..], args);
+
+    var arena_state = std.heap.ArenaAllocator.init(allocator);
+    defer arena_state.deinit();
+
+    const result = try std.process.run(allocator, io, .{
+        .argv = argv,
+        .stdout_limit = .unlimited,
+        .stderr_limit = .unlimited,
+        .reserve_amount = 64,
+        .cwd = .inherit,
+        .environ_map = try git_interface.git_environ_map(arena_state.allocator()),
+        .expand_arg0 = .no_expand,
+        .progress_node = .none,
+        .create_no_window = true,
+        .disable_aslr = false,
+        .timeout = .none,
+    });
+    var exit_code: ?u8 = null;
+    if (result.term == .exited) {
+        exit_code = result.term.exited;
+    }
+    return .{
+        .exit_code = exit_code,
+        .stdout = result.stdout,
+        .stderr = result.stderr,
+    };
+}
+
+//
+// Runs git with `run_test_git`, frees what it wrote and fails the test when it
 // did not exit with 0.
 //
 fn run_git_successfully(args: []const []const u8) !void {
-    const result = try git_interface.start_git(io, std.testing.allocator, args);
+    const result = try run_test_git(std.testing.allocator, args);
     defer std.testing.allocator.free(result.stdout);
     defer std.testing.allocator.free(result.stderr);
 
@@ -176,7 +218,7 @@ fn commit_files(directory: *const TestDirectory, file_names: []const []const u8)
 fn read_newest_commit_diff(directory: *const TestDirectory, path: []const u8) ![]const u8 {
     assert(path.len > 0);
 
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
+    const result = try run_test_git(std.testing.allocator, &.{
         "-C",
         directory.path(),
         "diff-tree",
@@ -194,14 +236,116 @@ fn read_newest_commit_diff(directory: *const TestDirectory, path: []const u8) ![
     return result.stdout;
 }
 
-test "start_git reports what git wrote to its standard output and exit code 0" {
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{"--version"});
-    defer std.testing.allocator.free(result.stdout);
-    defer std.testing.allocator.free(result.stderr);
+//
+// The data the start git test task is queued with: the arguments to start git with.
+//
+const StartGitTaskRequest = struct {
+    //
+    // The arguments after `git`.
+    //
+    args: []const []const u8,
+};
 
-    try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
-    try std.testing.expect(std.mem.startsWith(u8, result.stdout, "git version "));
-    try std.testing.expectEqualStrings("", result.stderr);
+//
+// The result of the start git test task: how git ended, as `start_git` reported it. The field
+// names are camelCase because Ziggy turns the struct into the JSON the test reads.
+//
+const StartGitTaskResult = struct {
+    //
+    // The code git exited with, or null when it ended without exiting.
+    //
+    exitCode: ?u8,
+
+    //
+    // What git wrote to its standard output.
+    //
+    stdout: []const u8,
+
+    //
+    // What git wrote to its standard error.
+    //
+    stderr: []const u8,
+};
+
+//
+// A task that starts git with the payload's arguments through `start_git`, with the task's own
+// services, so a test checks `start_git` as the Git interface function runs it.
+//
+fn start_git_task_handler(
+    services: TaskServices,
+    timers: Timers,
+    io_task: std.Io,
+    allocator: std.mem.Allocator,
+    context: TaskContext,
+    payload: StartGitTaskRequest,
+) anyerror!StartGitTaskResult {
+    _ = timers;
+    _ = context;
+    const result = try git_interface.start_git(io_task, services, allocator, payload.args);
+    return .{
+        .exitCode = result.exit_code,
+        .stdout = result.stdout,
+        .stderr = result.stderr,
+    };
+}
+
+//
+// Starts a backend whose only task is the start git test task, queues it with the arguments and
+// waits for the message containing the expected text. Each of the environment's variables is set
+// in the test's environment first, which the backend's threads copy.
+//
+fn expect_start_git_message(
+    args: []const []const u8,
+    environment: []const [2][]const u8,
+    expected_text: []const u8,
+) !void {
+    assert(args.len > 0);
+
+    var native_app: FakeNativeApp = undefined;
+    native_app.init();
+    const directories = try test_environment.useTestEnvironment(
+        std.testing.allocator,
+        native_app.data_tmp,
+    );
+    defer test_environment.freeTestEnvironment(std.testing.allocator, directories);
+    defer native_app.deinit(io, std.testing.allocator);
+
+    for (environment) |variable| {
+        try directories.map.put(variable[0], variable[1]);
+    }
+    try native_app.start(io, std.testing.allocator, native_app.config(2, 2), ziggy.core.App(.{
+        .messages = .{},
+        .tasks = .{
+            .@"start-git" = start_git_task_handler,
+        },
+        .menu = &.{},
+        .ui_files = &.{},
+    }));
+    defer native_app.stop(io, std.testing.allocator);
+
+    const data = try std.json.Stringify.valueAlloc(std.testing.allocator, .{
+        .args = args,
+    }, .{});
+    defer std.testing.allocator.free(data);
+
+    const message = try std.fmt.allocPrint(
+        std.testing.allocator,
+        "{{\"kind\":\"system\",\"name\":\"add-task\",\"data\":{{\"taskId\":\"t1\"," ++
+            "\"taskType\":\"start-git\",\"source\":\"test\",\"data\":{s}}}}}",
+        .{data},
+    );
+    defer std.testing.allocator.free(message);
+
+    try native_app.send(io, std.testing.allocator, message);
+    try native_app.expectMessageContaining(io, std.testing.allocator, expected_text);
+}
+
+test "start_git reports what git wrote to its standard output and exit code 0" {
+    try expect_start_git_message(
+        &.{"--version"},
+        &.{},
+        "\"status\":\"succeeded\",\"outputs\":{\"exitCode\":0,\"stdout\":\"git version ",
+    );
 }
 
 test "start_git runs git in a repo with the arguments it is given" {
@@ -212,18 +356,17 @@ test "start_git runs git in a repo with the arguments it is given" {
     try init_repo(&directory);
     try commit(&directory, "The first commit");
     try commit(&directory, "The second commit");
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
-        "-C",
-        directory.path(),
-        "log",
-        "--format=%s",
-    });
-    defer std.testing.allocator.free(result.stdout);
-    defer std.testing.allocator.free(result.stderr);
-
-    try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
-    try std.testing.expectEqualStrings("The second commit\nThe first commit\n", result.stdout);
-    try std.testing.expectEqualStrings("", result.stderr);
+    try expect_start_git_message(
+        &.{
+            "-C",
+            directory.path(),
+            "log",
+            "--format=%s",
+        },
+        &.{},
+        "\"outputs\":{\"exitCode\":0,\"stdout\":\"The second commit\\nThe first commit\\n\"," ++
+            "\"stderr\":\"\"}",
+    );
 }
 
 test "start_git reports git's error exit code and standard error without failing" {
@@ -232,17 +375,103 @@ test "start_git reports git's error exit code and standard error without failing
     defer delete_test_directory(&directory);
 
     try init_repo(&directory);
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
-        "-C",
-        directory.path(),
-        "log",
-    });
-    defer std.testing.allocator.free(result.stdout);
-    defer std.testing.allocator.free(result.stderr);
+    try expect_start_git_message(
+        &.{
+            "-C",
+            directory.path(),
+            "log",
+        },
+        &.{},
+        "\"outputs\":{\"exitCode\":128,\"stdout\":\"\",\"stderr\":\"fatal: ",
+    );
+}
 
-    try std.testing.expectEqual(@as(?u8, 128), result.exit_code);
-    try std.testing.expectEqualStrings("", result.stdout);
-    try std.testing.expect(result.stderr.len > 0);
+//
+// A task that starts git through `start_git` on a thread of an Io of the test's own, cancels that
+// thread through the Io while `start_git` waits for git and checks `start_git` returns the Io's
+// error.Canceled, so an error from waiting for git's output reaches the caller.
+//
+fn io_cancel_task_handler(
+    services: TaskServices,
+    timers: Timers,
+    io_task: std.Io,
+    allocator: std.mem.Allocator,
+    context: TaskContext,
+    payload: StartGitTaskRequest,
+) anyerror!StartGitTaskResult {
+    _ = timers;
+    _ = context;
+    var threaded: std.Io.Threaded = .init(std.testing.allocator, .{});
+    defer threaded.deinit();
+
+    const io_git = threaded.io();
+    var future = try io_git.concurrent(git_interface.start_git, .{
+        io_git,
+        services,
+        allocator,
+        payload.args,
+    });
+    try io_task.sleep(.fromMilliseconds(300), .awake);
+    try std.testing.expectError(error.Canceled, future.cancel(io_git));
+    return .{
+        .exitCode = 0,
+        .stdout = "canceled",
+        .stderr = "",
+    };
+}
+
+test "start_git returns the error when waiting for git's output fails" {
+    var native_app: FakeNativeApp = undefined;
+    native_app.init();
+    const directories = try test_environment.useTestEnvironment(
+        std.testing.allocator,
+        native_app.data_tmp,
+    );
+    defer test_environment.freeTestEnvironment(std.testing.allocator, directories);
+    defer native_app.deinit(io, std.testing.allocator);
+
+    try native_app.start(io, std.testing.allocator, native_app.config(2, 2), ziggy.core.App(.{
+        .messages = .{},
+        .tasks = .{
+            .@"start-git" = io_cancel_task_handler,
+        },
+        .menu = &.{},
+        .ui_files = &.{},
+    }));
+    defer native_app.stop(io, std.testing.allocator);
+
+    try native_app.send(
+        io,
+        std.testing.allocator,
+        "{\"kind\":\"system\",\"name\":\"add-task\",\"data\":{\"taskId\":\"t1\"," ++
+            "\"taskType\":\"start-git\",\"source\":\"test\",\"data\":{\"args\":" ++
+            "[\"-c\",\"alias.pause=!sleep 1\",\"pause\"]}}}",
+    );
+    try native_app.expectMessageContaining(
+        io,
+        std.testing.allocator,
+        "\"status\":\"succeeded\",\"outputs\":{\"exitCode\":0,\"stdout\":\"canceled\"",
+    );
+}
+
+test "start_git runs git with the environment Ziggy gives the task's thread" {
+    try expect_start_git_message(
+        &.{
+            "var",
+            "GIT_AUTHOR_IDENT",
+        },
+        &.{
+            .{
+                "GIT_AUTHOR_NAME",
+                "Ada Author",
+            },
+            .{
+                "GIT_AUTHOR_EMAIL",
+                "ada@example.com",
+            },
+        },
+        "\"exitCode\":0,\"stdout\":\"Ada Author <ada@example.com> ",
+    );
 }
 
 //
@@ -269,7 +498,7 @@ fn read_commit_hash(
 ) !void {
     std.debug.assert(revision.len > 0);
 
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
+    const result = try run_test_git(std.testing.allocator, &.{
         "-C",
         directory.path(),
         "rev-parse",
@@ -330,7 +559,7 @@ fn expect_log_lists_only(
     args_buffer[arg_count - 1] = "--";
 
     const args = args_buffer[0..arg_count];
-    const result = try git_interface.start_git(io, std.testing.allocator, args);
+    const result = try run_test_git(std.testing.allocator, args);
     defer std.testing.allocator.free(result.stdout);
     defer std.testing.allocator.free(result.stderr);
 
@@ -434,32 +663,27 @@ test "git log with -- after a full hash reads that commit when a branch has the 
     try expect_log_lists_only(&directory, &.{&first_hash}, &first_hash);
 }
 
-test "start_git runs git with the environment Ziggy gives the calling thread" {
+test "git_environ_map gives the environment Ziggy gives the calling thread" {
     var environment = try std.testing.environ.createMap(std.testing.allocator);
     defer environment.deinit();
 
     try environment.put("GIT_AUTHOR_NAME", "Ada Author");
-    try environment.put("GIT_AUTHOR_EMAIL", "ada@example.com");
     ziggy.utils.process_env.setEnvironMap(&environment);
     defer ziggy.utils.process_env.setEnvironMap(null);
 
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
-        "var",
-        "GIT_AUTHOR_IDENT",
-    });
-    defer std.testing.allocator.free(result.stdout);
-    defer std.testing.allocator.free(result.stderr);
+    var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena_state.deinit();
 
-    try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
-    try std.testing.expect(std.mem.startsWith(u8, result.stdout, "Ada Author <ada@example.com> "));
+    const environ_map = try git_interface.git_environ_map(arena_state.allocator());
+    try std.testing.expectEqual(@as(*const std.process.Environ.Map, &environment), environ_map);
 }
 
-test "start_git runs git with the process's environment when the thread has none of its own" {
+test "git_environ_map gives a copy of the process's environment when the thread has none" {
     try std.testing.expectEqual(
         @as(?*const std.process.Environ.Map, null),
         ziggy.utils.process_env.getEnvironMap(),
     );
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
+    const result = try run_test_git(std.testing.allocator, &.{
         "-c",
         "alias.has-home=!test -n \"$HOME\"",
         "has-home",
@@ -470,17 +694,128 @@ test "start_git runs git with the process's environment when the thread has none
     try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
 }
 
+test "git_environ_map frees everything when an allocation fails" {
+    try std.testing.checkAllAllocationFailures(std.testing.allocator, read_git_environ_map, .{});
+}
+
 //
-// Runs `git --version` and frees what it wrote, for the allocation failure test.
+// Picks git's environment with an arena over the allocator and frees it, for the allocation
+// failure test.
 //
-fn run_git_version(allocator: std.mem.Allocator) !void {
-    const result = try git_interface.start_git(io, allocator, &.{"--version"});
+fn read_git_environ_map(allocator: std.mem.Allocator) !void {
+    var arena_state = std.heap.ArenaAllocator.init(allocator);
+    defer arena_state.deinit();
+
+    const environ_map = try git_interface.git_environ_map(arena_state.allocator());
+    assert(environ_map.count() > 0);
+}
+
+//
+// Starts git with the arguments through `start_git` and frees what it wrote, for the allocation
+// failure tests.
+//
+fn start_git_and_free(
+    allocator: std.mem.Allocator,
+    io_task: std.Io,
+    services: TaskServices,
+    args: []const []const u8,
+) !void {
+    const result = try git_interface.start_git(io_task, services, allocator, args);
     allocator.free(result.stdout);
     allocator.free(result.stderr);
 }
 
+//
+// A task that starts git with the payload's arguments through `start_git` once for each
+// allocation it makes, failing that allocation, so the test checks `start_git` frees everything
+// when one fails.
+//
+fn start_git_allocation_failures_task_handler(
+    services: TaskServices,
+    timers: Timers,
+    io_task: std.Io,
+    allocator: std.mem.Allocator,
+    context: TaskContext,
+    payload: StartGitTaskRequest,
+) anyerror!StartGitTaskResult {
+    _ = timers;
+    _ = context;
+    _ = allocator;
+    assert(payload.args.len > 0);
+    try std.testing.checkAllAllocationFailures(
+        std.testing.allocator,
+        start_git_and_free,
+        .{
+            io_task,
+            services,
+            payload.args,
+        },
+    );
+    return .{
+        .exitCode = 0,
+        .stdout = "checked",
+        .stderr = "",
+    };
+}
+
+//
+// Starts a backend whose only task runs `start_git` with the arguments once for each allocation
+// it makes, failing that allocation, and waits for the task to report that every run freed
+// everything.
+//
+fn expect_start_git_frees_on_allocation_failure(args: []const []const u8) !void {
+    assert(args.len > 0);
+
+    var native_app: FakeNativeApp = undefined;
+    native_app.init();
+    const directories = try test_environment.useTestEnvironment(
+        std.testing.allocator,
+        native_app.data_tmp,
+    );
+    defer test_environment.freeTestEnvironment(std.testing.allocator, directories);
+    defer native_app.deinit(io, std.testing.allocator);
+
+    try native_app.start(io, std.testing.allocator, native_app.config(2, 2), ziggy.core.App(.{
+        .messages = .{},
+        .tasks = .{
+            .@"start-git" = start_git_allocation_failures_task_handler,
+        },
+        .menu = &.{},
+        .ui_files = &.{},
+    }));
+    defer native_app.stop(io, std.testing.allocator);
+
+    const data = try std.json.Stringify.valueAlloc(std.testing.allocator, .{
+        .args = args,
+    }, .{});
+    defer std.testing.allocator.free(data);
+
+    const message = try std.fmt.allocPrint(
+        std.testing.allocator,
+        "{{\"kind\":\"system\",\"name\":\"add-task\",\"data\":{{\"taskId\":\"t1\"," ++
+            "\"taskType\":\"start-git\",\"source\":\"test\",\"data\":{s}}}}}",
+        .{data},
+    );
+    defer std.testing.allocator.free(message);
+
+    try native_app.send(io, std.testing.allocator, message);
+    try native_app.expectMessageContaining(
+        io,
+        std.testing.allocator,
+        "\"status\":\"succeeded\",\"outputs\":{\"exitCode\":0,\"stdout\":\"checked\"",
+    );
+}
+
 test "start_git frees everything when an allocation fails" {
-    try std.testing.checkAllAllocationFailures(std.testing.allocator, run_git_version, .{});
+    try expect_start_git_frees_on_allocation_failure(&.{"--version"});
+}
+
+test "start_git frees its standard output when an allocation for its standard error fails" {
+    try expect_start_git_frees_on_allocation_failure(&.{
+        "-c",
+        "alias.both=!echo out; echo err >&2",
+        "both",
+    });
 }
 
 //
@@ -714,6 +1049,166 @@ test "run_git frees everything when an allocation fails" {
         std.testing.allocator,
         "\"status\":\"succeeded\",\"outputs\":{\"stdout\":\"checked\"}",
     );
+}
+
+//
+// A task that runs `git commit` in the repo through `run_git`, with a fixed author so it runs
+// without the user's own git config, for the cancel test, whose pre-commit hook holds the commit.
+//
+fn held_commit_task_handler(
+    services: TaskServices,
+    timers: Timers,
+    io_task: std.Io,
+    allocator: std.mem.Allocator,
+    context: TaskContext,
+    payload: LogTaskRequest,
+) anyerror!LogTaskResult {
+    _ = timers;
+    _ = context;
+    const result = try git_interface.run_git(io_task, services, allocator, .{
+        .repo_path = payload.repoPath,
+        .args = &.{
+            "-c",
+            "user.name=Graft Test",
+            "-c",
+            "user.email=graft-test@example.com",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "--allow-empty",
+            "--message",
+            "Held by the hook",
+        },
+    });
+    return .{
+        .stdout = result.stdout,
+    };
+}
+
+//
+// The pre-commit hook of the cancel test: it writes `hook-started` in the repo, sleeps, then
+// writes `hook-finished`, so `hook-finished` appears only when the hook outlives the cancel.
+//
+const sleeping_hook =
+    \\#!/bin/sh
+    \\touch hook-started
+    \\sleep 2
+    \\touch hook-finished
+    \\
+;
+
+//
+// Checks whether the file exists under the test directory, so the cancel test can read the
+// marker files its pre-commit hook writes.
+//
+fn is_test_file(directory: *const TestDirectory, name: []const u8) !bool {
+    var path_buffer: [128]u8 = undefined;
+    const path = try std.fmt.bufPrint(&path_buffer, "{s}/{s}", .{
+        directory.path(),
+        name,
+    });
+    std.Io.Dir.cwd().access(io, path, .{}) catch |err| switch (err) {
+        error.FileNotFound => return false,
+        else => return err,
+    };
+    return true;
+}
+
+test "run_git stops git and its hook when the task is cancelled and sends the command" {
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    try init_repo(&directory);
+
+    var hook_path_buffer: [128]u8 = undefined;
+    const hook_path = try std.fmt.bufPrint(&hook_path_buffer, "{s}/.git/hooks/pre-commit", .{
+        directory.path(),
+    });
+    try std.Io.Dir.cwd().writeFile(io, .{
+        .sub_path = hook_path,
+        .data = sleeping_hook,
+        .flags = .{
+            .permissions = .executable_file,
+        },
+    });
+
+    var native_app: FakeNativeApp = undefined;
+    native_app.init();
+    const directories = try test_environment.useTestEnvironment(
+        std.testing.allocator,
+        native_app.data_tmp,
+    );
+    defer test_environment.freeTestEnvironment(std.testing.allocator, directories);
+    defer native_app.deinit(io, std.testing.allocator);
+
+    try native_app.start(io, std.testing.allocator, native_app.config(2, 2), ziggy.core.App(.{
+        .messages = .{},
+        .tasks = .{
+            .commit = held_commit_task_handler,
+        },
+        .menu = &.{},
+        .ui_files = &.{},
+    }));
+    defer native_app.stop(io, std.testing.allocator);
+
+    const message = try std.fmt.allocPrint(
+        std.testing.allocator,
+        "{{\"kind\":\"system\",\"name\":\"add-task\",\"data\":{{\"taskId\":\"t1\"," ++
+            "\"taskType\":\"commit\",\"source\":\"test\",\"data\":{{\"repoPath\":\"{s}\"}}}}}}",
+        .{directory.path()},
+    );
+    defer std.testing.allocator.free(message);
+
+    try native_app.send(io, std.testing.allocator, message);
+
+    //
+    // The hook writes hook-started as it starts, so the cancel arrives while git waits on it.
+    //
+    var waited_ms: u32 = 0;
+    while (!try is_test_file(&directory, "hook-started")) {
+        try std.testing.expect(waited_ms < 20_000);
+        try io.sleep(.fromMilliseconds(10), .awake);
+        waited_ms += 10;
+    }
+    try native_app.send(
+        io,
+        std.testing.allocator,
+        "{\"kind\":\"system\",\"name\":\"cancel-tasks\",\"data\":\"test\"}",
+    );
+    try native_app.expectMessageContaining(
+        io,
+        std.testing.allocator,
+        "\"command\":\"git -c 'user.name=Graft Test' -c user.email=graft-test@example.com " ++
+            "-c commit.gpgsign=false commit --allow-empty --message 'Held by the hook'\"",
+    );
+    try native_app.expectMessageContaining(
+        io,
+        std.testing.allocator,
+        "\"status\":\"failed\",\"error\":{\"message\":\"Cancelled\"}," ++
+            "\"errorMessage\":\"Cancelled\"",
+    );
+
+    //
+    // The hook would write hook-finished two seconds after it started, so waiting past that
+    // shows it was ended with git.
+    //
+    try io.sleep(.fromMilliseconds(3_000), .awake);
+    try std.testing.expect(!try is_test_file(&directory, "hook-finished"));
+    try std.testing.expect(!try is_test_file(&directory, ".git/index.lock"));
+
+    const head = try run_test_git(std.testing.allocator, &.{
+        "-C",
+        directory.path(),
+        "rev-parse",
+        "--verify",
+        "--quiet",
+        "HEAD",
+    });
+    defer std.testing.allocator.free(head.stdout);
+    defer std.testing.allocator.free(head.stderr);
+
+    try std.testing.expectEqual(@as(?u8, 1), head.exit_code);
 }
 
 test "git_command_event writes the cd into the repo and the shown command for a shell" {
@@ -1078,7 +1573,7 @@ fn read_page(
         command.repo_path,
     };
     const args = try std.mem.concat(arena, []const u8, &.{ &repo_args, command.args });
-    const result = try git_interface.start_git(io, arena, args);
+    const result = try run_test_git(arena, args);
     try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
     const commits = try git_log.parse_log_output(arena, result.stdout, test_page_size);
     try std.testing.expect(commits.len <= test_page_size);
@@ -1225,7 +1720,7 @@ test "every page read from every branch and HEAD lists each of their commits onc
         try std.testing.expectEqualStrings(expected_title, title);
     }
 
-    const whole_log = try git_interface.start_git(io, arena, &.{
+    const whole_log = try run_test_git(arena, &.{
         "-C",
         directory.path(),
         "log",
@@ -1338,7 +1833,7 @@ fn expect_log_command_parses(
     argv[0] = "-C";
     argv[1] = directory.path();
     @memcpy(argv[2..], command.args);
-    const result = try git_interface.start_git(io, arena.allocator(), argv);
+    const result = try run_test_git(arena.allocator(), argv);
     try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
 
     const commits = try git_log.parse_log_output(arena.allocator(), result.stdout, 50);
@@ -1362,7 +1857,7 @@ test "the log wrapper's commands read a signed commit when log.showSignature is 
     var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena.deinit();
 
-    const signed = try git_interface.start_git(io, arena.allocator(), &.{
+    const signed = try run_test_git(arena.allocator(), &.{
         "-C",
         directory.path(),
         "cat-file",
@@ -1371,7 +1866,7 @@ test "the log wrapper's commands read a signed commit when log.showSignature is 
     });
     try std.testing.expect(std.mem.indexOf(u8, signed.stdout, "gpgsig") != null);
 
-    const head = try git_interface.start_git(io, arena.allocator(), &.{
+    const head = try run_test_git(arena.allocator(), &.{
         "-C",
         directory.path(),
         "rev-parse",
@@ -1452,7 +1947,7 @@ fn make_repo_with_hash_named_file(
     });
     try commit(directory, "Add the notes");
 
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
+    const result = try run_test_git(std.testing.allocator, &.{
         "-C",
         directory.path(),
         "rev-parse",
@@ -1514,9 +2009,9 @@ fn run_changed_files_diff_tree(
         "--",
     };
     if (options.ends_with_separator) {
-        return git_interface.start_git(io, std.testing.allocator, &args);
+        return run_test_git(std.testing.allocator, &args);
     } else {
-        return git_interface.start_git(io, std.testing.allocator, args[0 .. args.len - 1]);
+        return run_test_git(std.testing.allocator, args[0 .. args.len - 1]);
     }
 }
 
@@ -1580,7 +2075,7 @@ test "git diff-tree with -- after a hash reads a file's diff when a file has the
     var hash: [diff_tree_hash_length]u8 = undefined;
     try make_repo_with_hash_named_file(&directory, &hash);
 
-    const result = try git_interface.start_git(io, std.testing.allocator, &.{
+    const result = try run_test_git(std.testing.allocator, &.{
         "-C",
         directory.path(),
         "diff-tree",
@@ -1613,7 +2108,7 @@ fn read_test_repo_branches(
         },
         git_branch.read_branches_args,
     });
-    const result = try git_interface.start_git(io, arena, args);
+    const result = try run_test_git(arena, args);
     try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
     return git_branch.parse_branch_output(arena, result.stdout);
 }
@@ -1698,7 +2193,7 @@ test "the log wrapper's branch page lists only the branch's commits when a tag h
         },
         command.args,
     });
-    const result = try git_interface.start_git(io, arena.allocator(), args);
+    const result = try run_test_git(arena.allocator(), args);
     try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
 
     const commits = try git_log.parse_log_output(arena.allocator(), result.stdout, 50);

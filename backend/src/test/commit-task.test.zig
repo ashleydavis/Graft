@@ -1,7 +1,8 @@
 //
 // Tests the commit task the way the frontend runs it: each test starts a backend with Ziggy's fake
 // native app, registering the task made with a mock of the Git interface function, queues it as
-// the frontend does and checks how it ends, with git's error text when git fails.
+// the frontend does and checks how it ends, with git's error text when git fails and as cancelled,
+// with no text of its own, when git is cancelled.
 //
 
 const std = @import("std");
@@ -97,5 +98,20 @@ test "the commit task fails with git's error text when a hook refuses the commit
     try expect_task_message(
         comptime commit_mock(1, "The pre-commit hook found a problem.\n"),
         "Git did not make the commit:\\nThe pre-commit hook found a problem.",
+    );
+}
+
+test "the commit task ends as cancelled with no error text of its own when git is cancelled" {
+    try expect_task_message(
+        comptime git_mock.mock_git(.{
+            .expected_args = &.{},
+            .expected_shown_args = &.{},
+            .exit_code = 0,
+            .stdout = "",
+            .stderr = "",
+            .start_error = error.Cancelled,
+        }),
+        "\"status\":\"failed\",\"error\":{\"message\":\"Cancelled\"}," ++
+            "\"errorMessage\":\"Cancelled\"",
     );
 }

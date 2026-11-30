@@ -1,12 +1,13 @@
 //
 // Tests committing the staged files in the frontend: the commit task queued through a fake
-// window.ziggy made of Jest mocks, how the task's result is checked and turned into the commit's
-// summary or into why no commit was made, including git's own error text, and what the Commit
-// button shows and whether it can commit for each summary and count of staged files.
+// window.ziggy made of Jest mocks, the cancel sent for it, how the task's result is checked and
+// turned into the commit's summary or into why no commit was made, including git's own error text
+// and a cancel, and what the Commit button shows and whether it can commit for each summary and
+// count of staged files.
 //
 
 import type { ITaskCompletedEvent, ITaskResult } from "ziggy";
-import { canCommit, commitButtonText, commitSummaryFromTaskResult, commitStagedFiles, commitTip } from "../../lib/commit";
+import { cancelCommit, canCommit, commitButtonText, commitSummaryFromTaskResult, commitStagedFiles, commitTip } from "../../lib/commit";
 import { installFakeTaskZiggy } from "../fake-ziggy";
 
 //
@@ -65,7 +66,32 @@ describe("commitStagedFiles", () => {
     });
 });
 
+describe("cancelCommit", () => {
+    test("cancels the tasks of the changes pane, which the commit task runs under", () => {
+        const ziggy = installFakeTaskZiggy();
+        cancelCommit();
+        expect(ziggy.cancelTasks).toHaveBeenCalledWith("changes-pane");
+        expect(ziggy.cancelTasks).toHaveBeenCalledTimes(1);
+    });
+});
+
 describe("commitSummaryFromTaskResult", () => {
+    test("gives a Cancelled error when the task was cancelled", () => {
+        expect(commitSummaryFromTaskResult({
+            taskId: "t1",
+            status: "failed",
+            errorMessage: "Cancelled",
+            type: "commit",
+            inputs: null,
+        })).toEqual({
+            ok: false,
+            error: {
+                name: "Cancelled",
+                message: "The commit was cancelled, so no commit was made.",
+            },
+        });
+    });
+
     test("gives git's error text when the task failed", () => {
         expect(commitSummaryFromTaskResult({
             taskId: "t1",

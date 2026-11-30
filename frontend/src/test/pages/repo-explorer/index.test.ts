@@ -17,8 +17,9 @@
 // Its Changes link opens the changes pane, which reads the working tree's changes, opens a changed
 // file's pane on a click or on Enter, and stages or unstages a file and reads the changes again,
 // with the file's pane following the file to the other list. Its close button closes it and its
-// file's pane and makes the repo details pane active. The commit section commits the staged files
-// with the typed summary and description, showing "Committing" and a spinner in the Commit button
+// file's pane and makes the repo details pane active. The commit section's Cancel button cancels a
+// running commit, keeping the summary and the description with no error. The commit section
+// commits the staged files with the typed summary and description, showing "Committing" and a spinner in the Commit button
 // until the commit task ends, clears them and reads the changes again, or shows git's error text
 // in an error toast and keeps them. A failed read of the commits or the changes shows its error in
 // the pane's error row and in an error toast, and a failed stage in a toast alone. It checks the
@@ -2191,6 +2192,41 @@ describe("RepoExplorerPage commit section", () => {
         expect(elementWithDataId("commit-button").textContent).toBe("Commit 1 file");
         expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
         expect(paneTaskCount(ziggy)).toBe(2);
+    });
+});
+
+describe("RepoExplorerPage commit cancel", () => {
+    test("the Cancel button cancels the running commit, which keeps the summary, shows no error and reads the changes again", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        typeInCommitBox("commit-summary", "Remove the old file");
+        expect(document.querySelector("[data-id=\"commit-cancel\"]")).toBeNull();
+        fireEvent.click(elementWithDataId("commit-button"));
+        fireEvent.click(elementWithDataId("commit-cancel"));
+        expect(ziggy.cancelTasks).toHaveBeenCalledWith("changes-pane");
+
+        const task: IAddTask = paneTask(ziggy, 1);
+        const onTaskCompleted = paneTaskListener(ziggy, 1);
+        act(() => {
+            onTaskCompleted({
+                taskId: task.taskId,
+                result: {
+                    taskId: task.taskId,
+                    status: "failed",
+                    errorMessage: "Cancelled",
+                    type: "commit",
+                    inputs: null,
+                },
+            });
+        });
+        expect(document.querySelector("[data-id=\"error-toast\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-cancel\"]")).toBeNull();
+        expect(elementWithDataId("commit-summary")).toHaveProperty("value", "Remove the old file");
+        expect(elementWithDataId("commit-button")).toHaveProperty("disabled", false);
+        expect(taskTypeAt(ziggy, 2)).toBe("working-changes");
+        completeTaskAt(ziggy, 2, changesJson);
+        expect(await screen.findByText("Staged (1)")).not.toBeNull();
+        expect(elementWithDataId("commit-summary")).toHaveProperty("value", "Remove the old file");
     });
 });
 

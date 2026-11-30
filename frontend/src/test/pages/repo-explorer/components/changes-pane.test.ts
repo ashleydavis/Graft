@@ -10,7 +10,8 @@
 // Description box, each reporting its changes, the Commit button counts the staged files, is
 // disabled while the summary is empty, no file is staged or a commit is being made, with a tooltip
 // that names what is missing, shows a spinner and "Committing" while a commit is being made and
-// reports its click once enabled.
+// reports its click once enabled, and the Cancel button shows only while a commit runs and reports
+// its click.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised, and keeps its own width otherwise. It checks the close button with its Close tooltip
 // at the right of the header reports a close.
@@ -72,6 +73,7 @@ interface IRenderOptions {
     onCommitSummaryChange?: jest.Mock;
     onCommitDescriptionChange?: jest.Mock;
     onCommit?: jest.Mock;
+    onCancelCommit?: jest.Mock;
     isMaximised?: boolean;
     onToggleMaximise?: jest.Mock;
     onClose?: jest.Mock;
@@ -101,6 +103,7 @@ function renderPane(options: IRenderOptions): void {
         onCommitDescriptionChange: options.onCommitDescriptionChange ?? jest.fn(),
         onCommit: options.onCommit ?? jest.fn(),
         onClose: options.onClose ?? jest.fn(),
+        onCancelCommit: options.onCancelCommit ?? jest.fn(),
         width: undefined,
     }));
 }
@@ -466,6 +469,40 @@ describe("ChangesPane commit section", () => {
         });
         const tooltip = await hoverCommitButton();
         expect(tooltip.textContent).toBe("Nothing to commit yetWrite a summary.");
+    });
+
+    test("shows the Cancel button beside the Commit button only while a commit runs and reports its click", () => {
+        const onCancelCommit = jest.fn();
+        renderPane({
+            changes,
+            commitSummary: "Add the notes",
+            isCommitting: true,
+            onCancelCommit,
+        });
+        const cancel = elementWithDataId("commit-cancel");
+        expect(cancel.textContent).toBe("Cancel");
+        expect(cancel.parentElement?.contains(commitButton())).toBe(true);
+        fireEvent.click(cancel);
+        expect(onCancelCommit).toHaveBeenCalledTimes(1);
+    });
+
+    test("hides the Cancel button while no commit runs", () => {
+        renderPane({
+            changes,
+            commitSummary: "Add the notes",
+        });
+        expect(document.querySelector("[data-id=\"commit-cancel\"]")).toBeNull();
+    });
+
+    test("shows what the Cancel button does in its tooltip", async () => {
+        renderPane({
+            changes,
+            commitSummary: "Add the notes",
+            isCommitting: true,
+        });
+        fireEvent.mouseOver(elementWithDataId("commit-cancel"));
+        expect(await screen.findByText("Cancel the commit")).not.toBeNull();
+        expect(screen.getByText("Stops the commit and the hooks it runs, such as a slow pre-commit hook. No commit is made and the staged files stay staged.")).not.toBeNull();
     });
 
     test("shows in the Commit button's tooltip that no file is staged", async () => {
