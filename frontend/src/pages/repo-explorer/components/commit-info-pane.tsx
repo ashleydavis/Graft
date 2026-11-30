@@ -5,6 +5,7 @@
 //
 
 import { Fragment, JSX, ReactNode } from "react";
+import { CopyButton } from "../../../components/copy-button";
 import { codeField, CopyTip, FullTextTooltip, PinnableTooltip } from "../../../components/tooltip";
 import { ICommit } from "../../../lib/commits";
 import { formatDateTime, IDateFormatOptions } from "../../../lib/date-format";
@@ -48,10 +49,11 @@ export interface ICommitInfoPaneProps {
 // as the style guide's full commit details pane lays it out: the commit's title in bold, its
 // description muted under it when the message has more than a title, then its facts in a column
 // of labels and a column of values: who wrote it and when, who made it and when, its hash and its
-// parents. The card is as wide as the file pane's card, whose place it takes. Its border is in the
-// style guide's active pane colour while the pane is active. The page's AnimatedPane column
-// animates it as it opens and closes. While it is collapsed it draws the strip with "Commit
-// details" down it in its place.
+// parents. The title, the description and the full hash each have a copy button at their right,
+// as in the style guide. The card is as wide as the file pane's card, whose place it takes. Its
+// border is in the style guide's active pane colour while the pane is active. The page's
+// AnimatedPane column animates it as it opens and closes. While it is collapsed it draws the strip
+// with "Commit details" down it in its place.
 //
 export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onClose }: ICommitInfoPaneProps): JSX.Element {
     if (isCollapsed) {
@@ -68,9 +70,15 @@ export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise
             <div className="min-h-0 flex-1 overflow-auto">
                 <div className="flex flex-col gap-4 p-4">
                     <div className="flex flex-col gap-2">
-                        <h3 data-id="commit-details-title" className="text-[length:var(--text-lg)] font-[var(--weight-bold)] leading-[var(--leading-tight)] text-[var(--color-text)]">{commit.title}</h3>
+                        <div className="flex items-start gap-2">
+                            <h3 data-id="commit-details-title" className="min-w-0 flex-1 text-[length:var(--text-lg)] font-[var(--weight-bold)] leading-[var(--leading-tight)] text-[var(--color-text)]">{commit.title}</h3>
+                            <CopyButton dataId="commit-details-copy-summary" text={commit.title} label="Copy summary" />
+                        </div>
                         {commit.description !== "" && (
-                            <p data-id="commit-details-description" className="whitespace-pre-wrap text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.description}</p>
+                            <div className="flex items-start gap-2">
+                                <p data-id="commit-details-description" className="min-w-0 flex-1 whitespace-pre-wrap text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.description}</p>
+                                <CopyButton dataId="commit-details-copy-description" text={commit.description} label="Copy description" />
+                            </div>
                         )}
                     </div>
                     <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2">
@@ -81,7 +89,10 @@ export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise
                             <PersonAndDate name={commit.committerName} email={commit.committerEmail} date={formatDateTime(commit.committerDate, dateFormat)} dataId="commit-details-committer-name" />
                         </Fact>
                         <Fact label="Hash" dataId="commit-details-hash">
-                            <code className="break-all font-[family-name:var(--font-mono)]">{commit.hash}</code>
+                            <span className="flex items-center gap-2">
+                                <code className="min-w-0 truncate font-[family-name:var(--font-mono)]">{commit.hash}</code>
+                                <CopyButton dataId="commit-details-copy-hash" text={commit.hash} label="Copy hash" />
+                            </span>
                         </Fact>
                         <Fact label={parentsLabel(commit.parentHashes)} dataId="commit-details-parents">
                             <Parents parentHashes={commit.parentHashes} />

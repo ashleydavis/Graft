@@ -66,7 +66,7 @@ describe("CopyButton", () => {
             button?.click();
         });
         expect(button?.getAttribute("aria-label")).toBe("Copied");
-        expect(button?.querySelector("svg[data-icon=\"check\"]")).not.toBeNull();
+        expect(button?.querySelector("svg[data-icon=\"check\"]")?.getAttribute("data-id")).toBe("the-copy-copied");
         expect(button?.classList.contains("text-[var(--color-success)]")).toBe(true);
         act(() => {
             jest.advanceTimersByTime(COPIED_DURATION_MS - 1);
@@ -77,6 +77,7 @@ describe("CopyButton", () => {
         });
         expect(button?.getAttribute("aria-label")).toBe("Copy command");
         expect(button?.querySelector("svg[data-icon=\"copy\"]")).not.toBeNull();
+        expect(button?.querySelector("[data-id=\"the-copy-copied\"]")).toBeNull();
     });
 
     test("reports a copy the clipboard refuses in the log and shows no tick", async () => {

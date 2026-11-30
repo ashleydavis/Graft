@@ -14,7 +14,8 @@ import { LabelTooltip } from "./tooltip";
 // What the copy button copies, what it is called and how a smoke test finds it.
 //
 export interface ICopyButtonProps {
-    // The data-id of the button.
+    // The data-id of the button. The tick it shows after a copy has this data-id with "-copied"
+    // after it, so a smoke test can see the copy happened.
     dataId: string;
 
     // The text the button copies.
@@ -55,7 +56,8 @@ export function CopyButton({ dataId, text, label }: ICopyButtonProps): JSX.Eleme
                 onClick={() => copyText(text, () => setCopied(true))}
                 className={isCopied ? "text-[var(--color-success)] hover:text-[var(--color-success)]" : ""}
             >
-                <FontAwesomeIcon icon={isCopied ? faCheck : faCopy} />
+                {isCopied && <FontAwesomeIcon data-id={`${dataId}-copied`} icon={faCheck} />}
+                {!isCopied && <FontAwesomeIcon icon={faCopy} />}
             </IconButton>
         </LabelTooltip>
     );

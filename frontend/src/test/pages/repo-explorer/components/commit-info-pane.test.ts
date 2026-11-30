@@ -2,11 +2,11 @@
 // Tests the "Commit details" pane: renders it with a commit and checks that it is headed "Commit
 // details" and shows the commit's title in bold, its description when there is one, its author,
 // committer, dates, hash and parents, that the close button reports it and that its border is in
-// the style guide's active pane colour while it is active. It also checks the parents' label and
-// text.
+// the style guide's active pane colour while it is active. It also checks the copy buttons of the
+// title, the description and the hash, and the parents' label and text.
 //
 
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
@@ -127,6 +127,73 @@ describe("CommitInfoPane", () => {
         renderPane(commitWith([], ""), false, onClose);
         fireEvent.click(elementWithDataId("commit-info-close"));
         expect(onClose).toHaveBeenCalledTimes(1);
+    });
+});
+
+//
+// Puts a fake clipboard on the navigator whose writeText is the mock, because jsdom has none.
+//
+function installFakeClipboard(writeText: jest.Mock): void {
+    Object.defineProperty(navigator, "clipboard", {
+        value: {
+            writeText,
+        },
+        configurable: true,
+    });
+}
+
+//
+// Clicks the copy button with the data-id and waits for the copy to finish.
+//
+async function clickCopyButton(dataId: string): Promise<void> {
+    await act(async () => {
+        fireEvent.click(elementWithDataId(dataId));
+    });
+}
+
+describe("CommitInfoPane copy buttons", () => {
+    test("puts a copy button named Copy summary at the right of the title, which copies the title and shows the tick", async () => {
+        const writeText = jest.fn().mockResolvedValue(undefined);
+        installFakeClipboard(writeText);
+        renderPane(commitWith([], "The note now says\nwhat the second note is."), false, jest.fn());
+        const button = elementWithDataId("commit-details-copy-summary");
+        expect(button.getAttribute("aria-label")).toBe("Copy summary");
+        expect(button.previousElementSibling?.getAttribute("data-id")).toBe("commit-details-title");
+        await clickCopyButton("commit-details-copy-summary");
+        expect(writeText).toHaveBeenCalledWith("Change the note");
+        expect(button.getAttribute("aria-label")).toBe("Copied");
+        expect(elementWithDataId("commit-details-copy-summary-copied").getAttribute("data-icon")).toBe("check");
+    });
+
+    test("puts a copy button named Copy description at the right of the description, which copies the whole description", async () => {
+        const writeText = jest.fn().mockResolvedValue(undefined);
+        installFakeClipboard(writeText);
+        renderPane(commitWith([], "The note now says\nwhat the second note is."), false, jest.fn());
+        const button = elementWithDataId("commit-details-copy-description");
+        expect(button.getAttribute("aria-label")).toBe("Copy description");
+        expect(button.previousElementSibling?.getAttribute("data-id")).toBe("commit-details-description");
+        await clickCopyButton("commit-details-copy-description");
+        expect(writeText).toHaveBeenCalledWith("The note now says\nwhat the second note is.");
+        expect(button.getAttribute("aria-label")).toBe("Copied");
+    });
+
+    test("shows no Copy description button when the message is only a title", () => {
+        renderPane(commitWith([], ""), false, jest.fn());
+        expect(document.querySelector("[data-id=\"commit-details-copy-description\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-details-copy-summary\"]")).not.toBeNull();
+    });
+
+    test("puts a copy button named Copy hash after the full hash, which copies the full hash", async () => {
+        const writeText = jest.fn().mockResolvedValue(undefined);
+        installFakeClipboard(writeText);
+        renderPane(commitWith([], ""), false, jest.fn());
+        const button = elementWithDataId("commit-details-copy-hash");
+        expect(button.getAttribute("aria-label")).toBe("Copy hash");
+        expect(button.previousElementSibling?.textContent).toBe(commitHash);
+        expect(elementWithDataId("commit-details-hash").contains(button)).toBe(true);
+        await clickCopyButton("commit-details-copy-hash");
+        expect(writeText).toHaveBeenCalledWith(commitHash);
+        expect(button.getAttribute("aria-label")).toBe("Copied");
     });
 });
 
