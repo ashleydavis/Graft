@@ -197,13 +197,13 @@ describe("explorerPaneSteps", () => {
         }, undefined)).toEqual([commitPaneSteps[0]]);
     });
 
-    test("has the branch's step, named after the branch, while the branch pane is open", () => {
+    test("has the branch's step, named after the branch with its full ref name in the tooltip, while the branch pane is open", () => {
         expect(explorerPaneSteps({
             ...initialRepoExplorerState,
             openLink: branchLink("feature/x"),
         }, undefined)).toEqual([{
             label: "feature/x",
-            tooltip: "feature/x",
+            tooltip: "refs/heads/feature/x",
             dataId: "breadcrumb-pane-branch",
             options: [],
         }]);
@@ -215,6 +215,29 @@ describe("explorerPaneSteps", () => {
             openLink: branchLink("feature/x"),
             openHash: HASH,
         }, undefined).map(step => step.dataId)).toEqual(["breadcrumb-pane-branch", "breadcrumb-pane-commit"]);
+    });
+
+    test("adds the commit's and the file's steps after the branch's step while a commit and its file are open from the branch pane", () => {
+        expect(explorerPaneSteps({
+            ...initialRepoExplorerState,
+            openLink: branchLink("feature/x"),
+            openHash: HASH,
+            openPath: "notes.txt",
+        }, undefined)).toEqual([
+            {
+                label: "feature/x",
+                tooltip: "refs/heads/feature/x",
+                dataId: "breadcrumb-pane-branch",
+                options: [],
+            },
+            commitPaneSteps[1],
+            {
+                label: "notes.txt",
+                tooltip: "notes.txt",
+                dataId: "breadcrumb-pane-file",
+                options: [],
+            },
+        ]);
     });
 
     test("adds the commit's short hash, with its full hash in the tooltip, while the commit is open", () => {
@@ -296,7 +319,7 @@ describe("explorerPaneSteps", () => {
         ]);
     });
 
-    test("has the tag's name as the step while the tag pane is open", () => {
+    test("has the tag's name as the step, with its full ref name in the tooltip, while the tag pane is open", () => {
         expect(explorerPaneSteps({
             ...initialRepoExplorerState,
             selectedLink: tagLink("v1.0"),
@@ -304,7 +327,7 @@ describe("explorerPaneSteps", () => {
         }, undefined)).toEqual([
             {
                 label: "v1.0",
-                tooltip: "v1.0",
+                tooltip: "refs/tags/v1.0",
                 dataId: "breadcrumb-pane-tag",
                 options: [],
             },

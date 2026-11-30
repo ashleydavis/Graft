@@ -238,12 +238,14 @@ export function pageTrail(pathname: string, repoPath: string | undefined, paneSt
 // Works out the steps for the panes open in the repo explorer to the right of its repo details
 // pane, in the order the page shows them, for pageTrail to put after the repo explorer page's step.
 // The commit pane's step is "Commits" and the changes pane's is "Changes", as the repo details
-// pane's links name them, and the branch pane's step is the branch's name, as its title shows it.
+// pane's links name them, and the branch pane's step is the branch's name, as its title shows it,
+// with the branch's full ref name in its tooltip, so a branch and a tag of the same name differ.
 // The commit details pane's step is the commit's short hash, as the commit pane shows it, with the
 // full hash in its tooltip. A file pane's step is the file's name, with its path in the tooltip,
 // and the "Commit details" pane, open in the file pane's place, has a "Commit details" step. The
 // changes pane's file pane shows only while its file is listed, so the page gives that file's
-// path, or undefined while the pane is closed. The tag pane's step is the tag's name.
+// path, or undefined while the pane is closed. The tag pane's step is the tag's name, with the
+// tag's full ref name in its tooltip.
 //
 export function explorerPaneSteps(state: IRepoExplorerState, changedFilePath: string | undefined): ITrailStep[] {
     const steps: ITrailStep[] = [];
@@ -259,7 +261,7 @@ export function explorerPaneSteps(state: IRepoExplorerState, changedFilePath: st
     if (branchName !== undefined) {
         steps.push({
             label: branchName,
-            tooltip: branchName,
+            tooltip: `refs/heads/${branchName}`,
             dataId: "breadcrumb-pane-branch",
             options: [],
         });
@@ -300,7 +302,7 @@ export function explorerPaneSteps(state: IRepoExplorerState, changedFilePath: st
     if (tagName !== undefined) {
         steps.push({
             label: tagName,
-            tooltip: tagName,
+            tooltip: `refs/tags/${tagName}`,
             dataId: "breadcrumb-pane-tag",
             options: [],
         });

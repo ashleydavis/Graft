@@ -5,9 +5,10 @@
 # trail is "Welcome" with no repo step, opens a test repo of its own with the welcome page's Open
 # repo button, then goes to the About, repo explorer and Help pages and checks the trail in the top
 # bar on each starts with the repo's name and ends with the page's. On the repo explorer page it
-# opens the commit pane, a commit and its file, then the changes pane and a changed file, and checks
-# the trail gains and loses a step for each pane as it opens and closes. Last it goes to the welcome
-# page and checks its trail is "Welcome" alone with the repo open. See test.md.
+# opens the commit pane, a commit and its file, then the branch pane of feature/x, a commit and its
+# file, then the tag pane of v1.0, then the changes pane and a changed file, and checks the trail
+# gains and loses a step for each pane as it opens and closes. Last it goes to the welcome page and
+# checks its trail is "Welcome" alone with the repo open. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -19,6 +20,24 @@ repo="$ZIGGY_TEST_DIR/repo"
 # The test repo's newest commit, "Change the note", which changed notes.txt.
 #
 head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test repo's newest commit"
+
+#
+# A branch at the newest commit, so the repo details pane lists a branch whose pane the test opens.
+#
+git -C "$repo" branch feature/x || fail "could not make the branch feature/x in the test repo"
+
+#
+# Checks the step with the first data-id ends left of where the step with the second starts, so
+# the trail shows them in that order. Usage: check_step_order <first data-id> <second data-id>
+#
+check_step_order() {
+    local first_left first_right second_left second_right
+    read -r first_left first_right <<< "$(bounds_of "$1")"
+    read -r second_left second_right <<< "$(bounds_of "$2")"
+    if [ "$first_right" -gt "$second_left" ]; then
+        fail "the step $1 ($first_left to $first_right) is not before the step $2 ($second_left to $second_right)"
+    fi
+}
 
 start_app_on_start_page
 wait_for_element top-bar-trail 30
@@ -55,6 +74,39 @@ wait_for_text breadcrumb-repo "repo" 5
 click file-pane-close
 wait_for_missing_element breadcrumb-pane-file 30
 wait_for_element breadcrumb-pane-commit 5
+
+click repo-details-branch-feature/x
+wait_for_text breadcrumb-pane-branch "feature/x" 30
+wait_for_in_view breadcrumb-pane-branch 30
+wait_for_missing_element breadcrumb-pane-commits 30
+wait_for_missing_element breadcrumb-pane-commit 30
+wait_for_element "commit-$head_hash" 30
+click "commit-$head_hash"
+wait_for_text breadcrumb-pane-commit "${head_hash:0:7}" 30
+wait_for_in_view breadcrumb-pane-commit 30
+click changed-file-notes.txt
+wait_for_text breadcrumb-pane-file "notes.txt" 30
+wait_for_in_view breadcrumb-pane-file 30
+wait_for_text breadcrumb-pane-branch "feature/x" 5
+check_step_order breadcrumb-repo breadcrumb-page
+check_step_order breadcrumb-page breadcrumb-pane-branch
+check_step_order breadcrumb-pane-branch breadcrumb-pane-commit
+check_step_order breadcrumb-pane-commit breadcrumb-pane-file
+press_key Escape
+wait_for_missing_element breadcrumb-pane-file 30
+wait_for_element breadcrumb-pane-commit 5
+press_key Escape
+wait_for_missing_element breadcrumb-pane-commit 30
+wait_for_element breadcrumb-pane-branch 5
+press_key Escape
+wait_for_missing_element breadcrumb-pane-branch 30
+
+click repo-details-tag-v1.0
+wait_for_text breadcrumb-pane-tag "v1.0" 30
+wait_for_in_view breadcrumb-pane-tag 30
+check_step_order breadcrumb-page breadcrumb-pane-tag
+click tag-close
+wait_for_missing_element breadcrumb-pane-tag 30
 
 printf 'The changed note.\n' > "$repo/notes.txt" || fail "could not change notes.txt"
 click repo-details-changes
