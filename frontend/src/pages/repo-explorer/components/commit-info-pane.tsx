@@ -50,12 +50,13 @@ export interface ICommitInfoPaneProps {
 // pane and restores it and a button that closes the pane, as the style guide's full commit details
 // pane lays it out: the commit's title in bold, its description muted under it when the message
 // has more than a title, then its facts in a column of labels and a column of values: the branches
-// pointing at it when there are any, who wrote it and when, who made it and when, its hash and its
-// parents. The title, the description and the full hash each have a copy button at their right,
-// as in the style guide. The card is as wide as the file pane's card, whose place it takes. Its
-// border is in the style guide's active pane colour while the pane is active. The page's
-// AnimatedPane column animates it as it opens and closes. While it is collapsed it draws the strip
-// with "Commit details" down it in its place.
+// pointing at it when there are any, who wrote it and when, who made it and when (one "Author" row
+// when they are the same person at the same time), its hash and its parents. The title, the
+// description and the full hash each have a copy button at their right, as in the style guide.
+// The card is as wide as the file pane's card, whose place it takes. Its border is in the style
+// guide's active pane colour while the pane is active. The page's AnimatedPane column animates it
+// as it opens and closes. While it is collapsed it draws the strip with "Commit details" down it
+// in its place.
 //
 export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onClose }: ICommitInfoPaneProps): JSX.Element {
     if (isCollapsed) {
@@ -85,12 +86,7 @@ export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise
                     </div>
                     <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2">
                         <BranchesFact refs={commit.refs} />
-                        <Fact label="Authored" dataId="commit-details-author">
-                            <PersonAndDate name={commit.authorName} email={commit.authorEmail} date={formatDateTime(commit.authorDate, dateFormat)} dataId="commit-details-author-name" />
-                        </Fact>
-                        <Fact label="Committed" dataId="commit-details-committer">
-                            <PersonAndDate name={commit.committerName} email={commit.committerEmail} date={formatDateTime(commit.committerDate, dateFormat)} dataId="commit-details-committer-name" />
-                        </Fact>
+                        <AuthorshipFacts commit={commit} dateFormat={dateFormat} />
                         <Fact label="Hash" dataId="commit-details-hash">
                             <span className="flex items-center gap-2">
                                 <code className="min-w-0 truncate font-[family-name:var(--font-mono)]">{commit.hash}</code>
@@ -108,13 +104,65 @@ export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise
 }
 
 //
+// What the author and committer facts show.
+//
+export interface IAuthorshipFactsProps {
+    // The commit whose author and committer are shown.
+    commit: ICommit;
+
+    // The locale and time zone the commit's dates are shown in.
+    dateFormat: IDateFormatOptions;
+}
+
+//
+// Shows who wrote the commit and when and who made it and when. When they are the same person at
+// the same time it shows one "Author" row, as the style guide's commit details do, because a
+// second row would repeat the first. Otherwise it shows an "Authored" row and a "Committed" row.
+//
+export function AuthorshipFacts({ commit, dateFormat }: IAuthorshipFactsProps): JSX.Element {
+    if (isCommittedByAuthor(commit)) {
+        return (
+            <Fact label="Author" dataId="commit-details-author">
+                <PersonAndDate name={commit.authorName} email={commit.authorEmail} date={formatDateTime(commit.authorDate, dateFormat)} dataId="commit-details-author-name" />
+            </Fact>
+        );
+    }
+    return (
+        <>
+            <Fact label="Authored" dataId="commit-details-author">
+                <PersonAndDate name={commit.authorName} email={commit.authorEmail} date={formatDateTime(commit.authorDate, dateFormat)} dataId="commit-details-author-name" />
+            </Fact>
+            <Fact label="Committed" dataId="commit-details-committer">
+                <PersonAndDate name={commit.committerName} email={commit.committerEmail} date={formatDateTime(commit.committerDate, dateFormat)} dataId="commit-details-committer-name" />
+            </Fact>
+        </>
+    );
+}
+
+//
+// Checks whether the commit's committer is its author at the same date and time: the same name,
+// the same email and the same moment. AuthorshipFacts uses it to show one "Author" row in
+// place of the "Authored" and "Committed" rows.
+//
+export function isCommittedByAuthor(commit: ICommit): boolean {
+    if (commit.authorName !== commit.committerName) {
+        return false;
+    }
+    if (commit.authorEmail !== commit.committerEmail) {
+        return false;
+    }
+    return commit.authorDate.getTime() === commit.committerDate.getTime();
+}
+
+//
 // What one of the commit's facts shows.
 //
 export interface IFactProps {
     // The fact's label, as in "Hash".
     label: string;
 
-    // The data-id of the fact's value, so a smoke test can read it.
+    // The data-id of the fact's value, so a smoke test can read it. The label's data-id is this
+    // with "-label" after it.
     dataId: string;
 
     // The fact's value.
@@ -128,7 +176,7 @@ export interface IFactProps {
 export function Fact({ label, dataId, children }: IFactProps): JSX.Element {
     return (
         <>
-            <dt className="text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{label}</dt>
+            <dt data-id={`${dataId}-label`} className="text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{label}</dt>
             <dd data-id={dataId} className="min-w-0 text-[length:var(--text-sm)] text-[var(--color-text)]">{children}</dd>
         </>
     );

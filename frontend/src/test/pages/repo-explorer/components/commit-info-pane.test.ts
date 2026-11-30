@@ -3,15 +3,16 @@
 // details" and shows the commit's title in bold, its description when there is one, its author,
 // committer, dates, hash and parents, that the close button reports it and that its border is in
 // the style guide's active pane colour while it is active. It also checks the copy buttons of the
-// title, the description and the hash, the parents' label and text, and the Refs row of the
-// branches pointing at the commit.
+// title, the description and the hash, the parents' label and text, the Refs row of the branches
+// pointing at the commit, and that it shows one "Author" row in place of the "Authored" and
+// "Committed" rows only when the committer is the author at the same date and time.
 //
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
-import { branchRefs, CommitInfoPane, parentSeparator, parentsLabel, refsLabel } from "../../../../pages/repo-explorer/components/commit-info-pane";
+import { branchRefs, CommitInfoPane, isCommittedByAuthor, parentSeparator, parentsLabel, refsLabel } from "../../../../pages/repo-explorer/components/commit-info-pane";
 
 //
 // The hash of the commit the pane shows.
@@ -45,6 +46,19 @@ function commitWithRefs(refs: string[]): ICommit {
     return {
         ...commitWith([], ""),
         refs,
+    };
+}
+
+//
+// Builds a commit by Ada Author with the committer's name, email and date the test gives, so each
+// test can make one of the three differ from the author's.
+//
+function commitByAuthor(changes: { committerName: string; committerEmail: string; committerDate: Date }): ICommit {
+    return {
+        ...commitWith(["2222222222222222222222222222222222222222"], ""),
+        committerName: changes.committerName,
+        committerEmail: changes.committerEmail,
+        committerDate: changes.committerDate,
     };
 }
 
@@ -273,6 +287,79 @@ describe("CommitInfoPane collapse and maximise", () => {
         expect(document.querySelector("[data-id=\"commit-info-pane-collapse\"]")).toBeNull();
         fireEvent.click(elementWithDataId("commit-info-maximise"));
         expect(onToggleMaximise).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("CommitInfoPane author and committer", () => {
+    test("shows one Author row with the name, the email and the date when the committer is the author at the same time", () => {
+        renderPane(commitByAuthor({
+            committerName: "Ada Author",
+            committerEmail: "ada@example.com",
+            committerDate: new Date("2026-01-03T09:00:00Z"),
+        }), false, jest.fn());
+        expect(elementWithDataId("commit-details-author-label").textContent).toBe("Author");
+        expect(plainSpaces(elementWithDataId("commit-details-author").textContent)).toBe("Ada Author <ada@example.com>Jan 3, 2026, 9:00 AM");
+        expect(document.querySelector("[data-id=\"commit-details-committer\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-details-committer-label\"]")).toBeNull();
+    });
+
+    test("shows the Authored and Committed rows when the committer's name differs", () => {
+        renderPane(commitByAuthor({
+            committerName: "Cy Committer",
+            committerEmail: "ada@example.com",
+            committerDate: new Date("2026-01-03T09:00:00Z"),
+        }), false, jest.fn());
+        expect(elementWithDataId("commit-details-author-label").textContent).toBe("Authored");
+        expect(elementWithDataId("commit-details-committer-label").textContent).toBe("Committed");
+        expect(plainSpaces(elementWithDataId("commit-details-committer").textContent)).toBe("Cy Committer <ada@example.com>Jan 3, 2026, 9:00 AM");
+    });
+
+    test("shows the Authored and Committed rows when the committer's email differs", () => {
+        renderPane(commitByAuthor({
+            committerName: "Ada Author",
+            committerEmail: "ada@work.example.com",
+            committerDate: new Date("2026-01-03T09:00:00Z"),
+        }), false, jest.fn());
+        expect(elementWithDataId("commit-details-author-label").textContent).toBe("Authored");
+        expect(elementWithDataId("commit-details-committer-label").textContent).toBe("Committed");
+        expect(plainSpaces(elementWithDataId("commit-details-committer").textContent)).toBe("Ada Author <ada@work.example.com>Jan 3, 2026, 9:00 AM");
+    });
+
+    test("shows the Authored and Committed rows when the committer's date differs", () => {
+        renderPane(commitByAuthor({
+            committerName: "Ada Author",
+            committerEmail: "ada@example.com",
+            committerDate: new Date("2026-01-04T10:00:00Z"),
+        }), false, jest.fn());
+        expect(elementWithDataId("commit-details-author-label").textContent).toBe("Authored");
+        expect(elementWithDataId("commit-details-committer-label").textContent).toBe("Committed");
+        expect(plainSpaces(elementWithDataId("commit-details-committer").textContent)).toBe("Ada Author <ada@example.com>Jan 4, 2026, 10:00 AM");
+    });
+});
+
+describe("isCommittedByAuthor", () => {
+    test("is true only when the name, the email and the date and time all match", () => {
+        const sameDate = new Date("2026-01-03T09:00:00Z");
+        expect(isCommittedByAuthor(commitByAuthor({
+            committerName: "Ada Author",
+            committerEmail: "ada@example.com",
+            committerDate: sameDate,
+        }))).toBe(true);
+        expect(isCommittedByAuthor(commitByAuthor({
+            committerName: "Cy Committer",
+            committerEmail: "ada@example.com",
+            committerDate: sameDate,
+        }))).toBe(false);
+        expect(isCommittedByAuthor(commitByAuthor({
+            committerName: "Ada Author",
+            committerEmail: "cy@example.com",
+            committerDate: sameDate,
+        }))).toBe(false);
+        expect(isCommittedByAuthor(commitByAuthor({
+            committerName: "Ada Author",
+            committerEmail: "ada@example.com",
+            committerDate: new Date("2026-01-03T09:00:01Z"),
+        }))).toBe(false);
     });
 });
 
