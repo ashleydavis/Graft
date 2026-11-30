@@ -14,12 +14,18 @@
 - Command palette: moving the highlight with Up and Down does not scroll the list, so the highlighted command can be below the visible area. Scroll the highlighted command into view as it moves.
 - Repo explorer: the rightmost pane touches the right edge of the Graft window. Leave a gap there, the same as the gap between panes.
 - Toolbar: add a Sync button next to Push and Pull that pulls and then pushes in one click.
+- Tree view: the hovered or selected row shows a focus button anchored to the right inside the row's hover or selection box.
+- Tree view: pressing A with a nested directory or file selected collapses the tree and hides the selected row, so the selection looks lost and the tree loses the keyboard focus. Pressing A again then does nothing until a top-level row is clicked. When A collapses the tree, select the top-level item above the selected item and keep the keyboard focus, so the next A expands the tree again and selects the item that was selected before.
+- Toasts: show toasts at the bottom middle of the window.
+- Commit details: moving between files in the commit's file list with Up and Down opens the newly selected file's diff in the file pane, also when no file pane was open. The keys spec (`docs/spec/repo-explorer/keys/detail.md`) says today that Up and Down open nothing while no file pane is open, so it needs correcting too.
+- Repo pane: give the repo details pane a close button that closes the repo. Closing it shows a toast with an Undo button that reopens the repo, in case it was closed by accident.
 
 ## Code Review
 
 
 ## Later
 
+- Need a "Story Player" like in Photosphere (a "Storybook" mode) that shows examples of every page and component for UI testing.
 - Keep the automatic stash and unstash during a pull (and rebase). It works well.
 - Be able to amend commits.
 - Pull, rebase and push is one button. What the button does is configurable.
