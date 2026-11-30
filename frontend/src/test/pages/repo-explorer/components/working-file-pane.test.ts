@@ -6,13 +6,15 @@
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised.
 // It checks the collapse button and the strip drawn while the pane is collapsed.
+// It checks the title's pinnable file tooltip for a staged, an unstaged and an untracked file.
 //
 
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import type { IAddTask, ITaskCompletedEvent } from "ziggy";
+import { IWorkingFile } from "../../../../lib/working-changes";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
-import { WorkingFilePane } from "../../../../pages/repo-explorer/components/working-file-pane";
+import { shownChangeText, WorkingFilePane, workingStatusTip } from "../../../../pages/repo-explorer/components/working-file-pane";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
 
 //
@@ -154,5 +156,101 @@ describe("WorkingFilePane collapse", () => {
         expect(document.querySelector("[data-id=\"file-pane-strip-title\"]")?.textContent).toBe("new.txt");
         fireEvent.click(screen.getByLabelText("Restore file diff"));
         expect(onToggleCollapse).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("WorkingFilePane title tooltip", () => {
+    //
+    // Renders the pane for the file in the staged or the unstaged list, rests the pointer on its
+    // title and returns the text of the tooltip once it shows.
+    //
+    async function titleTipText(file: IWorkingFile, isStaged: boolean, fileName: string): Promise<string | undefined> {
+        installFakeTaskZiggy();
+        render(createElement(WorkingFilePane, {
+            repoPath: "/repo",
+            file,
+            isStaged,
+            isActive: true,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            onClose: jest.fn(),
+        }));
+        fireEvent.mouseOver(screen.getByText(fileName, {
+            selector: "[data-id=\"file-pane-path\"]",
+        }));
+        await waitFor(() => {
+            expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).not.toBeNull();
+        });
+        return document.querySelector("[data-id=\"file-pane-path-tip\"]")?.textContent ?? undefined;
+    }
+
+    test("shows a staged file's change type, that the diff is the staged change and the path with its copy button", async () => {
+        const text = await titleTipText({
+            status: "M",
+            path: "docs/notes.txt",
+        }, true, "notes.txt");
+        expect(text).toBe("MModifiedThe file's lines changed.The diff shows the staged change.Pathdocs/notes.txt");
+        expect(screen.getByText("M", {
+            selector: "[data-id=\"file-pane-path-tip\"] span",
+        }).className).toContain("text-[var(--color-warning)]");
+        expect(screen.getByLabelText("Copy path")).toBeTruthy();
+    });
+
+    test("shows an unstaged file's change type in its colour and that the diff is the unstaged change", async () => {
+        const text = await titleTipText({
+            status: "D",
+            path: "README.md",
+        }, false, "README.md");
+        expect(text).toBe("DDeletedThe file was removed.The diff shows the unstaged change.PathREADME.md");
+        expect(screen.getByText("D", {
+            selector: "[data-id=\"file-pane-path-tip\"] span",
+        }).className).toContain("text-[var(--color-danger)]");
+    });
+
+    test("shows \"Untracked\" for an untracked file", async () => {
+        const text = await titleTipText({
+            status: "?",
+            path: "docs/new.txt",
+        }, false, "new.txt");
+        expect(text).toBe("?UntrackedGit does not track the file yet.The diff shows the unstaged change.Pathdocs/new.txt");
+    });
+
+    test("pins with P and closes with Escape", async () => {
+        await titleTipText({
+            status: "A",
+            path: "docs/new.txt",
+        }, true, "new.txt");
+        fireEvent.keyDown(document.body, {
+            key: "p",
+        });
+        expect(document.querySelector("[data-id=\"file-pane-path-tip-pin\"]")?.getAttribute("aria-pressed")).toBe("true");
+        fireEvent.keyDown(document.body, {
+            key: "Escape",
+        });
+        await waitFor(() => {
+            expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).toBeNull();
+        });
+    });
+});
+
+describe("workingStatusTip", () => {
+    test("names an untracked file \"Untracked\" and any other change as a commit's changed file names it", () => {
+        expect(workingStatusTip("?")).toEqual({
+            title: "Untracked",
+            detail: "Git does not track the file yet.",
+        });
+        expect(workingStatusTip("A")).toEqual({
+            title: "Added",
+            detail: "The file is new.",
+        });
+    });
+});
+
+describe("shownChangeText", () => {
+    test("returns whether the diff shows the staged or the unstaged change", () => {
+        expect(shownChangeText(true)).toBe("The diff shows the staged change.");
+        expect(shownChangeText(false)).toBe("The diff shows the unstaged change.");
     });
 });

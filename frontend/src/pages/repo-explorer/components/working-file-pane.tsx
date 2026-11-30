@@ -1,12 +1,15 @@
 //
 // The file pane of a changed file in the working tree: the column that opens to the right of the
 // changes pane when a file is clicked there, with the file's staged or unstaged diff in the file
-// diff card the commit's file pane uses.
+// diff card the commit's file pane uses, with a file tooltip on its title that names which of the
+// two the diff shows.
 //
 
-import { JSX, useEffect, useState } from "react";
+import { JSX, ReactNode, useEffect, useState } from "react";
+import { codeField, CopyTip } from "../../../components/tooltip";
 import { readWorkingFileDiff } from "../../../lib/file-diff";
 import { IWorkingFile } from "../../../lib/working-changes";
+import { IStatusTip, statusColorClass, statusTip } from "./commit-details-pane";
 import { FileDiffCard } from "./file-pane";
 
 //
@@ -68,5 +71,67 @@ export function WorkingFilePane({ repoPath, file, isStaged, isActive, isMaximise
         });
     }, [repoPath, file.path, file.status, isStaged]);
 
-    return <FileDiffCard repoPath={repoPath} path={file.path} diff={diff} error={error} isActive={isActive} isMaximised={isMaximised} onToggleMaximise={onToggleMaximise} isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} />;
+    return <FileDiffCard repoPath={repoPath} path={file.path} tip={pinButton => <WorkingFileTip file={file} isStaged={isStaged} pinButton={pinButton} />} diff={diff} error={error} isActive={isActive} isMaximised={isMaximised} onToggleMaximise={onToggleMaximise} isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} />;
+}
+
+//
+// Names a working file's change type and describes what it means, for its tooltip: "Untracked" for
+// an untracked file, whose status is "?", and the change type's name otherwise, as a commit's
+// changed file names it.
+//
+export function workingStatusTip(status: string): IStatusTip {
+    if (status === "?") {
+        return {
+            title: "Untracked",
+            detail: "Git does not track the file yet.",
+        };
+    }
+    return statusTip(status);
+}
+
+//
+// Writes the sentence the tooltip shows for which change of the file the diff shows: the staged
+// change or the unstaged change, so the user can tell the two diffs of one file apart.
+//
+export function shownChangeText(isStaged: boolean): string {
+    if (isStaged) {
+        return "The diff shows the staged change.";
+    }
+    return "The diff shows the unstaged change.";
+}
+
+//
+// What a working file's tooltip shows.
+//
+export interface IWorkingFileTipProps {
+    // The changed file.
+    file: IWorkingFile;
+
+    // Whether the diff shows the file's staged change, rather than its unstaged change.
+    isStaged: boolean;
+
+    // The pinnable tooltip's pin button, which shows at the end of the first line.
+    pinButton: ReactNode;
+}
+
+//
+// Shows a working file's tooltip as the style guide's file tooltip lays it out: its change type
+// letter in its colour, the change type's name or "Untracked" and the pin button on the first line,
+// what the change type means and whether the diff shows the staged or the unstaged change under
+// it, then its path with a button that copies it.
+//
+export function WorkingFileTip({ file, isStaged, pinButton }: IWorkingFileTipProps): JSX.Element {
+    const tip = workingStatusTip(file.status);
+    return (
+        <span className="flex flex-col gap-1">
+            <span className="flex items-center gap-2">
+                <span className={`font-[family-name:var(--font-mono)] font-[var(--weight-bold)] ${statusColorClass(file.status)}`}>{file.status}</span>
+                <span className="flex-1 font-[var(--weight-bold)]">{tip.title}</span>
+                {pinButton}
+            </span>
+            <span className="text-[length:var(--text-xs)] font-[var(--weight-normal)] opacity-80">{tip.detail}</span>
+            <span className="text-[length:var(--text-xs)] font-[var(--weight-normal)] opacity-80">{shownChangeText(isStaged)}</span>
+            <CopyTip fields={[codeField("Path", file.path)]} action={undefined} />
+        </span>
+    );
 }

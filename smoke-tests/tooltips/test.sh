@@ -5,7 +5,9 @@
 # starts the real app with remote control on and opens that repo with the welcome page's Open repo
 # button. It checks a commit's short hash shows its full hash in a tooltip. It checks a changed
 # file's tooltip stays open when pinned with P after the pointer leaves and closes with Escape. It
-# checks the file pane's title shows the file's full path in a tooltip. See test.md.
+# checks the file pane's title shows the file's change type and full path in a tooltip. It then
+# stages a change to the file, opens it in the changes pane's file pane and checks its title's
+# tooltip shows the full path and that the diff is the staged change. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -24,6 +26,8 @@ printf 'export const laneCount = 3;\n' > "$repo/$file_path" || fail "could not w
 git -C "$repo" add "$file_path" || fail "could not stage $file_path in the test repo"
 git -C "$repo" -c user.name="Smoke Test" -c user.email=smoke-test@example.com -c commit.gpgsign=false commit --quiet --message "Add the lanes" || fail "could not commit $file_path to the test repo"
 head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test repo's newest commit"
+printf 'export const laneCount = 4;\n' > "$repo/$file_path" || fail "could not change $file_path in the test repo"
+git -C "$repo" add "$file_path" || fail "could not stage the change to $file_path in the test repo"
 
 #
 # Sends a keydown of the key to the changed file's row, as a user's key press reaches the page,
@@ -69,3 +73,19 @@ wait_for_text file-pane-path "lanes.ts" 30
 hover file-pane-path
 wait_for_element file-pane-path-tip 30
 wait_for_text file-pane-path-tip "$file_path" 30
+wait_for_text file-pane-path-tip "Added" 30
+unhover file-pane-path
+wait_for_missing_element file-pane-path-tip 30
+
+click repo-details-changes
+wait_for_element "change-staged-$file_path" 30
+click "change-staged-$file_path"
+wait_for_text file-pane-path "lanes.ts" 30
+# The commit's file pane closes as the changes pane's file pane opens, so the hover waits until
+# only the open file pane has the title's data-id.
+wait_for_text changes-summary "1 file, 1 staged" 30
+sleep 2
+hover file-pane-path
+wait_for_element file-pane-path-tip 30
+wait_for_text file-pane-path-tip "$file_path" 30
+wait_for_text file-pane-path-tip "The diff shows the staged change." 30

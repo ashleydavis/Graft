@@ -5,12 +5,14 @@
 // working tree.
 //
 
-import { JSX, useEffect, useState } from "react";
+import { JSX, ReactNode, useEffect, useState } from "react";
+import { PinnableTooltip } from "../../../components/tooltip";
+import { IChangedFile } from "../../../lib/commit-details";
 import { DiffLineKind, IDiffHunk, IDiffLine, parseDiffLines, splitDiffHunks } from "../../../lib/diff-lines";
 import { readFileDiff } from "../../../lib/file-diff";
-import { FullTextTooltip } from "../../../components/tooltip";
 import { activeFlatPaneClass } from "./active-pane-style";
 import { CollapseButton, CollapsedStrip } from "./collapse";
+import { FileTip } from "./commit-details-pane";
 import { FileIcon } from "./file-icon";
 import { FilePathMenu } from "./file-path-menu";
 import { CloseButton, MaximiseButton } from "./pane-header";
@@ -26,8 +28,9 @@ export interface IFilePaneProps {
     // The hash of the commit that changed the file.
     hash: string;
 
-    // The path of the file from the root of the repo.
-    path: string;
+    // The changed file, as the commit details pane read it, with its change type and line counts
+    // for the title's tooltip.
+    file: IChangedFile;
 
     // Whether the pane is the repo explorer's active pane, which its border shows.
     isActive: boolean;
@@ -49,9 +52,10 @@ export interface IFilePaneProps {
 }
 
 //
-// Reads the file's diff in the commit with the file diff task and shows it in the file diff card.
+// Reads the file's diff in the commit with the file diff task and shows it in the file diff card,
+// with the commit details pane's file tooltip on its title.
 //
-export function FilePane({ repoPath, hash, path, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IFilePaneProps): JSX.Element {
+export function FilePane({ repoPath, hash, file, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IFilePaneProps): JSX.Element {
     const [diff, setDiff] = useState<string | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
 
@@ -60,7 +64,7 @@ export function FilePane({ repoPath, hash, path, isActive, isMaximised, onToggle
             taskId: `file-diff-${Date.now()}-${Math.random()}`,
             repoPath,
             hash,
-            path,
+            path: file.path,
         }, result => {
             if (result.ok) {
                 setDiff(result.value);
@@ -69,9 +73,9 @@ export function FilePane({ repoPath, hash, path, isActive, isMaximised, onToggle
                 setError(result.error.message);
             }
         });
-    }, [repoPath, hash, path]);
+    }, [repoPath, hash, file.path]);
 
-    return <FileDiffCard repoPath={repoPath} path={path} diff={diff} error={error} isActive={isActive} isMaximised={isMaximised} onToggleMaximise={onToggleMaximise} isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} />;
+    return <FileDiffCard repoPath={repoPath} path={file.path} tip={pinButton => <FileTip file={file} pinButton={pinButton} />} diff={diff} error={error} isActive={isActive} isMaximised={isMaximised} onToggleMaximise={onToggleMaximise} isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} />;
 }
 
 //
@@ -83,6 +87,10 @@ export interface IFileDiffCardProps {
 
     // The path of the file from the root of the repo.
     path: string;
+
+    // Returns the body of the title's pinnable tooltip, given its pin button, which the body puts
+    // at the end of its first line.
+    tip(pinButton: ReactNode): ReactNode;
 
     // The file's diff, or undefined until it is read.
     diff: string | undefined;
@@ -114,7 +122,8 @@ export interface IFileDiffCardProps {
 // the pane, a button that maximises it and restores it and a button that closes it, as the style
 // guide's file diff card is headed, so the file pane and the changes pane's file pane look the
 // same. The title holds the file's name alone, so it stays short in a narrow pane. Hovering it
-// shows the full path in Graft's shared full text tooltip. The file path menu's button sits beside
+// shows the style guide's pinnable file tooltip with the body the pane gives, which ends with the
+// file's full path and its copy button. The file path menu's button sits beside
 // the name. It shows that the diff is loading until it is read and what went wrong when it could
 // not be. The card starts at 840 pixels wide, or the width of the page's visible area when that is
 // narrower, so the whole diff can be scrolled into view, and grows to fill its column, which takes
@@ -125,7 +134,7 @@ export interface IFileDiffCardProps {
 // file diff card has none. The page's AnimatedPane column animates it as it opens and closes. While
 // it is collapsed it draws the strip with the file's name down it in its place.
 //
-export function FileDiffCard({ repoPath, path, diff, error, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IFileDiffCardProps): JSX.Element {
+export function FileDiffCard({ repoPath, path, tip, diff, error, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IFileDiffCardProps): JSX.Element {
     const fileName = path.slice(path.lastIndexOf("/") + 1);
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="File diff" title={fileName} paneDataId="file-pane" isActive={isActive} onRestore={onToggleCollapse} />;
@@ -134,12 +143,12 @@ export function FileDiffCard({ repoPath, path, diff, error, isActive, isMaximise
         <section data-id="file-pane" aria-label="File diff" className={`flex ${fileCardWidthClass(isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activeFlatPaneClass(isActive)}`}>
             <div className="flex flex-none items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel)] p-2">
                 <span className="flex min-w-0 flex-1 items-center gap-2 text-[length:var(--text-sm)] font-[var(--weight-medium)] text-[var(--color-text)]">
-                    <FullTextTooltip text={path} dataId="file-pane-path-tip">
+                    <PinnableTooltip dataId="file-pane-path-tip" enterDelayMs={500} maxWidth="calc(var(--space-8) * 12)" tip={tip}>
                         <span className="flex min-w-0 items-center gap-2">
                             <FileIcon path={path} />
                             <span data-id="file-pane-path" className="min-w-0 truncate">{fileName}</span>
                         </span>
-                    </FullTextTooltip>
+                    </PinnableTooltip>
                     <FilePathMenu repoPath={repoPath} path={path} dataId="file-pane-path-menu" />
                 </span>
                 {!isMaximised && <CollapseButton dataId="file-pane-collapse" onCollapse={onToggleCollapse} />}

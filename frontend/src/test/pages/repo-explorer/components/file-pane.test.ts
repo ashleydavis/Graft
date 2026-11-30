@@ -8,11 +8,14 @@
 // It checks the maximise button reports a click, sits before the close button and the card fills
 // the repo explorer while maximised.
 // It checks the collapse button and the strip drawn while the pane is collapsed.
+// It checks the title's pinnable file tooltip for a modified, an added, a deleted and a binary
+// file, and that P pins it, its close button closes it and Escape closes it.
 //
 
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import type { IAddTask, ITaskCompletedEvent } from "ziggy";
+import { IChangedFile } from "../../../../lib/commit-details";
 import { activeFlatPaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { FilePane } from "../../../../pages/repo-explorer/components/file-pane";
@@ -22,6 +25,49 @@ import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
 // The hash of the commit that changed the file.
 //
 const commitHash = "1111111111111111111111111111111111111111";
+
+//
+// Returns a modified text file at the path, with one line added and one deleted.
+//
+function modifiedFile(path: string): IChangedFile {
+    return {
+        status: "M",
+        path,
+        linesAdded: 1,
+        linesDeleted: 1,
+        isBinary: false,
+    };
+}
+
+//
+// Renders the pane for the changed file in the commit.
+//
+function renderPaneForFile(file: IChangedFile): void {
+    render(createElement(FilePane, {
+        repoPath: "/repo",
+        hash: commitHash,
+        file,
+        isActive: false,
+        isMaximised: false,
+        onToggleMaximise: jest.fn(),
+        isCollapsed: false,
+        onToggleCollapse: jest.fn(),
+        onClose: jest.fn(),
+    }));
+}
+
+//
+// Rests the pointer on the pane's title and waits for its tooltip, returning the tooltip's text.
+//
+async function hoverTitle(fileName: string): Promise<string | undefined> {
+    fireEvent.mouseOver(screen.getByText(fileName, {
+        selector: "[data-id=\"file-pane-path\"]",
+    }));
+    await waitFor(() => {
+        expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).not.toBeNull();
+    });
+    return document.querySelector("[data-id=\"file-pane-path-tip\"]")?.textContent ?? undefined;
+}
 
 //
 // Ends the task the pane queued, as the backend does, with the result.
@@ -47,7 +93,7 @@ function renderPane(onClose: jest.Mock, isActive: boolean): void {
     render(createElement(FilePane, {
         repoPath: "/repo",
         hash: commitHash,
-        path: "notes.txt",
+        file: modifiedFile("notes.txt"),
         isActive,
         isMaximised: false,
         onToggleMaximise: jest.fn(),
@@ -65,25 +111,99 @@ function isPaneMarkedActive(): boolean {
 }
 
 describe("FilePane", () => {
-    test("shows only the last part of a nested path in its title, with the full path in its tooltip", async () => {
+    test("shows only the last part of a nested path in its title, with the full path and its copy button in its tooltip", async () => {
         installFakeTaskZiggy();
-        render(createElement(FilePane, {
-            repoPath: "/repo",
-            hash: commitHash,
-            path: "docs/guide/setup.md",
-            isActive: false,
-            isMaximised: false,
-            onToggleMaximise: jest.fn(),
-            isCollapsed: false,
-            onToggleCollapse: jest.fn(),
-            onClose: jest.fn(),
-        }));
+        renderPaneForFile(modifiedFile("docs/guide/setup.md"));
         const title = document.querySelector("[data-id=\"file-pane-path\"]");
         expect(title?.textContent).toBe("setup.md");
         expect(title?.parentElement?.hasAttribute("title")).toBe(false);
-        fireEvent.mouseOver(screen.getByText("setup.md"));
-        const tip = await screen.findByText("docs/guide/setup.md");
-        expect(tip.getAttribute("data-id")).toBe("file-pane-path-tip");
+        const tip = await hoverTitle("setup.md");
+        expect(tip).toContain("Pathdocs/guide/setup.md");
+        expect(screen.getByLabelText("Copy path")).toBeTruthy();
+    });
+
+    test("shows a modified file's change type, its line counts and what the change means in its title's tooltip", async () => {
+        installFakeTaskZiggy();
+        renderPaneForFile(modifiedFile("notes.txt"));
+        const tip = await hoverTitle("notes.txt");
+        expect(tip).toBe("MModified+1 −1The file's lines changed.Pathnotes.txt");
+        expect(screen.getByText("M", {
+            selector: "[data-id=\"file-pane-path-tip\"] span",
+        }).className).toContain("text-[var(--color-warning)]");
+    });
+
+    test("shows an added file's change type in its colour in its title's tooltip", async () => {
+        installFakeTaskZiggy();
+        renderPaneForFile({
+            status: "A",
+            path: "docs/new.md",
+            linesAdded: 3,
+            linesDeleted: 0,
+            isBinary: false,
+        });
+        const tip = await hoverTitle("new.md");
+        expect(tip).toBe("AAdded+3 −0The file is new.Pathdocs/new.md");
+        expect(screen.getByText("A", {
+            selector: "[data-id=\"file-pane-path-tip\"] span",
+        }).className).toContain("text-[var(--color-success)]");
+    });
+
+    test("shows a deleted file's change type in its colour in its title's tooltip", async () => {
+        installFakeTaskZiggy();
+        renderPaneForFile({
+            status: "D",
+            path: "old.txt",
+            linesAdded: 0,
+            linesDeleted: 4,
+            isBinary: false,
+        });
+        const tip = await hoverTitle("old.txt");
+        expect(tip).toBe("DDeleted+0 −4The file was removed.Pathold.txt");
+        expect(screen.getByText("D", {
+            selector: "[data-id=\"file-pane-path-tip\"] span",
+        }).className).toContain("text-[var(--color-danger)]");
+    });
+
+    test("shows \"Binary file\" for a binary file in its title's tooltip", async () => {
+        installFakeTaskZiggy();
+        renderPaneForFile({
+            status: "M",
+            path: "assets/logo.png",
+            linesAdded: 0,
+            linesDeleted: 0,
+            isBinary: true,
+        });
+        const tip = await hoverTitle("logo.png");
+        expect(tip).toBe("MModifiedBinary fileThe file's lines changed.Pathassets/logo.png");
+    });
+
+    test("pins its title's tooltip with P, closes it with the close button and closes it with Escape", async () => {
+        installFakeTaskZiggy();
+        renderPaneForFile(modifiedFile("notes.txt"));
+        await hoverTitle("notes.txt");
+        fireEvent.keyDown(document.body, {
+            key: "p",
+        });
+        expect(document.querySelector("[data-id=\"file-pane-path-tip-pin\"]")?.getAttribute("aria-pressed")).toBe("true");
+        fireEvent.mouseLeave(screen.getByText("notes.txt", {
+            selector: "[data-id=\"file-pane-path\"]",
+        }));
+        expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).not.toBeNull();
+        fireEvent.click(screen.getByLabelText("Close the tooltip (P or Escape)"));
+        await waitFor(() => {
+            expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).toBeNull();
+        });
+
+        await hoverTitle("notes.txt");
+        fireEvent.keyDown(document.body, {
+            key: "p",
+        });
+        fireEvent.keyDown(document.body, {
+            key: "Escape",
+        });
+        await waitFor(() => {
+            expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).toBeNull();
+        });
     });
 
     test("queues the file diff task for the file and shows its name and that it is loading", () => {
@@ -193,7 +313,7 @@ describe("FilePane maximise button", () => {
         render(createElement(FilePane, {
             repoPath: "/repo",
             hash: commitHash,
-            path: "notes.txt",
+            file: modifiedFile("notes.txt"),
             isActive: true,
             isMaximised: true,
             onToggleMaximise,
@@ -219,7 +339,7 @@ describe("FilePane collapse", () => {
         render(createElement(FilePane, {
             repoPath: "/repo",
             hash: commitHash,
-            path: "docs/guide/setup.md",
+            file: modifiedFile("docs/guide/setup.md"),
             isActive: false,
             isMaximised: false,
             onToggleMaximise: jest.fn(),

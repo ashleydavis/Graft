@@ -14,7 +14,7 @@
 // button, or C, folds it into a narrow strip with its title down it.
 //
 
-import { JSX, MouseEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { JSX, MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useActivePane } from "../../components/active-pane";
 import { copyText } from "../../lib/clipboard";
 import { usePaneTrail } from "../../components/pane-trail";
@@ -22,6 +22,7 @@ import { useRepo } from "../../components/repo-context";
 import { repoExplorerActivePane } from "../../lib/active-pane";
 import { explorerPaneSteps } from "../../lib/breadcrumb-trail";
 import { commitStagedFiles } from "../../lib/commit";
+import { IChangedFile } from "../../lib/commit-details";
 import { canReadNextPage, COMMIT_PAGE_SIZE, commitPagesAfterRead, commitPagesReading, ICommitPages, nextPageStart, noCommitPages } from "../../lib/commit-pages";
 import { IBranch, readBranches } from "../../lib/branches";
 import { ICommit, ICommitPageStart, readCommitPage } from "../../lib/commits";
@@ -116,8 +117,14 @@ export function RepoExplorerPage(): JSX.Element {
 export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     const [commitPages, setCommitPages] = useState<ICommitPages>(noCommitPages);
     const [explorer, setExplorerState] = useState(initialRepoExplorerState);
-    const [filePaths, setFilePaths] = useState<string[]>([]);
     const [openCommit, setOpenCommit] = useState<ICommit | undefined>(undefined);
+    const [changedFiles, setChangedFiles] = useState<IChangedFile[]>([]);
+    const filePaths = useMemo(() => {
+        if (!openCommit) {
+            return [];
+        }
+        return [COMMIT_DETAILS_PATH, ...changedFiles.map(file => file.path)];
+    }, [openCommit, changedFiles]);
     const [changes, setChanges] = useState<IWorkingChanges | undefined>(undefined);
     const [changesError, setChangesError] = useState<string | undefined>(undefined);
     const [stageError, setStageError] = useState<string | undefined>(undefined);
@@ -365,8 +372,8 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     }, []);
 
     useEffect(() => {
-        setFilePaths([]);
         setOpenCommit(undefined);
+        setChangedFiles([]);
     }, [explorer.openHash]);
 
     useEffect(() => {
@@ -449,6 +456,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     }, [commitPages.commits, filePaths, changes, explorer, branches, tagNames]);
 
     const openChange = findChange(changes, explorer.openChange);
+    const openChangedFile = changedFiles.find(file => file.path === explorer.openPath);
     const changedFilePath = openChange?.file.path;
 
     useEffect(() => {
@@ -523,10 +531,9 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                                 onToggleCollapse={() => onToggleCollapse(2)}
                                 onSelectFile={path => setExplorer(state => selectFile(state, path))}
                                 onReadCommit={details => {
-                                    const paths = details.changedFiles.map(file => file.path);
-                                    setFilePaths([COMMIT_DETAILS_PATH, ...paths]);
                                     setOpenCommit(details.commit);
-                                    setExplorer(state => selectFirstFile(state, paths));
+                                    setChangedFiles(details.changedFiles);
+                                    setExplorer(state => selectFirstFile(state, details.changedFiles.map(file => file.path)));
                                 }}
                                 onClose={() => setExplorer(closeCommitDetailsPane)}
                                 width={paneWidthOf(2, commitDetailsWidth.width)}
@@ -541,8 +548,8 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                     {explorer.openPath === COMMIT_DETAILS_PATH && openCommit && (
                         <CommitInfoPane commit={openCommit} isActive={explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} dateFormat={dateFormat} onClose={() => setExplorer(closeFilePane)} />
                     )}
-                    {explorer.openHash !== undefined && explorer.openPath !== undefined && explorer.openPath !== COMMIT_DETAILS_PATH && (
-                        <FilePane key={`${explorer.openHash} ${explorer.openPath}`} repoPath={repoPath} hash={explorer.openHash} path={explorer.openPath} isActive={explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} onClose={() => setExplorer(closeFilePane)} />
+                    {explorer.openHash !== undefined && openChangedFile !== undefined && (
+                        <FilePane key={`${explorer.openHash} ${explorer.openPath}`} repoPath={repoPath} hash={explorer.openHash} file={openChangedFile} isActive={explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} onClose={() => setExplorer(closeFilePane)} />
                     )}
                 </AnimatedPane>
                 <AnimatedPane openId={paneIds.changesPane} isHidden={isPaneHidden(1)} isMaximised={explorer.maximisedPaneIndex === 1} isGrowing={false}>
