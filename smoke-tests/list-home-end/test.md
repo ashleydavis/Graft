@@ -8,7 +8,7 @@ Smoke test of Home and End in every pane of the repo explorer. It creates a test
 - In the commit pane it presses End and checks the last commit of the first page is in view of the list and the next page is read, then Enter opens that commit. Back in the commit pane with the details open, End opens the repo's first commit, "Add the readme", now its page is read, and Home opens the newest, each in view.
 - In the commit details pane it opens the first file with Enter and returns with Left. End shows the last file's diff in view of the pane's scrolling area. Home selects the "Commit details" row above the first file, in view, and opens the "Commit details" pane in the file pane's place, then Down shows the first file's diff in view.
 - In the file pane it presses End and Home, then Left and Enter, and checks the first file opens again, so the keys left the selection as it was.
-- It closes the file pane with Escape and checks End and Home in the commit details pane open the repo's first commit and its newest.
+- It closes the file pane with Escape and checks End and Home in the commit details pane bring its last file and the "Commit details" row into view, while the pane still shows the newest commit and no file pane or "Commit details" pane opens, because Home and End move only through the active pane's rows.
 
 ## How it is invoked
 

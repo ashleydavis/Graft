@@ -40,13 +40,31 @@ wait_for_value() {
 }
 
 #
-# Pastes the clipboard into the search box of the keyboard shortcuts overlay, which `?` shows with
-# the focus in that box, as a user does, and checks the box holds the text, so the test reads what
+# Presses Ctrl+/ on the element with the data-id, with the key-down test command, because the
+# native app's press-key takes only Ziggy's shortcut syntax, which refuses `/` as a key. It sends a
+# keydown of Control first, as a user presses Control before `/`, because Graft opens or closes the
+# overlay once per press of Control. Usage: press_ctrl_slash <data-id>
+#
+press_ctrl_slash() {
+    local answer
+    answer="$(control "{\"command\":\"key-down\",\"dataId\":\"$1\",\"key\":\"Control\",\"ctrl\":true}")"
+    if [ "$(printf '%s' "$answer" | jq -r '.ok')" != "true" ]; then
+        fail "pressing Control on $1 failed: $answer"
+    fi
+    answer="$(control "{\"command\":\"key-down\",\"dataId\":\"$1\",\"key\":\"/\",\"ctrl\":true}")"
+    if [ "$(printf '%s' "$answer" | jq -r '.ok')" != "true" ]; then
+        fail "pressing Ctrl+/ on $1 failed: $answer"
+    fi
+}
+
+#
+# Pastes the clipboard into the search box of the keyboard shortcuts overlay, which Ctrl+/ on the
+# repo explorer page shows with the focus in that box, as a user does, and checks the box holds the text, so the test reads what
 # the copy key put on the clipboard. Escape then closes the overlay, which gives the focus back to
 # the repo explorer page. Usage: expect_clipboard <text>
 #
 expect_clipboard() {
-    press_key "?"
+    press_ctrl_slash repo-explorer-page
     wait_for_element shortcuts-overlay-search 30
     press_key CmdOrCtrl+V
     wait_for_value shortcuts-overlay-search "$1"

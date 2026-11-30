@@ -676,7 +676,7 @@ function activeSelection(state: IRepoExplorerState): string | undefined {
     if (state.openLink === CHANGES_LINK) {
         return state.selectedChange;
     }
-    if (state.activePaneIndex === 2 && state.openPath !== undefined) {
+    if (state.activePaneIndex === 2) {
         return state.selectedPath;
     }
     return state.selectedHash;
@@ -695,9 +695,8 @@ export interface IPageListSelectors {
 }
 
 //
-// The selectors of the commit pane's commit list, which both the commit pane and the commit
-// details pane with no file pane open move through. The commit list draws each commit as an li in
-// its scrolling area, whose data-id is commit-list-scroll.
+// The selectors of the commit pane's commit list, which the commit pane moves through. The commit
+// list draws each commit as an li in its scrolling area, whose data-id is commit-list-scroll.
 //
 export const COMMIT_LIST_SELECTORS: IPageListSelectors = {
     areaSelector: `[data-id="commit-list-scroll"]`,
@@ -707,10 +706,9 @@ export const COMMIT_LIST_SELECTORS: IPageListSelectors = {
 //
 // Picks the selectors of the scrolling area and its rows that make up the list Up and Down move
 // through in the active pane, so measurePageRowCount can measure how many rows fit in it: the
-// commit list, the commit details pane's changed files while a file pane is open, or the list in
-// the changes pane that holds the selected row, the Unstaged list before a row is selected. With
-// the commit details pane active and no file pane open the keys move through the commits, so it
-// picks the commit list. For the repo details pane and the file pane it returns undefined.
+// commit list, the commit details pane's changed files, or the list in the changes pane that holds
+// the selected row, the Unstaged list before a row is selected. For the repo details pane and the
+// file pane it returns undefined.
 //
 export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors | undefined {
     if (state.activePaneIndex === 0) {
@@ -733,9 +731,6 @@ export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors
         return COMMIT_LIST_SELECTORS;
     }
     if (state.activePaneIndex === 2) {
-        if (state.openPath === undefined) {
-            return COMMIT_LIST_SELECTORS;
-        }
         return {
             areaSelector: `[data-id="commit-details-scroll"]`,
             rowSelector: `[data-id="changed-files"] > li`,

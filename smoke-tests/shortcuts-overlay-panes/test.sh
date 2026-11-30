@@ -3,7 +3,7 @@
 #
 # Starts the real app with remote control on and checks the keyboard shortcuts overlay lists the
 # active pane's keys first: on the welcome page it lists the General group alone, starting with
-# Open repo. With the commit pane active `?` shows the commit pane's group first, with Up, Down and
+# Open repo. With the commit pane active Ctrl+/ shows the commit pane's group first, with Up, Down and
 # Enter. With the file pane active Ctrl+/ shows the file pane's group first, with Left and Escape.
 # The search box filters every group and hides a group with no match. See test.md.
 #
@@ -57,19 +57,19 @@ press_ctrl_slash() {
 start_app_on_start_page
 
 # On the welcome page, which has no keys of its own, the overlay lists the General group alone.
-press_key "?"
+press_ctrl_slash welcome-page
 wait_for_text shortcut-open-repo-keys "$open_repo_keys" 30
 expect_list_start "GeneralOpen repo$open_repo_keys" "the welcome page's overlay does not start with the General group's Open repo"
 press_key Escape
 wait_for_missing_element shortcuts-overlay 30
 
-# Down and Enter open the commit pane from the Commits link and make it active. `?` lists the
-# commit pane's keys first.
+# Down and Enter open the commit pane from the Commits link and make it active. Ctrl+/ lists
+# the commit pane's keys first.
 open_repo_with_button "$repo"
 press_key Down
 press_key Enter
 wait_for_element commit-list 30
-press_key "?"
+press_ctrl_slash repo-explorer-page
 wait_for_element shortcut-group-commit-pane 30
 expect_list_start "Commit pane" "the commit pane's group is not first with the commit pane active"
 wait_for_text shortcut-commit-pane-arrowup-keys "Up" 30

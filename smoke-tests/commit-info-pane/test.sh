@@ -18,7 +18,6 @@ repo="$ZIGGY_TEST_DIR/repo"
 # "Add the notes".
 #
 head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test repo's newest commit"
-notes_hash="$(git -C "$repo" rev-parse HEAD~1)" || fail "could not read the parent of the test repo's newest commit"
 
 start_app_on_start_page
 open_repo_with_button "$repo"
@@ -54,9 +53,13 @@ wait_for_text commit-details-title "Change the note" 30
 wait_for_missing_element file-pane 30
 
 # Escape closes the "Commit details" pane. The commit details pane is then active, so Down, with no
-# pane open to its right, opens the commit below.
+# pane open to its right, selects notes.txt and opens no other commit, and Enter opens its diff.
 press_key Escape
 wait_for_missing_element commit-info-pane 30
 wait_for_element commit-details-pane 5
 press_key Down
-wait_for_commit_heading "${notes_hash:0:7}"
+sleep 1
+wait_for_commit_heading "${head_hash:0:7}"
+wait_for_missing_element file-pane 5
+press_key Enter
+wait_for_text file-pane-path "notes.txt" 30

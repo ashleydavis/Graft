@@ -1189,18 +1189,18 @@ describe("pageRowCount", () => {
 });
 
 describe("pageListSelectors", () => {
-    test("picks the commit list in the commit pane and in the commit details pane with no file open", () => {
+    test("picks the commit list in the commit pane", () => {
         expect(pageListSelectors(commitsOpen)).toEqual({
-            areaSelector: "[data-id=\"commit-list-scroll\"]",
-            rowSelector: "li",
-        });
-        expect(pageListSelectors(detailsOpen)).toEqual({
             areaSelector: "[data-id=\"commit-list-scroll\"]",
             rowSelector: "li",
         });
     });
 
-    test("picks the changed files in the commit details pane while a file is open", () => {
+    test("picks the changed files in the commit details pane, with no file open and while one is open", () => {
+        expect(pageListSelectors(detailsOpen)).toEqual({
+            areaSelector: "[data-id=\"commit-details-scroll\"]",
+            rowSelector: "[data-id=\"changed-files\"] > li",
+        });
         expect(pageListSelectors({
             ...allOpen,
             activePaneIndex: 2,

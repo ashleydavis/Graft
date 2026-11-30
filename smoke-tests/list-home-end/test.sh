@@ -157,10 +157,15 @@ press_key Left
 press_key Enter
 wait_for_text file-pane-path "$(file_name 1)" 30
 
-# The commit details pane with no file pane open: End and Home open the last and first commit.
+# The commit details pane with no file pane open: End and Home select its last and first row,
+# bring it into view and open no other commit and no pane to its right.
 press_key Escape
 wait_for_missing_element file-pane 30
 press_key End
-wait_for_commit_heading "${last_hash:0:7}"
+wait_for_in_view_of "changed-file-$(file_name "$FILE_COUNT")" commit-details-scroll 30
 press_key Home
+wait_for_in_view_of commit-details-row commit-details-scroll 30
+sleep 1
 wait_for_commit_heading "${hashes[0]:0:7}"
+wait_for_missing_element file-pane 5
+wait_for_missing_element commit-info-pane 5
