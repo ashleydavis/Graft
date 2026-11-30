@@ -29,6 +29,7 @@ import { canReadNextPage, COMMIT_PAGE_SIZE, commitPagesAfterRead, commitPagesRea
 import { IBranch, readBranches } from "../../lib/branches";
 import { ICommit, ICommitPageStart, readCommitPage } from "../../lib/commits";
 import { openPaneIds } from "../../lib/pane-animation";
+import { paneScrollDistance } from "../../lib/pane-scroll";
 import { PANE_LIMITS } from "../../lib/pane-widths";
 import { activatePane, branchLink, changeKey, changeKeysOf, closeChangeFilePane, closeCommitDetailsPane, closeFilePane, closeLinkPane, COMMIT_DETAILS_PATH, CHANGES_LINK, COMMITS_LINK, explorerStateAfterKey, findChange, followMovedChange, hasKeyModifier, hasSelectedText, initialRepoExplorerState, IRepoExplorerState, isCopyKey, isExplorerKey, isExplorerKeyTarget, isPaneCollapsed, isResizeHandleKey, keepListedChanges, keepMaximisedPaneShown, linkBranch, measurePageRowCount, selectChange, selectedItemText, selectFirstFile, selectCommit, selectFile, selectLink, tagLink, tagNameOfLink, targetPaneIndex, toggleCollapsedPane, toggleMaximise } from "../../lib/repo-explorer";
 import { toggleFileStaged } from "../../lib/stage-file";
@@ -98,34 +99,35 @@ export function RepoExplorerPage(): JSX.Element {
 // page or its items show acts on them. When Left, Escape, a click or any other change makes another
 // pane active, the page scrolls sideways to bring the whole of that pane into view, because the
 // keys act on the active pane and a pane the user moves back to can be off the left edge of the
-// window. When a pane opens or closes in the same change, the page scrolls only to the last open
-// pane, because two smooth scrolls at once stop each other and the pane that just opened is the one
-// the user wants to read. It keeps which panes were open when it last scrolled, as JSON of the open
-// panes' ids, to tell the two apart. It reads the working tree's changes when the Changes link
-// opens the changes pane and again after each stage and unstage, so the lists show what git holds.
-// The changed file's pane is keyed by the number of reads, so its diff is read afresh with the
-// lists. The Commit button commits the staged files with the summary and the description in the
-// commit section, then clears both and reads the changes again, so the staged list empties. The
-// commit pane shows the new commit because it reads the commits afresh each time it opens. The
-// Commit button becomes the Cancel Commit button while a commit runs, which cancels the commit,
-// keeps the summary and the description and reads the changes again. It puts a step for each open
-// pane in the breadcrumb trail as panes open and close, and takes them out when the page closes, so
-// the trail always ends with the rightmost pane. Every change to the explorer's state goes through
-// keepMaximisedPaneShown, so a maximised pane that closes or stops
-// being active puts the other panes back. While a pane is maximised the other panes stay drawn,
-// hidden, so they come back as they were, and the page is as wide as the window, so the maximised
-// pane fills it. Its maximise button gives the focus back to the page, so the keys work at once.
-// Restoring the panes scrolls the active pane into view, because the page's sideways scroll is
-// lost while it is as wide as the window. It sets the layout's active pane each time the active
-// pane changes, and clears it when the page closes, so the command palette lists the active
-// pane's commands first. Each pane with a pane open to its right has a resize handle in the gap
-// between them, which sets the pane's width and saves it in Graft's state file, and the page leaves
-// Left and Right to a focused handle. A pane that is collapsed or maximised has no handle. It reads
-// the repo's local branches for the repo details pane when it opens. A branch opens the branch
-// pane, which is the commit pane titled with the branch's name: every page is read from the
-// branch, and it reads afresh each time another branch opens. It reads the repo's tag names once,
-// when it opens, for the repo details pane's Tags list, and the tag pane reads the open tag's
-// details.
+// window. Each pane's column has a scroll margin as wide as the page's padding, so a pane scrolled
+// into view keeps that space clear beside it, with its ring and shadow showing. When a pane opens
+// or closes in the same change, the page scrolls only to the last open pane, because two smooth
+// scrolls at once stop each other and the pane that just opened is the one the user wants to read.
+// It keeps which panes were open when it last scrolled, as JSON of the open panes' ids, to tell the
+// two apart. It reads the working tree's changes when the Changes link opens the changes pane and
+// again after each stage and unstage, so the lists show what git holds. The changed file's pane is
+// keyed by the number of reads, so its diff is read afresh with the lists. The Commit button
+// commits the staged files with the summary and the description in the commit section, then clears
+// both and reads the changes again, so the staged list empties. The commit pane shows the new
+// commit because it reads the commits afresh each time it opens. The Commit button becomes the
+// Cancel Commit button while a commit runs, which cancels the commit, keeps the summary and the
+// description and reads the changes again. It puts a step for each open pane in the breadcrumb
+// trail as panes open and close, and takes them out when the page closes, so the trail always ends
+// with the rightmost pane. Every change to the explorer's state goes through
+// keepMaximisedPaneShown, so a maximised pane that closes or stops being active puts the other
+// panes back. While a pane is maximised the other panes stay drawn, hidden, so they come back as
+// they were, and the page is as wide as the window, so the maximised pane fills it. Its maximise
+// button gives the focus back to the page, so the keys work at once. Restoring the panes scrolls
+// the active pane into view, because the page's sideways scroll is lost while it is as wide as the
+// window. It sets the layout's active pane each time the active pane changes, and clears it when
+// the page closes, so the command palette lists the active pane's commands first. Each pane with a
+// pane open to its right has a resize handle in the gap between them, which sets the pane's width
+// and saves it in Graft's state file, and the page leaves Left and Right to a focused handle. A
+// pane that is collapsed or maximised has no handle. It reads the repo's local branches for the
+// repo details pane when it opens. A branch opens the branch pane, which is the commit pane titled
+// with the branch's name: every page is read from the branch, and it reads afresh each time another
+// branch opens. It reads the repo's tag names once, when it opens, for the repo details pane's Tags
+// list, and the tag pane reads the open tag's details.
 //
 export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     const [commitPages, setCommitPages] = useState<ICommitPages>(noCommitPages);
@@ -513,7 +515,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
 
     return (
         <main ref={pageRef} tabIndex={-1} data-id="repo-explorer-page" className={`graft-page-in outline-none flex h-full ${pageWidthClass(explorer.maximisedPaneIndex !== undefined)} flex-col gap-4 bg-[var(--color-bg)] p-6`}>
-            <div ref={columnsRef} data-id="repo-explorer-columns" onClickCapture={onColumnsClickCapture} className="flex min-h-0 flex-1 items-stretch gap-3">
+            <div ref={columnsRef} data-id="repo-explorer-columns" onClickCapture={onColumnsClickCapture} className="flex min-h-0 flex-1 items-stretch gap-3 *:scroll-mx-6">
                 <div className={`relative ${openColumnClass(isPaneHidden(0), explorer.maximisedPaneIndex === 0, false)}`}>
                     <RepoDetailsPane repoPath={repoPath} branches={branches} branchesError={branchesError} selectedLink={explorer.selectedLink} openLink={explorer.openLink} isActive={explorer.activePaneIndex === 0} isMaximised={explorer.maximisedPaneIndex === 0} onToggleMaximise={() => onToggleMaximise(0)} isHidden={isPaneHidden(0)} isCollapsed={isPaneCollapsed(explorer, 0)} onToggleCollapse={() => onToggleCollapse(0)} tagNames={tagNames} tagsError={tagsError} onSelectLink={link => setExplorer(() => selectLink(link))} width={paneWidthOf(0, repoDetailsWidth.width)} />
                     {explorer.openLink !== undefined && hasResizeHandle(0) && (
@@ -635,9 +637,10 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
 // Scrolls the page by the least amount that shows the last pane in the columns, the one just
 // opened, so a pane that opens beyond the right edge of the window comes into view. It scrolls
 // smoothly so the user sees where the pane came from, and leaves the page where it is when the pane
-// is already in view. It passes over a closing pane, whose column is inert while it animates,
-// because the pane the user reads next is the last one still open. The columns are null only
-// before React has drawn them, when there is no pane to show.
+// is already in view. The browser keeps the scroll margin the pane's column sets clear beside the
+// pane, so the pane's ring and shadow show. It passes over a closing pane, whose column is inert
+// while it animates, because the pane the user reads next is the last one still open. The columns
+// are null only before React has drawn them, when there is no pane to show.
 //
 export function scrollLastPaneIntoView(columns: HTMLElement | null): void {
     if (!columns) {
@@ -689,45 +692,15 @@ export function pageWidthClass(isMaximised: boolean): string {
 }
 
 //
-// Where an element's left and right edges are, in pixels from the window's left edge, as
-// getBoundingClientRect gives them. scrollPaneIntoView reads a pane's and the scrolling area's
-// edges across to work out how far to scroll.
-//
-export interface IHorizontalEdges {
-    // The distance of the element's left edge from the window's left edge.
-    left: number;
-
-    // The distance of the element's right edge from the window's left edge.
-    right: number;
-}
-
-//
-// Works out how far to scroll the area sideways, in pixels, to show the whole pane: left, as a
-// negative distance, by as much as the pane sits past the area's left edge, or right by as much as
-// it sits past the area's right edge, so the page moves by the least amount. A pane wider than the
-// area has its left edge brought to the area's left edge, where its title and the start of its rows
-// are. A pane already in view gives 0, so the page stays where it is.
-//
-export function paneScrollDistance(pane: IHorizontalEdges, area: IHorizontalEdges): number {
-    if (pane.left < area.left) {
-        return pane.left - area.left;
-    }
-    if (area.right - area.left < pane.right - pane.left) {
-        return pane.left - area.left;
-    }
-    if (area.right < pane.right) {
-        return pane.right - area.right;
-    }
-    return 0;
-}
-
-//
 // Scrolls the scroller, the app layout's area the page is drawn in, smoothly sideways by
 // paneScrollDistance, so the whole of the open pane at the index shows when it becomes active, as
-// scrollLastPaneIntoView scrolls a pane that opens. It counts only the open panes, passing over a
-// closing pane, whose column is inert while it animates, because the active pane's index counts
-// the open panes. It leaves the page where it is when the pane is already in view. The scroller
-// and the columns are missing only before React has drawn them, when there is no pane to show.
+// scrollLastPaneIntoView scrolls a pane that opens. It shows the pane with the scroll margin its
+// column sets on each side, the page's own padding, so the active pane's ring and shadow show on
+// both sides. It measures the area inside the scroller's borders and scroll bar, the part the user
+// can see. It counts only the open panes, passing over a closing pane, whose column is inert while
+// it animates, because the active pane's index counts the open panes. It leaves the page where it
+// is when the pane is already in view. The scroller and the columns are missing only before React
+// has drawn them, when there is no pane to show.
 //
 export function scrollPaneIntoView(elements: { scroller: HTMLElement | null | undefined; columns: HTMLElement | null }, paneIndex: number): void {
     const { scroller, columns } = elements;
@@ -741,7 +714,16 @@ export function scrollPaneIntoView(elements: { scroller: HTMLElement | null | un
     if (!pane) {
         return;
     }
-    const distance = paneScrollDistance(pane.getBoundingClientRect(), scroller.getBoundingClientRect());
+    const paneEdges = pane.getBoundingClientRect();
+    const paneStyle = getComputedStyle(pane);
+    const areaLeft = scroller.getBoundingClientRect().left + scroller.clientLeft;
+    const distance = paneScrollDistance({
+        left: paneEdges.left - parseFloat(paneStyle.scrollMarginLeft),
+        right: paneEdges.right + parseFloat(paneStyle.scrollMarginRight),
+    }, {
+        left: areaLeft,
+        right: areaLeft + scroller.clientWidth,
+    });
     if (distance === 0) {
         return;
     }

@@ -18,16 +18,16 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 #
 wait_for_out_of_view() {
     local waited=0
-    local answer=""
+    local response=""
     while [ "$waited" -lt "$2" ]; do
-        answer="$(control "{\"command\":\"in-view\",\"dataId\":\"$1\"}")"
-        if [ "$(printf '%s' "$answer" | jq -r '.ok')" = "false" ]; then
+        response="$(control "{\"command\":\"in-view\",\"dataId\":\"$1\"}")"
+        if [ "$(printf '%s' "$response" | jq -r '.ok')" = "false" ]; then
             return 0
         fi
         sleep 1
         waited=$((waited + 1))
     done
-    fail "$1 stayed in view. The last answer was: $answer"
+    fail "$1 stayed in view. The last response was: $response"
 }
 
 #
@@ -59,9 +59,11 @@ open_sidebar_page repo-explorer
 open_commit_pane
 wait_for_text "commit-$head_hash" "Change the note" 30
 
+#
 # Opening the file pane leaves the commit details pane active. Left makes the commit pane active,
 # which scrolls back into view. Left again makes the repo details pane active, which scrolls into
 # view in turn.
+#
 open_file_pane
 press_key Left
 wait_for_in_view commit-pane 30
@@ -69,8 +71,10 @@ press_key Left
 wait_for_in_view repo-details-pane 30
 press_key Right
 
+#
 # Right twice more makes the file pane active, which scrolls into view again. Escape twice closes
 # the file pane, then the commit details pane, which makes the commit pane active and in view.
+#
 press_key Right
 press_key Right
 wait_for_in_view file-pane 30
@@ -81,9 +85,11 @@ press_key Escape
 wait_for_missing_element commit-details-pane 30
 wait_for_in_view commit-pane 30
 
+#
 # Opening the file pane leaves the commit details pane active, so a click in the file pane makes
 # the file pane active first. A click on the visible part of the commit details pane, beside the
 # file pane, then makes it active, which scrolls the whole of it into view.
+#
 open_file_pane
 wait_for_out_of_view commit-details-pane 30
 click file-pane-path

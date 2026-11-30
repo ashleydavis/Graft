@@ -6,7 +6,7 @@
 // clicking a commit opens the commit details pane and highlights the commit, clicking a changed
 // file opens the file pane and highlights the file and each pane closes, the commit pane with the
 // panes to its right, and that the page scrolls each pane that opens into view, and each pane that
-// Left, Escape or a click makes active, by the least distance or to a wide pane's left edge.
+// Left, Escape or a click makes active.
 // It presses the repo explorer's keys on the page and checks how they move the selection, change
 // the active pane, open and close panes, and that they are left alone in a text box, outside the
 // page and with Ctrl held. Ctrl+C copies the active pane's selected item, a commit's full hash or a
@@ -66,7 +66,8 @@ import { ITrailStep } from "../../../lib/breadcrumb-trail";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime } from "../../../lib/date-format";
 import { REDUCED_MOTION_QUERY } from "../../../lib/pane-animation";
-import { IHorizontalEdges, pageWidthClass, paneScrollDistance, RepoExplorerPage, scrollLastPaneIntoView, scrollPaneIntoView, scrollPaneIntoViewAtOnce } from "../../../pages/repo-explorer";
+import { IHorizontalEdges } from "../../../lib/pane-scroll";
+import { pageWidthClass, RepoExplorerPage, scrollLastPaneIntoView, scrollPaneIntoView, scrollPaneIntoViewAtOnce } from "../../../pages/repo-explorer";
 import { openColumnClass } from "../../../pages/repo-explorer/components/animated-pane";
 import { maximisedPaneClasses } from "../../../pages/repo-explorer/components/pane-width";
 import { ok, err } from "../../../lib/result";
@@ -1895,48 +1896,27 @@ function placeElement(element: Element, edges: IHorizontalEdges): void {
     });
 }
 
-describe("paneScrollDistance", () => {
-    //
-    // The scrolling area the panes are drawn in, 640 pixels wide, beside a 260 pixel sidebar.
-    //
-    const area = {
-        left: 260,
-        right: 900,
-    };
-
-    test("scrolls left by as much as a pane cut off on the left sits past the area's left edge", () => {
-        expect(paneScrollDistance({
-            left: 100,
-            right: 400,
-        }, area)).toBe(-160);
+//
+// Makes the scroller report the edges as its place in the window and the width between them as
+// the width the user can see inside it, as placeElement does for any element, because jsdom lays
+// out no page and reports every width as 0. Its border and scroll bar are 0 wide.
+//
+function placeScroller(scroller: HTMLElement, edges: IHorizontalEdges): void {
+    placeElement(scroller, edges);
+    Object.defineProperty(scroller, "clientWidth", {
+        value: edges.right - edges.left,
+        configurable: true,
     });
+}
 
-    test("scrolls right by as much as a pane cut off on the right sits past the area's right edge", () => {
-        expect(paneScrollDistance({
-            left: 700,
-            right: 1000,
-        }, area)).toBe(100);
-    });
-
-    test("brings the left edge of a pane wider than the area to the area's left edge", () => {
-        expect(paneScrollDistance({
-            left: 400,
-            right: 1200,
-        }, area)).toBe(140);
-        expect(paneScrollDistance({
-            left: 100,
-            right: 1000,
-        }, area)).toBe(-160);
-    });
-
-    test("leaves a pane already in view where it is", () => {
-        expect(paneScrollDistance({
-            left: 300,
-            right: 800,
-        }, area)).toBe(0);
-        expect(paneScrollDistance(area, area)).toBe(0);
-    });
-});
+//
+// Gives the pane's column a scroll margin of the pixels on each side, as the page's columns give
+// every pane, because jsdom applies no Tailwind classes.
+//
+function setScrollMargin(pane: HTMLElement, marginPx: number): void {
+    pane.style.scrollMarginLeft = `${marginPx}px`;
+    pane.style.scrollMarginRight = `${marginPx}px`;
+}
 
 describe("scrollPaneIntoView", () => {
     test("scrolls the scroller smoothly by the distance that shows the open pane at the index", () => {
@@ -1946,7 +1926,7 @@ describe("scrollPaneIntoView", () => {
         const secondPane = document.createElement("section");
         columns.append(firstPane, secondPane);
         scroller.append(columns);
-        placeElement(scroller, {
+        placeScroller(scroller, {
             left: 260,
             right: 900,
         });
@@ -1954,6 +1934,7 @@ describe("scrollPaneIntoView", () => {
             left: 100,
             right: 400,
         });
+        setScrollMargin(secondPane, 0);
         scrollPaneIntoView({
             scroller,
             columns,
@@ -1973,7 +1954,7 @@ describe("scrollPaneIntoView", () => {
         closingPane.setAttribute("inert", "");
         const openPane = document.createElement("section");
         columns.append(closingPane, openPane);
-        placeElement(scroller, {
+        placeScroller(scroller, {
             left: 0,
             right: 500,
         });
@@ -1981,6 +1962,7 @@ describe("scrollPaneIntoView", () => {
             left: 400,
             right: 600,
         });
+        setScrollMargin(openPane, 0);
         scrollPaneIntoView({
             scroller,
             columns,
@@ -1997,7 +1979,7 @@ describe("scrollPaneIntoView", () => {
         const columns = document.createElement("div");
         const pane = document.createElement("section");
         columns.append(pane);
-        placeElement(scroller, {
+        placeScroller(scroller, {
             left: 0,
             right: 500,
         });
@@ -2005,11 +1987,100 @@ describe("scrollPaneIntoView", () => {
             left: 100,
             right: 400,
         });
+        setScrollMargin(pane, 24);
         scrollPaneIntoView({
             scroller,
             columns,
         }, 0);
         expect(scrollBy).not.toHaveBeenCalled();
+    });
+
+    test("keeps the pane's scroll margin clear beside it, so a pane against the area's edge moves in by the margin", () => {
+        const scroller = document.createElement("div");
+        const columns = document.createElement("div");
+        const pane = document.createElement("section");
+        columns.append(pane);
+        placeScroller(scroller, {
+            left: 260,
+            right: 900,
+        });
+        placeElement(pane, {
+            left: 600,
+            right: 900,
+        });
+        setScrollMargin(pane, 24);
+        scrollPaneIntoView({
+            scroller,
+            columns,
+        }, 0);
+        placeElement(pane, {
+            left: 260,
+            right: 560,
+        });
+        scrollPaneIntoView({
+            scroller,
+            columns,
+        }, 0);
+        expect(scrollBy.mock.calls).toEqual([
+            [{
+                left: 24,
+                top: 0,
+                behavior: "smooth",
+            }],
+            [{
+                left: -24,
+                top: 0,
+                behavior: "smooth",
+            }],
+        ]);
+    });
+
+    test("measures the area inside the scroller's border and scroll bar, the part the user can see", () => {
+        const scroller = document.createElement("div");
+        const columns = document.createElement("div");
+        const pane = document.createElement("section");
+        columns.append(pane);
+        placeElement(scroller, {
+            left: 0,
+            right: 520,
+        });
+        Object.defineProperty(scroller, "clientLeft", {
+            value: 10,
+            configurable: true,
+        });
+        Object.defineProperty(scroller, "clientWidth", {
+            value: 490,
+            configurable: true,
+        });
+        placeElement(pane, {
+            left: 300,
+            right: 510,
+        });
+        setScrollMargin(pane, 0);
+        scrollPaneIntoView({
+            scroller,
+            columns,
+        }, 0);
+        placeElement(pane, {
+            left: 5,
+            right: 200,
+        });
+        scrollPaneIntoView({
+            scroller,
+            columns,
+        }, 0);
+        expect(scrollBy.mock.calls).toEqual([
+            [{
+                left: 10,
+                top: 0,
+                behavior: "smooth",
+            }],
+            [{
+                left: -5,
+                top: 0,
+                behavior: "smooth",
+            }],
+        ]);
     });
 
     test("scrolls nothing when the scroller or the columns are not drawn or there is no pane at the index", () => {
@@ -2046,7 +2117,7 @@ describe("RepoExplorerPage active pane scroll", () => {
         pressKey("Enter");
         completeCommitDetails(ziggy, 1);
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
-        placeElement(scrollerOfPage(), {
+        placeScroller(scrollerOfPage(), {
             left: 260,
             right: 900,
         });
@@ -2054,6 +2125,7 @@ describe("RepoExplorerPage active pane scroll", () => {
             left: -400,
             right: 200,
         });
+        setScrollMargin(columnOf("commit-pane"), 24);
         scrollBy.mockClear();
     }
 
@@ -2074,17 +2146,24 @@ describe("RepoExplorerPage active pane scroll", () => {
 
     //
     // Checks the page scrolled the area it is drawn in left, smoothly, by as much as the commit
-    // pane sits past its left edge.
+    // pane and its scroll margin sit past its left edge.
     //
     function expectCommitPaneScrolledIntoView(): void {
         expect(activePaneIds()).toEqual(["commit-pane"]);
         expect(scrollBy.mock.contexts).toEqual([scrollerOfPage()]);
         expect(scrollBy).toHaveBeenCalledWith({
-            left: -660,
+            left: -684,
             top: 0,
             behavior: "smooth",
         });
     }
+
+    test("gives each pane's column a scroll margin as wide as the page's padding", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        expect(elementWithDataId("repo-explorer-page").className).toContain(" p-6");
+        expect(elementWithDataId("repo-explorer-columns").className).toContain("*:scroll-mx-6");
+    });
 
     test("Left scrolls the commit pane back into view when it becomes active", async () => {
         const ziggy = installFakeTaskZiggy();
