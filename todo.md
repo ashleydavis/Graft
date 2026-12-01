@@ -25,6 +25,7 @@
 
 ## Later
 
+- In the diff view, each change in a file should have a copy to clipboard button that copies the formatted changes (with line numbers and +/- buttons) so that it can easily be pasted into an agent.
 - Need a "Story Player" like in Photosphere (a "Storybook" mode) that shows examples of every page and component for UI testing.
 - Keep the automatic stash and unstash during a pull (and rebase). It works well.
 - Be able to amend commits.
