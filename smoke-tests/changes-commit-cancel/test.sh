@@ -4,10 +4,10 @@
 # Creates a test repo of the smoke test's own and changes notes.txt in it. Starts the real app with
 # remote control on, opens the repo, opens the changes pane, stages notes.txt and types a commit
 # message. It installs a pre-commit hook that sleeps and then writes a marker file, clicks Commit
-# and, while the hook runs, clicks Cancel. It checks git made no commit, notes.txt is still staged,
-# the message is still in the box, no error shows, the Git commands panel lists the cancelled
-# `git commit` and the marker file never appears. Then it removes the hook and checks the commit
-# goes through. See test.md.
+# and, while the hook runs, clicks the Cancel Commit button the Commit button has become. It checks
+# the Commit button is back, git made no commit, notes.txt is still staged, the message is still in
+# the box, no error shows, the Git commands panel lists the cancelled `git commit` and the marker
+# file never appears. Then it removes the hook and checks the commit goes through. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -68,16 +68,18 @@ printf '#!/bin/sh\ntouch hook-started\nsleep 5\ntouch hook-finished\n' > "$repo/
 chmod +x "$repo/.git/hooks/pre-commit" || fail "could not make the pre-commit hook executable"
 
 click commit-button
-wait_for_element commit-cancel 30
+wait_for_text commit-cancel "Cancel Commit" 30
+wait_for_missing_element commit-button 30
 wait_for_file "$repo/hook-started"
 click commit-cancel
 wait_for_missing_element commit-cancel 30
+wait_for_text commit-button "Commit 1 file" 30
 wait_for_text changes-staged-heading "Staged (1)" 30
 wait_for_element "change-staged-notes.txt" 30
 wait_for_missing_element error-toast 30
 [ "$(value_of commit-summary)" = "$message" ] || fail "the Summary box lost the summary when the commit was cancelled"
 [ "$(git -C "$repo" rev-parse HEAD)" = "$last_commit" ] || fail "git made a commit although it was cancelled"
-[ "$(git -C "$repo" diff --cached --name-only)" = "notes.txt" ] || fail "notes.txt is no longer staged after the cancel"
+[ "$(git -C "$repo" diff --cached --name-only)" = "notes.txt" ] || fail "the cancel unstaged notes.txt"
 wait_for_text git-command-1-text "git commit --message 'Commit the note'" 30
 
 # The hook would write hook-finished five seconds after it started, so waiting past that shows it

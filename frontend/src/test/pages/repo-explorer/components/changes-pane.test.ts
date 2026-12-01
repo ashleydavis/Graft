@@ -8,10 +8,10 @@
 // button's tooltip shows what the button does and what that means and a row's path shows the full
 // path in a tooltip. It checks the commit section under the lists: the Summary box above the
 // Description box, each reporting its changes, the Commit button counts the staged files, is
-// disabled while the summary is empty, no file is staged or a commit is being made, with a tooltip
-// that names what is missing, shows a spinner and "Committing" while a commit is being made and
-// reports its click once enabled, and the Cancel button shows only while a commit runs and reports
-// its click.
+// disabled while the summary is empty or no file is staged, with a tooltip that names what is
+// missing, and reports its click once enabled, and while a commit runs it becomes the Cancel
+// Commit button, in the danger button style and filling the section's width, with a spinner named
+// "Committing", which reports its click.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised, and keeps its own width otherwise. It checks the close button with its Close tooltip
 // at the right of the header reports a close.
@@ -443,15 +443,13 @@ describe("ChangesPane commit section", () => {
         expect(commitButton().textContent).toBe("Nothing to commit");
     });
 
-    test("disables the Commit button while a commit is being made", () => {
+    test("shows a spinner named Committing in the Cancel Commit button while a commit is being made", () => {
         renderPane({
             changes,
             commitSummary: "Add the notes",
             isCommitting: true,
         });
-        expect(commitButton().disabled).toBe(true);
-        expect(commitButton().textContent).toBe("Committing");
-        expect(commitButton().querySelector("[data-id=\"commit-button-spinner\"]")?.getAttribute("aria-label")).toBe("Committing");
+        expect(elementWithDataId("commit-cancel").querySelector("[data-id=\"commit-cancel-spinner\"]")?.getAttribute("aria-label")).toBe("Committing");
     });
 
     test("shows no spinner while no commit is being made", () => {
@@ -459,7 +457,7 @@ describe("ChangesPane commit section", () => {
             changes,
             commitSummary: "Add the notes",
         });
-        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-cancel-spinner\"]")).toBeNull();
     });
 
     test("shows in the Commit button's tooltip that a summary is missing", async () => {
@@ -471,7 +469,7 @@ describe("ChangesPane commit section", () => {
         expect(tooltip.textContent).toBe("Nothing to commit yetWrite a summary.");
     });
 
-    test("shows the Cancel button beside the Commit button only while a commit runs and reports its click", () => {
+    test("turns the Commit button into the Cancel Commit button while a commit runs and reports its click", () => {
         const onCancelCommit = jest.fn();
         renderPane({
             changes,
@@ -479,14 +477,36 @@ describe("ChangesPane commit section", () => {
             isCommitting: true,
             onCancelCommit,
         });
+        expect(document.querySelector("[data-id=\"commit-button\"]")).toBeNull();
         const cancel = elementWithDataId("commit-cancel");
-        expect(cancel.textContent).toBe("Cancel");
-        expect(cancel.parentElement?.contains(commitButton())).toBe(true);
+        expect(cancel.textContent).toBe("Cancel Commit");
         fireEvent.click(cancel);
         expect(onCancelCommit).toHaveBeenCalledTimes(1);
     });
 
-    test("hides the Cancel button while no commit runs", () => {
+    test("draws the Cancel Commit button in the danger button style, filling the section's width as the Commit button does", () => {
+        renderPane({
+            changes,
+            commitSummary: "Add the notes",
+            isCommitting: true,
+        });
+        const cancel = elementWithDataId("commit-cancel");
+        expect(cancel.className).toContain("MuiButton-outlined");
+        expect(cancel.className).toContain("MuiButton-colorError");
+        expect(cancel.className).toContain("MuiButton-fullWidth");
+        expect(elementWithDataId("commit-section").lastElementChild?.contains(cancel)).toBe(true);
+    });
+
+    test("draws the Commit button filling the section's width", () => {
+        renderPane({
+            changes,
+            commitSummary: "Add the notes",
+        });
+        expect(commitButton().className).toContain("MuiButton-fullWidth");
+        expect(elementWithDataId("commit-section").lastElementChild?.contains(commitButton())).toBe(true);
+    });
+
+    test("hides the Cancel Commit button while no commit runs", () => {
         renderPane({
             changes,
             commitSummary: "Add the notes",
@@ -494,7 +514,7 @@ describe("ChangesPane commit section", () => {
         expect(document.querySelector("[data-id=\"commit-cancel\"]")).toBeNull();
     });
 
-    test("shows what the Cancel button does in its tooltip", async () => {
+    test("shows what the Cancel Commit button does in its tooltip", async () => {
         renderPane({
             changes,
             commitSummary: "Add the notes",

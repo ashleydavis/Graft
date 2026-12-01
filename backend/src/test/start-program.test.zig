@@ -5,9 +5,29 @@
 //
 
 const std = @import("std");
+const ziggy = @import("ziggy");
 const start_program = @import("../lib/start-program.zig");
 
 const io = std.testing.io;
+
+test "start_program runs the program with the environment Ziggy gives the calling thread" {
+    var environment = try std.testing.environ.createMap(std.testing.allocator);
+    defer environment.deinit();
+
+    try environment.put("GRAFT_START_PROGRAM_TEST", "thread");
+    ziggy.utils.process_env.setEnvironMap(&environment);
+    defer ziggy.utils.process_env.setEnvironMap(null);
+
+    const result = try start_program.start_program(io, std.testing.allocator, &.{
+        "git",
+        "-c",
+        "alias.has-thread-environment=!test \"$GRAFT_START_PROGRAM_TEST\" = thread",
+        "has-thread-environment",
+    });
+    defer std.testing.allocator.free(result.stderr);
+
+    try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
+}
 
 test "start_program reports a program that succeeded" {
     const result = try start_program.start_program(io, std.testing.allocator, &.{

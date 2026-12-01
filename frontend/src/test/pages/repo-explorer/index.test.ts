@@ -17,15 +17,16 @@
 // Its Changes link opens the changes pane, which reads the working tree's changes, opens a changed
 // file's pane on a click or on Enter, and stages or unstages a file and reads the changes again,
 // with the file's pane following the file to the other list. Its close button closes it and its
-// file's pane and makes the repo details pane active. The commit section's Cancel button cancels a
-// running commit, keeping the summary and the description with no error. The commit section
-// commits the staged files with the typed summary and description, showing "Committing" and a spinner in the Commit button
-// until the commit task ends, clears them and reads the changes again, or shows git's error text
-// in an error toast and keeps them. A failed read of the commits or the changes shows its error in
-// the pane's error row and in an error toast, and a failed stage in a toast alone. It checks the
-// page puts a step in the breadcrumb trail for each open pane as panes open and close, and takes
-// them out when it closes, and that it sets the layout's active pane as the active pane changes and
-// clears it when it closes. It checks each pane with a pane to
+// file's pane and makes the repo details pane active. The commit section's Cancel Commit button
+// cancels a running commit, keeping the summary and the description with no error. The commit
+// section commits the staged files with the typed summary and description, showing the Cancel
+// Commit button with a spinner in place of the Commit button until the commit task ends, clears
+// them and reads the changes again, or shows git's error text in an error toast and keeps them. A
+// failed read of the commits or the changes shows its error in the pane's error row and in an
+// error toast, and a failed stage in a toast alone. It checks the page puts a step in the
+// breadcrumb trail for each open pane as panes open and close, and takes them out when it closes,
+// and that it sets the layout's active pane as the active pane changes and clears it when it
+// closes. It checks each pane with a pane to
 // its right has a resize handle, which the keys and a double-click on it resize and reset with the
 // width saved in the state file, and that the panes open at their saved widths.
 // Each pane after the repo details pane fades in as it opens, and as it closes stays drawn, inert,
@@ -2131,13 +2132,13 @@ describe("RepoExplorerPage commit section", () => {
             summary: "Remove the old file",
             description: "The new file replaces it.\nIts notes moved there.",
         });
-        expect(elementWithDataId("commit-button")).toHaveProperty("disabled", true);
-        expect(elementWithDataId("commit-button").textContent).toBe("Committing");
-        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).not.toBeNull();
+        expect(document.querySelector("[data-id=\"commit-button\"]")).toBeNull();
+        expect(elementWithDataId("commit-cancel").textContent).toBe("Cancel Commit");
+        expect(document.querySelector("[data-id=\"commit-cancel-spinner\"]")).not.toBeNull();
         completeTaskAt(ziggy, 1, {
             summary: "Remove the old file",
         });
-        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-cancel-spinner\"]")).toBeNull();
         expect(elementWithDataId("commit-summary")).toHaveProperty("value", "");
         expect(elementWithDataId("commit-description")).toHaveProperty("value", "");
         expect(taskTypeAt(ziggy, 2)).toBe("working-changes");
@@ -2168,8 +2169,8 @@ describe("RepoExplorerPage commit section", () => {
         typeInCommitBox("commit-summary", "Remove the old file");
         typeInCommitBox("commit-description", "The new file replaces it.");
         fireEvent.click(elementWithDataId("commit-button"));
-        expect(elementWithDataId("commit-button").textContent).toBe("Committing");
-        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).not.toBeNull();
+        expect(elementWithDataId("commit-cancel").textContent).toBe("Cancel Commit");
+        expect(document.querySelector("[data-id=\"commit-cancel-spinner\"]")).not.toBeNull();
         const task: IAddTask = paneTask(ziggy, 1);
         const onTaskCompleted = paneTaskListener(ziggy, 1);
         act(() => {
@@ -2190,13 +2191,13 @@ describe("RepoExplorerPage commit section", () => {
         expect(elementWithDataId("commit-description")).toHaveProperty("value", "The new file replaces it.");
         expect(elementWithDataId("commit-button")).toHaveProperty("disabled", false);
         expect(elementWithDataId("commit-button").textContent).toBe("Commit 1 file");
-        expect(document.querySelector("[data-id=\"commit-button-spinner\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-cancel-spinner\"]")).toBeNull();
         expect(paneTaskCount(ziggy)).toBe(2);
     });
 });
 
 describe("RepoExplorerPage commit cancel", () => {
-    test("the Cancel button cancels the running commit, which keeps the summary, shows no error and reads the changes again", async () => {
+    test("the Cancel Commit button cancels the running commit, which keeps the summary, shows no error and reads the changes again", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);
         typeInCommitBox("commit-summary", "Remove the old file");

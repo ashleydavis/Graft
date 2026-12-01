@@ -7,8 +7,8 @@
 # summary and a description. It checks a pre-commit hook that fails shows git's error text in an
 # error toast, with the summary and the description kept in their boxes and no error in the commit
 # section, that the toast closes on Dismiss and that git makes no commit. It replaces the hook with
-# one that waits for a file the test creates, and checks the Commit button shows "Committing" with
-# a spinner and ignores clicks while the hook waits. Then it checks the commit goes through once the
+# one that waits for a file the test creates, and checks the Commit button becomes the Cancel
+# Commit button with a spinner while the hook waits. Then it checks the commit goes through once the
 # file exists: the staged list empties while later.txt stays unstaged, git's log holds the commit
 # with the summary, a blank line and the description and the commit pane shows it. Then it stages
 # later.txt and commits with a summary alone and checks git's log holds the summary as the whole
@@ -103,18 +103,15 @@ release="$ZIGGY_TEST_DIR/release-commit"
 printf '#!/bin/sh\nwaited=0\nwhile [ ! -f "%s" ] && [ "$waited" -lt 600 ]; do\n    sleep 0.1\n    waited=$((waited + 1))\ndone\n' "$release" > "$repo/.git/hooks/pre-commit" || fail "could not write the waiting pre-commit hook"
 commit_count="$(git -C "$repo" rev-list --count HEAD)" || fail "could not count the test repo's commits"
 click commit-button
-wait_for_text commit-button "Committing" 30
-wait_for_element commit-button-spinner 30
-
-# A click on the disabled button while the commit runs must start no second commit, which would
-# fail with git's error text or make a second commit.
-click commit-button
+wait_for_text commit-cancel "Cancel Commit" 30
+wait_for_element commit-cancel-spinner 30
+wait_for_missing_element commit-button 30
 touch "$release" || fail "could not create the release file"
 wait_for_last_commit_message "$summary
 
 $description"
 [ "$(git -C "$repo" rev-list --count HEAD)" = "$((commit_count + 1))" ] || fail "the commit made more than one commit"
-wait_for_missing_element commit-button-spinner 30
+wait_for_missing_element commit-cancel-spinner 30
 wait_for_text changes-staged-heading "Staged (0)" 30
 wait_for_text changes-summary "1 file, 0 staged" 30
 wait_for_text changes-staged-empty "Nothing staged yet." 30

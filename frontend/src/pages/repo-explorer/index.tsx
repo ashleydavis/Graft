@@ -100,10 +100,11 @@ export function RepoExplorerPage(): JSX.Element {
 // lists. The Commit button commits the staged files with the summary and the description in the
 // commit section, then clears both and reads the changes again, so the staged list empties. The
 // commit pane shows the new commit because it reads the commits afresh each time it opens. The
-// Cancel button cancels a running commit, which keeps the summary and the description and reads the
-// changes again. It puts a step for each open pane in the breadcrumb trail as panes open and close,
-// and takes them out when the page closes, so the trail always ends with the rightmost pane.
-// Every change to the explorer's state goes through keepMaximisedPaneShown, so a maximised pane that closes or stops
+// Commit button becomes the Cancel Commit button while a commit runs, which cancels the commit,
+// keeps the summary and the description and reads the changes again. It puts a step for each open
+// pane in the breadcrumb trail as panes open and close, and takes them out when the page closes, so
+// the trail always ends with the rightmost pane. Every change to the explorer's state goes through
+// keepMaximisedPaneShown, so a maximised pane that closes or stops
 // being active puts the other panes back. While a pane is maximised the other panes stay drawn,
 // hidden, so they come back as they were, and the page is as wide as the window, so the maximised
 // pane fills it. Its maximise button gives the focus back to the page, so the keys work at once.

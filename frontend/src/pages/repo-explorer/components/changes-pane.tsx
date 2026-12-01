@@ -2,15 +2,14 @@
 // The changes pane: the column the repo details pane's Changes link opens, headed "Changes", with
 // the working tree's unstaged files and staged files in two lists, as the style guide's Commit
 // page lays them out, a button on each row that stages or unstages the whole file and the commit
-// section under the lists, with the Summary and Description boxes, the Commit button and, while a
-// commit runs, the Cancel button.
+// section under the lists, with the Summary and Description boxes and the Commit button, which
+// becomes the Cancel Commit button while a commit runs.
 //
 
 import { faAnglesLeft, faAnglesRight, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Button, IconButton, List, ListItemButton, TextField } from "@mui/material";
+import { Button, CircularProgress, IconButton, List, ListItemButton, TextField } from "@mui/material";
 import { JSX, useEffect, useRef } from "react";
-import { ProgressButton } from "../../../components/progress-button";
 import { DetailTooltip, FullTextTooltip } from "../../../components/tooltip";
 import { canCommit, commitButtonText, commitTip } from "../../../lib/commit";
 import { paneWidthStyle } from "../../../lib/pane-widths";
@@ -73,7 +72,7 @@ export interface IChangesPaneProps {
     // The commit's description as the user has written it so far.
     commitDescription: string;
 
-    // Whether a commit is being made, so the Commit button waits for it to end.
+    // Whether a commit is being made, so the Commit button becomes the Cancel Commit button.
     isCommitting: boolean;
 
     // Called with the summary each time the user changes it.
@@ -88,7 +87,7 @@ export interface IChangesPaneProps {
     // Called when the user clicks the pane's close button.
     onClose(): void;
 
-    // Called when the user clicks the Cancel button while a commit runs.
+    // Called when the user clicks the Cancel Commit button while a commit runs.
     onCancelCommit(): void;
 
     // The width its resize handle set, in pixels, or undefined for its usual width.
@@ -425,7 +424,7 @@ export interface ICommitSectionProps {
     // How many files are staged, which the Commit button counts.
     stagedCount: number;
 
-    // Whether a commit is being made, so the Commit button waits for it to end.
+    // Whether a commit is being made, so the Commit button becomes the Cancel Commit button.
     isCommitting: boolean;
 
     // Called with the summary each time the user changes it.
@@ -437,22 +436,17 @@ export interface ICommitSectionProps {
     // Called when the user clicks the Commit button.
     onCommit(): void;
 
-    // Called when the user clicks the Cancel button while a commit runs.
+    // Called when the user clicks the Cancel Commit button while a commit runs.
     onCancel(): void;
 }
 
 //
 // Shows a one-line Summary box above a multi-line Description box, then the Commit button, across
 // the bottom of the changes pane, as the style guide's commit box lays them out. Git writes the
-// summary as the commit message's first line and the description as its body. The button counts
-// the staged files and is disabled while the summary is empty or no file is staged, with a tooltip
-// that names what is missing. The description is optional. While a commit is being made the button
-// is disabled and shows a spinner and "Committing", so the user sees the commit is under way while a
-// pre-commit hook runs, and the Cancel button shows beside it, so a commit held up by a slow hook
-// can be stopped. The Cancel button is hidden the rest of the time.
+// summary as the commit message's first line and the description as its body. The description is
+// optional. While a commit runs, the Commit button becomes the Cancel Commit button.
 //
 export function CommitSection({ summary, description, stagedCount, isCommitting, onSummaryChange, onDescriptionChange, onCommit, onCancel }: ICommitSectionProps): JSX.Element {
-    const tip = commitTip(summary, stagedCount);
     return (
         <section data-id="commit-section" aria-label="Commit the staged files" className="flex flex-none flex-col gap-[var(--space-4)] border-t border-[var(--color-border)] px-[var(--space-3)] pb-[var(--space-3)] pt-[var(--space-4)]">
             <TextField
@@ -482,20 +476,67 @@ export function CommitSection({ summary, description, stagedCount, isCommitting,
                     },
                 }}
             />
-            <div className="flex gap-[var(--space-2)]">
-                <DetailTooltip title={tip.title} detail={tip.detail}>
-                    <span className="block min-w-0 flex-1">
-                        <ProgressButton dataId="commit-button" text={commitButtonText(stagedCount)} runningText="Committing" isRunning={isCommitting} isDisabled={!canCommit(summary, stagedCount)} fullWidth={true} onClick={onCommit} />
-                    </span>
-                </DetailTooltip>
-                {isCommitting && (
-                    <DetailTooltip title="Cancel the commit" detail="Stops the commit and the hooks it runs, such as a slow pre-commit hook. No commit is made and the staged files stay staged.">
-                        <Button data-id="commit-cancel" variant="outlined" onClick={onCancel}>
-                            Cancel
-                        </Button>
-                    </DetailTooltip>
-                )}
-            </div>
+            <CommitButton summary={summary} stagedCount={stagedCount} isCommitting={isCommitting} onCommit={onCommit} onCancel={onCancel} />
         </section>
+    );
+}
+
+//
+// What the commit section's button shows and what it reports.
+//
+export interface ICommitButtonProps {
+    // The commit's summary as the user has written it so far.
+    summary: string;
+
+    // How many files are staged, which the Commit button counts.
+    stagedCount: number;
+
+    // Whether a commit is being made, so the button cancels it.
+    isCommitting: boolean;
+
+    // Called when the user clicks the Commit button.
+    onCommit(): void;
+
+    // Called when the user clicks the Cancel Commit button while a commit runs.
+    onCancel(): void;
+}
+
+//
+// Shows the full width button at the bottom of the commit section. It is the Commit button, which
+// counts the staged files and is disabled while the summary is empty or no file is staged, with a
+// tooltip that names what is missing. While a commit runs it becomes the Cancel Commit button in
+// the style guide's danger button style, so a commit held up by a slow hook can be stopped. It
+// shows a 14 pixel spinner before its text, as the style guide's Spinner section draws short work
+// inside a button, so the user sees the commit is under way while a pre-commit hook runs. The
+// button keeps its size as it changes, because both fill the width of the section.
+//
+export function CommitButton({ summary, stagedCount, isCommitting, onCommit, onCancel }: ICommitButtonProps): JSX.Element {
+    if (isCommitting) {
+        return (
+            <DetailTooltip title="Cancel the commit" detail="Stops the commit and the hooks it runs, such as a slow pre-commit hook. No commit is made and the staged files stay staged.">
+                <span className="block">
+                    <Button
+                        data-id="commit-cancel"
+                        variant="outlined"
+                        color="error"
+                        fullWidth={true}
+                        startIcon={<CircularProgress data-id="commit-cancel-spinner" size={14} color="inherit" aria-label="Committing" />}
+                        onClick={onCancel}
+                    >
+                        Cancel Commit
+                    </Button>
+                </span>
+            </DetailTooltip>
+        );
+    }
+    const tip = commitTip(summary, stagedCount);
+    return (
+        <DetailTooltip title={tip.title} detail={tip.detail}>
+            <span className="block">
+                <Button data-id="commit-button" variant="contained" fullWidth={true} disabled={!canCommit(summary, stagedCount)} onClick={onCommit}>
+                    {commitButtonText(stagedCount)}
+                </Button>
+            </span>
+        </DetailTooltip>
     );
 }
