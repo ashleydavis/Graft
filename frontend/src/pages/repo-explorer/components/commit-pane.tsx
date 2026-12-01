@@ -1,16 +1,20 @@
 //
 // The commit pane: the repo explorer's column to the right of the repo details pane, a card headed
-// "Commits", or a branch's name as the branch pane, that holds the commit list, with a button that
-// closes it. It never shrinks, so the panes that open to its right never hide or cut it off.
+// "Commits", or a branch's name as the branch pane, that holds the commit list, with the options
+// button that shows or hides branches and a button that closes it. The branch pane is the same
+// pane with the same header and controls. It never shrinks, so the panes that open to its right
+// never hide or cut it off.
 //
 
-import { JSX, ReactNode } from "react";
+import { JSX } from "react";
+import { IBranchVisibility } from "../../../lib/branch-visibility";
 import { ICommit } from "../../../lib/commits";
 import { IDateFormatOptions } from "../../../lib/date-format";
 import { paneWidthStyle } from "../../../lib/pane-widths";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { CommitList } from "./commit-list";
+import { CommitListOptions } from "./commit-list-options";
 import { CloseButton, collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
 import { paneWidthClass } from "./pane-width";
 
@@ -69,9 +73,21 @@ export interface ICommitPaneProps {
     // The width its resize handle set, in pixels, or undefined for its usual width.
     width: number | undefined;
 
-    // The options button the header shows before the maximise button, or undefined for none, as
-    // in the branch pane, which shows one branch.
-    options: ReactNode | undefined;
+    // The full ref names of the branches the options drop-down lists, or undefined while they are
+    // read.
+    branchRefNames: string[] | undefined;
+
+    // Why the branches could not be read for the options drop-down, or undefined.
+    branchRefsError: string | undefined;
+
+    // Which branches the commit list shows and which row the options drop-down has selected.
+    branchVisibility: IBranchVisibility;
+
+    // Called when the options drop-down opens, so the branches are read afresh.
+    onOpenOptions(): void;
+
+    // Called with the visibility the options drop-down changed it to.
+    onChangeBranchVisibility(visibility: IBranchVisibility): void;
 }
 
 //
@@ -80,11 +96,12 @@ export interface ICommitPaneProps {
 // style guide's commit explorer shows it. Once its resize handle sets a width, the card takes that
 // width. The list scrolls inside the card below its header when it is taller than the card. While
 // the pane is maximised the card fills the repo explorer instead. The card's border is in the style
-// guide's active pane colour while the pane is active. The header's buttons open the options, when
-// the pane has them, maximise the pane and restore it, and close it. While it is collapsed it draws
-// the strip with "Commits" down it in its place.
+// guide's active pane colour while the pane is active. The header's buttons open the options, which
+// show or hide branches, maximise the pane and restore it, and close it, in the commit pane and
+// the branch pane alike. While it is collapsed it draws the strip with "Commits" down it in its
+// place.
 //
-export function CommitPane({ title, commits, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, options }: ICommitPaneProps): JSX.Element {
+export function CommitPane({ title, commits, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility }: ICommitPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel={title} title={title} paneDataId="commit-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -92,7 +109,7 @@ export function CommitPane({ title, commits, isLoading, error, hasReadLastPage, 
         <section data-id="commit-pane" aria-label={title} style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[min(850px,calc(100cqw-var(--space-6)*2))]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
             <PaneHeader title={title} titleDataId="commit-pane-heading" collapseDataId="commit-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
-                    {options}
+                    <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} onOpen={onOpenOptions} onChangeVisibility={onChangeBranchVisibility} />
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-pane-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel={title} dataId="commit-pane-close" onClose={onClose} />
                 </>

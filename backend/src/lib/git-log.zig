@@ -151,16 +151,10 @@ pub const LogPageRequest = struct {
     start: ?LogPageStart,
 
     //
-    // The name of the local branch whose commits to read, as in "feature/x", or null to read every
-    // branch and HEAD. Every page of the branch pane names its branch. It is null unless set,
-    // because only the branch pane reads a branch's commits.
-    //
-    branch: ?[]const u8 = null,
-
-    //
     // The full ref names of the branches whose commits to read, as in "refs/heads/main", or null
-    // to read every branch and HEAD. The commit pane names them when its options drop-down hides a
-    // branch. It is null unless set, because only that drop-down narrows the branches read.
+    // to read every branch and HEAD. The commit pane names them while its options show only some
+    // branches, as the branch pane does from the start. It is null unless set, because only those
+    // options narrow the branches read.
     //
     refs: ?[]const []const u8 = null,
 };
@@ -202,23 +196,11 @@ pub fn read_log_page(
             "one commit.");
         return error.InvalidPageSize;
     }
-    if (request.branch) |branch| {
-        if (!is_branch_name(branch)) {
-            services.fail_with("A branch's commits were asked for by a name git could read as " ++
-                "an option. Give the name of a branch the repo has.");
-            return error.InvalidBranchName;
-        }
-    }
     if (request.refs) |refs| {
         if (!is_ref_list(refs)) {
             services.fail_with("The commits of a list of branches were asked for with no " ++
                 "branch, or with a name git could read as an option. Show at least one branch " ++
                 "the repo has.");
-            return error.InvalidRefs;
-        }
-        if (request.branch != null) {
-            services.fail_with("The commits were asked for by a branch and by a list of " ++
-                "branches at once. Ask for one or the other.");
             return error.InvalidRefs;
         }
     }
@@ -383,14 +365,12 @@ pub fn read_commit_command(
 //
 // Builds the command `read_log_page` runs: every page lists the commits reachable from every local
 // branch, every remote-tracking branch and HEAD, newest first, each once, or only those reachable
-// from the branch's full ref name under `refs/heads/` when the request names a branch, or only
-// those reachable from the full ref names the request lists, and a later page skips the commits
-// already read. `--branches --remotes HEAD` names only the branches and HEAD, so stashes and other
-// refs are left out. The `--` after the refs makes git read them only as commits, even when a file
-// has the same name. `--no-show-signature` stops a `log.showSignature` in the user's git config
-// adding signature text that the parser cannot read. The help panel shows it without `-z` and the
-// format, as `git log --no-show-signature --max-count=<page size> --branches --remotes HEAD --`,
-// `git log --no-show-signature --max-count=<page size> refs/heads/<branch> --` or
+// from the full ref names the request lists, and a later page skips the commits already read.
+// `--branches --remotes HEAD` names only the branches and HEAD, so stashes and other refs are left
+// out. The `--` after the refs makes git read them only as commits, even when a file has the same
+// name. `--no-show-signature` stops a `log.showSignature` in the user's git config adding
+// signature text that the parser cannot read. The help panel shows it without `-z` and the format,
+// as `git log --no-show-signature --max-count=<page size> --branches --remotes HEAD --` or
 // `git log --no-show-signature --max-count=<page size> <ref> <ref> --`, with
 // `--skip=<count read>` before the refs for a later page, which lists the same commits in git's
 // own layout.
@@ -415,13 +395,7 @@ pub fn read_log_page_command(
         "--remotes",
         "HEAD",
     };
-    if (request.branch) |branch| {
-        assert(is_branch_name(branch));
-        const branch_ref = try std.fmt.allocPrint(allocator, "refs/heads/{s}", .{branch});
-        refs = try allocator.dupe([]const u8, &.{branch_ref});
-    }
     if (request.refs) |ref_names| {
-        assert(request.branch == null);
         assert(is_ref_list(ref_names));
         refs = ref_names;
     }

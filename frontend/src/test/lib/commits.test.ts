@@ -56,7 +56,6 @@ describe("readCommitPage", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: undefined,
-            branch: undefined,
             refNames: undefined,
         }, onRead);
         expect(ziggy.addTask).toHaveBeenCalledWith({
@@ -67,7 +66,6 @@ describe("readCommitPage", () => {
                 repoPath: "/repo",
                 pageSize: 50,
                 start: null,
-                branch: null,
                 refNames: null,
             },
             priority: "interactive",
@@ -107,7 +105,6 @@ describe("readCommitPage later pages", () => {
             start: {
                 skipCount: 100,
             },
-            branch: undefined,
             refNames: undefined,
         }, jest.fn());
         expect(ziggy.addTask).toHaveBeenCalledWith({
@@ -120,63 +117,6 @@ describe("readCommitPage later pages", () => {
                 start: {
                     skipCount: 100,
                 },
-                branch: null,
-                refNames: null,
-            },
-            priority: "interactive",
-        });
-    });
-});
-
-describe("readCommitPage branch pages", () => {
-    test("queues the commits task for a branch's later page with the branch's name and the skip", () => {
-        const ziggy = installFakeTaskZiggy();
-        readCommitPage({
-            taskId: "t4",
-            repoPath: "/repo",
-            pageSize: 50,
-            start: {
-                skipCount: 50,
-            },
-            branch: "feature/x",
-            refNames: undefined,
-        }, jest.fn());
-        expect(ziggy.addTask).toHaveBeenCalledWith({
-            taskId: "t4",
-            taskType: "commits",
-            source: "commit-pane",
-            data: {
-                repoPath: "/repo",
-                pageSize: 50,
-                start: {
-                    skipCount: 50,
-                },
-                branch: "feature/x",
-                refNames: null,
-            },
-            priority: "interactive",
-        });
-    });
-
-    test("queues the commits task for a branch's first page with the branch's name", () => {
-        const ziggy = installFakeTaskZiggy();
-        readCommitPage({
-            taskId: "t3",
-            repoPath: "/repo",
-            pageSize: 50,
-            start: undefined,
-            branch: "feature/x",
-            refNames: undefined,
-        }, jest.fn());
-        expect(ziggy.addTask).toHaveBeenCalledWith({
-            taskId: "t3",
-            taskType: "commits",
-            source: "commit-pane",
-            data: {
-                repoPath: "/repo",
-                pageSize: 50,
-                start: null,
-                branch: "feature/x",
                 refNames: null,
             },
             priority: "interactive",
@@ -192,7 +132,6 @@ describe("readCommitPage visible branch pages", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: undefined,
-            branch: undefined,
             refNames: ["refs/heads/main", "refs/remotes/origin/main"],
         }, jest.fn());
         expect(ziggy.addTask).toHaveBeenCalledWith({
@@ -203,8 +142,34 @@ describe("readCommitPage visible branch pages", () => {
                 repoPath: "/repo",
                 pageSize: 50,
                 start: null,
-                branch: null,
                 refNames: ["refs/heads/main", "refs/remotes/origin/main"],
+            },
+            priority: "interactive",
+        });
+    });
+
+    test("queues the commits task for a later page of the visible branches with the skip", () => {
+        const ziggy = installFakeTaskZiggy();
+        readCommitPage({
+            taskId: "t4",
+            repoPath: "/repo",
+            pageSize: 50,
+            start: {
+                skipCount: 50,
+            },
+            refNames: ["refs/heads/feature/x"],
+        }, jest.fn());
+        expect(ziggy.addTask).toHaveBeenCalledWith({
+            taskId: "t4",
+            taskType: "commits",
+            source: "commit-pane",
+            data: {
+                repoPath: "/repo",
+                pageSize: 50,
+                start: {
+                    skipCount: 50,
+                },
+                refNames: ["refs/heads/feature/x"],
             },
             priority: "interactive",
         });

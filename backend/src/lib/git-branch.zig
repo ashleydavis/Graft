@@ -164,23 +164,6 @@ pub fn parse_branch_line(line: []const u8) !Branch {
 }
 
 //
-// Whether the name is one of the branches, so a branch name from the frontend is passed to git
-// only when git itself listed it.
-//
-pub fn is_listed_branch(branches: Branches, name: []const u8) bool {
-    if (name.len == 0) {
-        return false;
-    }
-    assert(name.len > 0);
-    for (branches.branches) |branch| {
-        if (std.mem.eql(u8, branch.name, name)) {
-            return true;
-        }
-    }
-    return false;
-}
-
-//
 // The arguments `read_branch_refs` starts git with after `-C <repo>`: `git for-each-ref` over the
 // refs under `refs/heads/` and `refs/remotes/`, sorted by name, writing for each one its full ref
 // name, a space and, for a symbolic ref such as `refs/remotes/origin/HEAD`, the ref it points at,

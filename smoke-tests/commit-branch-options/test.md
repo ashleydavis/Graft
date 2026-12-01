@@ -6,7 +6,9 @@ It starts the real app with remote control on, opens the repo with the welcome p
 
 It clicks the commit pane's options button and checks the drop-down lists main and other. It turns off other's toggle and checks "Other branch commit" leaves the list while "Change the note" stays. It closes the drop-down with Escape, opens the right sidebar and checks it shows `git log --no-show-signature --max-count=50 refs/heads/main --` as the most recent command.
 
-It opens the drop-down again, clicks other's row and "Show only this branch", and checks "Change the note" leaves the list while "Other branch commit" shows. Last it clicks "Show all branches" and checks both commits show.
+It opens the drop-down again, clicks other's row and "Show only this branch", and checks "Change the note" leaves the list while "Other branch commit" shows. Then it clicks "Show all branches" and checks both commits show.
+
+Last it closes the drop-down with Escape and clicks the other branch in the repo details pane, which opens the branch pane. It checks the pane is headed "other" and lists "Other branch commit" but not "Change the note". It clicks the same options button in the branch pane, checks the drop-down lists main and other, clicks "Show all branches" and checks both commits show.
 
 ## How it is invoked
 

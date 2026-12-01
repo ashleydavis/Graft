@@ -21,7 +21,7 @@ export interface ICommitListOptionsProps {
     // Why the branches could not be read, or undefined.
     error: string | undefined;
 
-    // Which branches are hidden and which row is selected.
+    // Which branches are visible and which row is selected.
     visibility: IBranchVisibility;
 
     // Called when the drop-down opens, so the branches are read afresh.
@@ -104,7 +104,7 @@ export function CommitListOptions({ refNames, error, visibility, onOpen, onChang
                                 variant="outlined"
                                 size="small"
                                 disabled={visibility.selectedRefName === undefined}
-                                onClick={() => onChangeVisibility(showOnlySelectedBranch(visibility, refNames ?? []))}
+                                onClick={() => onChangeVisibility(showOnlySelectedBranch(visibility))}
                             >
                                 Show only this branch
                             </Button>
@@ -134,7 +134,7 @@ export interface IBranchRowsProps {
     // Why the branches could not be read, or undefined.
     error: string | undefined;
 
-    // Which branches are hidden and which row is selected.
+    // Which branches are visible and which row is selected.
     visibility: IBranchVisibility;
 
     // Called with the visibility a toggle or a row changed it to.

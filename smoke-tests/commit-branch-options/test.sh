@@ -6,7 +6,9 @@
 # the welcome page's Open repo button, opens the commit pane and uses its options drop-down: it
 # hides the second branch and checks its commit leaves the list and the right sidebar shows the git
 # log naming only main, uses "Show only this branch" on the second branch and checks main's newest
-# commit leaves the list, then uses "Show all branches" and checks both show. See test.md.
+# commit leaves the list, then uses "Show all branches" and checks both show. Last it opens the
+# second branch's branch pane, checks it lists only that branch's commit and has the same options
+# button, and uses "Show all branches" there. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -56,6 +58,21 @@ wait_for_missing_element "commit-$head_hash" 30
 wait_for_text "commit-title-$other_hash" "Other branch commit" 30
 
 # Show all branches lists both again.
+click commit-pane-options-show-all
+wait_for_text "commit-title-$head_hash" "Change the note" 30
+wait_for_text "commit-title-$other_hash" "Other branch commit" 30
+
+# The branch pane opened from the other branch is the same pane, with the same options button: it
+# lists only the other branch's commits, and "Show all branches" in its drop-down lists both.
+press_key Escape
+wait_for_missing_element commit-pane-options-menu 30
+click "repo-details-branch-other"
+wait_for_text commit-pane-heading "other" 30
+wait_for_missing_element "commit-$head_hash" 30
+wait_for_text "commit-title-$other_hash" "Other branch commit" 30
+click commit-pane-options
+wait_for_text "commit-pane-options-branch-refs/heads/main" "main" 30
+wait_for_text "commit-pane-options-branch-refs/heads/other" "other" 30
 click commit-pane-options-show-all
 wait_for_text "commit-title-$head_hash" "Change the note" 30
 wait_for_text "commit-title-$other_hash" "Other branch commit" 30

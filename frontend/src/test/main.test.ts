@@ -139,7 +139,6 @@ describe("main", () => {
                 repoPath: "/repos/welcome",
                 pageSize: 50,
                 start: null,
-                branch: null,
                 refNames: null,
             },
         }));
@@ -178,7 +177,6 @@ describe("main", () => {
                 repoPath: "/repos/graft",
                 pageSize: 50,
                 start: null,
-                branch: null,
                 refNames: null,
             },
         }));

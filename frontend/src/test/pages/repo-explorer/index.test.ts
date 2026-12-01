@@ -45,8 +45,8 @@
 // in full and C is left to a text box and to Shift, Ctrl, Alt and Cmd. The collapse button is hidden
 // while a pane is maximised.
 // It checks the page reads the repo's branches as it opens, lists them in the repo details pane, and
-// that a branch opens the branch pane titled with its name, reading its first page from the branch,
-// with the keys moving through the branch rows and Escape closing the branch pane.
+// that a branch opens the branch pane titled with its name, reading its first page from the branch
+// alone, with the keys moving through the branch rows and Escape closing the branch pane.
 // The page lists the repo's tags in the repo details pane from lib/tags, which Jest mocks here so the
 // other tests see only the tasks their panes queue: it checks the page reads the tags when it opens,
 // that a click, or Down and Enter, on a tag opens the tag pane in place of any other pane, that the
@@ -54,7 +54,8 @@
 // it and that tags that could not be read show why.
 // The commit pane's options drop-down reads the repo's branches when it opens, hiding a branch,
 // showing only one and showing them all read the list afresh from the visible branches, its error
-// shows, the branch pane has no options and the pane shows every branch again each time it opens.
+// shows and the pane shows every branch again each time it opens. The branch pane has the same
+// options button, starting with only its branch visible, even after the commit pane hid a branch.
 //
 
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -641,7 +642,6 @@ describe("RepoExplorerPage", () => {
             repoPath: "/other-repo",
             pageSize: 50,
             start: null,
-            branch: null,
             refNames: null,
         });
     });
@@ -657,7 +657,6 @@ describe("RepoExplorerPage", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: null,
-            branch: null,
             refNames: null,
         });
     });
@@ -1542,7 +1541,6 @@ describe("RepoExplorerPage commit pages", () => {
             start: {
                 skipCount: 50,
             },
-            branch: null,
             refNames: null,
         });
         expect(document.querySelector("[data-id=\"commits-placeholder\"]")).not.toBeNull();
@@ -1560,7 +1558,6 @@ describe("RepoExplorerPage commit pages", () => {
             start: {
                 skipCount: 100,
             },
-            branch: null,
             refNames: null,
         });
     });
@@ -1655,7 +1652,6 @@ describe("RepoExplorerPage commit pages", () => {
         expect(taskDataAt(ziggy, 1)).toEqual({
             repoPath: "/repo",
             pageSize: 50,
-            branch: null,
             refNames: null,
             start: {
                 skipCount: 50,
@@ -3530,7 +3526,7 @@ describe("RepoExplorerPage branches", () => {
         expect(document.querySelector("[data-id=\"repo-details-branches-error\"]")).toBeNull();
     });
 
-    test("clicking a branch opens its branch pane, titled with its name, and reads its first page from the branch", async () => {
+    test("clicking a branch opens its branch pane, titled with its name, and reads its first page from the branch alone", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
         fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
@@ -3540,8 +3536,7 @@ describe("RepoExplorerPage branches", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: null,
-            branch: "feature/x",
-            refNames: null,
+            refNames: ["refs/heads/feature/x"],
         });
         const paneIds = paneElements().map(pane => pane.getAttribute("data-id"));
         expect(paneIds).toEqual(["repo-details-pane", "commit-pane"]);
@@ -3550,6 +3545,7 @@ describe("RepoExplorerPage branches", () => {
         expect(isSelected("repo-details-branch-feature/x")).toBe(true);
         expect(elementWithDataId("repo-details-branch-feature/x").className).toContain(openRowClasses);
         expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-branch"]);
+        expect(paneTaskCount(ziggy)).toBe(1);
     });
 
     test("opening a commit in the branch pane opens the commit details pane and then the file pane", async () => {
@@ -3583,8 +3579,7 @@ describe("RepoExplorerPage branches", () => {
             start: {
                 skipCount: 50,
             },
-            branch: "feature/x",
-            refNames: null,
+            refNames: ["refs/heads/feature/x"],
         });
     });
 
@@ -3598,7 +3593,7 @@ describe("RepoExplorerPage branches", () => {
         await screen.findByText("The first commit");
         fireEvent.click(elementWithDataId("repo-details-branch-main"));
         expect(taskDataAt(ziggy, 1)).toMatchObject({
-            branch: "main",
+            refNames: ["refs/heads/main"],
         });
         expect(await findCommitsPlaceholder()).not.toBeUndefined();
         expect(screen.queryByText("The first commit")).toBeNull();
@@ -3616,7 +3611,7 @@ describe("RepoExplorerPage branches", () => {
         expect(isSelected("repo-details-branch-main")).toBe(true);
         pressKey("Enter");
         expect(taskDataAt(ziggy, 0)).toMatchObject({
-            branch: "main",
+            refNames: ["refs/heads/main"],
         });
         expect(activePaneIds()).toEqual(["commit-pane"]);
         completeTaskAt(ziggy, 0, {
@@ -3767,6 +3762,20 @@ async function openBranchOptions(ziggy: FakeTaskZiggy): Promise<void> {
     await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-toggle-refs/heads/other\"]")).not.toBeNull());
 }
 
+//
+// Returns the input of the options drop-down's toggle for the branch, which shows whether it is
+// visible.
+//
+function branchToggleOf(refName: string): HTMLInputElement {
+    const toggle = elementWithDataId(`commit-pane-options-toggle-${refName}`);
+    expect(toggle).toBeInstanceOf(HTMLInputElement);
+    //
+    // Jest's expect does not narrow the type, and the check above has already failed the test when
+    // the toggle is not an input.
+    //
+    return toggle as HTMLInputElement;
+}
+
 describe("RepoExplorerPage commit list options", () => {
     test("hiding a branch reads the list afresh from the visible branches, and showing them all reads every branch", async () => {
         const ziggy = installFakeTaskZiggy();
@@ -3778,7 +3787,6 @@ describe("RepoExplorerPage commit list options", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: null,
-            branch: null,
             refNames: ["refs/heads/main"],
         });
 
@@ -3788,7 +3796,6 @@ describe("RepoExplorerPage commit list options", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: null,
-            branch: null,
             refNames: null,
         });
     });
@@ -3803,7 +3810,6 @@ describe("RepoExplorerPage commit list options", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: null,
-            branch: null,
             refNames: ["refs/heads/other"],
         });
     });
@@ -3860,16 +3866,62 @@ describe("RepoExplorerPage commit list options", () => {
             repoPath: "/repo",
             pageSize: 50,
             start: null,
-            branch: null,
             refNames: null,
         });
     });
 
-    test("the branch pane has no options button", async () => {
+    test("the branch pane has the commit pane's options button, showing only its branch, and Show all branches reads every branch", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
         fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
         await findCommitsPlaceholder();
-        expect(document.querySelector("[data-id=\"commit-pane-options\"]")).toBeNull();
+        fireEvent.click(elementWithDataId("commit-pane-options"));
+        expect(taskTypeAt(ziggy, 1)).toBe("branch-refs");
+        completeTaskAt(ziggy, 1, {
+            refNames: ["refs/heads/feature/x", "refs/heads/main"],
+        });
+        await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-toggle-refs/heads/main\"]")).not.toBeNull());
+        const branchToggle = branchToggleOf("refs/heads/feature/x");
+        const mainToggle = branchToggleOf("refs/heads/main");
+        expect(branchToggle.checked).toBe(true);
+        expect(branchToggle.disabled).toBe(true);
+        expect(mainToggle.checked).toBe(false);
+        expect(elementWithDataId("commit-pane-options-branch-refs/heads/feature/x").classList.contains("Mui-selected")).toBe(true);
+
+        fireEvent.click(elementWithDataId("commit-pane-options-show-all"));
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(3));
+        expect(taskDataAt(ziggy, 2)).toEqual({
+            repoPath: "/repo",
+            pageSize: 50,
+            start: null,
+            refNames: null,
+        });
+        expect(elementWithDataId("commit-pane-heading").textContent).toBe("feature/x");
+    });
+
+    test("a branch opened after the commit pane hid a branch reads only its own branch", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoBranches(ziggy);
+        await clickCommitsLink();
+        fireEvent.click(elementWithDataId("commit-pane-options"));
+        completeTaskAt(ziggy, 1, {
+            refNames: ["refs/heads/feature/x", "refs/heads/main"],
+        });
+        await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-toggle-refs/heads/main\"]")).not.toBeNull());
+        fireEvent.click(elementWithDataId("commit-pane-options-toggle-refs/heads/main"));
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(3));
+        fireEvent.keyDown(screen.getByRole("dialog"), {
+            key: "Escape",
+        });
+        await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-menu\"]")).toBeNull());
+        fireEvent.click(elementWithDataId("repo-details-branch-main"));
+        await waitFor(() => expect(paneTaskCount(ziggy)).toBe(4));
+        expect(taskDataAt(ziggy, 3)).toEqual({
+            repoPath: "/repo",
+            pageSize: 50,
+            start: null,
+            refNames: ["refs/heads/main"],
+        });
+        expect(paneTaskCount(ziggy)).toBe(4);
     });
 });

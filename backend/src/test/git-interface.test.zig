@@ -18,8 +18,8 @@
 // hash the `diff-tree` wrapper puts before `--` as a commit when a file has the hash as its name,
 // and that without the `--` git refuses the hash as ambiguous. It runs the `branch` wrapper's
 // command against real repos, because only real git shows how it writes each branch and the
-// checked-out one, and checks the `log` wrapper's command for a branch's page lists only the
-// branch's commits when a tag has the branch's name.
+// checked-out one, and checks the `log` wrapper's command for a branch's full ref name lists only
+// the branch's commits when a tag has the branch's name.
 //
 
 const std = @import("std");
@@ -2378,7 +2378,7 @@ test "the branch wrapper's command lists no branch in a repo with no commits" {
     try std.testing.expectEqual(@as(usize, 0), branches.len);
 }
 
-test "the log wrapper's branch page lists only the branch's commits when a tag has its name" {
+test "the log wrapper's page of a branch's ref lists only its commits when a tag has its name" {
     var directory: TestDirectory = undefined;
     try make_test_directory(&directory);
     defer delete_test_directory(&directory);
@@ -2408,7 +2408,7 @@ test "the log wrapper's branch page lists only the branch's commits when a tag h
             .repo_path = directory.path(),
             .page_size = 50,
             .start = null,
-            .branch = "feature/x",
+            .refs = &.{"refs/heads/feature/x"},
         },
         "--max-count=50",
     );

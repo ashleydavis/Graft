@@ -119,25 +119,25 @@ describe("CommitListOptions", () => {
 
     test("a toggle reports the branch hidden, and a hidden branch's toggle reports it shown", () => {
         const { onChangeVisibility } = renderOpenOptions(refNames, undefined, {
-            hiddenRefNames: ["refs/heads/main"],
+            shownRefNames: ["refs/heads/other", "refs/remotes/origin/main"],
             selectedRefName: undefined,
         });
         expect(toggleOf("refs/heads/main").checked).toBe(false);
         fireEvent.click(toggleOf("refs/heads/other"));
         expect(onChangeVisibility).toHaveBeenLastCalledWith({
-            hiddenRefNames: ["refs/heads/main", "refs/heads/other"],
+            shownRefNames: ["refs/remotes/origin/main"],
             selectedRefName: undefined,
         });
         fireEvent.click(toggleOf("refs/heads/main"));
         expect(onChangeVisibility).toHaveBeenLastCalledWith({
-            hiddenRefNames: [],
+            shownRefNames: undefined,
             selectedRefName: undefined,
         });
     });
 
     test("disables the toggle of the only visible branch", () => {
         renderOpenOptions(refNames, undefined, {
-            hiddenRefNames: ["refs/heads/main", "refs/heads/other"],
+            shownRefNames: ["refs/remotes/origin/main"],
             selectedRefName: undefined,
         });
         expect(toggleOf("refs/remotes/origin/main").disabled).toBe(true);
@@ -146,14 +146,14 @@ describe("CommitListOptions", () => {
 
     test("clicking a row reports the branch selected and marks the selected row", () => {
         const { onChangeVisibility } = renderOpenOptions(refNames, undefined, {
-            hiddenRefNames: [],
+            shownRefNames: undefined,
             selectedRefName: "refs/heads/main",
         });
         expect(elementWithDataId("commit-pane-options-branch-refs/heads/main").classList.contains("Mui-selected")).toBe(true);
         expect(elementWithDataId("commit-pane-options-branch-refs/heads/other").classList.contains("Mui-selected")).toBe(false);
         fireEvent.click(elementWithDataId("commit-pane-options-branch-refs/heads/other"));
         expect(onChangeVisibility).toHaveBeenCalledWith({
-            hiddenRefNames: [],
+            shownRefNames: undefined,
             selectedRefName: "refs/heads/other",
         });
     });
@@ -169,36 +169,39 @@ describe("CommitListOptions", () => {
 
     test("Show only this branch hides every other branch", () => {
         const { onChangeVisibility } = renderOpenOptions(refNames, undefined, {
-            hiddenRefNames: [],
+            shownRefNames: undefined,
             selectedRefName: "refs/heads/other",
         });
         fireEvent.click(elementWithDataId("commit-pane-options-show-only"));
         expect(onChangeVisibility).toHaveBeenCalledWith({
-            hiddenRefNames: ["refs/heads/main", "refs/remotes/origin/main"],
+            shownRefNames: ["refs/heads/other"],
             selectedRefName: "refs/heads/other",
         });
     });
 
-    test("Show only this branch hides nothing while the branches are read", () => {
+    test("Show only this branch shows only the selected branch while the branches are read", () => {
         const visibility: IBranchVisibility = {
-            hiddenRefNames: [],
+            shownRefNames: undefined,
             selectedRefName: "refs/heads/other",
         };
         const { onChangeVisibility } = renderOpenOptions(undefined, undefined, visibility);
         fireEvent.click(elementWithDataId("commit-pane-options-show-only"));
-        expect(onChangeVisibility).toHaveBeenCalledWith(visibility);
+        expect(onChangeVisibility).toHaveBeenCalledWith({
+            shownRefNames: ["refs/heads/other"],
+            selectedRefName: "refs/heads/other",
+        });
     });
 
     test("Show all branches shows every branch", () => {
         const { onChangeVisibility } = renderOpenOptions(refNames, undefined, {
-            hiddenRefNames: ["refs/heads/main"],
+            shownRefNames: ["refs/heads/other", "refs/remotes/origin/main"],
             selectedRefName: undefined,
         });
         const showAll = elementWithDataId("commit-pane-options-show-all");
         expect(showAll.textContent).toBe("Show all branches");
         fireEvent.click(showAll);
         expect(onChangeVisibility).toHaveBeenCalledWith({
-            hiddenRefNames: [],
+            shownRefNames: undefined,
             selectedRefName: undefined,
         });
     });

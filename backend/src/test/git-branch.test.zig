@@ -249,26 +249,6 @@ test "parse_branch_line refuses a mark that is neither * nor a space" {
     );
 }
 
-test "is_listed_branch finds only a name among the branches" {
-    const branches: git_branch.Branches = .{
-        .branches = &.{
-            .{
-                .name = "feature/x",
-                .isCheckedOut = false,
-            },
-            .{
-                .name = "main",
-                .isCheckedOut = true,
-            },
-        },
-    };
-    try std.testing.expect(git_branch.is_listed_branch(branches, "feature/x"));
-    try std.testing.expect(git_branch.is_listed_branch(branches, "main"));
-    try std.testing.expect(!git_branch.is_listed_branch(branches, "feature"));
-    try std.testing.expect(!git_branch.is_listed_branch(branches, "--all"));
-    try std.testing.expect(!git_branch.is_listed_branch(branches, ""));
-}
-
 //
 // The arguments `read_branch_refs` starts git with for the repo at "repo".
 //
