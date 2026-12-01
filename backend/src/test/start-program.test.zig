@@ -52,7 +52,7 @@ test "start_program reports the exit code and standard error of a program that f
     try std.testing.expect(std.mem.indexOf(u8, result.stderr, "graft-no-such-command") != null);
 }
 
-test "start_program runs the program with the environment Ziggy gives the calling thread" {
+test "start_program runs the program with the GIT_DIR the thread's environment gives it" {
     var environment = try std.testing.environ.createMap(std.testing.allocator);
     defer environment.deinit();
 

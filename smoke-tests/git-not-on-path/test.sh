@@ -33,6 +33,6 @@ wait_for_text commits-error "$GIT_NOT_ON_PATH_TEXT" 5
 click error-toast-dismiss
 wait_for_missing_element error-toast 2
 
-click repo-details-commit
+click repo-details-changes
 wait_for_element changes-pane 30
 wait_for_text error-toast-text "$GIT_NOT_ON_PATH_TEXT" 30
