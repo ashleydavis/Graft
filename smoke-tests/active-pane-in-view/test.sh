@@ -5,7 +5,9 @@
 # that repo with the welcome page's Open repo button and opens panes until the file pane is in view
 # and the commit pane is off the left edge of the window. It checks that Left, then Escape, then a
 # click on the visible part of the commit details pane each scroll the pane they make active back
-# into view, and that Left from the commit pane scrolls the repo details pane into view. See
+# into view, and that Left from the commit pane scrolls the repo details pane into view. It then
+# checks that a click on a row of the hidden commit pane or on the hidden repo details pane's
+# Commits link, which close the panes to their right, scroll the pane clicked into view. See
 # test.md.
 #
 
@@ -97,3 +99,25 @@ wait_for_in_view file-pane 30
 wait_for_out_of_view commit-details-pane 30
 click commit-details-pane
 wait_for_in_view commit-details-pane 30
+
+#
+# A click on the newest commit's row in the commit pane, which is off the left edge of the window,
+# closes the file pane and makes the commit pane active, which scrolls the whole of it into view.
+#
+wait_for_out_of_view commit-pane 30
+click "commit-$head_hash"
+wait_for_missing_element file-pane 30
+wait_for_in_view commit-pane 30
+
+#
+# With the file pane open again, a click on the repo details pane's Commits link, off the left edge
+# of the window, closes the panes right of the commit pane and makes the repo details pane active,
+# which scrolls the whole of it into view.
+#
+click changed-file-notes.txt
+wait_for_element file-pane 30
+wait_for_in_view file-pane 30
+wait_for_out_of_view repo-details-pane 30
+click repo-details-commits
+wait_for_missing_element commit-details-pane 30
+wait_for_in_view repo-details-pane 30
