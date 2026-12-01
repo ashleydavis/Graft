@@ -37,12 +37,12 @@ wait_for_text repo-details-branches-count "2" 30
 
 click repo-details-branch-feature/x
 wait_for_element commit-pane 30
-wait_for_text commit-pane-heading "feature/x" 30
+wait_for_text commit-pane-heading "Commits feature/x" 30
 wait_for_element "commit-$feature_hash" 30
 wait_for_text "commit-$feature_hash" "The feature's own commit" 30
 wait_for_element "commit-$main_hash" 30
 
 click repo-details-branch-main
-wait_for_text commit-pane-heading "main" 30
+wait_for_text commit-pane-heading "Commits main" 30
 wait_for_element "commit-$main_hash" 30
 wait_for_missing_element "commit-$feature_hash" 5

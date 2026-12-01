@@ -8,7 +8,7 @@ It clicks the commit pane's options button and checks the drop-down lists main a
 
 It opens the drop-down again, clicks other's row and "Show only this branch", and checks "Change the note" leaves the list while "Other branch commit" shows. Then it clicks "Show all branches" and checks both commits show.
 
-Last it closes the drop-down with Escape and clicks the other branch in the repo details pane, which opens the branch pane. It checks the pane is headed "other" and lists "Other branch commit" but not "Change the note". It clicks the same options button in the branch pane, checks the drop-down lists main and other, clicks "Show all branches" and checks both commits show.
+Last it closes the drop-down with Escape and clicks the other branch in the repo details pane, which opens the same commit pane titled "Commits other". It checks the pane lists "Other branch commit" but not "Change the note". It clicks the same options button in the pane, checks the drop-down lists main and other, clicks "Show all branches" and checks both commits show.
 
 ## How it is invoked
 

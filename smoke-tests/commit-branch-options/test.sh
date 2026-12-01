@@ -67,7 +67,7 @@ wait_for_text "commit-title-$other_hash" "Other branch commit" 30
 press_key Escape
 wait_for_missing_element commit-pane-options-menu 30
 click "repo-details-branch-other"
-wait_for_text commit-pane-heading "other" 30
+wait_for_text commit-pane-heading "Commits other" 30
 wait_for_missing_element "commit-$head_hash" 30
 wait_for_text "commit-title-$other_hash" "Other branch commit" 30
 click commit-pane-options

@@ -1,9 +1,9 @@
 //
 // The commit pane: the repo explorer's column to the right of the repo details pane, a card headed
-// "Commits", or a branch's name as the branch pane, that holds the commit list, with the options
-// button that shows or hides branches and a button that closes it. The branch pane is the same
-// pane with the same header and controls. It never shrinks, so the panes that open to its right
-// never hide or cut it off.
+// "Commits" and, when a branch opened it, "Commits <branch name>", that holds the commit list, with
+// the options button that shows or hides branches and a button that closes it. The branch pane is
+// the same pane with the same header and controls. It never shrinks, so the panes that open to its
+// right never hide or cut it off.
 //
 
 import { JSX } from "react";
@@ -22,8 +22,9 @@ import { paneWidthClass } from "./pane-width";
 // What the commit pane shows and what it reports.
 //
 export interface ICommitPaneProps {
-    // The pane's title: "Commits" for the commit pane, or the branch's name for the branch pane.
-    title: string;
+    // The branch whose commits the pane lists when a branch opened it, or undefined when the
+    // Commits link did, which titles the pane "Commits" and, for a branch, "Commits <branch>".
+    branch: string | undefined;
 
     // The commits read so far, newest first.
     commits: ICommit[];
@@ -91,6 +92,32 @@ export interface ICommitPaneProps {
 }
 
 //
+// Names the pane for assistive technology and its collapsed strip: "Commits" when the Commits
+// link opened it, or "Commits <branch>" when a branch did.
+//
+export function commitPaneLabel(branch: string | undefined): string {
+    if (branch === undefined) {
+        return "Commits";
+    }
+    return `Commits ${branch}`;
+}
+
+//
+// Builds the pane's title: "Commits" when the Commits link opened it, or "Commits" and the branch's
+// name in the monospace font the commit list shows a commit's hash in when a branch did.
+//
+export function commitPaneTitle(branch: string | undefined): JSX.Element {
+    if (branch === undefined) {
+        return <>Commits</>;
+    }
+    return (
+        <>
+            Commits <span className="font-[family-name:var(--font-mono)]">{branch}</span>
+        </>
+    );
+}
+
+//
 // Shows the commit list in a rounded card 850 pixels wide, or the width of the page's visible area
 // when that is narrower, so the card is never cut off, as tall as the page leaves room for, as the
 // style guide's commit explorer shows it. Once its resize handle sets a width, the card takes that
@@ -98,20 +125,21 @@ export interface ICommitPaneProps {
 // the pane is maximised the card fills the repo explorer instead. The card's border is in the style
 // guide's active pane colour while the pane is active. The header's buttons open the options, which
 // show or hide branches, maximise the pane and restore it, and close it, in the commit pane and
-// the branch pane alike. While it is collapsed it draws the strip with "Commits" down it in its
+// the branch pane alike. While it is collapsed it draws the strip with its title down it in its
 // place.
 //
-export function CommitPane({ title, commits, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility }: ICommitPaneProps): JSX.Element {
+export function CommitPane({ branch, commits, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility }: ICommitPaneProps): JSX.Element {
+    const label = commitPaneLabel(branch);
     if (isCollapsed) {
-        return <CollapsedStrip paneLabel={title} title={title} paneDataId="commit-pane" isActive={isActive} onRestore={onToggleCollapse} />;
+        return <CollapsedStrip paneLabel={label} title={label} paneDataId="commit-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
     return (
-        <section data-id="commit-pane" aria-label={title} style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[min(850px,calc(100cqw-var(--space-6)*2))]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
-            <PaneHeader title={title} titleDataId="commit-pane-heading" collapseDataId="commit-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
+        <section data-id="commit-pane" aria-label={label} style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[min(850px,calc(100cqw-var(--space-6)*2))]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
+            <PaneHeader title={commitPaneTitle(branch)} titleDataId="commit-pane-heading" collapseDataId="commit-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
                     <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} onOpen={onOpenOptions} onChangeVisibility={onChangeBranchVisibility} />
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-pane-maximise" onToggleMaximise={onToggleMaximise} />
-                    <CloseButton paneLabel={title} dataId="commit-pane-close" onClose={onClose} />
+                    <CloseButton paneLabel={label} dataId="commit-pane-close" onClose={onClose} />
                 </>
             )} />
             <CommitList commits={commits} isLoading={isLoading} error={error} hasReadLastPage={hasReadLastPage} selectedHash={selectedHash} openHash={openHash} dateFormat={dateFormat} onSelectCommit={onSelectCommit} onNearEnd={onNearEnd} />

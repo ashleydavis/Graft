@@ -45,8 +45,9 @@
 // in full and C is left to a text box and to Shift, Ctrl, Alt and Cmd. The collapse button is hidden
 // while a pane is maximised.
 // It checks the page reads the repo's branches as it opens, lists them in the repo details pane, and
-// that a branch opens the branch pane titled with its name, reading its first page from the branch
-// alone, with the keys moving through the branch rows and Escape closing the branch pane.
+// that a branch opens the same commit pane, titled "Commits" and the branch, reading its first page
+// from the branch alone, with the keys moving through the branch rows and Escape closing the branch
+// pane.
 // The page lists the repo's tags in the repo details pane from lib/tags, which Jest mocks here so the
 // other tests see only the tasks their panes queue: it checks the page reads the tags when it opens,
 // that a click, or Down and Enter, on a tag opens the tag pane in place of any other pane, that the
@@ -3526,7 +3527,7 @@ describe("RepoExplorerPage branches", () => {
         expect(document.querySelector("[data-id=\"repo-details-branches-error\"]")).toBeNull();
     });
 
-    test("clicking a branch opens its branch pane, titled with its name, and reads its first page from the branch alone", async () => {
+    test("clicking a branch opens the same commit pane, titled Commits and its branch, and reads its first page from the branch alone", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
         fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
@@ -3540,8 +3541,8 @@ describe("RepoExplorerPage branches", () => {
         });
         const paneIds = paneElements().map(pane => pane.getAttribute("data-id"));
         expect(paneIds).toEqual(["repo-details-pane", "commit-pane"]);
-        expect(elementWithDataId("commit-pane-heading").textContent).toBe("feature/x");
-        expect(elementWithDataId("commit-pane").getAttribute("aria-label")).toBe("feature/x");
+        expect(elementWithDataId("commit-pane-heading").textContent).toBe("Commits feature/x");
+        expect(elementWithDataId("commit-pane").getAttribute("aria-label")).toBe("Commits feature/x");
         expect(isSelected("repo-details-branch-feature/x")).toBe(true);
         expect(elementWithDataId("repo-details-branch-feature/x").className).toContain(openRowClasses);
         expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-branch"]);
@@ -3597,7 +3598,7 @@ describe("RepoExplorerPage branches", () => {
         });
         expect(await findCommitsPlaceholder()).not.toBeUndefined();
         expect(screen.queryByText("The first commit")).toBeNull();
-        expect(elementWithDataId("commit-pane-heading").textContent).toBe("main");
+        expect(elementWithDataId("commit-pane-heading").textContent).toBe("Commits main");
     });
 
     test("Down moves past the links onto the branches, Enter opens the branch pane and Escape closes it", async () => {
@@ -3896,7 +3897,7 @@ describe("RepoExplorerPage commit list options", () => {
             start: null,
             refNames: null,
         });
-        expect(elementWithDataId("commit-pane-heading").textContent).toBe("feature/x");
+        expect(elementWithDataId("commit-pane-heading").textContent).toBe("Commits feature/x");
     });
 
     test("a branch opened after the commit pane hid a branch reads only its own branch", async () => {

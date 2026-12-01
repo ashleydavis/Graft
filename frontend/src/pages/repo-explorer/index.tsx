@@ -128,11 +128,11 @@ export function RepoExplorerPage(): JSX.Element {
 // pane open to its right has a resize handle in the gap between them, which sets the pane's width
 // and saves it in Graft's state file, and the page leaves Left and Right to a focused handle. A
 // pane that is collapsed or maximised has no handle. It reads the repo's local branches for the
-// repo details pane when it opens. A branch opens the branch pane, which is the commit pane titled
-// with the branch's name, with its options showing only that branch: every page is read from the
-// visible branches, and it reads afresh each time another branch opens. It reads the repo's tag
-// names once, when it opens, for the repo details pane's Tags list, and the tag pane reads the open
-// tag's details.
+// repo details pane when it opens. A branch opens the branch pane, which is the same commit pane
+// titled "Commits" and the branch's name, with its options showing only that branch: every page is
+// read from the visible branches, and it reads afresh each time another branch opens. It reads the
+// repo's tag names once, when it opens, for the repo details pane's Tags list, and the tag pane
+// reads the open tag's details.
 //
 export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
     const [commitPages, setCommitPages] = useState<ICommitPages>(noCommitPages);
@@ -570,7 +570,7 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
                     {isCommitsOpen && (
                         <>
                             <CommitPane
-                                title={openBranch ?? "Commits"}
+                                branch={openBranch}
                                 commits={commitPages.commits}
                                 isLoading={commitPages.readTaskId !== undefined}
                                 error={commitPages.error}

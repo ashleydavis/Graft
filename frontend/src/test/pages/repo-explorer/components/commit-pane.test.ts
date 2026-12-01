@@ -1,9 +1,9 @@
 //
 // Tests the commit pane: renders it with commits and checks that it holds the commit list in a
-// card headed "Commits", or the branch's name as the branch pane, that never shrinks, passes the
-// selected and open commits on to the list, marks the pane active with a border in the style
-// guide's active pane colour, that clicking a commit reports its hash and that its close button
-// reports a close.
+// card headed "Commits", or "Commits" and the branch's name as the branch pane, that never shrinks,
+// passes the selected and open commits on to the list, marks the pane active with a border in the
+// style guide's active pane colour, that clicking a commit reports its hash and that its close
+// button reports a close.
 // It checks the maximise button reports a click and the card fills the repo explorer while
 // maximised.
 // It checks the collapse button and the strip drawn while the pane is collapsed, and that the
@@ -57,7 +57,7 @@ const commit: ICommit = {
 //
 function renderPane(isActive: boolean, onSelectCommit: jest.Mock, onClose: jest.Mock): HTMLElement {
     const { container } = render(createElement(CommitPane, {
-        title: "Commits",
+        branch: undefined,
         commits: [commit],
         isLoading: false,
         error: undefined,
@@ -99,9 +99,9 @@ describe("CommitPane", () => {
         expect(pane?.querySelector("[data-id=\"commit-list\"]")?.textContent).toBe("The first commitmainmainAda AuthorJan 11111111");
     });
 
-    test("is headed and labelled with the branch's name as the branch pane", () => {
+    test("is headed Commits and the branch's name, in the hash's font, as the branch pane", () => {
         const { container } = render(createElement(CommitPane, {
-            title: "feature/x",
+            branch: "feature/x",
             commits: [commit],
             isLoading: false,
             error: undefined,
@@ -128,15 +128,18 @@ describe("CommitPane", () => {
             onClose: jest.fn(),
         }));
         const pane = container.querySelector("[data-id=\"commit-pane\"]");
-        expect(pane?.getAttribute("aria-label")).toBe("feature/x");
-        expect(pane?.querySelector("[data-id=\"commit-pane-heading\"]")?.textContent).toBe("feature/x");
+        expect(pane?.getAttribute("aria-label")).toBe("Commits feature/x");
+        const heading = pane?.querySelector("[data-id=\"commit-pane-heading\"]");
+        expect(heading?.textContent).toBe("Commits feature/x");
+        expect(heading?.querySelector("span")?.textContent).toBe("feature/x");
+        expect(heading?.querySelector("span")?.className).toContain("font-[family-name:var(--font-mono)]");
     });
 
     test("shows the options button in its header, before the maximise button, in the commit pane and the branch pane alike", () => {
-        for (const title of ["Commits", "feature/x"]) {
+        for (const branch of [undefined, "feature/x"]) {
             const onOpenOptions = jest.fn();
             const { container, unmount } = render(createElement(CommitPane, {
-                title,
+                branch,
                 commits: [commit],
                 isLoading: false,
                 error: undefined,
@@ -221,7 +224,7 @@ describe("CommitPane maximise button", () => {
     test("reports a click and fills the repo explorer while the pane is maximised", () => {
         const onToggleMaximise = jest.fn();
         const { container } = render(createElement(CommitPane, {
-            title: "Commits",
+            branch: undefined,
             commits: [commit],
             isLoading: false,
             error: undefined,
@@ -260,7 +263,7 @@ describe("CommitPane collapse", () => {
     test("reports a click on its collapse button in its header", () => {
         const onToggleCollapse = jest.fn();
         const { container } = render(createElement(CommitPane, {
-            title: "Commits",
+            branch: undefined,
             commits: [commit],
             isLoading: false,
             error: undefined,
@@ -300,7 +303,7 @@ describe("CommitPane collapse", () => {
     test("draws the strip with Commits down it in its place while it is collapsed, and reports a click on its restore button", () => {
         const onToggleCollapse = jest.fn();
         const { container } = render(createElement(CommitPane, {
-            title: "Commits",
+            branch: undefined,
             commits: [commit],
             isLoading: false,
             error: undefined,
