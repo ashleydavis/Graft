@@ -6,7 +6,7 @@
 // options and how many steps collapse for the room the trail has.
 //
 
-import { clipStepLabel, COLLAPSED_STEP_WIDTH_PX, collapsedStepCount, explorerPaneSteps, fileStep, ITrailOption, ITrailStep, ITrailWidths, pageTrail, repoName, searchMatches } from "../../lib/breadcrumb-trail";
+import { BRANCH_STEP_DATA_ID, clipStepLabel, COLLAPSED_STEP_WIDTH_PX, collapsedStepCount, explorerPaneSteps, fileStep, ITrailOption, ITrailStep, ITrailWidths, pageTrail, repoName, searchMatches } from "../../lib/breadcrumb-trail";
 import { branchLink, COMMIT_DETAILS_PATH, initialRepoExplorerState, tagLink } from "../../lib/repo-explorer";
 
 //
@@ -369,12 +369,41 @@ describe("repoName", () => {
 });
 
 describe("clipStepLabel", () => {
+    //
+    // Builds a plain step with the label and data-id a test gives, so each test can pass
+    // clipStepLabel a step of the pane it checks.
+    //
+    function buildStep(label: string, dataId: string): ITrailStep {
+        return {
+            label,
+            tooltip: label,
+            dataId,
+            options: [],
+        };
+    }
+
     test("leaves a label of 18 characters whole", () => {
-        expect(clipStepLabel("abcdefghijklmnopqr")).toBe("abcdefghijklmnopqr");
+        expect(clipStepLabel(buildStep("abcdefghijklmnopqr", "breadcrumb-pane-file"))).toBe("abcdefghijklmnopqr");
     });
 
     test("cuts a label of 19 characters to 17 and an ellipsis", () => {
-        expect(clipStepLabel("abcdefghijklmnopqrs")).toBe("abcdefghijklmnopq\u2026");
+        expect(clipStepLabel(buildStep("abcdefghijklmnopqrs", "breadcrumb-pane-file"))).toBe("abcdefghijklmnopq\u2026");
+    });
+
+    test("cuts a tag's name of 19 characters to 17 and an ellipsis", () => {
+        expect(clipStepLabel(buildStep("release/2026-11-30a", "breadcrumb-pane-tag"))).toBe("release/2026-11-3\u2026");
+    });
+
+    test("leaves a branch's name longer than 18 characters whole", () => {
+        expect(clipStepLabel(buildStep("feature/a-long-branch-name", BRANCH_STEP_DATA_ID))).toBe("feature/a-long-branch-name");
+    });
+
+    test("gives the branch pane's step the data-id it leaves whole", () => {
+        const steps = explorerPaneSteps({
+            ...initialRepoExplorerState,
+            openLink: branchLink("feature/a-long-branch-name"),
+        }, undefined);
+        expect(clipStepLabel(steps[0])).toBe("feature/a-long-branch-name");
     });
 });
 

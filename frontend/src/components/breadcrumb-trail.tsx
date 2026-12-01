@@ -243,9 +243,9 @@ export function stepTextClasses(step: ITrailStep, isLast: boolean): string {
 
 //
 // Shows a step with pages to switch to as a drop-down and any other step as plain text, because a
-// step with no sibling has nowhere to go. Its text is cut short when it is long, and with an
-// ellipsis when the trail gives it less room than its text, and its tooltip, Graft's shared label
-// tooltip, always holds it in full.
+// step with no sibling has nowhere to go. Its text is cut short when it is long, as clipStepLabel
+// cuts it, and with an ellipsis when the trail gives it less room than its text, and its tooltip,
+// Graft's shared label tooltip, always holds it in full.
 //
 export function TrailStep({ step, isLast, onNavigate }: ITrailStepProps): JSX.Element {
     if (step.options.length > 0) {
@@ -254,7 +254,7 @@ export function TrailStep({ step, isLast, onNavigate }: ITrailStepProps): JSX.El
     return (
         <LabelTooltip label={step.tooltip} placement="bottom">
             <span data-id={step.dataId} className={`block truncate ${stepTextClasses(step, isLast)}`}>
-                {clipStepLabel(step.label)}
+                {clipStepLabel(step)}
             </span>
         </LabelTooltip>
     );
@@ -305,7 +305,7 @@ export function TrailStepMenu({ step, isLast, onNavigate }: ITrailStepProps): JS
                     onClick={event => setAnchor(event.currentTarget)}
                     className={`inline-flex max-w-full items-center gap-[var(--space-2)] rounded-[var(--radius-md)] px-[var(--space-3)] py-[var(--space-1)] leading-[var(--leading-normal)] shadow-[inset_0_0_0_1px_var(--color-border-control)] transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-hover)] hover:text-[var(--color-text)] hover:shadow-[inset_0_0_0_1px_var(--color-text-muted)] focus-visible:outline-solid focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-offset-[var(--focus-ring-offset)] focus-visible:outline-[var(--color-focus)] ${stepTextClasses(step, isLast)}`}
                 >
-                    <span className="min-w-0 truncate">{clipStepLabel(step.label)}</span>
+                    <span className="min-w-0 truncate">{clipStepLabel(step)}</span>
                     <FontAwesomeIcon icon={faChevronDown} className={chevronClasses} />
                 </button>
             </LabelTooltip>

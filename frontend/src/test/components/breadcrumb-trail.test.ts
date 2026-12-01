@@ -1,11 +1,12 @@
 //
 // Tests the breadcrumb trail: renders it with plain and drop-down steps and checks the text,
 // tooltip and style of each step, that the page step is the larger, bolder title, that long steps
-// are cut short, that a drop-down lists and selects its pages, that its search box narrows them,
-// says when none match and is cleared on closing and that picking a page opens it while picking
-// the page shown only closes the drop-down. It also renders the repo explorer page's trail from
-// pageTrail with a repo open and with none, and checks the repo step comes before the page only
-// while a repo is open, and with its panes open, and checks a step follows the page for each.
+// other than a branch's are cut short, that a drop-down lists and selects its pages, that its
+// search box narrows them, says when none match and is cleared on closing and that picking a
+// page opens it while picking the page shown only closes the drop-down. It also renders the repo
+// explorer page's trail from pageTrail with a repo open and with none, and checks the repo step
+// comes before the page only while a repo is open, and with its panes open, and checks a step
+// follows the page for each.
 // Last it lays the trail out at set widths, since jsdom lays nothing out, and checks the steps
 // between the first and last collapse into one step only as far as they must, that the collapsed
 // step's list shows them in order and closes on Escape, that only the trail with every middle step
@@ -17,7 +18,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { createElement } from "react";
 import { BreadcrumbTrail, collapsedStepsLabel } from "../../components/breadcrumb-trail";
 import { explorerPaneSteps, ITrailStep, pageTrail } from "../../lib/breadcrumb-trail";
-import { initialRepoExplorerState } from "../../lib/repo-explorer";
+import { branchLink, initialRepoExplorerState } from "../../lib/repo-explorer";
 
 //
 // A trail with a plain repo step with a long name and a drop-down step of two pages, the second
@@ -290,6 +291,16 @@ describe("BreadcrumbTrail with the trail of the repo explorer page", () => {
         expect(elementWithDataId("breadcrumb-pane-file")?.classList.contains("font-[var(--weight-medium)]")).toBe(true);
         expect(elementWithDataId("breadcrumb-pane-commits")?.classList.contains("text-[var(--color-text-muted)]")).toBe(true);
         expect(elementWithDataId("breadcrumb-pane-commit")?.classList.contains("text-[var(--color-text-muted)]")).toBe(true);
+    });
+
+    test("with a branch with a long name open, shows the branch's whole name after Repo explorer", () => {
+        renderTrail(pageTrail("/repo-explorer", "/home/user/projects/graft", explorerPaneSteps({
+            ...initialRepoExplorerState,
+            openLink: branchLink("feature/a-branch-with-a-long-name"),
+        }, undefined)));
+        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerfeature/a-branch-with-a-long-name");
+        expect(elementWithDataId("breadcrumb-pane-branch")?.textContent).toBe("feature/a-branch-with-a-long-name");
+        expect(elementWithDataId("breadcrumb-pane-branch")?.getAttribute("aria-label")).toBe("refs/heads/feature/a-branch-with-a-long-name");
     });
 
     test("with the changes pane and a file open, shows Changes then the file's name after Repo explorer", () => {

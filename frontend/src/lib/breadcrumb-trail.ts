@@ -123,6 +123,13 @@ const STEP_LABEL_LENGTH_MAX = 18;
 export const PAGE_STEP_DATA_ID = "breadcrumb-page";
 
 //
+// The data-id of the branch pane's step, "breadcrumb-pane-" and the pane's name as every pane
+// step's data-id is. explorerPaneSteps gives it to the branch's step and clipStepLabel checks for
+// it, to show the branch's name in full.
+//
+export const BRANCH_STEP_DATA_ID = "breadcrumb-pane-branch";
+
+//
 // The width of the collapsed step in pixels: the style guide's small icon button, a square of
 // --icon-md (14px) plus --space-3 (12px), as graft-theme.ts sizes it. The trail measures its steps
 // only while every step shows, before the collapsed step is drawn, so its width comes from the
@@ -262,7 +269,7 @@ export function explorerPaneSteps(state: IRepoExplorerState, changedFilePath: st
         steps.push({
             label: branchName,
             tooltip: `refs/heads/${branchName}`,
-            dataId: "breadcrumb-pane-branch",
+            dataId: BRANCH_STEP_DATA_ID,
             options: [],
         });
     }
@@ -339,14 +346,19 @@ export function repoName(repoPath: string): string {
 }
 
 //
-// The text a step shows: its label, or a label longer than the step can show cut short with an
-// ellipsis, so the shortened text is no longer than the longest label shown in full.
+// Works out the text a step shows: its label, or a label longer than the step can show cut short
+// with an ellipsis, so the shortened text is no longer than the longest label shown in full. The
+// branch pane's step always shows the branch's name in full, so it is cut short only when the
+// trail has too little room for it.
 //
-export function clipStepLabel(label: string): string {
-    if (label.length > STEP_LABEL_LENGTH_MAX) {
-        return `${label.slice(0, STEP_LABEL_LENGTH_MAX - 1)}…`;
+export function clipStepLabel(step: ITrailStep): string {
+    if (step.dataId === BRANCH_STEP_DATA_ID) {
+        return step.label;
     }
-    return label;
+    if (step.label.length > STEP_LABEL_LENGTH_MAX) {
+        return `${step.label.slice(0, STEP_LABEL_LENGTH_MAX - 1)}…`;
+    }
+    return step.label;
 }
 
 //

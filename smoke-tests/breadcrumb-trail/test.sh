@@ -6,7 +6,8 @@
 # repo button, then goes to the About, repo explorer and Help pages and checks the trail in the top
 # bar on each starts with the repo's name and ends with the page's. On the repo explorer page it
 # opens the commit pane, a commit and its file, then the branch pane of feature/x, a commit and its
-# file, then the tag pane of v1.0, then the changes pane and a changed file, and checks the trail
+# file, then the branch pane of a branch with a long name, whose whole name the step shows, then
+# the tag pane of v1.0, then the changes pane and a changed file, and checks the trail
 # gains and loses a step for each pane as it opens and closes. Last it goes to the welcome page and
 # checks its trail is "Welcome" alone with the repo open. See test.md.
 #
@@ -25,6 +26,13 @@ head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test re
 # A branch at the newest commit, so the repo details pane lists a branch whose pane the test opens.
 #
 git -C "$repo" branch feature/x || fail "could not make the branch feature/x in the test repo"
+
+#
+# A branch whose name is longer than the trail lets any other step show, so the test can check
+# the branch's step shows its whole name.
+#
+long_branch="feature/a-branch-with-a-long-name"
+git -C "$repo" branch "$long_branch" || fail "could not make the branch $long_branch in the test repo"
 
 #
 # Checks the step with the first data-id ends left of where the step with the second starts, so
@@ -98,6 +106,12 @@ wait_for_element breadcrumb-pane-commit 5
 press_key Escape
 wait_for_missing_element breadcrumb-pane-commit 30
 wait_for_element breadcrumb-pane-branch 5
+press_key Escape
+wait_for_missing_element breadcrumb-pane-branch 30
+
+click "repo-details-branch-$long_branch"
+wait_for_text breadcrumb-pane-branch "$long_branch" 30
+wait_for_in_view breadcrumb-pane-branch 30
 press_key Escape
 wait_for_missing_element breadcrumb-pane-branch 30
 
