@@ -278,7 +278,8 @@ fn write_git_program(arena: std.mem.Allocator, directory_path: []const u8) ![]co
 }
 
 //
-// Joins the directories into one PATH value, split by the system's PATH delimiter.
+// Joins the directories into one PATH value, split by the system's PATH delimiter, so a test passes
+// `git_program_path` and `run_git` a PATH with the directories in that order on every platform.
 //
 fn join_path_value(arena: std.mem.Allocator, directories: []const []const u8) ![]const u8 {
     const delimiter: []const u8 = &.{std.fs.path.delimiter};

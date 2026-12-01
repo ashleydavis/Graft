@@ -96,7 +96,7 @@ pub const RunGit = *const fn (
 ) anyerror!GitResult;
 
 //
-// The text a pane's error row shows when Graft cannot find git on PATH, so the user knows to
+// The text the error toast shows when Graft cannot find git on PATH, so the user knows to
 // install git or add its directory to PATH and start Graft again.
 //
 pub const git_not_on_path_text = "Graft could not find git on PATH. Install git, or add the " ++
@@ -106,12 +106,12 @@ pub const git_not_on_path_text = "Graft could not find git on PATH. Install git,
 // The Git interface function. Starts `git -C <repo>` with the command's arguments through
 // `start_git`, timing it on the awake clock, which never jumps when the system time is changed.
 // Then it sends the task's event naming the command as the help panel shows it, with how long git
-// ran, so the event is sent once the duration is known. A command the task's cancel stopped is
-// sent too, so the help panel lists it, and then the function returns error.Cancelled. Everything
-// it allocates for the event is freed before it returns. When the event cannot be sent, it frees
-// git's output and returns the error. When git is not on PATH it sets `git_not_on_path_text` as
-// the task's failure text, so the pane that ran the task shows it, and returns the error. Any
-// other failure to start git is returned as it is.
+// ran, so the event is sent once the duration is known. A command the task's cancel stopped is sent
+// too, so the help panel lists it, and then the function returns error.Cancelled. Everything it
+// allocates for the event is freed before it returns. When the event cannot be sent, it frees git's
+// output and returns the error. When git is not on PATH it sets `git_not_on_path_text` as the
+// task's failure text, so the pane that ran the task shows it in an error toast and in its error
+// row, and returns the error. Any other failure to start git is returned as it is.
 //
 pub fn run_git(
     io: std.Io,
@@ -721,7 +721,7 @@ pub fn git_program_path(
 // missing file and a file Graft may not run are both a no, so the search moves on to the next
 // directory. Any other error is returned.
 //
-pub fn is_runnable_file(io: std.Io, path: []const u8) !bool {
+fn is_runnable_file(io: std.Io, path: []const u8) !bool {
     assert(path.len > 0);
 
     std.Io.Dir.cwd().access(io, path, .{
