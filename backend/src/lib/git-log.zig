@@ -160,9 +160,9 @@ pub const LogPageRequest = struct {
 };
 
 //
-// Where a later page of commits starts: every page runs `git log` from every local branch, every
-// remote-tracking branch and HEAD, and a later page skips the commits already read, so a later
-// page still reaches the commits that only another branch reaches.
+// Where a later page of commits starts: every page runs `git log` from the same branches, and a
+// later page skips the commits already read, so a later page still reaches the commits that only
+// another branch reaches.
 //
 pub const LogPageStart = struct {
     //

@@ -119,7 +119,7 @@ describe("showOnlySelectedBranch", () => {
         expect(only.selectedRefName).toBe("refs/heads/other");
     });
 
-    test("changes nothing with no row selected", () => {
+    test("keeps the visibility as it is with no row selected", () => {
         expect(showOnlySelectedBranch(allBranchesVisible)).toBe(allBranchesVisible);
     });
 });

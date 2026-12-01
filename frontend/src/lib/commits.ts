@@ -124,9 +124,9 @@ export interface ICommitPageRequest {
 }
 
 //
-// Where a later page of commits starts: every page runs git log from every local branch, every
-// remote-tracking branch and HEAD, and a later page skips the commits already read, so the
-// commits only another branch reaches are listed.
+// Where a later page of commits starts: every page runs git log from the same branches, and a
+// later page skips the commits already read, so the commits only another branch reaches are
+// listed.
 //
 export interface ICommitPageStart {
     // How many commits the commit pane has read so far, which git log skips.

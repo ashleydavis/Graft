@@ -99,7 +99,7 @@ describe("CommitPane", () => {
         expect(pane?.querySelector("[data-id=\"commit-list\"]")?.textContent).toBe("The first commitmainmainAda AuthorJan 11111111");
     });
 
-    test("is headed Commits and the branch's name, in the hash's font, as the branch pane", () => {
+    test("is headed Commits and the branch's name, in the commit details pane's hash style, as the branch pane", () => {
         const { container } = render(createElement(CommitPane, {
             branch: "feature/x",
             commits: [commit],
@@ -131,8 +131,13 @@ describe("CommitPane", () => {
         expect(pane?.getAttribute("aria-label")).toBe("Commits feature/x");
         const heading = pane?.querySelector("[data-id=\"commit-pane-heading\"]");
         expect(heading?.textContent).toBe("Commits feature/x");
-        expect(heading?.querySelector("span")?.textContent).toBe("feature/x");
-        expect(heading?.querySelector("span")?.className).toContain("font-[family-name:var(--font-mono)]");
+        const title = heading?.querySelector("span");
+        expect(title?.className).toContain("flex");
+        expect(title?.className).toContain("items-baseline");
+        expect(title?.className).toContain("gap-2");
+        const branchName = title?.querySelector("code");
+        expect(branchName?.textContent).toBe("feature/x");
+        expect(branchName?.className).toBe("font-[family-name:var(--font-mono)] text-[length:var(--text-sm)] font-[var(--weight-normal)] text-[var(--color-text-muted)]");
     });
 
     test("shows the options button in its header, before the maximise button, in the commit pane and the branch pane alike", () => {

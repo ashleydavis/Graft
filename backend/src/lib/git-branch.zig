@@ -1,6 +1,7 @@
 //
-// The `branch` wrapper: reads a repo's local branches through the Git interface function and
-// parses them, for the repo details pane's Branches list.
+// The `branch` wrapper: reads a repo's local branches and the full ref names of its local and
+// remote-tracking branches through the Git interface function and parses them, for the repo
+// details pane's Branches list and the commit pane's options drop-down.
 //
 
 const std = @import("std");
@@ -242,8 +243,8 @@ pub fn read_branch_refs(
 
 //
 // Parses the output of `read_branch_refs`'s `git for-each-ref` into the full ref names of the
-// branches that are not symbolic refs: one line per ref, each its full ref name, a space and the
-// ref a symbolic ref points at, or nothing after the space for a branch, ended by a newline. The
+// branches, leaving out symbolic refs: one line per ref, each its full ref name, a space and the
+// ref a symbolic ref points at, or no ref after the space for a branch, ended by a newline. The
 // list is allocated with the allocator and the names point into the output, so the caller passes
 // an arena.
 //

@@ -45,9 +45,9 @@ export function CommitListOptions({ refNames, error, visibility, onOpen, onChang
     const [anchor, setAnchor] = useState<HTMLElement | undefined>(undefined);
 
     //
-    // Data attributes are not among the props MaterialUI's types give the backdrop or a switch's
-    // input, so they go in objects of their own, which TypeScript checks less strictly than an
-    // object written in place.
+    // Data attributes go in objects of their own, because TypeScript checks an object held in a
+    // variable less strictly than one written in place, so MaterialUI's backdrop type accepts
+    // them.
     //
     const backdropProps = {
         "data-id": "commit-pane-options-backdrop",

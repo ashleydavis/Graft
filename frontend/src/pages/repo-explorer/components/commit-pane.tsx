@@ -103,17 +103,18 @@ export function commitPaneLabel(branch: string | undefined): string {
 }
 
 //
-// Builds the pane's title: "Commits" when the Commits link opened it, or "Commits" and the branch's
-// name in the monospace font the commit list shows a commit's hash in when a branch did.
+// Builds the pane's title: "Commits" when the Commits link opened it, or "Commits" and, when a
+// branch did, the branch's name in the font, size, weight and colour the commit details pane shows
+// a commit's hash in, so the two titles read alike.
 //
 export function commitPaneTitle(branch: string | undefined): JSX.Element {
     if (branch === undefined) {
         return <>Commits</>;
     }
     return (
-        <>
-            Commits <span className="font-[family-name:var(--font-mono)]">{branch}</span>
-        </>
+        <span className="flex items-baseline gap-2">
+            Commits <code className="font-[family-name:var(--font-mono)] text-[length:var(--text-sm)] font-[var(--weight-normal)] text-[var(--color-text-muted)]">{branch}</code>
+        </span>
     );
 }
 
