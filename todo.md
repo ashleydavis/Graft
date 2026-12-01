@@ -19,12 +19,14 @@
 - Toasts: show toasts at the bottom middle of the window.
 - Commit details: moving between files in the commit's file list with Up and Down opens the newly selected file's diff in the file pane, also when no file pane was open. The keys spec (`docs/spec/repo-explorer/keys/detail.md`) says today that Up and Down open nothing while no file pane is open, so it needs correcting too.
 - Repo pane: give the repo details pane a close button that closes the repo. Closing it shows a toast with an Undo button that reopens the repo, in case it was closed by accident.
+- Breadcrumb trail: If we are displaying the name of the repo in the breadcrumb trail already I don't think we need to show `Repo explorer` there. Remove that. Clicking the name repo is what represents the Repo pane.
 
 ## Code Review
 
 
 ## Later
 
+- Commits pane: Branches dropdown: The switch has a cosmetic issues where the nub in the middle isn't centered properly. 
 - In the diff view, each change in a file should have a copy to clipboard button that copies the formatted changes (with line numbers and +/- buttons) so that it can easily be pasted into an agent.
 - Need a "Story Player" like in Photosphere (a "Storybook" mode) that shows examples of every page and component for UI testing.
 - Keep the automatic stash and unstash during a pull (and rebase). It works well.
