@@ -2465,7 +2465,7 @@ test "the branch refs command lists local and remote-tracking branches and leave
         },
         git_branch.read_branch_refs_args,
     });
-    const result = try git_interface.start_git(io, arena.allocator(), args);
+    const result = try run_test_git(arena.allocator(), args);
     try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
     const ref_names = try git_branch.parse_branch_ref_output(arena.allocator(), result.stdout);
     try std.testing.expectEqual(@as(usize, 3), ref_names.len);
