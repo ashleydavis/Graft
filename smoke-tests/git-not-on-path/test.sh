@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
 #
-# Creates a test repo of the smoke test's own, starts the real app with PATH set to an empty
-# directory of its own, so no directory on Graft's PATH holds git, and opens the repo with the
-# welcome page's Open repo button. Then it opens the commit pane and the changes pane and checks
-# each one shows an error toast with the text that Graft could not find git on PATH. See test.md.
+# Creates a test repo of the smoke test's own, starts the real app with PATH set to a directory of
+# its own that holds no git, and opens the repo with the welcome page's Open repo button. Then it
+# opens the commit pane and the changes pane and checks each one shows an error toast with the text
+# that Graft could not find git on PATH. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -19,6 +19,18 @@ repo="$ZIGGY_TEST_DIR/repo"
 "$ZIGGY_SMOKE_APP_DIR/scripts/test/create-test-repo.sh" "$repo" || fail "could not create the test repo at $repo"
 ZIGGY_APP_PATH="$ZIGGY_TEST_DIR/empty-path"
 mkdir -p "$ZIGGY_APP_PATH" || fail "could not create the directory $ZIGGY_APP_PATH"
+
+#
+# The app draws its window icon and splash through the system image library before it shows a page.
+# On a system whose image library decodes out of process, the app needs the program that starts that
+# process on its PATH: Ubuntu 26.04's gdk-pixbuf decodes PNG through glycin, which starts bwrap. With
+# it absent the app exits at its first image before any pane opens, which the app-smoke-tests job's
+# git-not-on-path scenario logged as "could not finish reading the PNG". bwrap is linked in here so
+# the app can draw its images, while git stays absent from this PATH.
+#
+if bwrap_path="$(command -v bwrap)"; then
+    ln -s "$bwrap_path" "$ZIGGY_APP_PATH/bwrap" || fail "could not link bwrap into $ZIGGY_APP_PATH"
+fi
 
 start_app_on_start_page
 
