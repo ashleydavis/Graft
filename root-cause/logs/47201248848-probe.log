@@ -1,0 +1,424 @@
+probe (windows-2022)	Set up job	﻿2026-12-03T20:56:20.5005143Z Current runner version: '2.338.2'
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5048386Z ##[group]Runner Image Provisioner
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5049043Z Hosted Compute Agent
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5049733Z Version: 20261111.635
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5050163Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5050658Z Build Date: 2026-11-11T01:49:01Z
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5051154Z Worker ID: {dd7e9e8b-74a7-48c0-92cb-02d63de5a7e3}
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5051641Z Region: westus2
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5052027Z Cloud: Azure
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5052402Z ##[endgroup]
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5053396Z ##[group]Operating System
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5053864Z Microsoft Windows Server 2022
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5054293Z 10.0.20348
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5054642Z Datacenter
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5055025Z ##[endgroup]
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5055383Z ##[group]Runner Image
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5055791Z Image: windows-2022
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5056220Z Version: 20261129.381.1
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5056970Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5058329Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5059025Z ##[endgroup]
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5059938Z ##[group]GITHUB_TOKEN Permissions
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5061460Z Contents: read
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5061880Z Metadata: read
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5062285Z Packages: read
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5062688Z ##[endgroup]
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5064388Z Secret source: Actions
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5065000Z Cache mode: write
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5065490Z Prepare workflow directory
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5323345Z Prepare all required actions
+probe (windows-2022)	Set up job	2026-12-03T20:56:20.5415751Z Complete job name: probe (windows-2022)
+probe (windows-2022)	Print the image and the filesystem	﻿2026-12-03T20:56:20.8318817Z ##[group]Run echo "runner=$RUNNER_OS ImageOS=$ImageOS ImageVersion=$ImageVersion"
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:20.8319974Z ^[[36;1mecho "runner=$RUNNER_OS ImageOS=$ImageOS ImageVersion=$ImageVersion"^[[0m
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:20.8320897Z ^[[36;1msysteminfo | grep -E "OS Name|OS Version" || true^[[0m
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:20.8321561Z ^[[36;1mfsutil fsinfo volumeinfo D: || true^[[0m
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:20.8322071Z ^[[36;1mecho "bash: $(command -v bash)"^[[0m
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:20.8322537Z ^[[36;1mbash --version | head -1^[[0m
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:20.8337341Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:20.8338364Z ##[endgroup]
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:22.1451590Z runner=Windows ImageOS=win22 ImageVersion=20261129.381.1
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.8371152Z OS Name:                   Microsoft Windows Server 2022 Datacenter
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.8371949Z OS Version:                10.0.20348 N/A Build 20348
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.8372519Z BIOS Version:              Microsoft Corporation Hyper-V UEFI Release v4.1, 4/22/2026
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9499923Z Volume Name : Temp
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9500783Z Volume Serial Number : 0xc166a57
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9501234Z Max Component Length : 255
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9501615Z File System Name : NTFS
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9615078Z Is ReadWrite
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9719038Z Not Thinly-Provisioned
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9719562Z Supports Case-sensitive filenames
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9720328Z Preserves Case of filenames
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9720760Z Supports Unicode in filenames
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9721296Z Preserves & Enforces ACL's
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9722297Z Supports file-based Compression
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9722714Z Supports Disk Quotas
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9723590Z Supports Sparse files
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9723950Z Supports Reparse Points
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9724208Z Returns Handle Close Result Information
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9724959Z Supports POSIX-style Unlink and Rename
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9725381Z Supports Object Identifiers
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9725797Z Supports Encrypted File System
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9726693Z Supports Named Streams
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9727547Z Supports Transactions
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9833310Z Supports Hard Links
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9833791Z Supports Extended Attributes
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9836950Z Supports Open By FileID
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:24.9837255Z Supports USN Journal
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:25.0161564Z bash: /usr/bin/bash
+probe (windows-2022)	Print the image and the filesystem	2026-12-03T20:56:25.0487070Z GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)
+probe (windows-2022)	Print the system exploit protections	﻿2026-12-03T20:56:25.0767665Z ##[group]Run Get-ProcessMitigation -System | Out-String -Width 300
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.0768243Z ^[[36;1mGet-ProcessMitigation -System | Out-String -Width 300^[[0m
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.1678745Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.1679178Z ##[endgroup]
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6931033Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6931663Z ProcessName                      : System
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6932208Z Source                           : System Defaults
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6932634Z Id                               : 0
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6932878Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6932986Z DEP:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6933282Z     Enable                             : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6933717Z     EmulateAtlThunks                   : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6934317Z     Override DEP                       : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6934595Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6934706Z ASLR:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6934997Z     BottomUp                           : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6935479Z     Override BottomUp                  : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6935906Z     ForceRelocateImages                : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6936234Z     RequireInfo                        : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6936562Z     Override ForceRelocate             : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6936817Z     HighEntropy                        : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6937113Z     Override High Entropy              : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6937290Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6937366Z StrictHandle:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6937574Z     Enable                             : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6937830Z     Override StrictHandle              : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6937986Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6938065Z System Call:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6938283Z     DisableWin32kSystemCalls           : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6938537Z     Audit                              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6938777Z     Override SystemCall                : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6938939Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6939026Z ExtensionPoint:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6939291Z     DisableExtensionPoints             : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6939663Z     Override ExtensionPoint            : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6939835Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6939916Z DynamicCode:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6940142Z     BlockDynamicCode                   : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6940404Z     AllowThreadsToOptOut               : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6940679Z     Audit                              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6940928Z     Override DynamicCode               : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6941123Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6941192Z CFG:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6941375Z     Enable                             : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6941620Z     SuppressExports                    : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6941894Z     Override CFG                       : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6942178Z     StrictControlFlowGuard             : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6942428Z     Override StrictCFG                 : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6942589Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6942677Z BinarySignature:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6942878Z     MicrosoftSignedOnly                : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6943127Z     AllowStoreSignedBinaries           : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6943386Z     EnforceModuleDependencySigning     : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6943647Z     AuditMicrosoftSignedOnly           : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6943896Z     AuditStoreSigned                   : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6944163Z     AuditEnforceModuleDependencySigning: NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6944434Z     Override MicrosoftSignedOnly       : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6944684Z     Override DependencySigning         : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6944838Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6945836Z FontDisable:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6946035Z     DisableNonSystemFonts              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6946279Z     Audit                              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6946526Z     Override FontDisable               : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6948394Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6948476Z ImageLoad:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6948687Z     BlockRemoteImageLoads              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6948958Z     AuditRemoteImageLoads              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6949225Z     Override BlockRemoteImages         : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6949485Z     BlockLowLabelImageLoads            : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6949741Z     AuditLowLabelImageLoads            : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6949993Z     Override BlockLowLabel             : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6950239Z     PreferSystem32                     : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6950485Z     AuditPreferSystem32                : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6950735Z     Override PreferSystem32            : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6950909Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6950985Z Payload:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6951183Z     EnableExportAddressFilter          : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6951457Z     AuditEnableExportAddressFilter     : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6951723Z     Override ExportAddressFilter       : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6951998Z     EnableExportAddressFilterPlus      : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6952274Z     AuditEnableExportAddressFilterPlus : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6952548Z     Override ExportAddressFilterPlus   : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6952798Z     EAFModules                         : {}
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6953048Z     EnableImportAddressFilter          : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6953312Z     AuditEnableImportAddressFilter     : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6953575Z     Override ImportAddressFilter       : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6953826Z     EnableRopStackPivot                : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6954088Z     AuditEnableRopStackPivot           : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6954349Z     Override EnableRopStackPivot       : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6954600Z     EnableRopCallerCheck               : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6954856Z     AuditEnableRopCallerCheck          : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6955112Z     Override EnableRopCallerCheck      : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6955378Z     EnableRopSimExec                   : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6955625Z     AuditEnableRopSimExec              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6955875Z     Override EnableRopSimExec          : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6956034Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6956104Z SEHOP:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6956286Z     Enable                             : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6956531Z     TelemetryOnly                      : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6956768Z     Audit                              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6957000Z     Override SEHOP                     : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6957149Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6957224Z Heap:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6957410Z     TerminateOnError                   : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6957671Z     Override HEAP                      : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6957833Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6957914Z Child Process:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6958115Z     DisallowChildProcessCreation       : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6958392Z     Audit                              : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6958639Z     Override ChildProcess              : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6958795Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6958881Z User Shadow Stack:
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6959085Z     UserShadowStack                    : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6959337Z     UserShadowStackStrictMode          : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6959600Z     AuditUserShadowStack               : NOTSET
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6959849Z     Override UserShadowStack           : False
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6960008Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6960014Z 
+probe (windows-2022)	Print the system exploit protections	2026-12-03T20:56:25.6960020Z 
+probe (windows-2022)	Fork stress	﻿2026-12-03T20:56:25.7523481Z ##[group]Run failures=0
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7523863Z ^[[36;1mfailures=0^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7524268Z ^[[36;1mstarted=$SECONDS^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7524485Z ^[[36;1mfor i in $(seq 1 2000); do^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7524717Z ^[[36;1m  answer="$(printf '%s' "$i")"^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7524961Z ^[[36;1m  if [ "$answer" != "$i" ]; then^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7525200Z ^[[36;1m    failures=$((failures + 1))^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7525415Z ^[[36;1m  fi^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7525607Z ^[[36;1m  ( : ) || failures=$((failures + 1))^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7525912Z ^[[36;1m  group="$(ps -o pgid= -p $$ 2>/dev/null | tr -d ' ' || true)"^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7526235Z ^[[36;1m  if [ $((i % 500)) -eq 0 ]; then^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7526544Z ^[[36;1m    echo "forks $i, failures $failures, seconds $((SECONDS - started))"^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7526841Z ^[[36;1m  fi^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7527010Z ^[[36;1mdone^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7527233Z ^[[36;1mecho "fork stress finished, failures=$failures"^[[0m
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7536690Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+probe (windows-2022)	Fork stress	2026-12-03T20:56:25.7537046Z ##[endgroup]
+probe (windows-2022)	Fork stress	2026-12-03T20:56:49.3902486Z forks 500, failures 0, seconds 24
+probe (windows-2022)	Fork stress	2026-12-03T20:57:12.5008285Z forks 1000, failures 0, seconds 47
+probe (windows-2022)	Fork stress	2026-12-03T20:57:35.0694453Z forks 1500, failures 0, seconds 70
+probe (windows-2022)	Fork stress	2026-12-03T20:57:54.5967616Z ##[error]The operation was canceled.
+probe (windows-2022)	Complete job	﻿2026-12-03T20:57:54.6059601Z Cleaning up orphan processes
+probe (windows-2025)	Set up job	﻿2026-12-03T20:56:20.5933495Z Current runner version: '2.338.2'
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5981196Z ##[group]Runner Image Provisioner
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5981988Z Hosted Compute Agent
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5982888Z Version: 20261111.635
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5983478Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5984168Z Build Date: 2026-11-11T01:49:01Z
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5984793Z Worker ID: {f588a394-d1d6-48ba-9fc5-61a93b83ff5f}
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5985440Z Region: westus2
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5985929Z Cloud: Azure
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5986406Z ##[endgroup]
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5987703Z ##[group]Operating System
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5988366Z Microsoft Windows Server 2025
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5989129Z 10.0.26100
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5989713Z Datacenter
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5990417Z ##[endgroup]
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5990924Z ##[group]Runner Image
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5991494Z Image: windows-2025-vs2026
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5992053Z Version: 20261129.326.1
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5993119Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5995033Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5995982Z ##[endgroup]
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5997050Z ##[group]GITHUB_TOKEN Permissions
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5999016Z Contents: read
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.5999594Z Metadata: read
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.6000116Z Packages: read
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.6000633Z ##[endgroup]
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.6002548Z Secret source: Actions
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.6003453Z Cache mode: write
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.6004095Z Prepare workflow directory
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.6337990Z Prepare all required actions
+probe (windows-2025)	Set up job	2026-12-03T20:56:20.6489070Z Complete job name: probe (windows-2025)
+probe (windows-2025)	Print the image and the filesystem	﻿2026-12-03T20:56:20.8209772Z ##[group]Run echo "runner=$RUNNER_OS ImageOS=$ImageOS ImageVersion=$ImageVersion"
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:20.8211123Z ^[[36;1mecho "runner=$RUNNER_OS ImageOS=$ImageOS ImageVersion=$ImageVersion"^[[0m
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:20.8212197Z ^[[36;1msysteminfo | grep -E "OS Name|OS Version" || true^[[0m
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:20.8212953Z ^[[36;1mfsutil fsinfo volumeinfo D: || true^[[0m
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:20.8213611Z ^[[36;1mecho "bash: $(command -v bash)"^[[0m
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:20.8214256Z ^[[36;1mbash --version | head -1^[[0m
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:20.8274349Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:20.8275519Z ##[endgroup]
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:21.1913414Z runner=Windows ImageOS=win25-vs2026 ImageVersion=20261129.326.1
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.4646420Z OS Name:                       Microsoft Windows Server 2025 Datacenter
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.4647864Z OS Version:                    10.0.26100 N/A Build 26100
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.4649028Z BIOS Version:                  Microsoft Corporation Hyper-V UEFI Release v4.1, 4/22/2026
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5187682Z Volume Name : Temporary Storage
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5189606Z Volume Serial Number : 0x1af05588
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5190139Z Max Component Length : 255
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5191468Z File System Name : NTFS
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5197786Z Is ReadWrite
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5203788Z Is Thinly-Provisioned
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5205007Z Supports Case-sensitive filenames
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5205919Z Preserves Case of filenames
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5207727Z Supports Unicode in filenames
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5289537Z Preserves & Enforces ACL's
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5290244Z Supports file-based Compression
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5291429Z Supports Disk Quotas
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5292002Z Supports Sparse files
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5292557Z Supports Reparse Points
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5293071Z Returns Handle Close Result Information
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5293818Z Supports POSIX-style Unlink and Rename
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5294385Z Supports Bypass IO
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5294911Z Supports Case-Sensitive Directories
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5295532Z Supports Object Identifiers
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5296141Z Supports Encrypted File System
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5299319Z Supports Named Streams
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5299791Z Supports Transactions
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5300250Z Supports Hard Links
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5300734Z Supports Extended Attributes
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5301244Z Supports Open By FileID
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5301722Z Supports USN Journal
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5412959Z bash: /usr/bin/bash
+probe (windows-2025)	Print the image and the filesystem	2026-12-03T20:56:25.5765589Z GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)
+probe (windows-2025)	Print the system exploit protections	﻿2026-12-03T20:56:25.6153986Z ##[group]Run Get-ProcessMitigation -System | Out-String -Width 300
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:25.6154741Z ^[[36;1mGet-ProcessMitigation -System | Out-String -Width 300^[[0m
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:25.6701434Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:25.6701943Z ##[endgroup]
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5829155Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5829797Z ProcessName                      : System
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5830303Z Source                           : System Defaults
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5830705Z Id                               : 0
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5830981Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5831082Z DEP:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5831360Z     Enable                             : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5831765Z     EmulateAtlThunks                   : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5832246Z     Override DEP                       : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5832523Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5832626Z ASLR:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5832931Z     BottomUp                           : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5833376Z     Override BottomUp                  : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5833787Z     ForceRelocateImages                : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5834182Z     RequireInfo                        : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5834622Z     Override ForceRelocate             : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5835010Z     HighEntropy                        : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5835427Z     Override High Entropy              : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5835683Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5835791Z StrictHandle:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5836077Z     Enable                             : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5836506Z     Override StrictHandle              : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5836756Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5836876Z System Call:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5837179Z     DisableWin32kSystemCalls           : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5837570Z     Audit                              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5837946Z     Override SystemCall                : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5838348Z     DisableFsctlSystemCalls            : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5838780Z     AuditFsctlSystemCalls              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5839231Z     Override FsctlSystemCall           : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5839500Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5839958Z ExtensionPoint:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5840317Z     DisableExtensionPoints             : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5840723Z     Override ExtensionPoint            : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5840996Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5841117Z DynamicCode:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5841409Z     BlockDynamicCode                   : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5841850Z     AllowThreadsToOptOut               : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5842227Z     Audit                              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5842541Z     Override DynamicCode               : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5842752Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5842835Z CFG:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5843069Z     Enable                             : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5843411Z     SuppressExports                    : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5843750Z     Override CFG                       : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5844083Z     StrictControlFlowGuard             : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5844422Z     Override StrictCFG                 : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5844636Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5844766Z BinarySignature:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5845027Z     MicrosoftSignedOnly                : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5845370Z     AllowStoreSignedBinaries           : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5845731Z     EnforceModuleDependencySigning     : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5847036Z     AuditMicrosoftSignedOnly           : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5847385Z     AuditStoreSigned                   : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5847735Z     AuditEnforceModuleDependencySigning: NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5848089Z     Override MicrosoftSignedOnly       : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5848431Z     Override DependencySigning         : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5848652Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5848747Z FontDisable:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5851145Z     DisableNonSystemFonts              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5851509Z     Audit                              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5851841Z     Override FontDisable               : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5852057Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5852147Z ImageLoad:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5852391Z     BlockRemoteImageLoads              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5852721Z     AuditRemoteImageLoads              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5853059Z     Override BlockRemoteImages         : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5853410Z     BlockLowLabelImageLoads            : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5853766Z     AuditLowLabelImageLoads            : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5854096Z     Override BlockLowLabel             : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5854416Z     PreferSystem32                     : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5854736Z     AuditPreferSystem32                : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5855064Z     Override PreferSystem32            : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5855278Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5855372Z Payload:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5855625Z     EnableExportAddressFilter          : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5855977Z     AuditEnableExportAddressFilter     : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5856337Z     Override ExportAddressFilter       : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5856735Z     EnableExportAddressFilterPlus      : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5857097Z     AuditEnableExportAddressFilterPlus : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5857466Z     Override ExportAddressFilterPlus   : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5857800Z     EAFModules                         : {}
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5858139Z     EnableImportAddressFilter          : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5858490Z     AuditEnableImportAddressFilter     : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5858833Z     Override ImportAddressFilter       : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5859166Z     EnableRopStackPivot                : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5859502Z     AuditEnableRopStackPivot           : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5860276Z     Override EnableRopStackPivot       : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5860682Z     EnableRopCallerCheck               : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5861036Z     AuditEnableRopCallerCheck          : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5861388Z     Override EnableRopCallerCheck      : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5861723Z     EnableRopSimExec                   : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5862069Z     AuditEnableRopSimExec              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5862404Z     Override EnableRopSimExec          : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5862613Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5862703Z SEHOP:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5862954Z     Enable                             : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5863268Z     TelemetryOnly                      : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5863574Z     Audit                              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5863883Z     Override SEHOP                     : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5864089Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5864174Z Heap:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5864405Z     TerminateOnError                   : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5864760Z     Override HEAP                      : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5864958Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5865055Z Child Process:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5865307Z     DisallowChildProcessCreation       : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5865630Z     Audit                              : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5865944Z     Override ChildProcess              : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5866154Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5866246Z User Shadow Stack:
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5866497Z     UserShadowStack                    : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5866820Z     UserShadowStackStrictMode          : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5867336Z     AuditUserShadowStack               : NOTSET
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5867668Z     Override UserShadowStack           : False
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5867873Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5867880Z 
+probe (windows-2025)	Print the system exploit protections	2026-12-03T20:56:26.5867887Z 
+probe (windows-2025)	Fork stress	﻿2026-12-03T20:56:26.6668694Z ##[group]Run failures=0
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6669103Z ^[[36;1mfailures=0^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6669360Z ^[[36;1mstarted=$SECONDS^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6669630Z ^[[36;1mfor i in $(seq 1 2000); do^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6669934Z ^[[36;1m  answer="$(printf '%s' "$i")"^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6670240Z ^[[36;1m  if [ "$answer" != "$i" ]; then^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6670548Z ^[[36;1m    failures=$((failures + 1))^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6670823Z ^[[36;1m  fi^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6671061Z ^[[36;1m  ( : ) || failures=$((failures + 1))^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6671458Z ^[[36;1m  group="$(ps -o pgid= -p $$ 2>/dev/null | tr -d ' ' || true)"^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6671847Z ^[[36;1m  if [ $((i % 500)) -eq 0 ]; then^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6672276Z ^[[36;1m    echo "forks $i, failures $failures, seconds $((SECONDS - started))"^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6673185Z ^[[36;1m  fi^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6673406Z ^[[36;1mdone^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6673680Z ^[[36;1mecho "fork stress finished, failures=$failures"^[[0m
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6689182Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+probe (windows-2025)	Fork stress	2026-12-03T20:56:26.6689637Z ##[endgroup]
+probe (windows-2025)	Fork stress	2026-12-03T20:56:59.1265860Z forks 500, failures 0, seconds 33
+probe (windows-2025)	Fork stress	2026-12-03T20:57:31.4559180Z forks 1000, failures 0, seconds 65
+probe (windows-2025)	Fork stress	2026-12-03T20:57:54.5756068Z ##[error]The operation was canceled.
+probe (windows-2025)	Complete job	﻿2026-12-03T20:57:54.5867337Z Cleaning up orphan processes
