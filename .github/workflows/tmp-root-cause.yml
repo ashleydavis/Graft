@@ -1,17 +1,22 @@
 name: tmp root cause windows fork
 
-# Experiment 3: the failing step's own command, three times on each image.
+# Experiment 4: present the cause on purpose, and take only it away.
 #
-# Experiment 2 ran the five scenarios that had run by the crash, ten times on each image, through
-# `bash smoke-tests/run.sh` and found no fork failure in fifty scenario runs on either image. That
-# ran the suite without the `bun run test:smoke` wrapper or the `tee` pipeline the failing step
-# uses, so it did not have the environment the suite saw on the runner. This experiment runs the
-# step's own command, `bun run test:smoke 2>&1 | tee <log>`, three times on each image.
+# The original failure's trigger was a transient fork failure on the hosted runner. Experiment 2
+# ran the five scenarios that had run by the crash fifty times on each image with none, and
+# experiment 3's full-suite loop lost its windows-2025 job to "The hosted runner lost communication
+# with the server". So the trigger is rarer than those experiments, or it is the runner's own
+# instability, and it is not the commit: e5d37ae changes no app or smoke test code.
 #
-# Stated before the runs: any fork failure in any of the three full-suite runs fails that side.
-# windows-2025 is the cause present and must show at least one. windows-2022 is the same code with
-# only the image taken away and must show none. The job prints C: and D: free space and free
-# physical memory before each run, so a runner that ran out of disk or memory shows it.
+# What the original failure does show is a fork failure in the suite runner. Mandatory ASLR
+# (ForceRelocateImages) is the documented way to make Cygwin's fork fail with the same dofork error
+# and 0xC0000142, so this experiment makes the cause happen every time on one side and takes only
+# that mitigation away on the other. Both sides run on windows-2022, which kept its logs, so the
+# evidence survives.
+#
+# Stated before the runs: the mitigation on job fails in the suite with dofork and 0xC0000142. The
+# mitigation off job runs the same five scenarios and passes. Everything else, the image, commit,
+# steps and commands, is the same on both sides.
 
 on:
   push:
@@ -19,13 +24,13 @@ on:
       - tmp-root-cause-windows-fork
 
 jobs:
-  full-suite-loop:
+  prefix-after-mitigation:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, windows-2022]
-    timeout-minutes: 120
-    runs-on: ${{ matrix.os }}
+        mitigation: [on, off]
+    timeout-minutes: 45
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -70,13 +75,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
 
-      - name: Print the image, disk and memory
-        shell: bash
-        run: |
-          echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
-          systeminfo | grep -E "OS Name|OS Version|Total Physical Memory|Available Physical Memory" || true
-          df -h /c /d 2>/dev/null || true
-
       - name: Build once
         shell: bash
         run: |
@@ -85,30 +83,43 @@ jobs:
           bun run build:windows --prefix "$build"
           echo "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"
 
-      - name: Run the failing step's command three times
+      - name: Turn Mandatory ASLR on for bash (cause present)
+        if: matrix.mitigation == 'on'
+        shell: pwsh
+        run: Set-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" -Enable ForceRelocateImages
+
+      - name: Print bash's process mitigation
+        shell: pwsh
+        run: Get-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" | Out-String -Width 300
+
+      - name: Run the five-scenario prefix
         shell: bash
         run: |
-          set -uo pipefail
-          failures=0
-          runs=0
-          for iteration in $(seq 1 3); do
-            runs=$((runs + 1))
-            log="$RUNNER_TEMP/full-$iteration.log"
-            echo "=== iteration $iteration at $(date +%H:%M:%S)"
-            df -h /c /d 2>/dev/null || true
-            bun run test:smoke 2>&1 | tee "$log"
+          # GitHub's bash step shell runs with -e, and the suite fails a test when the app flakes.
+          # The question here is the fork failure alone, so the step carries on and reports.
+          set +e
+          for scenario in about-page active-pane-in-view breadcrumb-collapse breadcrumb-drop-downs breadcrumb-trail; do
+            log="$RUNNER_TEMP/experiment-4-$scenario.log"
+            echo "=== $scenario at $(date +%H:%M:%S)"
+            bash smoke-tests/run.sh windows "$scenario" > "$log" 2>&1
             status=$?
+            echo "status $status"
+            cat "$log"
             if grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$log"; then
-              failures=$((failures + 1))
-              echo "FORK FAILURE: iteration $iteration (exit $status)"
-              grep -nE "dofork|fork: retry|Resource temporarily unavailable|FAILED:|PASSED:" "$log" | tail -40
-            else
-              echo "no fork failure in iteration $iteration (exit $status)"
-              grep -E "Passed [0-9]+, failed" "$log" | tail -1 || true
-              grep -E "FAILED:" "$log" | tail -10 || true
+              echo "FORK FAILURE: $scenario (exit $status)"
+              exit 1
+            fi
+            if [ "$status" -ne 0 ]; then
+              echo "TEST FAILURE: $scenario (exit $status)"
+              exit 1
             fi
           done
-          echo "fork failures $failures in $runs full-suite runs"
-          if [ "$failures" -ne 0 ]; then
-            exit 1
-          fi
+          echo "all five scenarios passed"
+
+      - name: Keep the scenario logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-4-logs-${{ matrix.mitigation }}
+          path: ${{ runner.temp }}/experiment-4-*.log
+          if-no-files-found: warn

@@ -47,6 +47,16 @@ Run [47202386579](https://github.com/ashleydavis/Graft/actions/runs/47202386579)
 
 Stated before the runs: any fork failure in any of the three full-suite runs fails that side. `windows-2025` must show at least one. `windows-2022` must show none.
 
+Result: the `windows-2022` job ran one full suite and failed it on two app test flakes, not on a fork: `Passed 59, failed 2. Failed: commit-info-copy page-keys.` The step's loop stopped there because GitHub's bash shell runs the step with `-e`, which the experiment did not turn off. The `windows-2025` job ran for 50 minutes and its log is not available: the job's log URL returns `BlobNotFound`, and the job's annotation is `The hosted runner lost communication with the server. Anything in your workflow that terminates the runner process, starves it for CPU/Memory, or blocks its network access can cause this error.` That is the same runner-level loss the failing workflow's own comments describe for runs 45790519666 and 45815238631, and it left no log to read.
+
+So the full suite through the failing step's command runs on `windows-2022` with no fork failure in 61 scenarios, and hits the app's known test flakiness. On `windows-2025` the runner itself was lost before it could report, which is a failure of the same environment and not of the code under test.
+
+### Experiment 4: make the cause happen, and take only it away
+
+The run link goes here once it has run. The original failure's trigger was a transient fork failure on the hosted runner, which experiment 2 could not reproduce in fifty scenario runs on either image and experiment 3 lost to the runner's own failure. What the original failure does show is a fork failure in the suite runner. Mandatory ASLR (`ForceRelocateImages`) is the documented way to make Cygwin's fork fail with the same `dofork` error and `0xC0000142`, so this experiment makes the cause happen every time on one side and takes only that mitigation away on the other. Both sides run on `windows-2022`, which kept its logs, so the evidence survives.
+
+Stated before the runs: the mitigation on job fails in the suite with `dofork` and `0xC0000142`. The mitigation off job runs the same five scenarios and passes. Everything else, the image, commit, steps and commands, is the same on both sides.
+
 RESULT GOES HERE.
 
 ## Root cause

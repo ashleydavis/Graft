@@ -1,0 +1,14 @@
+4:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:16:34.3499582Z Version: 20261111.635
+17:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:16:34.3507983Z Image: windows-2025-vs2026
+18:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:16:34.3508544Z Version: 20261129.326.1
+741:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:18:39.4054186Z PASSED: about-page
+749:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:18:58.5184056Z PASSED: active-pane-in-view
+755:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:19:20.3776613Z PASSED: breadcrumb-collapse
+761:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:19:36.1636538Z PASSED: breadcrumb-drop-downs
+767:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:20:11.8315493Z       0 [main] bash 3242 dofork: child -1 - forked process 9536 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+768:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:20:11.8324458Z /d/a/Graft/Graft/smoke-tests/lib/process-control.sh: fork: retry: Resource temporarily unavailable
+769:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:20:12.8531102Z 1027588 [main] bash 3242 dofork: child -1 - forked process 3760 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+770:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:20:12.8533015Z /d/a/Graft/Graft/smoke-tests/lib/process-control.sh: fork: retry: Resource temporarily unavailable
+771:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:20:14.8633386Z 3036953 [main] bash 3242 dofork: child -1 - forked process 9968 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+772:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:20:14.8634560Z /d/a/Graft/Graft/smoke-tests/lib/process-control.sh: fork: retry: Resource temporarily unavailable
+773:app-smoke-tests	UNKNOWN STEP	2026-12-03T07:20:16.0079957Z ##[error]Process completed with exit code 3840.

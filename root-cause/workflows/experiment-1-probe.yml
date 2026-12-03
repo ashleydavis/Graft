@@ -1,0 +1,54 @@
+name: tmp root cause windows fork
+
+# Experiment 1: what the new Windows image has that the old one does not, and whether Git Bash's
+# fork fails under stress on either. The failing run 47056593059 was the first on image
+# windows-2025-vs2026 20261129.326.1 and died with "dofork: child -1 ... 0xC0000142, errno 11" and
+# "fork: retry: Resource temporarily unavailable". This job prints the image, the D: volume's file
+# system, the system exploit protections (Mandatory ASLR is the documented cause of that dofork
+# message) and runs a fork stress loop of the shape the smoke tests use.
+
+on:
+  push:
+    branches:
+      - tmp-root-cause-windows-fork
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, windows-2022]
+    timeout-minutes: 15
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Print the image and the filesystem
+        shell: bash
+        run: |
+          echo "runner=$RUNNER_OS ImageOS=$ImageOS ImageVersion=$ImageVersion"
+          systeminfo | grep -E "OS Name|OS Version" || true
+          fsutil fsinfo volumeinfo D: || true
+          echo "bash: $(command -v bash)"
+          bash --version | head -1
+
+      - name: Print the system exploit protections
+        shell: pwsh
+        run: |
+          Get-ProcessMitigation -System | Out-String -Width 300
+
+      - name: Fork stress
+        shell: bash
+        run: |
+          failures=0
+          started=$SECONDS
+          for i in $(seq 1 2000); do
+            answer="$(printf '%s' "$i")"
+            if [ "$answer" != "$i" ]; then
+              failures=$((failures + 1))
+            fi
+            ( : ) || failures=$((failures + 1))
+            group="$(ps -o pgid= -p $$ 2>/dev/null | tr -d ' ' || true)"
+            if [ $((i % 500)) -eq 0 ]; then
+              echo "forks $i, failures $failures, seconds $((SECONDS - started))"
+            fi
+          done
+          echo "fork stress finished, failures=$failures"

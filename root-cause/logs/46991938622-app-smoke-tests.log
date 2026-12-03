@@ -1,0 +1,1174 @@
+app-smoke-tests	UNKNOWN STEP	﻿2026-12-02T23:09:24.5524358Z Current runner version: '2.338.2'
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5544725Z ##[group]Runner Image Provisioner
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5545298Z Hosted Compute Agent
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5545657Z Version: 20261111.635
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5546043Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5546542Z Build Date: 2026-11-11T01:49:01Z
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5546921Z Worker ID: {c3c66a4b-a7c7-4e45-9cc9-b30fc4ea3866}
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5547321Z Region: eastus2
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5547641Z Cloud: Azure
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5547928Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5548888Z ##[group]Operating System
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5549234Z Microsoft Windows Server 2025
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5549574Z 10.0.26100
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5549862Z Datacenter
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5550137Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5550466Z ##[group]Runner Image
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5550796Z Image: windows-2025-vs2026
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5551132Z Version: 20261123.321.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5552053Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5552962Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5553526Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5554187Z ##[group]GITHUB_TOKEN Permissions
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5555391Z Contents: read
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5555727Z Metadata: read
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5556030Z Packages: read
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5556341Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5557727Z Secret source: Actions
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5558229Z Cache mode: write
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5558652Z Prepare workflow directory
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5841045Z Prepare all required actions
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.5874512Z Getting action download info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.9025761Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:24.9804516Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.1298841Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.2330258Z Download action repository 'jdx/mise-action@v2' (SHA:c37c93293d6b742fc901e1406b8f764f6fb19dac)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.3940772Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.4897179Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.7286272Z Complete job name: app-smoke-tests
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8362543Z ##[group]Run actions/checkout@v4
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8363291Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8363529Z   repository: ashleydavis/Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8365842Z   token: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8366070Z   ssh-strict: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8366291Z   ssh-user: git
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8366525Z   persist-credentials: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8366782Z   clean: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8367025Z   sparse-checkout-cone-mode: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8367319Z   fetch-depth: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8367535Z   fetch-tags: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8367763Z   show-progress: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8367995Z   lfs: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8368209Z   submodules: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8368445Z   set-safe-directory: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8368708Z   allow-unsafe-pr-checkout: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8369064Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8369271Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8369503Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8369779Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8370033Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.8370288Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.9387449Z Syncing repository: ashleydavis/Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.9388639Z ##[group]Getting Git version info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.9388953Z Working directory is 'D:\a\Graft\Graft'
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:25.9812058Z [command]"C:\Program Files\Git\bin\git.exe" version
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.2376380Z git version 2.56.1.windows.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.2415620Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.2431247Z Temporarily overriding HOME='D:\a\_temp\37744774-c9c3-4760-9af7-5ed1616d2a62' before making global git config changes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.2431961Z Adding repository directory to the temporary git global config as a safe directory
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.2438485Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.2994290Z Deleting the contents of 'D:\a\Graft\Graft'
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.2998333Z ##[group]Initializing the repository
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.3004764Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.4769130Z Initialized empty Git repository in D:/a/Graft/Graft/.git/
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.4811406Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ashleydavis/Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.5353912Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.5354925Z ##[group]Disabling automatic garbage collection
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.5361120Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.5656970Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.5658169Z ##[group]Setting up auth
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.5668010Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:26.5980763Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:27.7804831Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:27.8100937Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:28.2749246Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:28.3059925Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:28.7660691Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:28.7991901Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:28.7992351Z ##[group]Fetching the repository
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:28.8003918Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cc2855a9461246f8535bfde8ba4396d505da8036:refs/remotes/origin/main
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7082600Z From https://github.com/ashleydavis/Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7083390Z  * [new ref]         cc2855a9461246f8535bfde8ba4396d505da8036 -> origin/main
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7119738Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7120418Z ##[group]Determining the checkout info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7122117Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7132686Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7550255Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7831691Z ##[group]Checking out the ref
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.7838919Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B main refs/remotes/origin/main
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.9910030Z Switched to a new branch 'main'
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:29.9958834Z branch 'main' set up to track 'origin/main'.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.0005208Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.0390491Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.0655178Z cc2855a9461246f8535bfde8ba4396d505da8036
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1039471Z ##[group]Run oven-sh/setup-bun@v2
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1039699Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1039833Z   bun-version: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1040560Z   no-cache: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1042128Z   token: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1042289Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1042442Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1042653Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1042890Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1043031Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.1043251Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:30.4613422Z Cache hit for: bun-xETSyylFWPAobx/lMzEMUmGLIN4=
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:31.0131590Z Received 36521310 of 36521310 (100.0%), 73.2 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:31.0134012Z Cache Size: ~35 MB (36521310 B)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:31.0181117Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/f4b5b02c-337e-441c-88a3-266a37230ca5/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:31.2479200Z Cache restored successfully
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:31.2514332Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.1763131Z 1.3.14+0d9b296af
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.1784714Z Using a cached version of Bun: 1.3.14+0d9b296af
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2055158Z ##[group]Run actions/setup-node@v4
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2055363Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2055484Z   node-version: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2055611Z   always-auth: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2055736Z   check-latest: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2057190Z   token: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2057304Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2057412Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2057537Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2057664Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2057802Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.2057944Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.3184540Z Attempting to download 24.15.0...
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.3304010Z (node:1844) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.3304881Z (Use `node --trace-deprecation ...` to show where the warning was created)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:32.9217647Z Acquiring 24.15.0 - x64 from https://github.com/actions/node-versions/releases/download/24.15.0-24511264946/node-24.15.0-win32-x64.7z
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:33.4051125Z Extracting ...
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:34.9751231Z Adding to the cache ...
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:37.4849049Z ##[group]Environment details
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2698158Z node: v24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2701186Z npm: 11.12.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2701359Z yarn: 1.22.22
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2701782Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2927415Z ##[group]Run jdx/mise-action@v2
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2927612Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2927730Z   install_args: zig jq
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2927854Z   install: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2927968Z   cache: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2928079Z   cache_save: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2928209Z   cache_key_prefix: mise-v0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2928346Z   experimental: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2928473Z   log_level: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2928588Z   reshim: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930037Z   github_token: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930181Z   fetch_from_github: true
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930305Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930415Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930539Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930673Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930816Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.2930956Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.3851622Z ##[group]Restoring mise cache
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:38.6926381Z Cache hit for: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:39.7473001Z Received 150994944 of 163236886 (92.5%), 142.3 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:39.8931713Z Received 163236886 of 163236886 (100.0%), 134.0 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:39.8934849Z Cache Size: ~156 MB (163236886 B)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:39.8963599Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/93e8f9b3-f567-4614-ac9c-f6a2fd273508/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6552095Z Cache restored successfully
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6673654Z mise cache restored from key: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6682147Z ##[group]Setting env vars
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6682545Z Setting MISE_LOG_LEVEL=info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6688948Z Setting GITHUB_TOKEN=***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6689427Z Setting MISE_TRUSTED_CONFIG_PATHS=D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6692326Z Setting MISE_YES=1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6694512Z Adding C:\Users\runneradmin\AppData\Local\mise\shims to PATH
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.6698519Z ##[group]Running mise --version
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:56.8797069Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe --version
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.2732147Z 2026.11.8 windows-x64 (2026-11-13)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.2802217Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.2802593Z ##[group]Running mise install zig jq
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.3106724Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe install zig jq
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.3375467Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 2 tools
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.4946351Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mzig^[[0m@0.16.0  155ms · already installed
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.5435063Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mjq^[[0m@1.7.1    204ms · already installed
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.5438386Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 2/2 · installed 0 tools · 2 already installed in 206ms
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6072598Z ^[[33mmise^[[0m ^[[33mWARN^[[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6272796Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6273174Z ##[group]Running mise ls
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6632209Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe ls
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6926637Z bun                              1.3.14 (missing)   D:\a\Graft\Graft\mise.toml  1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6927118Z github:ashleydavis/what-changed  0.0.6 (missing)    D:\a\Graft\Graft\mise.toml  0.0.6
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6927460Z jq                               1.7.1              D:\a\Graft\Graft\mise.toml  1.7.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6927738Z node                             24.15.0 (missing)  D:\a\Graft\Graft\mise.toml  24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6930298Z zig                              0.16.0             D:\a\Graft\Graft\mise.toml  0.16.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.6972902Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7977384Z ##[group]Run actions/cache@v4
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7977722Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7977864Z   path: ~/.bun/install/cache
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7978113Z   key: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7978402Z   restore-keys: Windows-bun-
+app-smoke-tests	UNKNOWN STEP	
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7978569Z   enableCrossOsArchive: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7978721Z   fail-on-cache-miss: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7978865Z   lookup-only: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7979019Z   save-always: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7979137Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7979258Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7979385Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7979517Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7979665Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7979812Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7981396Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7981536Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7981752Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.7981867Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.8919173Z (node:8692) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:57.8919918Z (Use `node --trace-deprecation ...` to show where the warning was created)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:58.0004830Z Cache hit for: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:58.0078554Z (node:8692) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:58.4435480Z Received 43928017 of 43928017 (100.0%), 108.0 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:58.4437137Z Cache Size: ~42 MB (43928017 B)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:09:58.4457832Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/0c9ae55b-b397-4057-a8e5-58637f9f0376/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.6121934Z Cache restored successfully
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.6232104Z Cache restored from key: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7099356Z Prepare all required actions
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7148500Z ##[group]Run ./.github/actions/retry-install
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7148791Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7148965Z   run: bun install
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7149152Z   attempts: 3
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7149358Z   delay-seconds: 15
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7149543Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7149709Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7149904Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7150110Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7150338Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7150567Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7153225Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7153446Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7153729Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7153917Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7212454Z ##[start-action display=Run set -uo pipefail;id=__self.__run]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7349866Z ##[group]Run set -uo pipefail
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7350158Z ^[[36;1mset -uo pipefail^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7350302Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7350421Z ^[[36;1m#^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7350665Z ^[[36;1m# Prints the verify entries that are not satisfied, each preceded by a space. Empty when they^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7351053Z ^[[36;1m# all resolve. Word splitting on the input is intended: it is a space-separated list. An entry^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7351405Z ^[[36;1m# holding "|"-separated alternatives is satisfied by any one of them.^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7351624Z ^[[36;1m#^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7351753Z ^[[36;1mmissing_tools() {^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7351903Z ^[[36;1m    local missing=""^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7352054Z ^[[36;1m    local entry^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7352196Z ^[[36;1m    local alternative^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7352346Z ^[[36;1m    local found^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7352503Z ^[[36;1m    for entry in $RETRY_INSTALL_VERIFY; do^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7352684Z ^[[36;1m        found=""^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7352843Z ^[[36;1m        for alternative in ${entry//|/ }; do^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7353156Z ^[[36;1m            if command -v "$alternative" >/dev/null 2>&1; then^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7353373Z ^[[36;1m                found="yes"^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7353530Z ^[[36;1m                break^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7353674Z ^[[36;1m            fi^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7353807Z ^[[36;1m        done^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7353947Z ^[[36;1m        if [ -z "$found" ]; then^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7354126Z ^[[36;1m            missing="$missing $entry"^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7354294Z ^[[36;1m        fi^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7354415Z ^[[36;1m    done^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7354546Z ^[[36;1m    echo "$missing"^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7354681Z ^[[36;1m}^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7354797Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7354912Z ^[[36;1minstallStatus=0^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7355051Z ^[[36;1mmissing=""^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7355178Z ^[[36;1mattempt=1^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7355318Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7355475Z ^[[36;1mwhile [ "$attempt" -le "$RETRY_INSTALL_ATTEMPTS" ]; do^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7355683Z ^[[36;1m    installStatus=0^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7355858Z ^[[36;1m    bash -c "$RETRY_INSTALL_RUN" || installStatus=$?^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7356062Z ^[[36;1m    missing="$(missing_tools)"^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7356865Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7357022Z ^[[36;1m    if [ "$installStatus" -eq 0 ] && [ -z "$missing" ]; then^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7357214Z ^[[36;1m        exit 0^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7357349Z ^[[36;1m    fi^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7357463Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7357599Z ^[[36;1m    if [ "$installStatus" -ne 0 ]; then^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7357850Z ^[[36;1m        echo "Attempt $attempt of $RETRY_INSTALL_ATTEMPTS exited $installStatus."^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7358082Z ^[[36;1m    fi^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7358216Z ^[[36;1m    if [ -n "$missing" ]; then^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7359724Z ^[[36;1m        echo "Attempt $attempt of $RETRY_INSTALL_ATTEMPTS reported success but left these missing:$missing"^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7360020Z ^[[36;1m    fi^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7360135Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7360290Z ^[[36;1m    if [ "$attempt" -eq "$RETRY_INSTALL_ATTEMPTS" ]; then^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7360480Z ^[[36;1m        break^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7360621Z ^[[36;1m    fi^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7360732Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7360879Z ^[[36;1m    delay=$((RETRY_INSTALL_DELAY * attempt))^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7361084Z ^[[36;1m    echo "Waiting ${delay}s before retrying."^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7361269Z ^[[36;1m    sleep "$delay"^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7361417Z ^[[36;1m    attempt=$((attempt + 1))^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7361575Z ^[[36;1mdone^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7361686Z ^[[36;1m^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7361808Z ^[[36;1mif [ -n "$missing" ]; then^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7362070Z ^[[36;1m    echo "::error::Install failed after $RETRY_INSTALL_ATTEMPTS attempts; still missing:$missing"^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7362333Z ^[[36;1melse^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7362576Z ^[[36;1m    echo "::error::Install failed after $RETRY_INSTALL_ATTEMPTS attempts (last exit $installStatus)."^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7362838Z ^[[36;1mfi^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7362957Z ^[[36;1mexit 1^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7375542Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7375790Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7375919Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7376055Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7376197Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7376346Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7376501Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7378087Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7378235Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7378409Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7378536Z   RETRY_INSTALL_RUN: bun install
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7378689Z   RETRY_INSTALL_VERIFY: 
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7378830Z   RETRY_INSTALL_ATTEMPTS: 3
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7378982Z   RETRY_INSTALL_DELAY: 15
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:12.7379121Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:13.3328174Z bun install v1.3.14 (0d9b296a)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1467572Z 
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1468140Z + @tailwindcss/vite@4.3.3
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1468876Z + @testing-library/dom@10.4.2
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1469215Z + @testing-library/react@16.3.3
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1469445Z + @types/jest@29.5.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1469650Z + @types/node@22.20.5
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1469855Z + @types/react@19.3.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1470072Z + @types/react-dom@19.3.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1470272Z + jest@29.7.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1470504Z + jest-environment-jsdom@29.7.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1470743Z + ts-jest@29.4.15
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1470943Z + typescript@5.9.3
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1471137Z + vite@5.4.21
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1471466Z + ziggy-remote-control-server@github:ashleydavis/ziggy#cb8c448
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1471824Z + @emotion/react@11.14.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1472048Z + @emotion/styled@11.14.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1472313Z + @fontsource/mona-sans@5.3.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1472581Z + @fontsource/monaspace-neon@5.3.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1472877Z + @fortawesome/fontawesome-svg-core@7.3.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1473188Z + @fortawesome/free-solid-svg-icons@7.3.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1473482Z + @fortawesome/react-fontawesome@3.5.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1474040Z + @mui/material@9.5.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1474278Z + @tanstack/react-router@1.170.46
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1474544Z + @tanstack/react-virtual@3.14.28
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1474787Z + react@19.3.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1474984Z + react-dom@19.3.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1475193Z + tailwindcss@4.3.3
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1475634Z + ziggy@github:ashleydavis/ziggy#cb8c448
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1475811Z 
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1475940Z 490 packages installed [3.82s]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1819560Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=4460]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1923788Z ##[group]Run bun run setup
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1924007Z ^[[36;1mbun run setup^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1932796Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1933046Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1933173Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1933322Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1933466Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1933645Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1933801Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1935507Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1935667Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1935846Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.1935979Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.2379852Z $ bash ./scripts/setup.sh
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.4515989Z Downloading https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3856.49/microsoft.web.webview2.1.0.3856.49.nupkg
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:17.8103176Z Downloading https://raw.githubusercontent.com/mirror/mingw-w64/b70f2474437017368c99ca202809f20c4f773855/mingw-w64-headers/include/eventtoken.h
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:18.5042637Z WebView2 SDK 1.0.3856.49 is in D:/a/Graft/Graft/webview2-sdk
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:18.5790866Z Downloading https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:19.8597526Z WiX Toolset 3.14.1 is in D:/a/Graft/Graft/wix/wix-3.14.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1471672Z Microsoft's C++ toolchain and the Windows SDK are installed.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1686798Z ##[group]Run actions/cache/restore@v4
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1687128Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1687321Z   path: .zig-cache
+app-smoke-tests	UNKNOWN STEP	
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1687674Z   key: Windows-X64-graft-zig-build-cc2855a9461246f8535bfde8ba4396d505da8036
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1688099Z   restore-keys: Windows-X64-graft-zig-build-
+app-smoke-tests	UNKNOWN STEP	
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1688407Z   enableCrossOsArchive: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1688651Z   fail-on-cache-miss: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1688885Z   lookup-only: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1689083Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1689262Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1689465Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1689684Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1689923Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1690172Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1693024Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1693263Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1693564Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.1693785Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.2599447Z (node:3764) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.2600200Z (Use `node --trace-deprecation ...` to show where the warning was created)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.3772150Z Cache hit for restore-key: Windows-X64-graft-zig-build-f9c4f1ab2a826599f3e01191c642abdce2d459a5-smoke-windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:20.3847196Z (node:3764) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:21.8472716Z Received 134217728 of 232770364 (57.7%), 90.5 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:22.8555714Z Received 232770364 of 232770364 (100.0%), 91.6 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:22.8559555Z Cache Size: ~222 MB (232770364 B)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:22.8629146Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/0835a922-88c2-443c-a957-a1e656d6c017/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4063143Z Cache restored successfully
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4267292Z Cache restored from key: Windows-X64-graft-zig-build-f9c4f1ab2a826599f3e01191c642abdce2d459a5-smoke-windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4497431Z ##[group]Run set -o pipefail
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4497712Z ^[[36;1mset -o pipefail^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4497902Z ^[[36;1mbun run test:smoke 2>&1 | tee smoke-tests.log^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4507057Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4507313Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4507444Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4507586Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4507736Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4507896Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4508050Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4509609Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4509771Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4509956Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.4510085Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.5047206Z $ bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.7530916Z Building the template for windows...
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:24.8007756Z $ bash ./scripts/build-windows.sh --prefix C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-run-DIgbwX/build
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.0064533Z $ bash ./scripts/bundle-ui.sh
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.6522665Z ^[[36mvite v5.4.21 ^[[32mbuilding for production...^[[36m^[[39m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.6835612Z transforming...
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.8267950Z node_modules/@tanstack/react-router/dist/esm/index.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/index.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9050169Z node_modules/@tanstack/react-router/dist/esm/utils.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/utils.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9051727Z node_modules/@tanstack/react-router/dist/esm/ClientOnly.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/ClientOnly.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9072542Z node_modules/@tanstack/react-router/dist/esm/useNavigate.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useNavigate.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9074006Z node_modules/@tanstack/react-router/dist/esm/RouterProvider.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/RouterProvider.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9075441Z node_modules/@tanstack/react-router/dist/esm/useBlocker.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useBlocker.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9076889Z node_modules/@tanstack/react-router/dist/esm/useRouterState.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouterState.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9078062Z node_modules/@tanstack/react-router/dist/esm/useLocation.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useLocation.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:25.9218588Z node_modules/@tanstack/react-router/dist/esm/HeadContent.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/HeadContent.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0149633Z node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0175970Z node_modules/@mui/material/styles/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useThemeProps.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0189548Z node_modules/@mui/material/styles/styled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/styled.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0296601Z node_modules/@mui/material/styles/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProvider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0617921Z node_modules/@tanstack/react-router/dist/esm/useRouter.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouter.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0619849Z node_modules/@tanstack/react-router/dist/esm/Matches.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Matches.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0621350Z node_modules/@tanstack/react-router/dist/esm/Match.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Match.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0768787Z node_modules/@tanstack/react-router/dist/esm/useMatch.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useMatch.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0770269Z node_modules/@tanstack/react-router/dist/esm/Asset.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Asset.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0771907Z node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0773272Z node_modules/@tanstack/react-router/dist/esm/link.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/link.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0928350Z node_modules/@mui/material/styles/adaptV4Theme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/adaptV4Theme.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.0929808Z node_modules/@mui/material/styles/ThemeProviderWithVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderWithVars.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.1169208Z node_modules/@mui/material/styles/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useTheme.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.1710027Z node_modules/@tanstack/react-router/dist/esm/routerContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/routerContext.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.2179378Z node_modules/@mui/material/styles/defaultTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/defaultTheme.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.2180262Z node_modules/@mui/material/styles/ThemeProviderNoVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderNoVars.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3125488Z node_modules/@tanstack/react-router/dist/esm/matchContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/matchContext.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3438502Z node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3594214Z node_modules/@mui/system/cssVars/createCssVarsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/createCssVarsProvider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3597627Z node_modules/@tanstack/react-router/dist/esm/Transitioner.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Transitioner.js" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3599732Z node_modules/@mui/system/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/Grid.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3601157Z node_modules/@mui/system/Container/createContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/createContainer.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3602203Z node_modules/@mui/material/utils/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/index.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3602918Z node_modules/@mui/system/RtlProvider/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/RtlProvider/index.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3603609Z node_modules/@mui/system/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/Stack.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.3604268Z node_modules/@mui/styled-engine/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/index.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.4533678Z node_modules/@mui/system/useThemeProps/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeProps/useThemeProps.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.4852933Z node_modules/@mui/material/FormControl/useFormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/useFormControl.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5001691Z node_modules/@mui/material/RadioGroup/useRadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/useRadioGroup.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5003312Z node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5004831Z node_modules/@mui/material/usePagination/usePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/usePagination/usePagination.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5176787Z node_modules/@mui/system/createBox/createBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/createBox/createBox.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5216480Z node_modules/@mui/system/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useTheme/useTheme.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5218139Z node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5225251Z node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5940258Z node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5942262Z node_modules/@mui/material/utils/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEnhancedEffect.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5943149Z node_modules/@mui/material/utils/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useId.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5943875Z node_modules/@mui/material/utils/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useControlled.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5944651Z node_modules/@mui/material/utils/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEventCallback.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.5945425Z node_modules/@mui/material/utils/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useForkRef.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6717253Z node_modules/@mui/material/DialogContentText/DialogContentText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContentText/DialogContentText.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6718259Z node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6719076Z node_modules/@mui/material/Backdrop/Backdrop.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Backdrop/Backdrop.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6719782Z node_modules/@mui/material/Fade/Fade.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fade/Fade.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6720504Z node_modules/@mui/material/FormLabel/FormLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormLabel/FormLabel.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6721255Z node_modules/@mui/material/IconButton/IconButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/IconButton/IconButton.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6722042Z node_modules/@mui/material/ImageListItem/ImageListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItem/ImageListItem.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6722829Z node_modules/@mui/material/FilledInput/FilledInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FilledInput/FilledInput.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6723589Z node_modules/@mui/material/CssBaseline/CssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CssBaseline/CssBaseline.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6724305Z node_modules/@mui/material/Input/Input.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Input/Input.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6725008Z node_modules/@mui/material/Accordion/Accordion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/Accordion.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6737486Z node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6738405Z node_modules/@mui/material/ImageList/ImageList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageList.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6877027Z node_modules/@mui/material/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Container/Container.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6878896Z node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6880490Z node_modules/@mui/material/CircularProgress/CircularProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CircularProgress/CircularProgress.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6881942Z node_modules/@mui/material/CardContent/CardContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardContent/CardContent.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6884200Z node_modules/@mui/material/Avatar/Avatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Avatar/Avatar.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6885675Z node_modules/@mui/material/CardActionArea/CardActionArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActionArea/CardActionArea.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6887107Z node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6888442Z node_modules/@mui/material/Checkbox/Checkbox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Checkbox/Checkbox.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6889714Z node_modules/@mui/material/Collapse/Collapse.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Collapse/Collapse.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.6890970Z node_modules/@mui/material/Chip/Chip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Chip/Chip.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7036721Z node_modules/@mui/material/DialogActions/DialogActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogActions/DialogActions.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7037964Z node_modules/@mui/material/Divider/Divider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Divider/Divider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7038765Z node_modules/@mui/material/DialogTitle/DialogTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogTitle/DialogTitle.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7039696Z node_modules/@mui/material/InputLabel/InputLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputLabel/InputLabel.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7040501Z node_modules/@mui/material/DialogContent/DialogContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContent/DialogContent.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7041333Z node_modules/@mui/material/Autocomplete/Autocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Autocomplete/Autocomplete.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7042063Z node_modules/@mui/material/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grid/Grid.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7042777Z node_modules/@mui/material/AlertTitle/AlertTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AlertTitle/AlertTitle.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7043783Z node_modules/@mui/material/FormHelperText/FormHelperText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormHelperText/FormHelperText.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7045070Z node_modules/@mui/material/Grow/Grow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grow/Grow.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7045736Z node_modules/@mui/material/Button/Button.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Button/Button.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7046461Z node_modules/@mui/material/FormControl/FormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControl.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7047258Z node_modules/@mui/material/LinearProgress/LinearProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/LinearProgress/LinearProgress.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7060142Z node_modules/@mui/material/Icon/Icon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Icon/Icon.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7060858Z node_modules/@mui/material/CardHeader/CardHeader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardHeader/CardHeader.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7266960Z node_modules/@mui/material/MenuItem/MenuItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuItem/MenuItem.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7267775Z node_modules/@mui/material/InputBase/InputBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputBase/InputBase.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7268601Z node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7269393Z node_modules/@mui/material/Portal/Portal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Portal/Portal.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7270138Z node_modules/@mui/material/StepContent/StepContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepContent/StepContent.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7271047Z node_modules/@mui/material/Pagination/Pagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Pagination/Pagination.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7271811Z node_modules/@mui/material/Modal/Modal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/Modal.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7350887Z node_modules/@mui/material/ListItem/ListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItem/ListItem.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7351728Z node_modules/@mui/material/StepButton/StepButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepButton/StepButton.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7352464Z node_modules/@mui/material/Alert/Alert.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Alert/Alert.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7353270Z node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7354061Z node_modules/@mui/material/AppBar/AppBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AppBar/AppBar.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7355065Z node_modules/@mui/material/ListItemText/ListItemText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemText/ListItemText.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7356009Z node_modules/@mui/material/TablePagination/TablePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePagination/TablePagination.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7667552Z node_modules/@mui/material/Skeleton/Skeleton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Skeleton/Skeleton.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7668843Z node_modules/@mui/material/Popover/Popover.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popover/Popover.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7670090Z node_modules/@mui/material/SvgIcon/createSvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/createSvgIcon.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7671201Z node_modules/@mui/material/Paper/Paper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Paper/Paper.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7672302Z node_modules/@mui/material/NoSsr/NoSsr.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NoSsr/NoSsr.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7673821Z node_modules/@mui/material/MobileStepper/MobileStepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MobileStepper/MobileStepper.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7675407Z node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7676861Z node_modules/@mui/material/Rating/Rating.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Rating/Rating.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7678309Z node_modules/@mui/material/AccordionActions/AccordionActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionActions/AccordionActions.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7691009Z node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7826384Z node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7827483Z node_modules/@mui/material/StepLabel/StepLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepLabel/StepLabel.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7828228Z node_modules/@mui/system/Stack/createStack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/createStack.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7828912Z node_modules/@mui/material/List/List.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/List.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7829745Z node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7830609Z node_modules/@mui/material/Switch/Switch.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Switch/Switch.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7831509Z node_modules/@mui/material/Stepper/Stepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/Stepper.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7832338Z node_modules/@mui/material/StepIcon/StepIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepIcon/StepIcon.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7833017Z node_modules/@mui/material/Link/Link.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Link/Link.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7833714Z node_modules/@mui/material/TableCell/TableCell.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableCell/TableCell.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7834496Z node_modules/@mui/material/TableContainer/TableContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableContainer/TableContainer.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7996871Z node_modules/@mui/material/Slide/Slide.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slide/Slide.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7998114Z node_modules/@mui/material/MenuList/MenuList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuList.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7998928Z node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.7999674Z node_modules/@mui/material/Zoom/Zoom.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Zoom/Zoom.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8000344Z node_modules/@mui/material/Select/Select.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/Select.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8001023Z node_modules/@mui/material/Badge/Badge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/Badge.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8001766Z node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8002501Z node_modules/@mui/material/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stack/Stack.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8003572Z node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8004338Z node_modules/@mui/material/TableRow/TableRow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableRow/TableRow.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8005094Z node_modules/@mui/material/CardActions/CardActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActions/CardActions.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8005797Z node_modules/@mui/material/Step/Step.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/Step.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8006486Z node_modules/@mui/material/FormGroup/FormGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormGroup/FormGroup.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8007205Z node_modules/@mui/material/Snackbar/Snackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/Snackbar.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8008293Z node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8143315Z node_modules/@mui/material/Tooltip/Tooltip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tooltip/Tooltip.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8144443Z node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8145213Z node_modules/@mui/material/Drawer/Drawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Drawer/Drawer.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8145985Z node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8146786Z node_modules/@mui/material/Stepper/StepperContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/StepperContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8147537Z node_modules/@mui/material/SpeedDial/SpeedDial.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDial/SpeedDial.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8148295Z node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8149068Z node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8149891Z node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8150672Z node_modules/@mui/material/SvgIcon/SvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/SvgIcon.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8152138Z node_modules/@mui/material/ListSubheader/ListSubheader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListSubheader/ListSubheader.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8153713Z node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8302425Z node_modules/@mui/material/Tab/Tab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tab/Tab.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8303149Z node_modules/@mui/material/Menu/Menu.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Menu/Menu.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8303911Z node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8304664Z node_modules/@mui/material/Table/Table.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Table.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8305521Z node_modules/@mui/system/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Box/Box.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8306898Z node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8307621Z node_modules/@mui/system/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/Container.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8308299Z node_modules/@mui/material/Dialog/Dialog.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/Dialog.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8308997Z node_modules/@mui/material/RadioGroup/RadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroup.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8309758Z node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8310562Z node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8311332Z node_modules/@mui/material/TableBody/TableBody.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableBody/TableBody.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8312060Z node_modules/@mui/material/Typography/Typography.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Typography/Typography.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8312762Z node_modules/@mui/material/Slider/Slider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/Slider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8313436Z node_modules/@mui/material/Toolbar/Toolbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Toolbar/Toolbar.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8314128Z node_modules/@mui/material/TextField/TextField.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextField/TextField.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8460737Z node_modules/@mui/material/ToggleButton/ToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/ToggleButton.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8462070Z node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8463337Z node_modules/@mui/material/Step/StepContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/StepContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8464544Z node_modules/@mui/material/TableFooter/TableFooter.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableFooter/TableFooter.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8465856Z node_modules/@mui/material/ListItemButton/ListItemButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemButton/ListItemButton.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8467203Z node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8468439Z node_modules/@mui/material/ButtonBase/ButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/ButtonBase.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8470120Z node_modules/@mui/material/CardMedia/CardMedia.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardMedia/CardMedia.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8471437Z node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8472674Z node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8473457Z node_modules/@mui/material/TableHead/TableHead.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableHead/TableHead.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8474225Z node_modules/@mui/material/InputAdornment/InputAdornment.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputAdornment/InputAdornment.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8475008Z node_modules/@mui/material/NativeSelect/NativeSelect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelect.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8475729Z node_modules/@mui/material/Popper/Popper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/Popper.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8476375Z node_modules/@mui/material/Card/Card.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Card/Card.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8661571Z node_modules/@mui/material/StepConnector/StepConnector.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepConnector/StepConnector.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8662525Z node_modules/@mui/material/Tabs/Tabs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/Tabs.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8663295Z node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8664016Z node_modules/@mui/material/Fab/Fab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fab/Fab.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8664647Z node_modules/@mui/material/Radio/Radio.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/Radio.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8780049Z node_modules/@mui/system/Grid/createGrid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/createGrid.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8781114Z node_modules/@mui/material/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Box/Box.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8782260Z node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8783196Z node_modules/@mui/material/PaginationItem/PaginationItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/PaginationItem/PaginationItem.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8784190Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.8934563Z node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9093166Z node_modules/@mui/material/FormControl/FormControlContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControlContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9094855Z node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9095746Z node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9096651Z node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9098053Z node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9245597Z node_modules/@mui/material/utils/useSlot.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useSlot.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9247101Z node_modules/@mui/material/transitions/useReducedMotion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/transitions/useReducedMotion.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9248611Z node_modules/@mui/material/internal/svg-icons/Person.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Person.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9249684Z node_modules/@mui/material/internal/svg-icons/CheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBox.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9250526Z node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9251436Z node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9252263Z node_modules/@mui/material/internal/svg-icons/Cancel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Cancel.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9253081Z node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9253866Z node_modules/@mui/material/internal/svg-icons/Close.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Close.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9254616Z node_modules/@mui/material/utils/focusWithVisible.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/focusWithVisible.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9255413Z node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9256467Z node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9257395Z node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9258140Z node_modules/@mui/material/Modal/useModal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/useModal.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9258939Z node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9259827Z node_modules/@mui/material/internal/svg-icons/StarBorder.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/StarBorder.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9260820Z node_modules/@mui/material/internal/svg-icons/Star.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Star.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9408490Z node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9410741Z node_modules/@mui/material/internal/svg-icons/Warning.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Warning.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9412306Z node_modules/@mui/material/Badge/useBadge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/useBadge.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9413755Z node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9416309Z node_modules/@mui/material/Snackbar/useSnackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/useSnackbar.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9418203Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9423787Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9426468Z node_modules/@mui/material/internal/svg-icons/LastPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/LastPage.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9427855Z node_modules/@mui/material/internal/svg-icons/FirstPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/FirstPage.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9429490Z node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9430893Z node_modules/@mui/material/useLazyRipple/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/index.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9432495Z node_modules/@mui/material/internal/svg-icons/Add.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Add.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9436564Z node_modules/@mui/material/Slider/useSlider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/useSlider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9438486Z node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9454513Z node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9457465Z node_modules/@mui/utils/useId/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useId/useId.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9458865Z node_modules/@mui/utils/useEventCallback/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEventCallback/useEventCallback.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9460513Z node_modules/@mui/utils/useForkRef/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForkRef/useForkRef.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9551163Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9552856Z node_modules/@mui/material/ImageList/ImageListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageListContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9566583Z node_modules/@mui/material/Table/TableContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/TableContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9568225Z node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9569854Z node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9571265Z node_modules/@mui/utils/useTimeout/useTimeout.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useTimeout/useTimeout.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9572540Z node_modules/@mui/utils/useSlotProps/useSlotProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useSlotProps/useSlotProps.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9573932Z node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9707146Z node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9708480Z node_modules/@mui/material/Accordion/AccordionContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/AccordionContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9709296Z node_modules/@mui/material/ButtonBase/useButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/useButtonBase.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9710449Z node_modules/@mui/material/ButtonBase/TouchRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/TouchRipple.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9711333Z node_modules/@mui/material/List/ListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/ListContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9712115Z node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9713618Z node_modules/@mui/utils/useControlled/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useControlled/useControlled.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9714879Z node_modules/@mui/material/Select/SelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/SelectInput.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9734174Z node_modules/@mui/material/internal/Transition.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/Transition.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9972548Z node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9973418Z node_modules/@mui/material/Slider/SliderValueLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/SliderValueLabel.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9974196Z node_modules/@mui/material/Radio/RadioButtonIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/RadioButtonIcon.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9975054Z node_modules/@mui/material/MenuList/MenuListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuListContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9976090Z node_modules/@mui/material/internal/SwitchBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/SwitchBase.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9976953Z node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9977760Z node_modules/@mui/material/Popper/BasePopper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/BasePopper.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9978516Z node_modules/@mui/material/Table/Tablelvl2Context.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Tablelvl2Context.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9979352Z node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9980165Z node_modules/@mui/material/Dialog/DialogContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/DialogContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9980893Z node_modules/@mui/material/Tabs/ScrollbarSize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/ScrollbarSize.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:26.9982156Z node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0175519Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0177560Z node_modules/@mui/private-theming/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/useTheme.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0179383Z node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0180988Z node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0182572Z node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0184051Z node_modules/@mui/utils/useLazyRef/useLazyRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useLazyRef/useLazyRef.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0185321Z node_modules/@mui/utils/useOnMount/useOnMount.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useOnMount/useOnMount.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0200053Z node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0330063Z node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0331075Z node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0331897Z node_modules/@mui/material/ButtonBase/Ripple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/Ripple.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0332672Z node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0333742Z node_modules/@mui/private-theming/useTheme/ThemeContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/ThemeContext.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:27.0334545Z node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs" was ignored.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.0620980Z ^[[32m✓^[[39m 1132 modules transformed.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.4843871Z rendering chunks...
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.4844195Z computing gzip size...
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5177162Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32mindex.html                                             ^[[39m^[[1m^[[2m    0.84 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.48 kB^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5178225Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-D5uyRgRh.woff2  ^[[39m^[[1m^[[2m    4.40 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5179241Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-Bnau2CLm.woff2  ^[[39m^[[1m^[[2m    4.41 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5179789Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-H15QO8_e.woff2  ^[[39m^[[1m^[[2m    4.42 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5180476Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-CqhFJi2d.woff   ^[[39m^[[1m^[[2m    6.10 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5181012Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-CEBkARC3.woff   ^[[39m^[[1m^[[2m    6.11 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5181562Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-CSUGlkn-.woff   ^[[39m^[[1m^[[2m    6.12 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5182106Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-BwhSUGox.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5182649Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-BQP2yqCw.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5183180Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-Cxyf1Dy_.woff2   ^[[39m^[[1m^[[2m    8.90 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5183708Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-CDNMqcO0.woff    ^[[39m^[[1m^[[2m   11.72 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5184236Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-C8wyNoyf.woff    ^[[39m^[[1m^[[2m   11.73 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5184770Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-zG757KrV.woff    ^[[39m^[[1m^[[2m   11.74 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5185299Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-600-normal-D3kMOEdx.woff2       ^[[39m^[[1m^[[2m   20.82 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5185821Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-400-normal-CwTt76Nb.woff2       ^[[39m^[[1m^[[2m   20.94 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5186347Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-500-normal-D4gjcAEH.woff2       ^[[39m^[[1m^[[2m   20.96 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5186872Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-600-normal-DrhsX45A.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5187395Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-400-normal-DbL9V62D.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5187912Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/mona-sans-latin-500-normal-B6hf8f-Q.woff        ^[[39m^[[1m^[[2m   26.20 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5188562Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/monaspace-neon-latin-400-normal-BZtV1wRa.woff2  ^[[39m^[[1m^[[2m   44.48 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5189102Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/monaspace-neon-latin-600-normal-BVZIHbcX.woff2  ^[[39m^[[1m^[[2m   44.63 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5189731Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/monaspace-neon-latin-600-normal-De8kyBBo.woff   ^[[39m^[[1m^[[2m   49.12 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5190346Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[32massets/monaspace-neon-latin-400-normal-DVFelWsN.woff   ^[[39m^[[1m^[[2m   49.36 kB^[[22m^[[1m^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5190893Z ^[[2m../dist-build.rUtiDZ/^[[22m^[[36massets/main.js                                         ^[[39m^[[1m^[[33m2,231.45 kB^[[39m^[[22m^[[2m │ gzip: 433.55 kB^[[22m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:28.5191257Z ^[[32m✓ built in 2.86s^[[39m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:29.8596093Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 3 tools
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:30.4419349Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mgithub:ashleydavis/what-changed^[[0m@0.0.6  583ms  ^[[2mwhat-changed-windows-x64.zip^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:32.7983513Z ^[[2mmise^[[0m ^[[34mbun^[[0m@1.3.14 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:32.8296567Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mbun^[[0m@1.3.14                             3.0s  ^[[2mbun-windows-x64.zip^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:32.8614128Z ^[[2mmise^[[0m ^[[36m███████████████^[[0m^[[31m^[[0m^[[2m░^[[0m 2/3 · 3.0s
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:32.8614669Z   ^[[34mnode^[[0m@24.15.0                           extracting  3.0s
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:34.3040035Z ^[[2mmise^[[0m ^[[34mnode^[[0m@24.15.0 v24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:34.5116601Z ^[[2mmise^[[0m ^[[34mnode^[[0m@24.15.0 11.12.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:34.6664153Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mnode^[[0m@24.15.0                           4.8s  ^[[2mnode-v24.15.0-win-x64.zip^[[0m
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:34.6667469Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 3/3 · installed 3 tools in 4.8s
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:34.7124235Z ^[[33mmise^[[0m ^[[33mWARN^[[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:36.5810154Z Built into C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-run-DIgbwX/build/graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:36.7552192Z --- about-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:48.6304685Z PASSED: about-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:48.7098662Z --- active-pane-in-view
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:49.1871409Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-active-pane-in-view-8Ja1yp/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:49.2152724Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:49.2153170Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:49.2153353Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:53.0403892Z /d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:10:56.5677884Z /d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:01.0838548Z PASSED: active-pane-in-view
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:01.1630677Z --- breadcrumb-collapse
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:01.6185071Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-collapse-6CyW8F/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:01.6343360Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:01.6343653Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:01.6343869Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:17.9589007Z PASSED: breadcrumb-collapse
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:18.0382146Z --- breadcrumb-drop-downs
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:18.7146197Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-drop-downs-8iKLhR/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:18.7455292Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:18.7455697Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:18.7455974Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:29.9633546Z PASSED: breadcrumb-drop-downs
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:30.0421765Z --- breadcrumb-trail
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:30.5163473Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-trail-QBxtmm/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:30.5477785Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:30.5478348Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:30.5478531Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:50.9790582Z PASSED: breadcrumb-trail
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:51.0424152Z --- changes-commit
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:51.4692054Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-pWwman/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:51.5007958Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:51.5008384Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:11:51.5008672Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:05.7439253Z PASSED: changes-commit
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:05.7912825Z --- changes-commit-cancel
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:06.2187976Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-cancel-HoUA4U/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:06.2342741Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:06.2343003Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:06.2343185Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:20.9653915Z PASSED: changes-commit-cancel
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:21.0288682Z --- changes-stage
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:21.4705208Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-stage-dLKoaC/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:21.5020068Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:21.5020424Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:21.5020615Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:40.4613632Z PASSED: changes-stage
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:40.5244622Z --- command-palette
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:40.9349450Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-command-palette-DXoDuI/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:40.9663402Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:40.9664022Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:12:40.9664335Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:00.8378554Z PASSED: command-palette
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:00.9012230Z --- commit-author-row
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:01.3112225Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-author-row-FU6A28/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:01.3269825Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:01.3270186Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:01.3270404Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:01.3587578Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:01.4685128Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:09.5734065Z PASSED: commit-author-row
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:09.6524918Z --- commit-badges
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:10.0784343Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-badges-Jos23k/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:10.1100148Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:10.1100506Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:10.1100773Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:20.7354914Z PASSED: commit-badges
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:20.8121549Z --- commit-branch-options
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:21.2084404Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branch-options-yafclm/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:21.2397064Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:21.2397488Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:21.2397743Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:34.0414448Z PASSED: commit-branch-options
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:34.1045880Z --- commit-branches
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:34.4971045Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branches-94Va01/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:34.5287596Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:34.5287999Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:34.5288267Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:34.9389128Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:42.9628689Z PASSED: commit-branches
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:43.0414162Z --- commit-columns
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:43.4374612Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-405TGd/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:43.4530897Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:43.4531421Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:43.4531859Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:54.6129728Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-405TGd/long-repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:54.6286351Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:54.6286928Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:13:54.6287511Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:00.6349226Z PASSED: commit-columns
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:00.6844245Z --- commit-columns-close
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:01.1084337Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-close-3PftHT/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:01.1404234Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:01.1404575Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:01.1404941Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:09.9331252Z PASSED: commit-columns-close
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:09.9961501Z --- commit-file-in-view
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:10.4065646Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-in-view-RKGCGj/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:10.4381029Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:10.4381407Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:10.4381671Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:53.2211428Z PASSED: commit-file-in-view
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:53.2991466Z --- commit-file-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:53.9769392Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-keys-8ilMie/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:53.9925008Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:53.9929015Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:53.9929310Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:54.0244145Z warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:14:54.0552024Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:13.2646353Z PASSED: commit-file-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:13.3119198Z --- commit-file-literal-path
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:13.7381593Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-literal-path-Cjkhbr/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:13.7535248Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:13.7535972Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:13.7536704Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:20.9170773Z PASSED: commit-file-literal-path
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:20.9803422Z --- commit-hash-file
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:21.3908730Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-hash-file-0HwK8p/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:21.4086344Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:21.4086808Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:21.4087143Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:29.6703190Z PASSED: commit-hash-file
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:29.7332866Z --- commit-info-copy
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:30.1580053Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-E4JbDB/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:30.1895697Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:30.1896178Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:30.1896533Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:44.4847757Z PASSED: commit-info-copy
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:44.5636165Z --- commit-info-pane
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:45.0061758Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-pane-3QkKeq/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:45.0378504Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:45.0379354Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:45.0379712Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:56.4066892Z PASSED: commit-info-pane
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:56.4864367Z --- commit-info-refs
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:56.9121167Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-refs-lmsENK/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:56.9275747Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:56.9276275Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:15:56.9276610Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:04.8895727Z PASSED: commit-info-refs
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:04.9388053Z --- commit-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:05.3793505Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-keys-3Y4AUX/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:05.4106412Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:05.4107186Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:05.4107543Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:31.8901497Z PASSED: commit-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:31.9532153Z --- commit-list-empty
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:37.1900560Z PASSED: commit-list-empty
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:37.2535163Z --- commit-pages
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:37.6646514Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-RuwkhW/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:37.6963471Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:37.6965047Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:16:37.6965679Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:14.0725812Z PASSED: commit-pages
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:14.1237820Z --- commit-pages-merge
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:14.5459712Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-merge-V1S7hD/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:14.5775437Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:14.5775926Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:14.5776282Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:51.8159255Z PASSED: commit-pages-merge
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:51.8952290Z --- commit-pane-stays-open
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:53.2942211Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pane-stays-open-GqXgyM/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:53.3256693Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:53.3257399Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:53.3257735Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:53.3569948Z warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:17:53.4657765Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:23.0685664Z PASSED: commit-pane-stays-open
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:23.1161334Z --- commits-error-toast
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:28.6111587Z PASSED: commits-error-toast
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:28.6746422Z --- copy-key
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:29.0853966Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-copy-key-bg1gUO/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:29.1011535Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:29.1011999Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:29.1012352Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:29.1487225Z warning: in the working copy of 'docs/new.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:51.1782865Z PASSED: copy-key
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:51.2727657Z --- file-pane-width
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:51.6705868Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-pane-width-CccAHF/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:51.6999607Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:51.7000036Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:18:51.7000392Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:03.1156143Z PASSED: file-pane-width
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:03.1791536Z --- file-path-menu
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:03.6060811Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-path-menu-LYaGfR/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:03.6378550Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:03.6379040Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:03.6379387Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:13.9130442Z PASSED: file-path-menu
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:13.9925173Z --- git-commands
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:14.4198529Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-TJtjew/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:14.4361310Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:14.4361857Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:14.4362131Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:19.2276299Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-TJtjew/repo; git for-each-ref --sort=refname '--format=%(HEAD) %(refname)' refs/heads/
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:19.6398128Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-TJtjew/repo; git for-each-ref --sort=refname '--format=%(refname:strip=2)' refs/tags
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:21.3566568Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-TJtjew/repo; git log --no-show-signature --max-count=50 --branches --remotes HEAD --
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:24.6094023Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-TJtjew/repo; git diff-tree -r --root --no-commit-id --numstat 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:25.0215531Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-TJtjew/repo; git diff-tree -r --root --no-commit-id --name-status 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:28.5969266Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-TJtjew/repo; git diff-tree -r -p --root --no-commit-id 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b -- notes.txt
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:32.8502647Z PASSED: git-commands
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:32.8976388Z --- git-not-on-path
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:33.3564259Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-not-on-path-XK96ZH/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:33.3881506Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:33.3881980Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:33.3882331Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:38.9417570Z PASSED: git-not-on-path
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:38.9895866Z --- help-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:39.4151542Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-page-SV6REn/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:39.4309109Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:39.4309556Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:39.4309901Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:49.3847026Z PASSED: help-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:49.4460479Z --- help-pane
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:49.8556295Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-pane-alQFRl/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:49.8876297Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:49.8876934Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:19:49.8877269Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:01.3325723Z PASSED: help-pane
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:01.3800261Z --- left-sidebar
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:01.8066572Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-left-sidebar-qHlzdr/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:01.8223703Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:01.8224328Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:01.8224595Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:12.1462952Z PASSED: left-sidebar
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:12.2090345Z --- list-home-end
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:12.6188692Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-list-home-end-QADu8m/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:12.6346087Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:12.6346401Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:12.6346625Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:34.8019816Z PASSED: list-home-end
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:34.8494177Z --- new-window
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:44.4814809Z PASSED: new-window
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:44.5561859Z --- open-repo
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:44.9676423Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-L9SbTE/first-repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:44.9831439Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:44.9831897Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:44.9832135Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:45.3293061Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-L9SbTE/second-repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:45.3610496Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:45.3611278Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:45.3611660Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:57.6477103Z PASSED: open-repo
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:57.6952670Z --- open-repo-shortcut
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:58.1060076Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-shortcut-QjtfuI/shortcut-repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:58.1377398Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:58.1377876Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:20:58.1378207Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:04.0069487Z PASSED: open-repo-shortcut
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:04.0822305Z --- page-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:04.4763014Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-LW8iUu/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:04.5080680Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:04.5081072Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:04.5081331Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:16.8483309Z A page of the commit list is 15 rows.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:18.6219654Z Page Down moved the selection to row 60, on the second page of commits.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:20.5651358Z Zoomed in, a page of the commit list is 11 rows.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:25.9567715Z A page of the changed files is 16 rows.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:35.6319815Z PASSED: page-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:35.6814910Z --- page-links
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:36.0739698Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-links-Tk630d/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:36.1057470Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:36.1058232Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:21:36.1058619Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:45.2893479Z PASSED: page-links
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:45.3523523Z --- pane-click
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:45.7626190Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-click-K08rTH/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:45.7785203Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:45.7785681Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:45.7786030Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:54.2101731Z PASSED: pane-click
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:54.2886797Z --- pane-collapse
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:54.7000220Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-collapse-mkbtkQ/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:54.7157573Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:54.7158053Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:22:54.7158374Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:01.5230125Z PASSED: pane-collapse
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:01.5694848Z --- pane-maximise
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:02.0112420Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-maximise-rm5d8V/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:02.0270829Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:02.0271380Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:02.0271742Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:11.7285771Z PASSED: pane-maximise
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:11.7759126Z --- pane-resize
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:12.2014844Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-resize-8Zfvgd/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:12.2173300Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:12.2174068Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:23:12.2174619Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:23.1260963Z PASSED: pane-resize
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:23.1831815Z --- refused-task-data
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:29.8554106Z PASSED: refused-task-data
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:29.9143302Z --- repo-details-branches
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:30.3409746Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-branches-0vwZFq/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:30.3567125Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:30.3567762Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:30.3568148Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:37.4631470Z PASSED: repo-details-branches
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:37.5127476Z --- repo-details-tags
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:37.9357274Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-tags-ZvlCZM/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:37.9675307Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:37.9675797Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:37.9676345Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:47.2574778Z PASSED: repo-details-tags
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:47.3075697Z --- repo-explorer-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:47.7156076Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-explorer-page-27NLpP/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:47.7472047Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:47.7472481Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:47.7472816Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:54.5099262Z PASSED: repo-explorer-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:54.5574977Z --- right-sidebar
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:59.5591697Z PASSED: right-sidebar
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:24:59.6175056Z --- shortcuts-overlay
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:00.0296892Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-2PLJYB/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:00.0593255Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:00.0594075Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:00.0594403Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:28.4922076Z PASSED: shortcuts-overlay
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:28.5554680Z --- shortcuts-overlay-panes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:28.9648009Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-panes-TuwjoA/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:28.9806939Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:28.9807378Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:28.9807713Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:43.5560054Z PASSED: shortcuts-overlay-panes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:25:43.6028725Z --- sidebar-state
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:27:54.9674688Z PASSED: sidebar-state
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:27:55.0307702Z --- signed-commits
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:27:55.4416773Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-signed-commits-qQndmI/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:27:55.4574161Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:27:55.4574654Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:27:55.4575005Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:27:55.9452098Z error: gpg.ssh.allowedSignersFile needs to be configured and exist for ssh signature verification
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:02.8829181Z PASSED: signed-commits
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:02.9464773Z --- theme-menu
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:10.5733850Z PASSED: theme-menu
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:10.6209648Z --- tooltips
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:11.0325113Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-tooltips-hpECdP/repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:11.0641918Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:11.0642367Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:11.0642739Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:11.0955742Z warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:11.2226387Z warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:34.1557083Z PASSED: tooltips
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:34.2150968Z --- tree-view-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:46.8893559Z PASSED: tree-view-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:46.9684350Z --- welcome-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:47.4114905Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-welcome-page-u4w1fV/welcome-repo:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:47.4267859Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:47.4268559Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:28:47.4268918Z 45fd1d6 Add the readme
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:29:01.2588268Z PASSED: welcome-page
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:29:01.3374508Z --- zoom-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:29:12.9521550Z PASSED: zoom-keys
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:29:12.9996278Z --- zoom-saved
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:22.0614859Z PASSED: zoom-saved
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:22.0772064Z Passed 61, failed 0.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:27.2627607Z Captured the baseline for 1 target(s): test-smoke.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0214062Z ##[group]Run actions/upload-artifact@v4
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0214380Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0214570Z   name: windows-smoke-tests-log
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0214797Z   path: smoke-tests.log
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0215009Z   if-no-files-found: warn
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0215201Z   compression-level: 6
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0215404Z   overwrite: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0215603Z   include-hidden-files: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0215795Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0215973Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0216167Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0216349Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0216566Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0216786Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0218662Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0219047Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0219280Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.0219453Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.1535132Z (node:6640) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.1535713Z (Use `node --trace-deprecation ...` to show where the warning was created)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.1573019Z With the provided path, there will be 1 file uploaded
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.1576427Z Artifact name is valid!
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.1577665Z Root directory input is valid!
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.3739372Z Beginning upload of artifact content to blob storage
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.3879217Z (node:6640) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.4155798Z Uploaded bytes 7077
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.4284932Z Finished uploading artifact content to blob storage!
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.4286394Z SHA256 digest of uploaded artifact zip is e7d26e6aa0df3e4fb8ae96a0f9174a2e938a80cab0dae169be07366d6259d6d7
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.4288220Z Finalizing artifact upload
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8248918Z Artifact windows-smoke-tests-log.zip successfully finalized. Artifact ID 15667217750
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8249844Z Artifact windows-smoke-tests-log has been successfully uploaded! Final size is 7077 bytes. Artifact ID is 15667217750
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8258739Z Artifact download URL: https://github.com/ashleydavis/Graft/actions/runs/46991938622/artifacts/15667217750
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8514356Z ##[group]Run actions/cache/save@v4
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8514624Z with:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8514830Z   path: .zig-cache
+app-smoke-tests	UNKNOWN STEP	
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8515167Z   key: Windows-X64-graft-zig-build-cc2855a9461246f8535bfde8ba4396d505da8036-smoke-windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8515635Z   enableCrossOsArchive: false
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8516223Z env:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8516555Z   BUN_VERSION: 1.3.14
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8516872Z   NODE_VERSION: 24.15.0
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8517178Z   RELEASE_PLATFORM: windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8517500Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8517818Z   MISE_LOG_LEVEL: info
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8520990Z   GITHUB_TOKEN: ***
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8521331Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8521667Z   MISE_YES: 1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.8521939Z ##[endgroup]
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.9423184Z (node:8996) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.9424141Z (Use `node --trace-deprecation ...` to show where the warning was created)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:31.9954669Z [command]"C:\Program Files\Git\usr\bin\tar.exe" --posix -cf cache.tzst --exclude cache.tzst -P -C D:/a/Graft/Graft --files-from manifest.txt --force-local --use-compress-program "zstd -T0"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:38.4435870Z (node:8996) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:39.4378193Z Sent 31442581 of 232769173 (13.5%), 29.9 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.3781722Z Sent 232769173 of 232769173 (100.0%), 114.1 MBs/sec
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.4708685Z Cache saved with key: Windows-X64-graft-zig-build-cc2855a9461246f8535bfde8ba4396d505da8036-smoke-windows
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.5635039Z Post job cleanup.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.6502579Z Cache hit occurred on the primary key Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615, not saving cache.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.6503685Z (node:4024) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.6504162Z (Use `node --trace-deprecation ...` to show where the warning was created)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.6714624Z Post job cleanup.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.7678679Z (node:7776) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.7679166Z (Use `node --trace-deprecation ...` to show where the warning was created)
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.7916040Z Post job cleanup.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:40.9360874Z Post job cleanup.
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.0407428Z [command]"C:\Program Files\Git\bin\git.exe" version
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.0651067Z git version 2.56.1.windows.1
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.0694125Z Temporarily overriding HOME='D:\a\_temp\761798a5-745f-4bfb-9e28-7688e5686f11' before making global git config changes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.0694614Z Adding repository directory to the temporary git global config as a safe directory
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.0700521Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.0953562Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.1200386Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.5225156Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.5448374Z http.https://github.com/.extraheader
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.5477545Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.5731147Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.9550088Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:41.9798200Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:42.4252860Z Cleaning up orphan processes
+app-smoke-tests	UNKNOWN STEP	2026-12-02T23:31:42.4574878Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/cache@v4, actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4, jdx/mise-action@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
