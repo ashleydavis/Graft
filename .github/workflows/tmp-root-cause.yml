@@ -1,14 +1,17 @@
 name: tmp root cause windows fork
 
-# Experiment 2: the five scenarios that had run by the crash, ten times on each image, under the
-# real harness. Run 47056593059 died in breadcrumb-trail with "dofork: child -1 ... 0xC0000142,
-# errno 11" and "fork: retry: Resource temporarily unavailable" on image windows-2025-vs2026
-# 20261129.326.1. Experiment 1 showed a plain fork loop does not fail on either image, so the fault
-# needs the suite's own load: the app, its WebView2 processes and the harness's teardown forks.
+# Experiment 3: the failing step's own command, three times on each image.
 #
-# Stated before the runs: each image runs the prefix ten times. Any fork failure in any iteration is
-# a failure for that side. windows-2025 is the cause present; windows-2022 is the same code with
-# only the image taken away, and must show none.
+# Experiment 2 ran the five scenarios that had run by the crash, ten times on each image, through
+# `bash smoke-tests/run.sh` and found no fork failure in fifty scenario runs on either image. That
+# ran the suite without the `bun run test:smoke` wrapper or the `tee` pipeline the failing step
+# uses, so it did not have the environment the suite saw on the runner. This experiment runs the
+# step's own command, `bun run test:smoke 2>&1 | tee <log>`, three times on each image.
+#
+# Stated before the runs: any fork failure in any of the three full-suite runs fails that side.
+# windows-2025 is the cause present and must show at least one. windows-2022 is the same code with
+# only the image taken away and must show none. The job prints C: and D: free space and free
+# physical memory before each run, so a runner that ran out of disk or memory shows it.
 
 on:
   push:
@@ -16,12 +19,12 @@ on:
       - tmp-root-cause-windows-fork
 
 jobs:
-  suite-prefix-loop:
+  full-suite-loop:
     strategy:
       fail-fast: false
       matrix:
         os: [windows-2025, windows-2022]
-    timeout-minutes: 60
+    timeout-minutes: 120
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout code
@@ -42,6 +45,14 @@ jobs:
         with:
           install_args: zig jq
 
+      - name: Cache Bun dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
       - name: Install dependencies
         shell: bash
         run: bun install
@@ -59,37 +70,45 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
 
-      - name: Run the failing prefix ten times
+      - name: Print the image, disk and memory
+        shell: bash
+        run: |
+          echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
+          systeminfo | grep -E "OS Name|OS Version|Total Physical Memory|Available Physical Memory" || true
+          df -h /c /d 2>/dev/null || true
+
+      - name: Build once
+        shell: bash
+        run: |
+          set -euo pipefail
+          build="$(cygpath -m "$RUNNER_TEMP/graft-suite-build")"
+          bun run build:windows --prefix "$build"
+          echo "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"
+
+      - name: Run the failing step's command three times
         shell: bash
         run: |
           set -uo pipefail
-          build="$(cygpath -m "$RUNNER_TEMP/graft-suite-build")"
-          echo "building once into $build"
-          bun run build:windows --prefix "$build" || { echo "BUILD FAILED" >&2; exit 1; }
-          export ZIGGY_SMOKE_BUILD="$build"
-
           failures=0
           runs=0
-          for iteration in $(seq 1 10); do
-            for scenario in about-page active-pane-in-view breadcrumb-collapse breadcrumb-drop-downs breadcrumb-trail; do
-              runs=$((runs + 1))
-              log="$RUNNER_TEMP/suite-$iteration-$scenario.log"
-              echo "=== iteration $iteration scenario $scenario at $(date +%H:%M:%S), processes $(ps -A 2>/dev/null | wc -l)"
-              bash smoke-tests/run.sh windows "$scenario" > "$log" 2>&1
-              status=$?
-              if [ "$status" -eq 0 ]; then
-                echo "passed $scenario in iteration $iteration"
-              elif grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$log"; then
-                failures=$((failures + 1))
-                echo "FORK FAILURE: iteration $iteration scenario $scenario (exit $status)"
-                cat "$log"
-              else
-                echo "TEST FAILURE: iteration $iteration scenario $scenario (exit $status)"
-                tail -40 "$log"
-              fi
-            done
+          for iteration in $(seq 1 3); do
+            runs=$((runs + 1))
+            log="$RUNNER_TEMP/full-$iteration.log"
+            echo "=== iteration $iteration at $(date +%H:%M:%S)"
+            df -h /c /d 2>/dev/null || true
+            bun run test:smoke 2>&1 | tee "$log"
+            status=$?
+            if grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$log"; then
+              failures=$((failures + 1))
+              echo "FORK FAILURE: iteration $iteration (exit $status)"
+              grep -nE "dofork|fork: retry|Resource temporarily unavailable|FAILED:|PASSED:" "$log" | tail -40
+            else
+              echo "no fork failure in iteration $iteration (exit $status)"
+              grep -E "Passed [0-9]+, failed" "$log" | tail -1 || true
+              grep -E "FAILED:" "$log" | tail -10 || true
+            fi
           done
-          echo "fork failures $failures in $runs scenario runs"
+          echo "fork failures $failures in $runs full-suite runs"
           if [ "$failures" -ne 0 ]; then
             exit 1
           fi
