@@ -1,0 +1,826 @@
+prefix-after-mitigation (on)	Set up job	﻿2026-12-03T22:11:43.0004959Z Current runner version: '2.338.2'
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0050183Z ##[group]Runner Image Provisioner
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0050805Z Hosted Compute Agent
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0051208Z Version: 20261111.635
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0051666Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0052206Z Build Date: 2026-11-11T01:49:01Z
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0052736Z Worker ID: {e6feee0b-f8c5-4086-8e94-0b758c8138e4}
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0053274Z Region: centralus
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0053645Z Cloud: Azure
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0054089Z ##[endgroup]
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0055028Z ##[group]Operating System
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0055502Z Microsoft Windows Server 2022
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0055935Z 10.0.20348
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0056282Z Datacenter
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0056636Z ##[endgroup]
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0057037Z ##[group]Runner Image
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0057463Z Image: windows-2022
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0057860Z Version: 20261129.381.1
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0058627Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0060029Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0060740Z ##[endgroup]
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0061584Z ##[group]GITHUB_TOKEN Permissions
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0063049Z Contents: read
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0063493Z Metadata: read
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0063878Z Packages: read
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0064455Z ##[endgroup]
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0066074Z Secret source: Actions
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0066732Z Cache mode: write
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0067236Z Prepare workflow directory
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0371573Z Prepare all required actions
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.0410355Z Getting action download info
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.4402041Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.5357482Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.8652570Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:43.9904103Z Download action repository 'jdx/mise-action@v2' (SHA:c37c93293d6b742fc901e1406b8f764f6fb19dac)
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:44.3839624Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:44.4894846Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+prefix-after-mitigation (on)	Set up job	2026-12-03T22:11:44.8100022Z Complete job name: prefix-after-mitigation (on)
+prefix-after-mitigation (on)	Checkout code	﻿2026-12-03T22:11:44.9585788Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9587301Z with:
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9587902Z   repository: ashleydavis/Graft
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9593886Z   token: ***
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9594475Z   ssh-strict: true
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9595070Z   ssh-user: git
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9595668Z   persist-credentials: true
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9596361Z   clean: true
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9596974Z   sparse-checkout-cone-mode: true
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9597665Z   fetch-depth: 1
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9598249Z   fetch-tags: false
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9598840Z   show-progress: true
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9599442Z   lfs: false
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9599992Z   submodules: false
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9600605Z   set-safe-directory: true
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9601286Z   allow-unsafe-pr-checkout: false
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:44.9602159Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.0818478Z Syncing repository: ashleydavis/Graft
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.0820409Z ##[group]Getting Git version info
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.0821337Z Working directory is 'D:\a\Graft\Graft'
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.1355908Z [command]"C:\Program Files\Git\bin\git.exe" version
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4037371Z git version 2.56.1.windows.1
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4075416Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4090937Z Temporarily overriding HOME='D:\a\_temp\adbe6e5c-bf7a-4f13-9160-02c9f85c31d7' before making global git config changes
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4094566Z Adding repository directory to the temporary git global config as a safe directory
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4099849Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4649434Z Deleting the contents of 'D:\a\Graft\Graft'
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4653748Z ##[group]Initializing the repository
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.4661364Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Graft\Graft
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.5301029Z Initialized empty Git repository in D:/a/Graft/Graft/.git/
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.5334717Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ashleydavis/Graft
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.5878803Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.5879982Z ##[group]Disabling automatic garbage collection
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.5885300Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.6130246Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.6131360Z ##[group]Setting up auth
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.6139555Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:45.6394142Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:46.8503971Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:46.8746053Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:47.2743200Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:47.2987352Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:47.7009674Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:47.7274773Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:47.7275356Z ##[group]Fetching the repository
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:47.7285293Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5951d466a18f028fc02b3eaa5dc45385848394b0:refs/remotes/origin/tmp-root-cause-windows-fork
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.7591242Z From https://github.com/ashleydavis/Graft
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.7593994Z  * [new ref]         5951d466a18f028fc02b3eaa5dc45385848394b0 -> origin/tmp-root-cause-windows-fork
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.7623870Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.7625902Z ##[group]Determining the checkout info
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.7626477Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.7634746Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.8055439Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.8303603Z ##[group]Checking out the ref
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:49.8311880Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B tmp-root-cause-windows-fork refs/remotes/origin/tmp-root-cause-windows-fork
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:50.0803880Z Switched to a new branch 'tmp-root-cause-windows-fork'
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:50.0856319Z branch 'tmp-root-cause-windows-fork' set up to track 'origin/tmp-root-cause-windows-fork'.
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:50.0894790Z ##[endgroup]
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:50.1244012Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+prefix-after-mitigation (on)	Checkout code	2026-12-03T22:11:50.1463952Z 5951d466a18f028fc02b3eaa5dc45385848394b0
+prefix-after-mitigation (on)	Setup Bun	﻿2026-12-03T22:11:50.1833063Z ##[group]Run oven-sh/setup-bun@v2
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:50.1833393Z with:
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:50.1833558Z   bun-version: 1.3.14
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:50.1833743Z   no-cache: false
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:50.1836578Z   token: ***
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:50.1836740Z ##[endgroup]
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:50.5824673Z Cache hit for: bun-xETSyylFWPAobx/lMzEMUmGLIN4=
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:51.3729975Z Received 36521310 of 36521310 (100.0%), 55.4 MBs/sec
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:51.3731819Z Cache Size: ~35 MB (36521310 B)
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:51.3793417Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/7a6f59a5-3691-4579-8b2f-b6eb4ae79fe9/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:51.6003423Z Cache restored successfully
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:51.6029397Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:52.5646265Z 1.3.14+0d9b296af
+prefix-after-mitigation (on)	Setup Bun	2026-12-03T22:11:52.5661192Z Using a cached version of Bun: 1.3.14+0d9b296af
+prefix-after-mitigation (on)	Setup Node.js	﻿2026-12-03T22:11:52.5900143Z ##[group]Run actions/setup-node@v4
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.5900438Z with:
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.5900596Z   node-version: 24.15.0
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.5900771Z   always-auth: false
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.5900955Z   check-latest: false
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.5903041Z   token: ***
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.5903200Z ##[endgroup]
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.7183335Z Attempting to download 24.15.0...
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.7311596Z (node:3928) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:52.7312628Z (Use `node --trace-deprecation ...` to show where the warning was created)
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:53.7916594Z Acquiring 24.15.0 - x64 from https://github.com/actions/node-versions/releases/download/24.15.0-24511264946/node-24.15.0-win32-x64.7z
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:54.2517887Z Extracting ...
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:55.7290325Z Adding to the cache ...
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:11:58.2254222Z ##[group]Environment details
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:12:00.1255186Z node: v24.15.0
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:12:00.1255587Z npm: 11.12.1
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:12:00.1255790Z yarn: 1.22.22
+prefix-after-mitigation (on)	Setup Node.js	2026-12-03T22:12:00.1256250Z ##[endgroup]
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	﻿2026-12-03T22:12:00.1548424Z ##[group]Run jdx/mise-action@v2
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1548742Z with:
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1548942Z   install_args: zig jq
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1549118Z   install: true
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1549268Z   cache: true
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1549418Z   cache_save: true
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1549581Z   cache_key_prefix: mise-v0
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1549776Z   experimental: false
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1549942Z   log_level: info
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1550096Z   reshim: false
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1552184Z   github_token: ***
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1552368Z   fetch_from_github: true
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.1552552Z ##[endgroup]
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.2616795Z ##[group]Restoring mise cache
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:00.7412060Z Cache hit for: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:02.2795331Z Received 134217728 of 163236886 (82.2%), 93.4 MBs/sec
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:02.5790642Z Received 163236886 of 163236886 (100.0%), 93.3 MBs/sec
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:02.5792952Z Cache Size: ~156 MB (163236886 B)
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:02.5892724Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/b809b52d-caa7-4803-9e8b-1a23248b5665/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1552005Z Cache restored successfully
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1620705Z mise cache restored from key: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1626717Z ##[group]Setting env vars
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1627736Z Setting MISE_LOG_LEVEL=info
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1633051Z Setting GITHUB_TOKEN=***
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1633389Z Setting MISE_TRUSTED_CONFIG_PATHS=D:\a\Graft\Graft
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1636754Z Setting MISE_YES=1
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1639305Z Adding C:\Users\runneradmin\AppData\Local\mise\shims to PATH
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.1642847Z ##[group]Running mise --version
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.2128105Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe --version
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.2433731Z 2026.11.8 windows-x64 (2026-11-13)
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.2506690Z ##[endgroup]
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.2507528Z ##[group]Running mise install zig jq
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.2952104Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe install zig jq
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.3236153Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 2 tools
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.5378763Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mjq^[[0m@1.7.1    212ms · already installed
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.5638561Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mzig^[[0m@0.16.0  238ms · already installed
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.5642930Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 2/2 · installed 0 tools · 2 already installed in 241ms
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.7856839Z ^[[33mmise^[[0m ^[[33mWARN^[[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8064345Z ##[endgroup]
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8064859Z ##[group]Running mise ls
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8552427Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe ls
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8878895Z bun                              1.3.14 (missing)   D:\a\Graft\Graft\mise.toml  1.3.14
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8879793Z github:ashleydavis/what-changed  0.0.6 (missing)    D:\a\Graft\Graft\mise.toml  0.0.6
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8880703Z jq                               1.7.1              D:\a\Graft\Graft\mise.toml  1.7.1
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8881346Z node                             24.15.0 (missing)  D:\a\Graft\Graft\mise.toml  24.15.0
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8881973Z zig                              0.16.0             D:\a\Graft\Graft\mise.toml  0.16.0
+prefix-after-mitigation (on)	Setup Zig (version from mise.toml)	2026-12-03T22:12:25.8921208Z ##[endgroup]
+prefix-after-mitigation (on)	Cache Bun dependencies	﻿2026-12-03T22:12:25.9982190Z ##[group]Run actions/cache@v4
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9982612Z with:
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9982851Z   path: ~/.bun/install/cache
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9983196Z   key: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9983788Z   restore-keys: Windows-bun-
+prefix-after-mitigation (on)	Cache Bun dependencies	
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9984156Z   enableCrossOsArchive: false
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9984451Z   fail-on-cache-miss: false
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9984645Z   lookup-only: false
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9984825Z   save-always: false
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9984985Z env:
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9985135Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9987290Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9987509Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9987737Z   MISE_YES: 1
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:25.9987918Z ##[endgroup]
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:26.1016432Z (node:3624) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:26.1017140Z (Use `node --trace-deprecation ...` to show where the warning was created)
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:26.3364145Z Cache hit for: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:26.3450292Z (node:3624) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:27.1013152Z Received 43928017 of 43928017 (100.0%), 67.6 MBs/sec
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:27.1014646Z Cache Size: ~42 MB (43928017 B)
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:27.1109542Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/a7c1d1a5-c5bb-4a3c-837e-d58ce59473e3/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:49.3940298Z Cache restored successfully
+prefix-after-mitigation (on)	Cache Bun dependencies	2026-12-03T22:12:49.4055481Z Cache restored from key: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+prefix-after-mitigation (on)	Install dependencies	﻿2026-12-03T22:12:49.4251282Z ##[group]Run bun install
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4251573Z ^[[36;1mbun install^[[0m
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4265752Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4266094Z env:
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4266254Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4268624Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4268846Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4269077Z   MISE_YES: 1
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:49.4269243Z ##[endgroup]
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:50.1021138Z bun install v1.3.14 (0d9b296a)
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0608242Z 
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0608935Z + @tailwindcss/vite@4.3.3
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0612664Z + @testing-library/dom@10.4.2
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0613107Z + @testing-library/react@16.3.3
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0613490Z + @types/jest@29.5.14
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0613803Z + @types/node@22.20.5
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0614108Z + @types/react@19.3.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0614422Z + @types/react-dom@19.3.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0614731Z + jest@29.7.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0615112Z + jest-environment-jsdom@29.7.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0615398Z + ts-jest@29.4.15
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0615642Z + typescript@5.9.3
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0615871Z + vite@5.4.21
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0616275Z + ziggy-remote-control-server@github:ashleydavis/ziggy#cb8c448
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0617146Z + @emotion/react@11.14.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0617700Z + @emotion/styled@11.14.1
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0618076Z + @fontsource/mona-sans@5.3.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0618441Z + @fontsource/monaspace-neon@5.3.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0618822Z + @fortawesome/fontawesome-svg-core@7.3.1
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0619226Z + @fortawesome/free-solid-svg-icons@7.3.1
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0619563Z + @fortawesome/react-fontawesome@3.5.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0619792Z + @mui/material@9.5.0
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0620031Z + @tanstack/react-router@1.170.46
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0620269Z + @tanstack/react-virtual@3.14.28
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0620476Z + react@19.3.1
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0620661Z + react-dom@19.3.1
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0620964Z + tailwindcss@4.3.3
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0621190Z + ziggy@github:ashleydavis/ziggy#cb8c448
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0621359Z 
+prefix-after-mitigation (on)	Install dependencies	2026-12-03T22:12:54.0621471Z 490 packages installed [3.96s]
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	﻿2026-12-03T22:12:54.0847450Z ##[group]Run bun run setup
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0847756Z ^[[36;1mbun run setup^[[0m
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0858017Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0858345Z env:
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0858506Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0860845Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0861082Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0861313Z   MISE_YES: 1
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.0861485Z ##[endgroup]
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.1302635Z $ bash ./scripts/setup.sh
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.3561671Z Downloading https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3856.49/microsoft.web.webview2.1.0.3856.49.nupkg
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:54.8292788Z Downloading https://raw.githubusercontent.com/mirror/mingw-w64/b70f2474437017368c99ca202809f20c4f773855/mingw-w64-headers/include/eventtoken.h
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:55.5374524Z WebView2 SDK 1.0.3856.49 is in D:/a/Graft/Graft/webview2-sdk
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:55.6161686Z Downloading https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:57.0047162Z WiX Toolset 3.14.1 is in D:/a/Graft/Graft/wix/wix-3.14.1
+prefix-after-mitigation (on)	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-03T22:12:57.4263208Z Microsoft's C++ toolchain and the Windows SDK are installed.
+prefix-after-mitigation (on)	Restore the Zig build caches	﻿2026-12-03T22:12:57.4461201Z ##[group]Run actions/cache/restore@v4
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4461647Z with:
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4461914Z   path: .zig-cache
+prefix-after-mitigation (on)	Restore the Zig build caches	
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4462488Z   key: Windows-X64-graft-zig-build-5951d466a18f028fc02b3eaa5dc45385848394b0-smoke-windows
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4463153Z   restore-keys: Windows-X64-graft-zig-build-
+prefix-after-mitigation (on)	Restore the Zig build caches	
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4463571Z   enableCrossOsArchive: false
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4463890Z   fail-on-cache-miss: false
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4464214Z   lookup-only: false
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4464494Z env:
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4464755Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4468617Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4468943Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4469320Z   MISE_YES: 1
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.4469562Z ##[endgroup]
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.5493088Z (node:4732) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.5493772Z (Use `node --trace-deprecation ...` to show where the warning was created)
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.7527532Z Cache hit for restore-key: Windows-X64-graft-zig-build-cc2855a9461246f8535bfde8ba4396d505da8036-smoke-windows
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:57.7611007Z (node:4732) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:58.9312160Z Received 117440512 of 232769173 (50.5%), 110.3 MBs/sec
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:12:59.9312641Z Received 176160768 of 232769173 (75.7%), 83.2 MBs/sec
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:13:00.5534080Z Received 232769173 of 232769173 (100.0%), 84.1 MBs/sec
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:13:00.5538250Z Cache Size: ~222 MB (232769173 B)
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:13:00.5605444Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/8dc22e97-f33b-4020-ba15-5ec7000c932f/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:13:01.9837332Z Cache restored successfully
+prefix-after-mitigation (on)	Restore the Zig build caches	2026-12-03T22:13:01.9997968Z Cache restored from key: Windows-X64-graft-zig-build-cc2855a9461246f8535bfde8ba4396d505da8036-smoke-windows
+prefix-after-mitigation (on)	Build once	﻿2026-12-03T22:13:02.0212713Z ##[group]Run set -euo pipefail
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0213090Z ^[[36;1mset -euo pipefail^[[0m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0213368Z ^[[36;1mbuild="$(cygpath -m "$RUNNER_TEMP/graft-suite-build")"^[[0m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0213678Z ^[[36;1mbun run build:windows --prefix "$build"^[[0m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0213975Z ^[[36;1mecho "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"^[[0m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0234625Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0234938Z env:
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0235101Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0237271Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0237498Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0237748Z   MISE_YES: 1
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.0237917Z ##[endgroup]
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.7103194Z $ bash ./scripts/build-windows.sh --prefix D:/a/_temp/graft-suite-build
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:02.8943111Z $ bash ./scripts/bundle-ui.sh
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.3442408Z ^[[36mvite v5.4.21 ^[[32mbuilding for production...^[[36m^[[39m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.3946327Z transforming...
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.5261150Z node_modules/@tanstack/react-router/dist/esm/index.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/index.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.5910082Z node_modules/@tanstack/react-router/dist/esm/utils.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/utils.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.5930830Z node_modules/@tanstack/react-router/dist/esm/ClientOnly.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/ClientOnly.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.5952686Z node_modules/@tanstack/react-router/dist/esm/useNavigate.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useNavigate.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6025313Z node_modules/@tanstack/react-router/dist/esm/RouterProvider.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/RouterProvider.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6035404Z node_modules/@tanstack/react-router/dist/esm/useBlocker.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useBlocker.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6048804Z node_modules/@tanstack/react-router/dist/esm/useRouterState.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouterState.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6057382Z node_modules/@tanstack/react-router/dist/esm/useLocation.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useLocation.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6098842Z node_modules/@tanstack/react-router/dist/esm/HeadContent.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/HeadContent.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6497996Z node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6790010Z node_modules/@tanstack/react-router/dist/esm/useRouter.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouter.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6797343Z node_modules/@tanstack/react-router/dist/esm/useMatch.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useMatch.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6835155Z node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6851316Z node_modules/@tanstack/react-router/dist/esm/Matches.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Matches.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6877238Z node_modules/@tanstack/react-router/dist/esm/Match.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Match.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6908934Z node_modules/@tanstack/react-router/dist/esm/Asset.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Asset.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.6932566Z node_modules/@tanstack/react-router/dist/esm/link.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/link.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.8064464Z node_modules/@mui/material/styles/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useThemeProps.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.8074491Z node_modules/@mui/material/styles/styled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/styled.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.8085554Z node_modules/@mui/material/styles/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProvider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:03.8211569Z node_modules/@tanstack/react-router/dist/esm/routerContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/routerContext.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.0028521Z node_modules/@mui/material/styles/ThemeProviderWithVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderWithVars.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.0115558Z node_modules/@mui/material/styles/adaptV4Theme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/adaptV4Theme.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.0212885Z node_modules/@mui/material/styles/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useTheme.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.0465517Z node_modules/@tanstack/react-router/dist/esm/matchContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/matchContext.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.0467911Z node_modules/@mui/material/styles/defaultTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/defaultTheme.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.0671217Z node_modules/@mui/material/styles/ThemeProviderNoVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderNoVars.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.1800886Z node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.1983074Z node_modules/@tanstack/react-router/dist/esm/Transitioner.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Transitioner.js" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.2521290Z node_modules/@mui/material/utils/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/index.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.2845895Z node_modules/@mui/system/useThemeProps/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeProps/useThemeProps.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.3392744Z node_modules/@mui/material/FormControl/useFormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/useFormControl.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.3515518Z node_modules/@mui/material/RadioGroup/useRadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/useRadioGroup.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.3686813Z node_modules/@mui/material/usePagination/usePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/usePagination/usePagination.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.3689315Z node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.4289918Z node_modules/@mui/styled-engine/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/index.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.4318509Z node_modules/@mui/system/RtlProvider/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/RtlProvider/index.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.4326111Z node_modules/@mui/system/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/Grid.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.4394763Z node_modules/@mui/system/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/Stack.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.4399984Z node_modules/@mui/system/Container/createContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/createContainer.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.4423824Z node_modules/@mui/system/cssVars/createCssVarsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/createCssVarsProvider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5353473Z node_modules/@mui/system/createBox/createBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/createBox/createBox.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5374369Z node_modules/@mui/system/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useTheme/useTheme.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5379799Z node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5387457Z node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5448259Z node_modules/@mui/material/utils/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEnhancedEffect.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5450143Z node_modules/@mui/material/utils/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useId.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5456637Z node_modules/@mui/material/utils/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useControlled.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5458552Z node_modules/@mui/material/utils/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEventCallback.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5462283Z node_modules/@mui/material/utils/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useForkRef.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5479244Z node_modules/@mui/material/CardHeader/CardHeader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardHeader/CardHeader.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5495624Z node_modules/@mui/material/FilledInput/FilledInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FilledInput/FilledInput.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5521835Z node_modules/@mui/material/FormControl/FormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControl.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5538734Z node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5563150Z node_modules/@mui/material/Tabs/Tabs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/Tabs.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5839808Z node_modules/@mui/material/Step/Step.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/Step.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5855221Z node_modules/@mui/material/CardMedia/CardMedia.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardMedia/CardMedia.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5868607Z node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5879575Z node_modules/@mui/material/AlertTitle/AlertTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AlertTitle/AlertTitle.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5891909Z node_modules/@mui/material/Slide/Slide.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slide/Slide.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5937290Z node_modules/@mui/material/DialogTitle/DialogTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogTitle/DialogTitle.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5950004Z node_modules/@mui/material/TableFooter/TableFooter.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableFooter/TableFooter.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5960965Z node_modules/@mui/material/ListItem/ListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItem/ListItem.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5979520Z node_modules/@mui/material/List/List.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/List.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.5990590Z node_modules/@mui/material/InputAdornment/InputAdornment.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputAdornment/InputAdornment.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6007085Z node_modules/@mui/material/CssBaseline/CssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CssBaseline/CssBaseline.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6016898Z node_modules/@mui/material/Slider/Slider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/Slider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6049709Z node_modules/@mui/material/Modal/Modal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/Modal.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6068326Z node_modules/@mui/material/Card/Card.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Card/Card.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6079012Z node_modules/@mui/material/CardActions/CardActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActions/CardActions.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6088611Z node_modules/@mui/material/Alert/Alert.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Alert/Alert.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6129959Z node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6141808Z node_modules/@mui/material/Drawer/Drawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Drawer/Drawer.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6169162Z node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6191521Z node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6208617Z node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6390535Z node_modules/@mui/material/DialogContent/DialogContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContent/DialogContent.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6407046Z node_modules/@mui/material/AccordionActions/AccordionActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionActions/AccordionActions.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6420287Z node_modules/@mui/material/Chip/Chip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Chip/Chip.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6453569Z node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6456862Z node_modules/@mui/material/Tab/Tab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tab/Tab.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6477459Z node_modules/@mui/material/Accordion/Accordion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/Accordion.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6498655Z node_modules/@mui/material/Badge/Badge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/Badge.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6522411Z node_modules/@mui/material/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grid/Grid.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6533360Z node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6544166Z node_modules/@mui/material/ListSubheader/ListSubheader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListSubheader/ListSubheader.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6557983Z node_modules/@mui/material/Switch/Switch.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Switch/Switch.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6582317Z node_modules/@mui/material/Table/Table.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Table.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6595533Z node_modules/@mui/material/TableBody/TableBody.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableBody/TableBody.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6606257Z node_modules/@mui/material/Menu/Menu.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Menu/Menu.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6623135Z node_modules/@mui/material/MobileStepper/MobileStepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MobileStepper/MobileStepper.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6644451Z node_modules/@mui/material/MenuItem/MenuItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuItem/MenuItem.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6673488Z node_modules/@mui/material/Backdrop/Backdrop.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Backdrop/Backdrop.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6686154Z node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6688432Z node_modules/@mui/material/TableContainer/TableContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableContainer/TableContainer.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6697345Z node_modules/@mui/material/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Box/Box.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6706608Z node_modules/@mui/material/CardContent/CardContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardContent/CardContent.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6715994Z node_modules/@mui/material/TableCell/TableCell.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableCell/TableCell.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6732381Z node_modules/@mui/material/TableRow/TableRow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableRow/TableRow.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6744977Z node_modules/@mui/material/AppBar/AppBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AppBar/AppBar.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6762170Z node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6779514Z node_modules/@mui/material/Fab/Fab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fab/Fab.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6797753Z node_modules/@mui/material/Dialog/Dialog.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/Dialog.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6822203Z node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6834265Z node_modules/@mui/material/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Container/Container.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6841444Z node_modules/@mui/material/NoSsr/NoSsr.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NoSsr/NoSsr.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6846601Z node_modules/@mui/material/Link/Link.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Link/Link.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6870076Z node_modules/@mui/material/Divider/Divider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Divider/Divider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6883629Z node_modules/@mui/material/PaginationItem/PaginationItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/PaginationItem/PaginationItem.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6912825Z node_modules/@mui/material/SvgIcon/createSvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/createSvgIcon.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6918347Z node_modules/@mui/material/Paper/Paper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Paper/Paper.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6933195Z node_modules/@mui/material/StepContent/StepContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepContent/StepContent.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6949224Z node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6970308Z node_modules/@mui/material/IconButton/IconButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/IconButton/IconButton.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.6989944Z node_modules/@mui/material/Stepper/Stepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/Stepper.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7006031Z node_modules/@mui/material/Portal/Portal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Portal/Portal.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7016254Z node_modules/@mui/material/Button/Button.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Button/Button.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7042735Z node_modules/@mui/material/StepLabel/StepLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepLabel/StepLabel.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7060874Z node_modules/@mui/material/InputLabel/InputLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputLabel/InputLabel.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7079160Z node_modules/@mui/material/Popper/Popper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/Popper.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7090679Z node_modules/@mui/material/Pagination/Pagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Pagination/Pagination.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7109984Z node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7141968Z node_modules/@mui/material/Radio/Radio.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/Radio.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7170921Z node_modules/@mui/material/Select/Select.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/Select.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7193884Z node_modules/@mui/material/RadioGroup/RadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroup.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7208154Z node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7223219Z node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7240544Z node_modules/@mui/material/LinearProgress/LinearProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/LinearProgress/LinearProgress.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7268110Z node_modules/@mui/material/SpeedDial/SpeedDial.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDial/SpeedDial.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7297457Z node_modules/@mui/material/ImageList/ImageList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageList.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7309337Z node_modules/@mui/material/StepIcon/StepIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepIcon/StepIcon.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7326284Z node_modules/@mui/material/StepConnector/StepConnector.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepConnector/StepConnector.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7341009Z node_modules/@mui/material/ButtonBase/ButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/ButtonBase.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7364939Z node_modules/@mui/material/Avatar/Avatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Avatar/Avatar.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7381275Z node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7395561Z node_modules/@mui/material/SvgIcon/SvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/SvgIcon.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7409736Z node_modules/@mui/material/Toolbar/Toolbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Toolbar/Toolbar.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7420184Z node_modules/@mui/material/DialogContentText/DialogContentText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContentText/DialogContentText.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7431723Z node_modules/@mui/material/CircularProgress/CircularProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CircularProgress/CircularProgress.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7449330Z node_modules/@mui/material/Input/Input.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Input/Input.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7468410Z node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7506537Z node_modules/@mui/material/Fade/Fade.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fade/Fade.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7529890Z node_modules/@mui/material/InputBase/InputBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputBase/InputBase.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7559645Z node_modules/@mui/material/Tooltip/Tooltip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tooltip/Tooltip.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7588278Z node_modules/@mui/material/Zoom/Zoom.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Zoom/Zoom.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7600944Z node_modules/@mui/material/FormLabel/FormLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormLabel/FormLabel.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7615517Z node_modules/@mui/material/FormGroup/FormGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormGroup/FormGroup.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7626297Z node_modules/@mui/material/TextField/TextField.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextField/TextField.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7649419Z node_modules/@mui/material/NativeSelect/NativeSelect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelect.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7665057Z node_modules/@mui/material/Stepper/StepperContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/StepperContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7667948Z node_modules/@mui/material/Icon/Icon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Icon/Icon.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7684196Z node_modules/@mui/material/Autocomplete/Autocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Autocomplete/Autocomplete.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7728028Z node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7740575Z node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.7807807Z node_modules/@mui/material/Popover/Popover.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popover/Popover.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8038800Z node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8198960Z node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8218308Z node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8231481Z node_modules/@mui/material/Typography/Typography.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Typography/Typography.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8246166Z node_modules/@mui/material/StepButton/StepButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepButton/StepButton.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8265193Z node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8280572Z node_modules/@mui/material/Collapse/Collapse.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Collapse/Collapse.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8302659Z node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8319853Z node_modules/@mui/material/MenuList/MenuList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuList.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8346538Z node_modules/@mui/material/ListItemButton/ListItemButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemButton/ListItemButton.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8574896Z node_modules/@mui/material/DialogActions/DialogActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogActions/DialogActions.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8586177Z node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8602107Z node_modules/@mui/material/CardActionArea/CardActionArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActionArea/CardActionArea.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8619129Z node_modules/@mui/material/FormHelperText/FormHelperText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormHelperText/FormHelperText.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8632666Z node_modules/@mui/material/ListItemText/ListItemText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemText/ListItemText.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8647347Z node_modules/@mui/material/ImageListItem/ImageListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItem/ImageListItem.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8661201Z node_modules/@mui/material/Checkbox/Checkbox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Checkbox/Checkbox.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8689834Z node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8711357Z node_modules/@mui/material/Step/StepContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/StepContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8714594Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8735891Z node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8763999Z node_modules/@mui/material/TablePagination/TablePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePagination/TablePagination.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8792681Z node_modules/@mui/material/Rating/Rating.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Rating/Rating.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8825680Z node_modules/@mui/material/Grow/Grow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grow/Grow.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8840825Z node_modules/@mui/material/TableHead/TableHead.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableHead/TableHead.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8852755Z node_modules/@mui/material/ToggleButton/ToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/ToggleButton.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8878132Z node_modules/@mui/material/Snackbar/Snackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/Snackbar.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8898881Z node_modules/@mui/material/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stack/Stack.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8913588Z node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8938399Z node_modules/@mui/material/Skeleton/Skeleton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Skeleton/Skeleton.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8953495Z node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8960403Z node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8982492Z node_modules/@mui/system/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Box/Box.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.8988192Z node_modules/@mui/system/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/Container.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9024533Z node_modules/@mui/system/Grid/createGrid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/createGrid.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9040503Z node_modules/@mui/material/FormControl/FormControlContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControlContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9042822Z node_modules/@mui/system/Stack/createStack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/createStack.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9061792Z node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9119951Z node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9122073Z node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9125386Z node_modules/@mui/material/utils/useSlot.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useSlot.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9150328Z node_modules/@mui/material/transitions/useReducedMotion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/transitions/useReducedMotion.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9352254Z node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9356231Z node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9360720Z node_modules/@mui/material/Modal/useModal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/useModal.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9376186Z node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9379570Z node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9383080Z node_modules/@mui/material/internal/svg-icons/Close.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Close.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9396042Z node_modules/@mui/material/Slider/useSlider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/useSlider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9421925Z node_modules/@mui/material/internal/svg-icons/Cancel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Cancel.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9430147Z node_modules/@mui/material/Badge/useBadge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/useBadge.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9434241Z node_modules/@mui/material/utils/focusWithVisible.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/focusWithVisible.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9448183Z node_modules/@mui/material/internal/svg-icons/FirstPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/FirstPage.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9452217Z node_modules/@mui/material/internal/svg-icons/LastPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/LastPage.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9455589Z node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9458987Z node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9462882Z node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9472286Z node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9475574Z node_modules/@mui/material/internal/svg-icons/Warning.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Warning.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9479306Z node_modules/@mui/material/useLazyRipple/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/index.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9482721Z node_modules/@mui/material/internal/svg-icons/Person.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Person.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9486316Z node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9629904Z node_modules/@mui/material/Accordion/AccordionContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/AccordionContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9716806Z node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9725817Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9729519Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9830123Z node_modules/@mui/material/ImageList/ImageListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageListContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9832900Z node_modules/@mui/material/MenuList/MenuListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuListContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9835568Z node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9847342Z node_modules/@mui/material/Table/Tablelvl2Context.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Tablelvl2Context.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9850491Z node_modules/@mui/material/Tabs/ScrollbarSize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/ScrollbarSize.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9857101Z node_modules/@mui/material/Table/TableContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/TableContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9859791Z node_modules/@mui/material/Dialog/DialogContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/DialogContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9863657Z node_modules/@mui/material/ButtonBase/useButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/useButtonBase.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9871065Z node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9882396Z node_modules/@mui/material/internal/Transition.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/Transition.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9904631Z node_modules/@mui/material/internal/SwitchBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/SwitchBase.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9928150Z node_modules/@mui/material/ButtonBase/TouchRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/TouchRipple.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9947265Z node_modules/@mui/material/List/ListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/ListContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9951785Z node_modules/@mui/material/Radio/RadioButtonIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/RadioButtonIcon.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9962798Z node_modules/@mui/material/Slider/SliderValueLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/SliderValueLabel.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9969206Z node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:04.9983963Z node_modules/@mui/material/Popper/BasePopper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/BasePopper.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0016504Z node_modules/@mui/material/Select/SelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/SelectInput.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0084074Z node_modules/@mui/utils/useId/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useId/useId.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0087437Z node_modules/@mui/utils/useEventCallback/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEventCallback/useEventCallback.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0093051Z node_modules/@mui/utils/useForkRef/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForkRef/useForkRef.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0102419Z node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0106077Z node_modules/@mui/material/internal/svg-icons/Add.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Add.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0110070Z node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0113535Z node_modules/@mui/material/internal/svg-icons/CheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBox.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0122000Z node_modules/@mui/material/internal/svg-icons/StarBorder.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/StarBorder.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0125328Z node_modules/@mui/material/internal/svg-icons/Star.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Star.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0131071Z node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0138149Z node_modules/@mui/material/Snackbar/useSnackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/useSnackbar.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0159600Z node_modules/@mui/utils/useControlled/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useControlled/useControlled.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0169901Z node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0172256Z node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0180990Z node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0201960Z node_modules/@mui/utils/useSlotProps/useSlotProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useSlotProps/useSlotProps.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0291834Z node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0301244Z node_modules/@mui/utils/useTimeout/useTimeout.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useTimeout/useTimeout.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0311512Z node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0315291Z node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0333778Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0336093Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0339383Z node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0351136Z node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0406123Z node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0500235Z node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0507288Z node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0526166Z node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0530034Z node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0552580Z node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0568851Z node_modules/@mui/private-theming/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/useTheme.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0676689Z node_modules/@mui/material/ButtonBase/Ripple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/Ripple.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0681737Z node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0712556Z node_modules/@mui/utils/useLazyRef/useLazyRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useLazyRef/useLazyRef.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0715314Z node_modules/@mui/utils/useOnMount/useOnMount.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useOnMount/useOnMount.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.0811272Z node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:05.1025996Z node_modules/@mui/private-theming/useTheme/ThemeContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/ThemeContext.mjs" was ignored.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:06.3909449Z ^[[32m✓^[[39m 1132 modules transformed.
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:06.9899361Z rendering chunks...
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0044268Z computing gzip size...
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0563773Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32mindex.html                                             ^[[39m^[[1m^[[2m    0.84 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.48 kB^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0565321Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-D5uyRgRh.woff2  ^[[39m^[[1m^[[2m    4.40 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0566622Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-Bnau2CLm.woff2  ^[[39m^[[1m^[[2m    4.41 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0567604Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-H15QO8_e.woff2  ^[[39m^[[1m^[[2m    4.42 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0568557Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-CqhFJi2d.woff   ^[[39m^[[1m^[[2m    6.10 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0569540Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-CEBkARC3.woff   ^[[39m^[[1m^[[2m    6.11 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0570749Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-CSUGlkn-.woff   ^[[39m^[[1m^[[2m    6.12 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0571912Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-BwhSUGox.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0573059Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-BQP2yqCw.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0574434Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-Cxyf1Dy_.woff2   ^[[39m^[[1m^[[2m    8.90 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0575587Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-CDNMqcO0.woff    ^[[39m^[[1m^[[2m   11.72 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0577256Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-C8wyNoyf.woff    ^[[39m^[[1m^[[2m   11.73 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0579162Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-zG757KrV.woff    ^[[39m^[[1m^[[2m   11.74 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0580382Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-600-normal-D3kMOEdx.woff2       ^[[39m^[[1m^[[2m   20.82 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0581624Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-400-normal-CwTt76Nb.woff2       ^[[39m^[[1m^[[2m   20.94 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0582761Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-500-normal-D4gjcAEH.woff2       ^[[39m^[[1m^[[2m   20.96 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0584039Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-600-normal-DrhsX45A.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0585230Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-400-normal-DbL9V62D.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0586433Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/mona-sans-latin-500-normal-B6hf8f-Q.woff        ^[[39m^[[1m^[[2m   26.20 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0587674Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/monaspace-neon-latin-400-normal-BZtV1wRa.woff2  ^[[39m^[[1m^[[2m   44.48 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0588982Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/monaspace-neon-latin-600-normal-BVZIHbcX.woff2  ^[[39m^[[1m^[[2m   44.63 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0590105Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/monaspace-neon-latin-600-normal-De8kyBBo.woff   ^[[39m^[[1m^[[2m   49.12 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0591235Z ^[[2m../dist-build.KLZNkz/^[[22m^[[32massets/monaspace-neon-latin-400-normal-DVFelWsN.woff   ^[[39m^[[1m^[[2m   49.36 kB^[[22m^[[1m^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0592593Z ^[[2m../dist-build.KLZNkz/^[[22m^[[36massets/main.js                                         ^[[39m^[[1m^[[33m2,231.45 kB^[[39m^[[22m^[[2m │ gzip: 433.55 kB^[[22m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:07.0593580Z ^[[32m✓ built in 3.69s^[[39m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:08.8251980Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 3 tools
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:09.5320866Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mgithub:ashleydavis/what-changed^[[0m@0.0.6  705ms  ^[[2mwhat-changed-windows-x64.zip^[[0m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:11.1798609Z ^[[2mmise^[[0m ^[[34mbun^[[0m@1.3.14 1.3.14
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:11.2161872Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mbun^[[0m@1.3.14                             2.4s  ^[[2mbun-windows-x64.zip^[[0m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:11.8341894Z ^[[2mmise^[[0m ^[[36m███████████████^[[0m^[[31m^[[0m^[[2m░^[[0m 2/3 · 3.0s
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:11.8342418Z   ^[[34mnode^[[0m@24.15.0                           extracting  3.0s
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:12.6545877Z ^[[2mmise^[[0m ^[[34mnode^[[0m@24.15.0 v24.15.0
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:12.8663930Z ^[[2mmise^[[0m ^[[34mnode^[[0m@24.15.0 11.12.1
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:13.0924512Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mnode^[[0m@24.15.0                           4.3s  ^[[2mnode-v24.15.0-win-x64.zip^[[0m
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:13.0928092Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 3/3 · installed 3 tools in 4.3s
+prefix-after-mitigation (on)	Build once	2026-12-03T22:13:13.1449217Z ^[[33mmise^[[0m ^[[33mWARN^[[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+prefix-after-mitigation (on)	Build once	2026-12-03T22:14:35.9078641Z Built into D:/a/_temp/graft-suite-build/graft
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	﻿2026-12-03T22:14:35.9255402Z ##[group]Run Set-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" -Enable ForceRelocateImages
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9256105Z ^[[36;1mSet-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" -Enable ForceRelocateImages^[[0m
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9363180Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9363508Z env:
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9363680Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9365920Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9366142Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9366388Z   MISE_YES: 1
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9366590Z   ZIGGY_SMOKE_BUILD: D:/a/_temp/graft-suite-build
+prefix-after-mitigation (on)	Turn Mandatory ASLR on for bash (cause present)	2026-12-03T22:14:35.9366846Z ##[endgroup]
+prefix-after-mitigation (on)	Print bash's process mitigation	﻿2026-12-03T22:14:36.3656943Z ##[group]Run Get-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" | Out-String -Width 300
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3657615Z ^[[36;1mGet-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" | Out-String -Width 300^[[0m
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3687909Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3688216Z env:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3688403Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3690584Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3690816Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3691063Z   MISE_YES: 1
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3691274Z   ZIGGY_SMOKE_BUILD: D:/a/_temp/graft-suite-build
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.3691537Z ##[endgroup]
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7450197Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7450986Z ProcessName                      : C:\Program Files\Git\usr\bin\bash.exe
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7451537Z Source                           : Registry
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7451897Z Id                               : 0
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7452090Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7452254Z DEP:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7452519Z     Enable                             : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7453011Z     EmulateAtlThunks                   : OFF
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7453763Z     Override DEP                       : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7454373Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7454489Z ASLR:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7454742Z     BottomUp                           : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7455129Z     Override BottomUp                  : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7455536Z     ForceRelocateImages                : ON
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7455934Z     RequireInfo                        : OFF
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7456332Z     Override ForceRelocate             : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7456995Z     HighEntropy                        : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7457382Z     Override High Entropy              : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7457612Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7457720Z StrictHandle:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7458000Z     Enable                             : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7458448Z     Override StrictHandle              : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7458686Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7458800Z System Call:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7459100Z     DisableWin32kSystemCalls           : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7459507Z     Audit                              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7459973Z     Override SystemCall                : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7460227Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7460345Z ExtensionPoint:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7460657Z     DisableExtensionPoints             : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7461067Z     Override ExtensionPoint            : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7461329Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7461440Z DynamicCode:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7461757Z     BlockDynamicCode                   : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7462196Z     AllowThreadsToOptOut               : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7462949Z     Audit                              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7463364Z     Override DynamicCode               : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7463630Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7463738Z CFG:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7464011Z     Enable                             : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7464417Z     SuppressExports                    : OFF
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7464821Z     Override CFG                       : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7465223Z     StrictControlFlowGuard             : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7465629Z     Override StrictCFG                 : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7465873Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7465988Z BinarySignature:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7466338Z     MicrosoftSignedOnly                : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7466759Z     AllowStoreSignedBinaries           : OFF
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7467216Z     EnforceModuleDependencySigning     : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7467673Z     AuditMicrosoftSignedOnly           : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7468104Z     AuditStoreSigned                   : OFF
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7468551Z     AuditEnforceModuleDependencySigning: NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7469017Z     Override MicrosoftSignedOnly       : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7471646Z     Override DependencySigning         : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7471934Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7472058Z FontDisable:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7472394Z     DisableNonSystemFonts              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7472838Z     Audit                              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7473279Z     Override FontDisable               : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7473540Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7473660Z ImageLoad:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7473970Z     BlockRemoteImageLoads              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7474392Z     AuditRemoteImageLoads              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7474776Z     Override BlockRemoteImages         : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7475159Z     BlockLowLabelImageLoads            : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7475538Z     AuditLowLabelImageLoads            : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7475945Z     Override BlockLowLabel             : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7476353Z     PreferSystem32                     : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7476767Z     AuditPreferSystem32                : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7477176Z     Override PreferSystem32            : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7477435Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7477545Z Payload:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7477872Z     EnableExportAddressFilter          : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7478305Z     AuditEnableExportAddressFilter     : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7478755Z     Override ExportAddressFilter       : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7479202Z     EnableExportAddressFilterPlus      : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7479670Z     AuditEnableExportAddressFilterPlus : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7480127Z     Override ExportAddressFilterPlus   : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7480559Z     EAFModules                         : {}
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7481180Z     EnableImportAddressFilter          : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7481637Z     AuditEnableImportAddressFilter     : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7482069Z     Override ImportAddressFilter       : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7482494Z     EnableRopStackPivot                : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7482934Z     AuditEnableRopStackPivot           : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7483369Z     Override EnableRopStackPivot       : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7483798Z     EnableRopCallerCheck               : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7484233Z     AuditEnableRopCallerCheck          : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7484681Z     Override EnableRopCallerCheck      : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7485107Z     EnableRopSimExec                   : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7485512Z     AuditEnableRopSimExec              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7485942Z     Override EnableRopSimExec          : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7486202Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7486324Z SEHOP:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7486634Z     Enable                             : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7487033Z     TelemetryOnly                      : OFF
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7487435Z     Audit                              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7487822Z     Override SEHOP                     : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7488068Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7488176Z Heap:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7488442Z     TerminateOnError                   : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7488826Z     Override HEAP                      : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7489069Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7489183Z Child Process:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7489521Z     DisallowChildProcessCreation       : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7489942Z     Audit                              : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7490351Z     Override ChildProcess              : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7490597Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7490731Z User Shadow Stack:
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7491067Z     UserShadowStack                    : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7491482Z     UserShadowStackStrictMode          : OFF
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7491922Z     AuditUserShadowStack               : NOTSET
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7492354Z     Override UserShadowStack           : False
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7492615Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7492624Z 
+prefix-after-mitigation (on)	Print bash's process mitigation	2026-12-03T22:14:36.7493373Z 
+prefix-after-mitigation (on)	Run the five-scenario prefix	﻿2026-12-03T22:14:36.8089559Z ##[group]Run # GitHub's bash step shell runs with -e, and the suite fails a test when the app flakes.
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8090242Z ^[[36;1m# GitHub's bash step shell runs with -e, and the suite fails a test when the app flakes.^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8090734Z ^[[36;1m# The question here is the fork failure alone, so the step carries on and reports.^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8091079Z ^[[36;1mset +e^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8091490Z ^[[36;1mfor scenario in about-page active-pane-in-view breadcrumb-collapse breadcrumb-drop-downs breadcrumb-trail; do^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8091973Z ^[[36;1m  log="$RUNNER_TEMP/experiment-4-$scenario.log"^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8092267Z ^[[36;1m  echo "=== $scenario at $(date +%H:%M:%S)"^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8092590Z ^[[36;1m  bash smoke-tests/run.sh windows "$scenario" > "$log" 2>&1^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8092881Z ^[[36;1m  status=$?^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8093078Z ^[[36;1m  echo "status $status"^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8093291Z ^[[36;1m  cat "$log"^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8093634Z ^[[36;1m  if grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$log"; then^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8094014Z ^[[36;1m    echo "FORK FAILURE: $scenario (exit $status)"^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8094271Z ^[[36;1m    exit 1^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8094445Z ^[[36;1m  fi^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8094632Z ^[[36;1m  if [ "$status" -ne 0 ]; then^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8094897Z ^[[36;1m    echo "TEST FAILURE: $scenario (exit $status)"^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8095152Z ^[[36;1m    exit 1^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8108915Z ^[[36;1m  fi^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8109193Z ^[[36;1mdone^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8109467Z ^[[36;1mecho "all five scenarios passed"^[[0m
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8120330Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8120670Z env:
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8120847Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8123067Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8123290Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8123533Z   MISE_YES: 1
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8123754Z   ZIGGY_SMOKE_BUILD: D:/a/_temp/graft-suite-build
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:36.8123995Z ##[endgroup]
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:37.1177321Z       0 [main] bash 770 dofork: child -1 - forked process 7660 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:37.1178734Z D:\a\_temp\b1402df0-8a15-4e73-8620-01081ae5d4c6.sh: fork: retry: Resource temporarily unavailable
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:38.1588975Z 1041166 [main] bash 770 dofork: child -1 - forked process 5356 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:38.1589755Z D:\a\_temp\b1402df0-8a15-4e73-8620-01081ae5d4c6.sh: fork: retry: Resource temporarily unavailable
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:40.2008963Z 3083130 [main] bash 770 dofork: child -1 - forked process 5244 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:40.2009858Z D:\a\_temp\b1402df0-8a15-4e73-8620-01081ae5d4c6.sh: fork: retry: Resource temporarily unavailable
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:44.2353386Z 7117591 [main] bash 770 dofork: child -1 - forked process 6068 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:44.2354235Z D:\a\_temp\b1402df0-8a15-4e73-8620-01081ae5d4c6.sh: fork: retry: Resource temporarily unavailable
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:52.2707381Z 15153028 [main] bash 770 dofork: child -1 - forked process 7944 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:52.2708463Z D:\a\_temp\b1402df0-8a15-4e73-8620-01081ae5d4c6.sh: fork: Resource temporarily unavailable
+prefix-after-mitigation (on)	Run the five-scenario prefix	2026-12-03T22:14:52.2740692Z ##[error]Process completed with exit code 254.
+prefix-after-mitigation (on)	Keep the scenario logs	﻿2026-12-03T22:14:52.2863675Z ##[group]Run actions/upload-artifact@v4
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2863985Z with:
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2864176Z   name: experiment-4-logs-on
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2864397Z   path: D:\a\_temp/experiment-4-*.log
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2864621Z   if-no-files-found: warn
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2864813Z   compression-level: 6
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2864995Z   overwrite: false
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2865172Z   include-hidden-files: false
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2865361Z env:
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2865521Z   MISE_LOG_LEVEL: info
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2867657Z   GITHUB_TOKEN: ***
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2867875Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2868105Z   MISE_YES: 1
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2868295Z   ZIGGY_SMOKE_BUILD: D:/a/_temp/graft-suite-build
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.2868536Z ##[endgroup]
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.4301039Z (node:8152) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.4301697Z (Use `node --trace-deprecation ...` to show where the warning was created)
+prefix-after-mitigation (on)	Keep the scenario logs	2026-12-03T22:14:52.4358092Z ##[warning]No files were found with the provided path: D:\a\_temp/experiment-4-*.log. No artifacts will be uploaded.
+prefix-after-mitigation (on)	Post Checkout code	﻿2026-12-03T22:14:52.4588851Z Post job cleanup.
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:52.5912831Z [command]"C:\Program Files\Git\bin\git.exe" version
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:52.6133980Z git version 2.56.1.windows.1
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:52.6178656Z Temporarily overriding HOME='D:\a\_temp\ec080f4e-a310-464f-b044-59c4193dded8' before making global git config changes
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:52.6179309Z Adding repository directory to the temporary git global config as a safe directory
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:52.6187476Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:52.6442047Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:52.6693343Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:53.0963301Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:53.1175963Z http.https://github.com/.extraheader
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:53.1205489Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:53.1442820Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:53.5654552Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+prefix-after-mitigation (on)	Post Checkout code	2026-12-03T22:14:53.5924881Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+prefix-after-mitigation (on)	Complete job	﻿2026-12-03T22:14:54.0020484Z Cleaning up orphan processes
+prefix-after-mitigation (on)	Complete job	2026-12-03T22:14:54.0157269Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache@v4, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@v4, actions/upload-artifact@v4, jdx/mise-action@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

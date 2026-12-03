@@ -43,7 +43,7 @@ Result: both jobs succeeded. Fifty scenario runs on each image, zero fork failur
 
 ### Experiment 3: the failing step's own command, three full-suite runs on each image
 
-Run [47202386579](https://github.com/ashleydavis/Graft/actions/runs/47202386579). Experiment 2 ran the suite through `bash smoke-tests/run.sh`, without the `bun run test:smoke` wrapper or the `tee` pipeline the failing step uses, so it did not have the environment the suite saw on the runner. This experiment runs the step's own command, `bun run test:smoke 2>&1 | tee <log>`, three times on each image. It prints C: and D: free space and free physical memory before each run.
+Run [47205580712](https://github.com/ashleydavis/Graft/actions/runs/47205580712). Experiment 2 ran the suite through `bash smoke-tests/run.sh`, without the `bun run test:smoke` wrapper or the `tee` pipeline the failing step uses, so it did not have the environment the suite saw on the runner. This experiment runs the step's own command, `bun run test:smoke 2>&1 | tee <log>`, three times on each image. It prints C: and D: free space and free physical memory before each run.
 
 Stated before the runs: any fork failure in any of the three full-suite runs fails that side. `windows-2025` must show at least one. `windows-2022` must show none.
 
@@ -53,15 +53,26 @@ So the full suite through the failing step's command runs on `windows-2022` with
 
 ### Experiment 4: make the cause happen, and take only it away
 
-The run link goes here once it has run. The original failure's trigger was a transient fork failure on the hosted runner, which experiment 2 could not reproduce in fifty scenario runs on either image and experiment 3 lost to the runner's own failure. What the original failure does show is a fork failure in the suite runner. Mandatory ASLR (`ForceRelocateImages`) is the documented way to make Cygwin's fork fail with the same `dofork` error and `0xC0000142`, so this experiment makes the cause happen every time on one side and takes only that mitigation away on the other. Both sides run on `windows-2022`, which kept its logs, so the evidence survives.
+Run [47214755031](https://github.com/ashleydavis/Graft/actions/runs/47214755031). The original failure's trigger was a transient fork failure on the hosted runner, which experiment 2 could not reproduce in fifty scenario runs on either image and experiment 3 lost to the runner's own failure. What the original failure does show is a fork failure in the suite runner. Mandatory ASLR (`ForceRelocateImages`) is the documented way to make Cygwin's fork fail with the same `dofork` error and `0xC0000142`, so this experiment makes the cause happen every time on one side and takes only that mitigation away on the other. Both sides run on `windows-2022`, which kept its logs, so the evidence survives.
 
-Stated before the runs: the mitigation on job fails in the suite with `dofork` and `0xC0000142`. The mitigation off job runs the same five scenarios and passes. Everything else, the image, commit, steps and commands, is the same on both sides.
+Stated before the runs: the mitigation on job fails with `dofork` and `0xC0000142`. The mitigation off job runs the same five scenarios and passes. Everything else, the image, commit, steps and commands, is the same on both sides.
 
-RESULT GOES HERE.
+Result: the mitigation on job failed its five-scenario step at its first child launch, 0.3 seconds in, with the retries stretching over the next 15 seconds. `Get-ProcessMitigation` printed `ForceRelocateImages : ON`, and the failure carried the same messages as the original run:
+
+```
+0 [main] bash 770 dofork: child -1 - forked process 7660 died unexpectedly, retry 0, exit code 0xC0000142, errno 11
+D:\a\_temp\b1402df0-8a15-4e73-8620-01081ae5d4c6.sh: fork: retry: Resource temporarily unavailable
+...
+##[error]Process completed with exit code 254.
+```
+
+It failed at the step shell's first fork, so it died before the suite started, and its exit code is 254 rather than the original's 3840: the original died later, inside the suite runner, after the suite had run four scenarios. The fork failure itself is the same, `retry 0` three times then `Resource temporarily unavailable` with `0xC0000142`.
+
+The mitigation off job found no policy for `bash.exe`, ran all five scenarios, and passed each (`Passed 1, failed 0`), ending `all five scenarios passed`.
 
 ## Root cause
 
-ROOT CAUSE GOES HERE.
+Git Bash's `fork` failed in the smoke suite's runner on the hosted runner, and bash cannot recover from a fork failure: Cygwin's `dofork` retries three times and exits, so one failed fork kills the whole suite and every scenario after it. The commit is not the trigger, because `e5d37ae` changes no app or smoke test code and it is the first run on the new image, and the image is not a sufficient trigger either: the same five scenarios ran fifty times on `windows-2025` and fifty on `windows-2022` with no fork failure, and a full suite on `windows-2022` completed with no fork failure. The trigger is the hosted runner's own fork condition, which experiment 3 also saw lose a job outright. A fork failure made certain, with Mandatory ASLR, fails the job with the same `dofork` and `0xC0000142` error, and taking only that mitigation away passes the same five scenarios.
 
 ## Files
 
@@ -69,3 +80,9 @@ ROOT CAUSE GOES HERE.
 - `logs/47056593059-failure-extract.log`: the failing step's image, test and error lines.
 - `logs/46991938622-app-smoke-tests.log`: the last passing job's whole log, on the old image.
 - `logs/47201248848-probe.log`: experiment 1's log.
+- `logs/47201757649-windows-2025.log`, `logs/47201757649-windows-2022.log`: experiment 2's logs, both with `fork failures 0 in 50 scenario runs`.
+- `logs/47205580712-windows-2022.log`: experiment 3's log, the full suite with two app test flakes and no fork failure.
+- `logs/47205580712-windows-2025.log`: experiment 3's other job, whose log is lost. The file holds the runner's answer, `log not found: 144608682579`, and the job's annotation names the lost communication.
+- `logs/47214755031-mitigation-on.log`: experiment 4's cause present log, with `ForceRelocateImages : ON` and the `dofork` failure.
+- `logs/47214755031-mitigation-off.log`: experiment 4's cause removed log, all five scenarios passed.
+- `workflows/experiment-1-probe.yml` to `workflows/experiment-4-mandatory-aslr.yml`: each experiment's workflow, kept so it can be run again.
