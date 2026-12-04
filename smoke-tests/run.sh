@@ -91,9 +91,21 @@ list_scenarios() {
 passed=0
 failed=0
 failed_names=""
+# The scenario's place in the sorted list, so an experiment can run only a group of them in one
+# suite process. Unset bounds run the whole suite, which is what every normal run does.
+scenario_index=0
+scenario_first="${ZIGGY_SMOKE_FIRST:-0}"
+scenario_last="${ZIGGY_SMOKE_LAST:-0}"
 
 while IFS= read -r scenario_dir; do
     [ -f "$scenario_dir/test.sh" ] || continue
+    scenario_index=$((scenario_index + 1))
+    if [ "$scenario_first" -gt 0 ] && [ "$scenario_index" -lt "$scenario_first" ]; then
+        continue
+    fi
+    if [ "$scenario_last" -gt 0 ] && [ "$scenario_index" -gt "$scenario_last" ]; then
+        break
+    fi
     scenario_name="$(basename "$scenario_dir")"
     scenario_number="${scenario_name%%-*}"
     if [ -n "$SCENARIO_FILTER" ] && [ "$SCENARIO_FILTER" != "$scenario_name" ] && [ "$SCENARIO_FILTER" != "$scenario_number" ]; then

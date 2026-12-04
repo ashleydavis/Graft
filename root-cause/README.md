@@ -21,6 +21,8 @@ The run was the first on the new image. The run 8 hours before, [46991938622](ht
 
 Earlier Windows runs on the old image also had flaky failures, at `commit-info-copy` and `file-path-menu`, so the job was already unreliable on Windows.
 
+The job was rerun on 2026-12-04 and the run failed again, as attempt 2, but not with the fork error. Its `Run the smoke tests` step started at 02:34:37Z and was still in progress when the job ended at 03:29:09Z, 54 minutes later, so the step never reached its 45-minute timeout or its result. The job's log is gone (the job's log URL returns `BlobNotFound`) and the check run's annotation is `The hosted runner lost communication with the server. Anything in your workflow that terminates the runner process, starves it for CPU/Memory, or blocks its network access can cause this error.` No artifact was uploaded. So the rerun does not show the fork failure recurring; it shows the same hosted runner losing the job in a second way. Every full-suite run on `windows-2025` so far has failed, this one and experiment 3's, while the fifty-scenario prefix job on the same image passed and the full suite on `windows-2022` completed. The job failure on this image is therefore not one-off, and the trigger is not simply the fork condition.
+
 ## Experiments
 
 Each experiment runs on a branch of its own, with only its workflow kept on the branch so a push runs it and nothing else. The workflows and their logs are beside this file.
@@ -70,13 +72,22 @@ It failed at the step shell's first fork, so it died before the suite started, a
 
 The mitigation off job found no policy for `bash.exe`, ran all five scenarios, and passed each (`Passed 1, failed 0`), ending `all five scenarios passed`.
 
+### Experiment 5: the full suite in groups, to find the scenario that fails on `windows-2025`
+
+The run link goes here once it has run. The rerun's attempt 2 and experiment 3 both lost the `windows-2025` job around fifty minutes in, with no log, while `windows-2022` completed the suite. To find the scenario where the new image fails and keep the evidence when the runner is lost, this experiment runs the suite in groups of ten scenarios, each group through the failing step's own command in the same suite process. `run.sh` on this branch takes `ZIGGY_SMOKE_FIRST` and `ZIGGY_SMOKE_LAST`, its first and last place in the sorted scenario list. Each group step has a 25-minute timeout and uploads its log as an artifact before the next group starts, so a group that hangs or kills the runner leaves the groups before it intact.
+
+Stated before the runs: every scenario passes on `windows-2022`. On `windows-2025`, the group that fails, hangs or loses the runner names the scenario and the error.
+
+RESULT GOES HERE.
+
 ## Root cause
 
 Git Bash's `fork` failed in the smoke suite's runner on the hosted runner, and bash cannot recover from a fork failure: Cygwin's `dofork` retries three times and exits, so one failed fork kills the whole suite and every scenario after it. The commit is not the trigger, because `e5d37ae` changes no app or smoke test code and it is the first run on the new image, and the image is not a sufficient trigger either: the same five scenarios ran fifty times on `windows-2025` and fifty on `windows-2022` with no fork failure, and a full suite on `windows-2022` completed with no fork failure. The trigger is the hosted runner's own fork condition, which experiment 3 also saw lose a job outright. A fork failure made certain, with Mandatory ASLR, fails the job with the same `dofork` and `0xC0000142` error, and taking only that mitigation away passes the same five scenarios.
 
 ## Files
 
-- `logs/47056593059-app-smoke-tests.log`: the failing job's whole log.
+- `logs/47056593059-app-smoke-tests.log`: the failing job's whole log, attempt 1.
+- `logs/47056593059-attempt2-app-smoke-tests.log`: the rerun's job log, which does not exist; the file holds the runner's answer, `log not found: 144771361057`.
 - `logs/47056593059-failure-extract.log`: the failing step's image, test and error lines.
 - `logs/46991938622-app-smoke-tests.log`: the last passing job's whole log, on the old image.
 - `logs/47201248848-probe.log`: experiment 1's log.
