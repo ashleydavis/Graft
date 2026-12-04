@@ -1,0 +1,6 @@
+$ bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke
+Building the template for windows...
+--- zoom-saved
+PASSED: zoom-saved
+Passed 1, failed 0.
+Captured the baseline for 1 target(s): test-smoke.

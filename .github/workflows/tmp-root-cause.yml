@@ -1,20 +1,19 @@
 name: tmp root cause windows fork
 
-# Experiment 5: run the suite in groups on each image, so a run that loses the runner still leaves
-# the groups before it, and the group that fails or hangs is visible.
+# Experiment 6: the runner label serves two image builds, so run the same prefix on whichever one
+# each job lands on, and keep the image version beside each result.
 #
-# The user reran run 47056593059 and it failed again, but the second attempt failed differently:
-# its smoke step ran for 54 minutes, the job ended with "The hosted runner lost communication with
-# the server", and the job's log is gone (BlobNotFound). Experiment 3's windows-2025 full-suite job
-# failed the same way after 50 minutes, while windows-2022 finished the suite in 23 minutes. That
-# makes the full suite on windows-2025 a repeated failure, not a one-off, and the question is now
-# which scenario it fails on and how.
+# Run 47056593059 failed on image 20261129.326.1, a prerelease of windows-2025-vs2026. The last
+# green run, 46991938622, was on 20261123.321.1, the stable build. The label was serving both on
+# 2026-12-03: experiment 1's probe got 20261129 at 20:56 and experiment 2 got 20261123 at 20:59.
+# Experiments 2 and 5 therefore did not test the failing build; their passes are passes of the
+# stable build. This experiment runs eight jobs of the same five-scenario prefix, three times each,
+# and prints the image version in every one, so the results can be read against the build they ran
+# on.
 #
-# run.sh on this branch takes ZIGGY_SMOKE_FIRST and ZIGGY_SMOKE_LAST, the first and last place in
-# the sorted scenario list to run, so each step below runs a group of ten scenarios through the
-# same suite process and the same command as the failing step. Each step has its own timeout and
-# uploads its log, so a group that hangs or kills the runner cannot take the earlier groups'
-# evidence with it.
+# Stated before the runs: on a job whose runner reports 20261129, any fork failure in its three
+# prefix runs fails that job. On a job whose runner reports 20261123, none may fail. If no job
+# lands on 20261129, the experiment cannot answer the question and will be repeated.
 
 on:
   push:
@@ -22,13 +21,13 @@ on:
       - tmp-root-cause-windows-fork
 
 jobs:
-  suite-groups:
+  prefix-by-image:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, windows-2022]
-    timeout-minutes: 180
-    runs-on: ${{ matrix.os }}
+        attempt: [1, 2, 3, 4, 5, 6, 7, 8]
+    timeout-minutes: 45
+    runs-on: windows-2025
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -48,14 +47,6 @@ jobs:
         with:
           install_args: zig jq
 
-      - name: Cache Bun dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-bun-
-
       - name: Install dependencies
         shell: bash
         run: bun install
@@ -73,6 +64,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
 
+      - name: Print the image
+        shell: bash
+        run: |
+          echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
+          echo "IMAGE_VERSION=$ImageVersion" >> "$GITHUB_ENV"
+
       - name: Build once
         shell: bash
         run: |
@@ -81,156 +78,37 @@ jobs:
           bun run build:windows --prefix "$build"
           echo "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"
 
-      - name: Group 1 to 10
-        timeout-minutes: 25
+      - name: Run the five-scenario prefix three times
         shell: bash
-        env:
-          ZIGGY_SMOKE_FIRST: 1
-          ZIGGY_SMOKE_LAST: 10
         run: |
           set +e
-          log="$RUNNER_TEMP/group-$ZIGGY_SMOKE_FIRST-$ZIGGY_SMOKE_LAST.log"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          echo "group status $status"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -20
+          echo "image $IMAGE_VERSION"
+          failures=0
+          for iteration in $(seq 1 3); do
+            for scenario in about-page active-pane-in-view breadcrumb-collapse breadcrumb-drop-downs breadcrumb-trail; do
+              log="$RUNNER_TEMP/$IMAGE_VERSION-$iteration-$scenario.log"
+              echo "=== image $IMAGE_VERSION iteration $iteration $scenario at $(date +%H:%M:%S)"
+              bash smoke-tests/run.sh windows "$scenario" > "$log" 2>&1
+              status=$?
+              if grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$log"; then
+                failures=$((failures + 1))
+                echo "FORK FAILURE: image $IMAGE_VERSION iteration $iteration $scenario (exit $status)"
+                cat "$log"
+              elif [ "$status" -ne 0 ]; then
+                echo "TEST FAILURE: image $IMAGE_VERSION iteration $iteration $scenario (exit $status)"
+                tail -20 "$log"
+              fi
+            done
+          done
+          echo "image $IMAGE_VERSION fork failures $failures in 15 scenario runs"
+          if [ "$failures" -ne 0 ]; then
+            exit 1
+          fi
 
-      - name: Keep group 1 to 10
+      - name: Keep the logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: groups-${{ matrix.os }}-1-10
-          path: ${{ runner.temp }}/group-1-10.log
-          if-no-files-found: warn
-
-      - name: Group 11 to 20
-        timeout-minutes: 25
-        shell: bash
-        env:
-          ZIGGY_SMOKE_FIRST: 11
-          ZIGGY_SMOKE_LAST: 20
-        run: |
-          set +e
-          log="$RUNNER_TEMP/group-$ZIGGY_SMOKE_FIRST-$ZIGGY_SMOKE_LAST.log"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          echo "group status $status"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -20
-
-      - name: Keep group 11 to 20
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: groups-${{ matrix.os }}-11-20
-          path: ${{ runner.temp }}/group-11-20.log
-          if-no-files-found: warn
-
-      - name: Group 21 to 30
-        timeout-minutes: 25
-        shell: bash
-        env:
-          ZIGGY_SMOKE_FIRST: 21
-          ZIGGY_SMOKE_LAST: 30
-        run: |
-          set +e
-          log="$RUNNER_TEMP/group-$ZIGGY_SMOKE_FIRST-$ZIGGY_SMOKE_LAST.log"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          echo "group status $status"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -20
-
-      - name: Keep group 21 to 30
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: groups-${{ matrix.os }}-21-30
-          path: ${{ runner.temp }}/group-21-30.log
-          if-no-files-found: warn
-
-      - name: Group 31 to 40
-        timeout-minutes: 25
-        shell: bash
-        env:
-          ZIGGY_SMOKE_FIRST: 31
-          ZIGGY_SMOKE_LAST: 40
-        run: |
-          set +e
-          log="$RUNNER_TEMP/group-$ZIGGY_SMOKE_FIRST-$ZIGGY_SMOKE_LAST.log"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          echo "group status $status"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -20
-
-      - name: Keep group 31 to 40
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: groups-${{ matrix.os }}-31-40
-          path: ${{ runner.temp }}/group-31-40.log
-          if-no-files-found: warn
-
-      - name: Group 41 to 50
-        timeout-minutes: 25
-        shell: bash
-        env:
-          ZIGGY_SMOKE_FIRST: 41
-          ZIGGY_SMOKE_LAST: 50
-        run: |
-          set +e
-          log="$RUNNER_TEMP/group-$ZIGGY_SMOKE_FIRST-$ZIGGY_SMOKE_LAST.log"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          echo "group status $status"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -20
-
-      - name: Keep group 41 to 50
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: groups-${{ matrix.os }}-41-50
-          path: ${{ runner.temp }}/group-41-50.log
-          if-no-files-found: warn
-
-      - name: Group 51 to 60
-        timeout-minutes: 25
-        shell: bash
-        env:
-          ZIGGY_SMOKE_FIRST: 51
-          ZIGGY_SMOKE_LAST: 60
-        run: |
-          set +e
-          log="$RUNNER_TEMP/group-$ZIGGY_SMOKE_FIRST-$ZIGGY_SMOKE_LAST.log"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          echo "group status $status"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -20
-
-      - name: Keep group 51 to 60
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: groups-${{ matrix.os }}-51-60
-          path: ${{ runner.temp }}/group-51-60.log
-          if-no-files-found: warn
-
-      - name: Group 61 to 61
-        timeout-minutes: 25
-        shell: bash
-        env:
-          ZIGGY_SMOKE_FIRST: 61
-          ZIGGY_SMOKE_LAST: 61
-        run: |
-          set +e
-          log="$RUNNER_TEMP/group-$ZIGGY_SMOKE_FIRST-$ZIGGY_SMOKE_LAST.log"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
-          echo "group status $status"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -20
-
-      - name: Keep group 61 to 61
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: groups-${{ matrix.os }}-61-61
-          path: ${{ runner.temp }}/group-61-61.log
+          name: image-${{ matrix.attempt }}-logs
+          path: ${{ runner.temp }}/*.log
           if-no-files-found: warn
