@@ -145,6 +145,36 @@ export function listenForTestCommands(search: string, page: Document): void {
                 runTaskCommand(`run-task-${event.requestId}`, event.command, sendResult);
                 return;
             }
+            // TEMPORARY ROOT-CAUSE INSTRUMENTATION: report what the page holds when a smoke test
+            // waits for a pane to close.
+            if (event.command.command === "debug-pane") {
+                const filePane = page.querySelector<HTMLElement>('[data-id="file-pane"]');
+                const column = filePane?.parentElement ?? null;
+                const animations = column === null ? [] : column.getAnimations().map(animation => ({
+                    name: (animation as CSSAnimation).animationName,
+                    playState: animation.playState,
+                    currentTime: animation.currentTime,
+                }));
+                const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                const debugWindow = window as unknown as { __graftLastKey?: unknown };
+                sendResult({
+                    ok: true,
+                    value: JSON.stringify({
+                        filePane: filePane === null ? null : {
+                            className: filePane.className,
+                            columnClassName: column?.className,
+                            columnInert: column?.hasAttribute("inert") ?? null,
+                        },
+                        activeElement: active === null ? null : {
+                            tagName: active.tagName,
+                            dataId: active.getAttribute("data-id"),
+                        },
+                        lastKey: debugWindow.__graftLastKey ?? null,
+                        animations,
+                    }),
+                });
+                return;
+            }
             const finder = {
                 find: (dataId: string) => page.querySelector<HTMLElement>(`[data-id="${dataId}"]`),
                 windowWidth: window.innerWidth,

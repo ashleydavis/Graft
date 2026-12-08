@@ -470,6 +470,17 @@ export function RepoExplorer({ repoPath }: IRepoExplorerProps): JSX.Element {
         };
 
         function onKeyDown(event: KeyboardEvent): void {
+            // TEMPORARY ROOT-CAUSE INSTRUMENTATION: record every key the page sees, so the smoke
+            // test can report it when a pane does not close.
+            const debugWindow = window as unknown as { __graftLastKey?: unknown };
+            const debugTarget = event.target instanceof HTMLElement ? event.target : null;
+            debugWindow.__graftLastKey = {
+                key: event.key,
+                targetTag: debugTarget?.tagName,
+                targetDataId: debugTarget?.getAttribute("data-id"),
+                explorerKey: isExplorerKey(event.key),
+                accepted: isExplorerKeyTarget(event.target, pageRef.current, hasKeyModifier(event)),
+            };
             if (isCopyKey(event)) {
                 copySelectedItem(event);
                 return;

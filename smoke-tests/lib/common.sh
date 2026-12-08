@@ -563,6 +563,8 @@ wait_for_missing_element() {
         sleep 1
         waited=$((waited + 1))
     done
+    # TEMPORARY ROOT-CAUSE INSTRUMENTATION: report why the pane is still on the page.
+    echo "DEBUG-PANE: $(control '{"command":"debug-pane"}')" >&2
     fail "the page still showed $1. The last answer was: $answer"
 }
 
