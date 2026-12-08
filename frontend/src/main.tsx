@@ -157,6 +157,9 @@ export function listenForTestCommands(search: string, page: Document): void {
                     type,
                     targetTag: target?.tagName,
                     targetDataId: target?.getAttribute("data-id"),
+                    clientX: event instanceof MouseEvent ? event.clientX : undefined,
+                    clientY: event instanceof MouseEvent ? event.clientY : undefined,
+                    atMs: Math.round(performance.now()),
                 };
             }, true);
         }
@@ -185,6 +188,11 @@ export function listenForTestCommands(search: string, page: Document): void {
                 }));
                 const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
                 const openTooltips = Array.from(document.querySelectorAll('[data-id$="-tip"]')).map(element => element.getAttribute("data-id"));
+                const pointer = debugWindow.__graftPointer as { clientX?: number; clientY?: number } | undefined;
+                const underPointer = pointer !== undefined && typeof pointer.clientX === "number" && typeof pointer.clientY === "number"
+                    ? document.elementFromPoint(pointer.clientX, pointer.clientY)
+                    : null;
+                const underPointerElement = underPointer instanceof HTMLElement ? underPointer : null;
                 sendResult({
                     ok: true,
                     value: JSON.stringify({
@@ -200,6 +208,12 @@ export function listenForTestCommands(search: string, page: Document): void {
                         lastKey: debugWindow.__graftLastKey ?? null,
                         allKeys: debugWindow.__graftAllKeys ?? [],
                         pointer: debugWindow.__graftPointer ?? null,
+                        underPointer: underPointerElement === null ? null : {
+                            tagName: underPointerElement.tagName,
+                            dataId: underPointerElement.getAttribute("data-id"),
+                            insideTooltipChild: underPointerElement.closest('[data-id$="-path"]') !== null,
+                        },
+                        nowMs: Math.round(performance.now()),
                         openTooltips,
                         animations,
                     }),
