@@ -1,0 +1,44 @@
+name: tmp root cause windows fork
+
+# Experiment 10a: is the MSYS runtime DLL linked with DYNAMIC_BASE?
+#
+# msys2-runtime PR #381, merged 2026-10-14, links the Cygwin DLL with --dynamicbase again to fix
+# the dofork failure. A DLL without DYNAMIC_BASE loads at a fixed preferred address, so a fork
+# child whose other modules occupy that address dies in DLL initialization with 0xC0000142, which
+# is the error in the failing run. This probe reads the PE DllCharacteristics flag of the runtime
+# DLL under Git for Windows and of the standalone MSYS2 install, and prints their versions.
+
+on:
+  push:
+    branches:
+      - tmp-root-cause-windows-fork
+
+jobs:
+  dll-flags:
+    timeout-minutes: 10
+    runs-on: windows-2025
+    steps:
+      - name: Read the runtime DLL flags
+        shell: pwsh
+        run: |
+          "ImageOS=$env:ImageOS ImageVersion=$env:ImageVersion"
+          $paths = @(
+            "C:\Program Files\Git\usr\bin\msys-2.0.dll",
+            "C:\Program Files\Git\bin\msys-2.0.dll",
+            "C:\msys64\usr\bin\msys-2.0.dll"
+          )
+          foreach ($p in $paths) {
+            if (Test-Path $p) {
+              $info = (Get-Item $p).VersionInfo
+              $bytes = [IO.File]::ReadAllBytes($p)
+              $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+              $chars = [BitConverter]::ToUInt16($bytes, $pe + 0x18 + 0x46)
+              "PATH=$p"
+              "  FileVersion=$($info.FileVersion) ProductVersion=$($info.ProductVersion)"
+              "  DllCharacteristics=0x{0:X4} DYNAMIC_BASE={1} HIGH_ENTROPY_VA={2} NX={3}" -f $chars, (($chars -band 0x0040) -ne 0), (($chars -band 0x0020) -ne 0), (($chars -band 0x0100) -ne 0)
+            } else {
+              "MISSING $p"
+            }
+          }
+          & "C:\Program Files\Git\bin\git.exe" --version
+          if (Test-Path "C:\msys64\usr\bin\bash.exe") { & "C:\msys64\usr\bin\bash.exe" --version | Select-Object -First 1 }

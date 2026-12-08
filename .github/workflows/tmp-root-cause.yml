@@ -1,23 +1,12 @@
 name: tmp root cause windows fork
 
-# Experiment 9: memory and commit at the moment of the fork failure.
+# Experiment 10a: is the MSYS runtime DLL linked with DYNAMIC_BASE?
 #
-# Experiment 7b reproduced the fatal exit once in eight full suites on image 20261129.326.1, at
-# changes-stage, the tenth scenario, but its telemetry held only process counts. Experiment 8
-# showed the app and up to thirty WebView2 processes still alive after every teardown, in both its
-# control and its tree kill variant, and no fork failure in ten suites, so the extra kill neither
-# removed the overlap nor reproduced the failure.
-#
-# Cygwin's fork child reserves the parent's cygheap at a fixed address and fails with
-# STATUS_DLL_INIT_FAILED (0xC0000142) when that reservation cannot be made. A shortage of free
-# memory or commit is one way that reservation fails. This experiment runs the full suite eight
-# times and records, every ten seconds, free physical memory, total memory, committed bytes, the
-# sum of all working sets, and the counts of graft, WebView2, and bash processes. The suite's
-# stderr goes to a file, so the dofork line survives the fatal exit.
-#
-# Stated before the runs: if a suite dies with the fork failure, the telemetry sample before it
-# shows the free memory and commit at that moment. Eight suites give one failure if the rate seen
-# in experiment 7b holds.
+# msys2-runtime PR #381, merged 2026-10-14, links the Cygwin DLL with --dynamicbase again to fix
+# the dofork failure. A DLL without DYNAMIC_BASE loads at a fixed preferred address, so a fork
+# child whose other modules occupy that address dies in DLL initialization with 0xC0000142, which
+# is the error in the failing run. This probe reads the PE DllCharacteristics flag of the runtime
+# DLL under Git for Windows and of the standalone MSYS2 install, and prints their versions.
 
 on:
   push:
@@ -25,99 +14,31 @@ on:
       - tmp-root-cause-windows-fork
 
 jobs:
-  suite-memory:
-    strategy:
-      fail-fast: false
-      matrix:
-        attempt: [1, 2, 3, 4, 5, 6, 7, 8]
-    timeout-minutes: 70
+  dll-flags:
+    timeout-minutes: 10
     runs-on: windows-2025
     steps:
-      - name: Checkout code
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.14
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24.15.0
-
-      - name: Setup Zig (version from mise.toml)
-        uses: jdx/mise-action@v2
-        with:
-          install_args: zig jq
-
-      - name: Install dependencies
-        shell: bash
-        run: bun install
-
-      - name: Fetch the WebView2 SDK and the WiX Toolset (Windows)
-        shell: bash
-        run: bun run setup
-
-      - name: Restore the Zig build caches
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            .zig-cache
-          key: ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-${{ github.sha }}-smoke-windows
-          restore-keys: |
-            ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
-
-      - name: Build once
-        shell: bash
+      - name: Read the runtime DLL flags
+        shell: pwsh
         run: |
-          set -euo pipefail
-          build="$(cygpath -m "$RUNNER_TEMP/graft-suite-build")"
-          bun run build:windows --prefix "$build"
-          echo "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"
-
-      - name: Run the full suite with memory telemetry
-        timeout-minutes: 45
-        shell: bash
-        run: |
-          set +e
-          telem="$RUNNER_TEMP/telemetry.log"
-          (
-            while true; do
-              counts="$(tasklist //fo csv //nh 2>/dev/null)"
-              graft="$(printf '%s\n' "$counts" | grep -c '"graft.exe"')"
-              webview="$(printf '%s\n' "$counts" | grep -c '"msedgewebview2.exe"')"
-              bash="$(printf '%s\n' "$counts" | grep -c '"bash.exe"')"
-              mem="$(powershell -NoProfile -Command "\$os=Get-CimInstance Win32_OperatingSystem; \$ctr=(Get-Counter '\Memory\Committed Bytes').CounterSamples.CookedValue; \$ws=(Get-Process | Measure-Object -Property WorkingSet64 -Sum).Sum; Write-Output ('free_kb={0} total_kb={1} committed={2} workingset={3}' -f \$os.FreePhysicalMemory,\$os.TotalVisibleMemorySize,[int64]\$ctr,[int64]\$ws)" 2>/dev/null | tr -d '\r')"
-              echo "TELEMETRY $(date +%H:%M:%S) image=$ImageVersion graft=$graft webview=$webview bash=$bash $mem"
-              sleep 10
-            done
-          ) > "$telem" 2>&1 &
-          telem_pid=$!
-
-          out="$RUNNER_TEMP/suite.out"
-          err="$RUNNER_TEMP/suite.err"
-          echo "image $ImageVersion"
-          bun run test:smoke > "$out" 2> "$err"
-          status=$?
-          kill "$telem_pid" 2>/dev/null || true
-
-          echo "suite status $status on image $ImageVersion"
-          echo "last lines of stderr:"
-          tail -15 "$err"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$out" | tail -20
-          tail -5 "$telem"
-          if [ "$status" -eq 3840 ] || grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$out" "$err"; then
-            exit 1
-          fi
-
-      - name: Keep the evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: memory-${{ matrix.attempt }}
-          path: |
-            ${{ runner.temp }}/suite.out
-            ${{ runner.temp }}/suite.err
-            ${{ runner.temp }}/telemetry.log
-          if-no-files-found: warn
+          "ImageOS=$env:ImageOS ImageVersion=$env:ImageVersion"
+          $paths = @(
+            "C:\Program Files\Git\usr\bin\msys-2.0.dll",
+            "C:\Program Files\Git\bin\msys-2.0.dll",
+            "C:\msys64\usr\bin\msys-2.0.dll"
+          )
+          foreach ($p in $paths) {
+            if (Test-Path $p) {
+              $info = (Get-Item $p).VersionInfo
+              $bytes = [IO.File]::ReadAllBytes($p)
+              $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+              $chars = [BitConverter]::ToUInt16($bytes, $pe + 0x18 + 0x46)
+              "PATH=$p"
+              "  FileVersion=$($info.FileVersion) ProductVersion=$($info.ProductVersion)"
+              "  DllCharacteristics=0x{0:X4} DYNAMIC_BASE={1} HIGH_ENTROPY_VA={2} NX={3}" -f $chars, (($chars -band 0x0040) -ne 0), (($chars -band 0x0020) -ne 0), (($chars -band 0x0100) -ne 0)
+            } else {
+              "MISSING $p"
+            }
+          }
+          & "C:\Program Files\Git\bin\git.exe" --version
+          if (Test-Path "C:\msys64\usr\bin\bash.exe") { & "C:\msys64\usr\bin\bash.exe" --version | Select-Object -First 1 }
