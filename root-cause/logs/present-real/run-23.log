@@ -1,0 +1,42 @@
+Building the template for linux...
+--- list-home-end
+STAMP start 0ms
+Created the test repo at /tmp/ziggy-tests/graft-list-home-end-WSiG8e/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+The app's log:
+SPLASH-EVENT started 1796732551199
+SPLASH-EVENT app-started 1796732551276
+The state file /tmp/ziggy-tests/graft-list-home-end-WSiG8e/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1796732551284
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+Killed
+FAILED: no answer from the control connection to {"command":"ready"}
+jq: error (at <stdin>:0): Cannot index string with string "ok"
+jq: parse error: Expected string key before ':' at line 1, column 5
+FAILED: list-home-end ran out of time. Its files are in /tmp/ziggy-tests/graft-list-home-end-WSiG8e
+--- the end of app.log:
+SPLASH-EVENT started 1796732551199
+SPLASH-EVENT app-started 1796732551276
+The state file /tmp/ziggy-tests/graft-list-home-end-WSiG8e/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1796732551284
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+Killed
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:33477, the script on 127.0.0.1:44939.
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+No app connected to port 33477 as window 1 within 90000 ms, so this line got AppNotConnected: {"command":"ready"}
+Passed 0, failed 1.
+Failed: list-home-end

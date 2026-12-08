@@ -1,0 +1,30 @@
+Building the template for linux...
+--- list-home-end
+STAMP start 1ms
+Created the test repo at /tmp/ziggy-tests/graft-list-home-end-ugG3Tm/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STAMP before-file-missing 3270ms
+STAMP before-changes-missing 4375ms
+STAMP before-commit-pane 5534ms
+STAMP before-changed-files 7487ms
+STAMP before-commit-info 8041ms
+STAMP before-file-missing 8138ms
+STAMP before-file-missing 8867ms
+DEBUG-PANE: {"ok":true,"value":"{\"filePane\":{\"className\":\"flex w-[min(840px,calc(100cqw-var(--space-6)*2))] flex-[1_0_auto] flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] border-[var(--color-select-pane)] shadow-[0_0_0_1px_var(--color-select-pane)]\",\"columnClassName\":\"relative flex flex-[1_0_auto] \",\"columnInert\":false},\"activeElement\":{\"tagName\":\"MAIN\",\"dataId\":\"repo-explorer-page\"},\"lastKey\":{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"explorerKey\":true,\"accepted\":true},\"allKeys\":[{\"key\":\"End\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":1512},{\"key\":\"Home\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":1559},{\"key\":\"ArrowDown\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":1608},{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":1656},{\"key\":\"End\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":1851},{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":1913},{\"key\":\"ArrowLeft\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":2058},{\"key\":\"Home\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":2108},{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":2174},{\"key\":\"Escape\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":2275},{\"key\":\"Escape\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":3374},{\"key\":\"Home\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":4492},{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":4531},{\"key\":\"End\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":4754},{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":5907},{\"key\":\"ArrowLeft\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":6058},{\"key\":\"End\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":6152},{\"key\":\"Home\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":6314},{\"key\":\"ArrowRight\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":6485},{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":6640},{\"key\":\"ArrowLeft\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":6772},{\"key\":\"End\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":6866},{\"key\":\"Home\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7042},{\"key\":\"ArrowDown\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7292},{\"key\":\"ArrowRight\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7500},{\"key\":\"End\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7583},{\"key\":\"Home\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7594},{\"key\":\"End\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7642},{\"key\":\"ArrowLeft\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7690},{\"key\":\"Enter\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7749},{\"key\":\"Escape\",\"targetTag\":\"MAIN\",\"targetDataId\":\"repo-explorer-page\",\"atMs\":7865}],\"pointer\":{\"type\":\"mouseover\",\"targetTag\":\"DIV\",\"targetDataId\":null,\"clientX\":450,\"clientY\":373,\"atMs\":7622},\"underPointer\":{\"tagName\":\"DIV\",\"dataId\":null,\"insideTooltipChild\":false},\"nowMs\":38168,\"openTooltips\":[],\"tooltipOpens\":[{\"dataId\":\"commit-title-1682c366a0bc582a99cbf31d2a395b86afbef53e-tip\",\"atMs\":5135},{\"dataId\":\"commit-title-bfe260cdaaa8b496a5db2874428b858a621d1491-tip\",\"atMs\":6595},{\"dataId\":\"commit-author-bfe260cdaaa8b496a5db2874428b858a621d1491-tip\",\"atMs\":6968},{\"dataId\":\"changed-file-file-06.txt-tip\",\"atMs\":7429}],\"animations\":[]}"}
+FAILED: the page still showed file-pane. The last answer was: {"ok":true}
+FAILED: list-home-end (exit 1). Its files are in /tmp/ziggy-tests/graft-list-home-end-ugG3Tm
+--- the end of app.log:
+SPLASH-EVENT started 1796732248893
+SPLASH-EVENT app-started 1796732248971
+The state file /tmp/ziggy-tests/graft-list-home-end-ugG3Tm/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1796732248985
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+SPLASH-EVENT frontend-ready-received 1796732249230
+SPLASH-EVENT app-web-view-visible 1796732249231
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:39709, the script on 127.0.0.1:36327.
+Passed 0, failed 1.
+Failed: list-home-end
