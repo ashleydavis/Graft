@@ -170,6 +170,11 @@ press_key Left
 press_key Enter
 wait_for_text file-pane-path "$(file_name 1)" 30
 
+# EXPERIMENT: rest the pointer on the file pane's path, as the runner's pointer rests on a row
+# while the lists scroll, so its tooltip is showing when Escape is pressed.
+hover file-pane-path
+wait_for_element "file-pane-path-tip" 10
+
 # The commit details pane with no file pane open: End and Home select its last and first row,
 # bring it into view and open no other commit and no pane to its right.
 press_key Escape
