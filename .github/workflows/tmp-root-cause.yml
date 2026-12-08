@@ -1,19 +1,23 @@
 name: tmp root cause windows fork
 
-# Experiment 7b: the full suite, in one process, on image 20261129.326.1.
+# Experiment 8: does the app surviving its teardown cause the fork failure?
 #
-# The label now serves only 20261129.326.1: eight probe jobs on 2026-12-08 all reported it. The
-# full suite has never been run on a known 20261129 runner. The passes on windows-2025 were on
-# 20261123.321.1 (the last green run and experiment 5's groups), and the 20261129 runs were
-# separate-process prefixes (experiment 6) or lost their logs (attempt 2 and experiment 3).
+# Experiment 7b reproduced the fatal exit on image 20261129.326.1: job 7 died with code 3840 in
+# changes-stage, the tenth scenario, after eight tests. Its job cleanup then found two graft
+# processes and three bun processes still running, more than the test that died had started. The
+# suite's Windows teardown kills the app and server through a process group, and the code's own
+# comment says the group is what kill_process_tree would walk from a pid, but the Windows stop
+# calls only kill_process_group. If the group kill misses, the app and its WebView2 tree survive,
+# hold memory and handles, and the next app starts on top of them.
 #
-# This runs the failing step's own command, the whole suite in one process, once per job, eight
-# times. Each job keeps its suite log, a telemetry file of free memory and process count every ten
-# seconds, and the Windows event log when the suite logs a fork failure.
+# This runs the same full suite with two variants: the current teardown, and the current teardown
+# followed by kill_process_tree on the recorded pid of the app and of the server. Every scenario's
+# stop line prints how many graft and WebView2 processes are still running. A telemetry loop
+# prints the same counts every five seconds.
 #
-# Stated before the runs: the suite fails with dofork and 0xC0000142, or the job loses the runner,
-# in the jobs that run it on this image. The same command and code passed the full suite on
-# 20261123.321.1 (run 46991938622) and on windows-2022 (experiment 3).
+# Stated before the runs: the control variant fails with code 3840 in at least one of its six
+# suites, and the tree kill variant has zero, with its stop lines showing graft=0 webview=0. If the
+# control variant has no 3840, the experiment cannot answer the question and is repeated.
 
 on:
   push:
@@ -21,13 +25,16 @@ on:
       - tmp-root-cause-windows-fork
 
 jobs:
-  full-suite-on-prerelease:
+  teardown-variant:
     strategy:
       fail-fast: false
       matrix:
-        attempt: [1, 2, 3, 4, 5, 6, 7, 8]
-    timeout-minutes: 90
+        variant: [control, treekill]
+        attempt: [1, 2, 3, 4, 5, 6]
+    timeout-minutes: 70
     runs-on: windows-2025
+    env:
+      ZIGGY_EXPERIMENT_TREE_KILL: ${{ matrix.variant == 'treekill' && '1' || '0' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -47,14 +54,6 @@ jobs:
         with:
           install_args: zig jq
 
-      - name: Cache Bun dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-bun-
-
       - name: Install dependencies
         shell: bash
         run: bun install
@@ -72,15 +71,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
 
-      - name: Print the image, Defender and mitigations
-        shell: pwsh
-        run: |
-          "ImageOS=$env:ImageOS ImageVersion=$env:ImageVersion" | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"
-          Get-MpComputerStatus | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"
-          Get-MpPreference | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"
-          Get-ProcessMitigation -System | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"
-          Get-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"
-
       - name: Build once
         shell: bash
         run: |
@@ -89,39 +79,39 @@ jobs:
           bun run build:windows --prefix "$build"
           echo "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"
 
-      - name: Run the full suite on the prerelease image
-        timeout-minutes: 50
+      - name: Run the full suite
+        timeout-minutes: 45
         shell: bash
         run: |
           set +e
+          echo "image $ImageVersion variant $ZIGGY_EXPERIMENT_TREE_KILL"
           telem="$RUNNER_TEMP/telemetry.log"
           (
             while true; do
-              free_kb="$(wmic OS get FreePhysicalMemory /value 2>/dev/null | tr -d '\r' | awk -F= '/FreePhysicalMemory=/{print $2}')"
-              procs="$(tasklist //fo csv //nh 2>/dev/null | wc -l)"
-              echo "TELEMETRY $(date +%H:%M:%S) image=$ImageVersion free_kb=$free_kb processes=$procs"
-              sleep 10
+              graft="$(tasklist //fo csv //nh 2>/dev/null | grep -c '"graft.exe"')"
+              webview="$(tasklist //fo csv //nh 2>/dev/null | grep -c '"msedgewebview2.exe"')"
+              bash="$(tasklist //fo csv //nh 2>/dev/null | grep -c '"bash.exe"')"
+              echo "TELEMETRY $(date +%H:%M:%S) image=$ImageVersion variant=$ZIGGY_EXPERIMENT_TREE_KILL graft=$graft webview=$webview bash=$bash"
+              sleep 5
             done
           ) > "$telem" 2>&1 &
           telem_pid=$!
 
-          log="$RUNNER_TEMP/suite.log"
-          echo "image $ImageVersion"
-          bun run test:smoke 2>&1 | tee "$log"
-          status=${PIPESTATUS[0]}
+          # The output goes straight to a file rather than through tee: experiment 7b's fatal exit
+          # left no error line in the tee'd log, so the error goes where nothing can drop it.
+          out="$RUNNER_TEMP/suite.out"
+          err="$RUNNER_TEMP/suite.err"
+          bun run test:smoke > "$out" 2> "$err"
+          status=$?
           kill "$telem_pid" 2>/dev/null || true
 
-          echo "suite status $status on image $ImageVersion"
-          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -30
-          echo "free memory at the end:"
-          wmic OS get FreePhysicalMemory,TotalVisibleMemorySize /value 2>/dev/null | tr -d '\r' | grep -E "Memory|Size"
-
-          if grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$log"; then
-            pwsh -NoProfile -Command "Get-WinEvent -LogName Application -MaxEvents 100 | Format-List | Out-File -Encoding utf8 '$RUNNER_TEMP/events.log'" || true
-            pwsh -NoProfile -Command "Get-WinEvent -LogName System -MaxEvents 100 | Format-List | Out-File -Append -Encoding utf8 '$RUNNER_TEMP/events.log'" || true
-            exit 1
-          fi
-          if [ "$status" -ne 0 ]; then
+          echo "suite status $status image $ImageVersion variant $ZIGGY_EXPERIMENT_TREE_KILL"
+          echo "last lines of stderr:"
+          tail -15 "$err"
+          grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$out" | tail -20
+          echo "stop lines with a survivor:"
+          grep -E "^STOP " "$out" | grep -vE "graft=0 webview=0" | tail -20
+          if [ "$status" -eq 3840 ] || grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$out" "$err"; then
             exit 1
           fi
 
@@ -129,10 +119,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: full-suite-${{ matrix.attempt }}
+          name: ${{ matrix.variant }}-${{ matrix.attempt }}
           path: |
-            ${{ runner.temp }}/suite.log
+            ${{ runner.temp }}/suite.out
+            ${{ runner.temp }}/suite.err
             ${{ runner.temp }}/telemetry.log
-            ${{ runner.temp }}/environment.log
-            ${{ runner.temp }}/events.log
           if-no-files-found: warn

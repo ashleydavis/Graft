@@ -52,11 +52,26 @@ ziggy_platform_start() {
     echo "$pgid" > "$test_dir/$WINDOWS_PGID_FILE_NAME"
 }
 
+#
+# Prints how many processes with the image name are running. The experiment uses it to see whether
+# the app and its browser survive a teardown.
+# Usage: windows_process_count <image name>
+#
+windows_process_count() {
+    tasklist //fo csv //nh 2>/dev/null | grep -c "\"$1\""
+}
+
 ziggy_platform_stop() {
     local test_dir="$1"
+    local stopped_pid=""
     if [ -f "$test_dir/$WINDOWS_PGID_FILE_NAME" ]; then
-        kill_process_group "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" || true
+        stopped_pid="$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")"
+        kill_process_group "$stopped_pid" || true
     fi
+    if [ "${ZIGGY_EXPERIMENT_TREE_KILL:-}" = "1" ] && [ -n "$stopped_pid" ]; then
+        kill_process_tree "$stopped_pid" || true
+    fi
+    echo "STOP $(basename "$test_dir") tree_kill=${ZIGGY_EXPERIMENT_TREE_KILL:-0} graft=$(windows_process_count graft.exe) webview=$(windows_process_count msedgewebview2.exe)"
     if [ "${2:-}" = "keep-device" ]; then
         # The app is about to start again on the same data. WebView2 refuses to create its controller while the first run's browser
         # process still holds the user data folder: the Windows job of Graft workflow failed scenario 17-ui-storage

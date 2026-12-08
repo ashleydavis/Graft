@@ -103,9 +103,14 @@ start_remote_control_server() {
 # Stops the remote control server, when this scenario started one.
 #
 stop_remote_control_server() {
+    local server_pgid=""
     exec 4>&-
     if [ -f "$ZIGGY_TEST_DIR/remote-control-server.pgid" ]; then
-        kill_process_group "$(cat "$ZIGGY_TEST_DIR/remote-control-server.pgid")" || true
+        server_pgid="$(cat "$ZIGGY_TEST_DIR/remote-control-server.pgid")"
+        kill_process_group "$server_pgid" || true
+        if [ "${ZIGGY_EXPERIMENT_TREE_KILL:-}" = "1" ]; then
+            kill_process_tree "$server_pgid" || true
+        fi
     fi
 }
 
