@@ -1,0 +1,39 @@
+﻿2026-12-08T07:25:02.6316588Z Current runner version: '2.338.2'
+2026-12-08T07:25:02.6343545Z ##[group]Runner Image Provisioner
+2026-12-08T07:25:02.6344328Z Hosted Compute Agent
+2026-12-08T07:25:02.6344933Z Version: 20261111.635
+2026-12-08T07:25:02.6345592Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T07:25:02.6346641Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T07:25:02.6347240Z Worker ID: {fec1b653-d5da-44b0-beb4-e08a9dbb5602}
+2026-12-08T07:25:02.6347863Z Region: westus3
+2026-12-08T07:25:02.6348343Z Cloud: Azure
+2026-12-08T07:25:02.6348799Z ##[endgroup]
+2026-12-08T07:25:02.6350871Z ##[group]Operating System
+2026-12-08T07:25:02.6351572Z Microsoft Windows Server 2025
+2026-12-08T07:25:02.6352105Z 10.0.26100
+2026-12-08T07:25:02.6352609Z Datacenter
+2026-12-08T07:25:02.6353119Z ##[endgroup]
+2026-12-08T07:25:02.6353590Z ##[group]Runner Image
+2026-12-08T07:25:02.6354149Z Image: windows-2025-vs2026
+2026-12-08T07:25:02.6354646Z Version: 20261129.326.1
+2026-12-08T07:25:02.6356086Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T07:25:02.6357564Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T07:25:02.6358418Z ##[endgroup]
+2026-12-08T07:25:02.6359494Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T07:25:02.6361480Z Contents: read
+2026-12-08T07:25:02.6362008Z Metadata: read
+2026-12-08T07:25:02.6362678Z Packages: read
+2026-12-08T07:25:02.6363162Z ##[endgroup]
+2026-12-08T07:25:02.6365222Z Secret source: Actions
+2026-12-08T07:25:02.6366040Z Cache mode: write
+2026-12-08T07:25:02.6366678Z Prepare workflow directory
+2026-12-08T07:25:02.6779305Z Prepare all required actions
+2026-12-08T07:25:02.6924277Z Complete job name: probe-image (6)
+2026-12-08T07:25:02.8668039Z ##[group]Run echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
+2026-12-08T07:25:02.8669145Z [36;1mecho "ImageOS=$ImageOS ImageVersion=$ImageVersion"[0m
+2026-12-08T07:25:02.8669828Z [36;1mecho "runner=$RUNNER_NAME"[0m
+2026-12-08T07:25:02.8736180Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-08T07:25:02.8737230Z ##[endgroup]
+2026-12-08T07:25:03.3566520Z ImageOS=win25-vs2026 ImageVersion=20261129.326.1
+2026-12-08T07:25:03.3567497Z runner=GitHub Actions 1000058556
+2026-12-08T07:25:03.3755309Z Cleaning up orphan processes
