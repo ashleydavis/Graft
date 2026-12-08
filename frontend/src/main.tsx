@@ -138,6 +138,7 @@ export function listenForTestCommands(search: string, page: Document): void {
             __graftAllKeys?: unknown[];
             __graftPointer?: unknown;
             __graftLastKey?: unknown;
+            __graftTooltipOpens?: unknown[];
         };
         window.addEventListener("keydown", event => {
             const target = event.target instanceof HTMLElement ? event.target : null;
@@ -145,8 +146,25 @@ export function listenForTestCommands(search: string, page: Document): void {
                 key: event.key,
                 targetTag: target?.tagName,
                 targetDataId: target?.getAttribute("data-id"),
-            }].slice(-30);
+                atMs: Math.round(performance.now()),
+            }].slice(-40);
         }, true);
+        new MutationObserver(records => {
+            for (const record of records) {
+                for (const node of Array.from(record.addedNodes)) {
+                    if (!(node instanceof HTMLElement)) {
+                        continue;
+                    }
+                    const tips = node.matches('[data-id$="-tip"]') ? [node] : Array.from(node.querySelectorAll('[data-id$="-tip"]'));
+                    for (const tip of tips) {
+                        debugWindow.__graftTooltipOpens = [...(debugWindow.__graftTooltipOpens ?? []), {
+                            dataId: tip.getAttribute("data-id"),
+                            atMs: Math.round(performance.now()),
+                        }].slice(-20);
+                    }
+                }
+            }
+        }).observe(document.body, { childList: true, subtree: true });
         for (const type of ["mouseover", "mouseout", "mousemove"]) {
             window.addEventListener(type, event => {
                 if (type === "mousemove" && debugWindow.__graftPointer !== undefined) {
@@ -215,6 +233,7 @@ export function listenForTestCommands(search: string, page: Document): void {
                         },
                         nowMs: Math.round(performance.now()),
                         openTooltips,
+                        tooltipOpens: debugWindow.__graftTooltipOpens ?? [],
                         animations,
                     }),
                 });
