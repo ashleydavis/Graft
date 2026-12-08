@@ -11,6 +11,13 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
+# TEMPORARY ROOT-CAUSE INSTRUMENTATION: report how far into the test each wait starts.
+start_seconds="$(date +%s%N)"
+stamp() {
+    echo "STAMP $1 $(( ($(date +%s%N) - start_seconds) / 1000000 ))ms" >&2
+}
+stamp start
+
 #
 # The empty commits added on top of the test repo's own, so the repo has more commits than one
 # page of the commit list, COMMIT_PAGE_SIZE in the frontend.
@@ -101,11 +108,14 @@ wait_for_text file-pane-path "notes.txt" 30
 # Escape closes the file pane and the changes pane. Home selects the Commits link, so Enter opens
 # the commit pane, active with no commit selected.
 press_key Escape
+stamp before-file-missing
 wait_for_missing_element file-pane 30
 press_key Escape
+stamp before-changes-missing
 wait_for_missing_element changes-pane 30
 press_key Home
 press_key Enter
+stamp before-commit-pane
 wait_for_element commit-pane 30
 wait_for_element "commit-${hashes[0]}" 30
 
@@ -132,6 +142,7 @@ wait_for_in_view_of "commit-${hashes[0]}" commit-list-scroll 30
 # row above the first file, which opens the "Commit details" pane in the file pane's place, in view.
 # Down then shows the first file's diff again.
 press_key Right
+stamp before-changed-files
 wait_for_text changed-files-heading "Files changed ($FILE_COUNT)" 30
 press_key Enter
 wait_for_text file-pane-path "$(file_name 1)" 30
@@ -140,7 +151,9 @@ press_key End
 wait_for_text file-pane-path "$(file_name "$FILE_COUNT")" 30
 wait_for_in_view_of "changed-file-$(file_name "$FILE_COUNT")" commit-details-scroll 30
 press_key Home
+stamp before-commit-info
 wait_for_element commit-info-pane 30
+stamp before-file-missing
 wait_for_missing_element file-pane 30
 wait_for_in_view_of commit-details-row commit-details-scroll 30
 press_key Down
@@ -160,6 +173,7 @@ wait_for_text file-pane-path "$(file_name 1)" 30
 # The commit details pane with no file pane open: End and Home select its last and first row,
 # bring it into view and open no other commit and no pane to its right.
 press_key Escape
+stamp before-file-missing
 wait_for_missing_element file-pane 30
 press_key End
 wait_for_in_view_of "changed-file-$(file_name "$FILE_COUNT")" commit-details-scroll 30
@@ -168,4 +182,5 @@ wait_for_in_view_of commit-details-row commit-details-scroll 30
 sleep 1
 wait_for_commit_heading "${hashes[0]:0:7}"
 wait_for_missing_element file-pane 5
+stamp before-final-commit-info
 wait_for_missing_element commit-info-pane 5
