@@ -139,13 +139,16 @@ export function listenForTestCommands(search: string, page: Document): void {
             __graftPointer?: unknown;
             __graftLastKey?: unknown;
             __graftTooltipOpens?: unknown[];
+            __graftTooltipCloses?: unknown[];
         };
         window.addEventListener("keydown", event => {
             const target = event.target instanceof HTMLElement ? event.target : null;
+            const openTipsAtKey = Array.from(document.querySelectorAll('[data-id$="-tip"]')).map(element => element.getAttribute("data-id"));
             debugWindow.__graftAllKeys = [...(debugWindow.__graftAllKeys ?? []), {
                 key: event.key,
                 targetTag: target?.tagName,
                 targetDataId: target?.getAttribute("data-id"),
+                openTipsAtKey,
                 atMs: Math.round(performance.now()),
             }].slice(-40);
         }, true);
@@ -158,6 +161,18 @@ export function listenForTestCommands(search: string, page: Document): void {
                     const tips = node.matches('[data-id$="-tip"]') ? [node] : Array.from(node.querySelectorAll('[data-id$="-tip"]'));
                     for (const tip of tips) {
                         debugWindow.__graftTooltipOpens = [...(debugWindow.__graftTooltipOpens ?? []), {
+                            dataId: tip.getAttribute("data-id"),
+                            atMs: Math.round(performance.now()),
+                        }].slice(-20);
+                    }
+                }
+                for (const node of Array.from(record.removedNodes)) {
+                    if (!(node instanceof HTMLElement)) {
+                        continue;
+                    }
+                    const tips = node.matches('[data-id$="-tip"]') ? [node] : Array.from(node.querySelectorAll('[data-id$="-tip"]'));
+                    for (const tip of tips) {
+                        debugWindow.__graftTooltipCloses = [...(debugWindow.__graftTooltipCloses ?? []), {
                             dataId: tip.getAttribute("data-id"),
                             atMs: Math.round(performance.now()),
                         }].slice(-20);
@@ -234,6 +249,7 @@ export function listenForTestCommands(search: string, page: Document): void {
                         nowMs: Math.round(performance.now()),
                         openTooltips,
                         tooltipOpens: debugWindow.__graftTooltipOpens ?? [],
+                        tooltipCloses: debugWindow.__graftTooltipCloses ?? [],
                         animations,
                     }),
                 });
