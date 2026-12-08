@@ -395,6 +395,11 @@ export function PinnableTooltip({ tip, dataId, enterDelayMs, maxWidth, children 
             if (action === "none") {
                 return;
             }
+            // TEMPORARY ROOT-CAUSE EXPERIMENT: an unpinned, merely hovered tooltip leaves Escape to
+            // the page, so only a pinned tooltip takes it.
+            if (action === "close" && !isPinned && event.key === "Escape") {
+                return;
+            }
             event.preventDefault();
             event.stopPropagation();
             if (action === "pin") {
