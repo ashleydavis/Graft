@@ -10,7 +10,7 @@
 // pane reports the commit it read and that its border is in the style guide's active pane colour
 // while it is active, and that the pane's scrolling area scrolls to show the selected row each time
 // the selection changes. It checks a changed file's pinnable file tooltip pins with P and closes
-// with Escape. It also checks the
+// with P, and leaves Escape to the page. It also checks the
 // colour, name and meaning of each change type and the text of the line counts.
 // It checks the maximise button reports a click, sits before the close button and the card fills
 // the repo explorer while maximised.
@@ -367,7 +367,7 @@ describe("CommitDetailsPane", () => {
         expect(elementWithDataId("commit-details-row").textContent).toBe("Commit details");
     });
 
-    test("shows a changed file's pinnable file tooltip, which P pins and Escape closes", async () => {
+    test("shows a changed file's pinnable file tooltip, which P pins and closes and Escape leaves open", async () => {
         const ziggy = installFakeTaskZiggy();
         renderPane(undefined, jest.fn(), jest.fn(), false, jest.fn());
         completeTask(ziggy, succeededResult([], ""));
@@ -384,6 +384,10 @@ describe("CommitDetailsPane", () => {
         expect(document.querySelector("[data-id=\"changed-file-docs/new.md-tip\"]")).not.toBeNull();
         fireEvent.keyDown(document.body, {
             key: "Escape",
+        });
+        expect(document.querySelector("[data-id=\"changed-file-docs/new.md-tip\"]")).not.toBeNull();
+        fireEvent.keyDown(document.body, {
+            key: "p",
         });
         await waitFor(() => {
             expect(document.querySelector("[data-id=\"changed-file-docs/new.md-tip\"]")).toBeNull();

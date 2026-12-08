@@ -221,7 +221,7 @@ describe("WorkingFilePane title tooltip", () => {
         expect(text).toBe("?UntrackedGit does not track the file yet.The diff shows the unstaged change.Pathdocs/new.txt");
     });
 
-    test("pins with P and closes with Escape", async () => {
+    test("pins with P, leaves Escape to the page and closes with P", async () => {
         await titleTipText({
             status: "A",
             path: "docs/new.txt",
@@ -232,6 +232,10 @@ describe("WorkingFilePane title tooltip", () => {
         expect(document.querySelector("[data-id=\"file-pane-path-tip-pin\"]")?.getAttribute("aria-pressed")).toBe("true");
         fireEvent.keyDown(document.body, {
             key: "Escape",
+        });
+        expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).not.toBeNull();
+        fireEvent.keyDown(document.body, {
+            key: "p",
         });
         await waitFor(() => {
             expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).toBeNull();

@@ -3,9 +3,10 @@
 // the tooltip shows its content: the label, the label with its shortcut, the title with its
 // detail, the full text and the fields with their copy buttons. It checks each copy button writes
 // its field to the clipboard and shows a tick for a while. It checks the pinnable tooltip pins and
-// closes with its button, P and Escape and stays open after the pointer leaves while pinned. It
-// checks the tooltip leaves keys typed into a text box or pressed with a modifier alone and keeps
-// P and Escape from the page's own key listener on the document while it is open.
+// closes with its button and P, leaves Escape to the page whether it is open or pinned and stays
+// open after the pointer leaves while pinned. It checks the tooltip leaves keys typed into a text
+// box or pressed with a modifier alone and keeps P from the page's own key listener on the
+// document while it is open.
 //
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -238,7 +239,7 @@ describe("PinnableTooltip", () => {
         await openPinnable();
         fireEvent.click(pinButton());
         expect(pinButton().getAttribute("aria-pressed")).toBe("true");
-        expect(pinButton().getAttribute("aria-label")).toBe("Close the tooltip (P or Escape)");
+        expect(pinButton().getAttribute("aria-label")).toBe("Close the tooltip (P)");
         expect(pinButton().className).toContain("bg-[var(--color-tooltip-button-hover)]");
         expect(pinButton().querySelector("svg[data-icon=\"xmark\"]")).not.toBeNull();
         fireEvent.mouseLeave(screen.getByText("Target"));
@@ -266,7 +267,7 @@ describe("PinnableTooltip", () => {
         });
     });
 
-    test("closes a pinned tooltip with Escape", async () => {
+    test("leaves a pinned tooltip open with Escape", async () => {
         renderPinnable();
         await openPinnable();
         fireEvent.keyDown(document.body, {
@@ -276,23 +277,19 @@ describe("PinnableTooltip", () => {
         fireEvent.keyDown(document.body, {
             key: "Escape",
         });
-        await waitFor(() => {
-            expect(isTipShown()).toBe(false);
-        });
+        expect(isTipShown()).toBe(true);
     });
 
-    test("closes an open tooltip with Escape", async () => {
+    test("leaves an open tooltip open with Escape", async () => {
         renderPinnable();
         await openPinnable();
         fireEvent.keyDown(document.body, {
             key: "Escape",
         });
-        await waitFor(() => {
-            expect(isTipShown()).toBe(false);
-        });
+        expect(isTipShown()).toBe(true);
     });
 
-    test("keeps P and Escape from the page's own key listener on the document while it is open", async () => {
+    test("keeps P from the page's own key listener on the document while it is open", async () => {
         renderPinnable();
         await openPinnable();
         const pageKeys = jest.fn();
@@ -300,12 +297,38 @@ describe("PinnableTooltip", () => {
         const pin = fireEvent.keyDown(document.body, {
             key: "p",
         });
+        expect(pin).toBe(false);
+        expect(pageKeys).not.toHaveBeenCalled();
+        document.removeEventListener("keydown", pageKeys, true);
+    });
+
+    test("leaves Escape to the page's own key listener on the document while it is open", async () => {
+        renderPinnable();
+        await openPinnable();
+        const pageKeys = jest.fn();
+        document.addEventListener("keydown", pageKeys, true);
         const close = fireEvent.keyDown(document.body, {
             key: "Escape",
         });
-        expect(pin).toBe(false);
-        expect(close).toBe(false);
-        expect(pageKeys).not.toHaveBeenCalled();
+        expect(close).toBe(true);
+        expect(pageKeys).toHaveBeenCalled();
+        document.removeEventListener("keydown", pageKeys, true);
+    });
+
+    test("leaves Escape to the page's own key listener on the document while it is pinned", async () => {
+        renderPinnable();
+        await openPinnable();
+        fireEvent.keyDown(document.body, {
+            key: "p",
+        });
+        fireEvent.mouseLeave(screen.getByText("Target"));
+        const pageKeys = jest.fn();
+        document.addEventListener("keydown", pageKeys, true);
+        const close = fireEvent.keyDown(document.body, {
+            key: "Escape",
+        });
+        expect(close).toBe(true);
+        expect(pageKeys).toHaveBeenCalled();
         document.removeEventListener("keydown", pageKeys, true);
     });
 

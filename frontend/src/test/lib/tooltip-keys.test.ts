@@ -1,7 +1,7 @@
 //
 // Tests what a key press does to a pinnable tooltip: P pins an open tooltip and closes a pinned
-// one. Escape closes either. Any other key, a key with a modifier and a key typed into a text box
-// leave it. It also checks which targets count as text boxes.
+// one. Escape and any other key, a key with a modifier and a key typed into a text box leave it.
+// It also checks which targets count as text boxes.
 //
 
 import { isTypingTarget, PIN_KEY, tooltipKeyAction } from "../../lib/tooltip-keys";
@@ -29,17 +29,17 @@ describe("tooltipKeyAction", () => {
         }, true)).toBe("close");
     });
 
-    test("closes an open or pinned tooltip with Escape", () => {
+    test("leaves Escape to the page from an open and a pinned tooltip", () => {
         expect(tooltipKeyAction({
             key: "Escape",
             hasModifier: false,
             isTyping: false,
-        }, false)).toBe("close");
+        }, false)).toBe("none");
         expect(tooltipKeyAction({
             key: "Escape",
             hasModifier: false,
             isTyping: false,
-        }, true)).toBe("close");
+        }, true)).toBe("none");
     });
 
     test("leaves any other key, a key with a modifier and a key typed into a text box", () => {

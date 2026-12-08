@@ -365,11 +365,11 @@ export interface IPinnableTooltipProps {
 // Renders the tooltip to the right of its element, flipping to the left where there is no room,
 // with its pin button at the end of its body's first line, as the style guide's pinnable tooltip
 // does. The pin button keeps the tooltip open after the pointer leaves and turns into a close
-// button. While the tooltip is open or pinned it listens for keys on the window, in the capture
-// phase, which comes before the repo explorer's own listener on the document. P pins an open
-// tooltip and closes a pinned one. Escape closes either. A key it acts on goes no further, so
-// P and Escape leave the explorer's panes as they were. A click on the pin button stops there, so
-// it never reaches the row the tooltip is on.
+// button. While the tooltip is shown it listens for P on the window, in the capture phase, which
+// comes before the repo explorer's own listener on the document. P pins an open tooltip and closes
+// a pinned one. Every other key, Escape included, reaches the page as usual, so a tooltip cannot
+// take a key the explorer's panes use. The key it acts on goes no further. A click on the pin
+// button stops there, so it never reaches the row the tooltip is on.
 //
 export function PinnableTooltip({ tip, dataId, enterDelayMs, maxWidth, children }: IPinnableTooltipProps): JSX.Element {
     const [isOpen, setIsOpen] = useState(false);
@@ -411,7 +411,7 @@ export function PinnableTooltip({ tip, dataId, enterDelayMs, maxWidth, children 
     let pinLabel = "Pin the tooltip (P)";
     let pinIcon = faThumbtack;
     if (isPinned) {
-        pinLabel = "Close the tooltip (P or Escape)";
+        pinLabel = "Close the tooltip (P)";
         pinIcon = faXmark;
     }
     const pinButton = (

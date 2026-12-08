@@ -10,7 +10,7 @@
 // the repo explorer while maximised.
 // It checks the collapse button and the strip drawn while the pane is collapsed.
 // It checks the title's pinnable file tooltip for a modified, an added, a deleted and a binary
-// file, and that P pins it, its close button closes it and Escape closes it.
+// file, and that P pins it and closes it, its close button closes it and Escape leaves it to the page.
 //
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -205,7 +205,7 @@ describe("FilePane", () => {
         expect(tip).toBe("MModifiedBinary fileThe file's lines changed.Pathassets/logo.png");
     });
 
-    test("pins its title's tooltip with P, closes it with the close button and closes it with Escape", async () => {
+    test("pins its title's tooltip with P, closes it with the close button, leaves Escape to the page and closes it with P", async () => {
         installFakeTaskZiggy();
         renderPaneForFile(modifiedFile("notes.txt"));
         await hoverTitle("notes.txt");
@@ -217,7 +217,7 @@ describe("FilePane", () => {
             selector: "[data-id=\"file-pane-path\"]",
         }));
         expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).not.toBeNull();
-        fireEvent.click(screen.getByLabelText("Close the tooltip (P or Escape)"));
+        fireEvent.click(screen.getByLabelText("Close the tooltip (P)"));
         await waitFor(() => {
             expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).toBeNull();
         });
@@ -228,6 +228,10 @@ describe("FilePane", () => {
         });
         fireEvent.keyDown(document.body, {
             key: "Escape",
+        });
+        expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).not.toBeNull();
+        fireEvent.keyDown(document.body, {
+            key: "p",
         });
         await waitFor(() => {
             expect(document.querySelector("[data-id=\"file-pane-path-tip\"]")).toBeNull();

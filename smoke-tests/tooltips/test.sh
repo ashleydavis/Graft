@@ -4,7 +4,8 @@
 # Creates a test repo of the smoke test's own with one more commit, which adds src/graph/lanes.ts,
 # starts the real app with remote control on and opens that repo with the welcome page's Open repo
 # button. It checks a commit's short hash shows its full hash in a tooltip. It checks a changed
-# file's tooltip stays open when pinned with P after the pointer leaves and closes with Escape. It
+# file's tooltip stays open when pinned with P after the pointer leaves, and that Escape goes to
+# the page and closes the commit details pane while the tooltip shows. It
 # checks the file pane's title shows the file's change type and full path in a tooltip. It then
 # stages a change to the file, opens it in the changes pane's file pane and checks its title's
 # tooltip shows the full path and that the diff is the staged change. See test.md.
@@ -62,10 +63,15 @@ unhover "changed-file-$file_path-path"
 sleep 2
 wait_for_element "changed-file-$file_path-tip" 30
 wait_for_element "commit-details" 30
+# Escape is never taken by a tooltip, so it reaches the page and closes the commit details pane
+# while the pinned tooltip is showing. The tooltip goes with the pane.
 key_down_on_file Escape
+wait_for_missing_element "commit-details" 30
 wait_for_missing_element "changed-file-$file_path-tip" 30
-sleep 1
-wait_for_element "commit-details" 30
+
+# Reopen the commit so the rest of the test has its changed file row.
+click "commit-$head_hash"
+wait_for_element "changed-file-$file_path" 30
 
 click "changed-file-$file_path"
 wait_for_element file-pane-path 30

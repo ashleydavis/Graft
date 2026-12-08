@@ -1,7 +1,8 @@
 //
 // Works out what a key press does to a pinnable tooltip, so the tooltip's keyboard listener stays
-// a thin layer over plain code. As in the style guide's pinnable tooltip, P pins an open tooltip
-// and closes a pinned one. Escape closes either.
+// a thin layer over plain code. P pins an open tooltip and closes a pinned one. Every other key,
+// Escape included, reaches the page as usual, so a tooltip cannot take the key the explorer's
+// panes use to close a pane.
 //
 
 //
@@ -31,8 +32,8 @@ export interface ITooltipKeyPress {
 }
 
 //
-// Works out what the key press does to an open or pinned tooltip. Escape closes it. P pins an open
-// one and closes a pinned one. Any other key, a key with a modifier held or a key typed into a
+// Works out what the key press does to an open or pinned tooltip. P pins an open one and closes a
+// pinned one. Any other key, Escape included, a key with a modifier held or a key typed into a
 // text box leaves the tooltip as it is, so the key reaches the page as usual.
 //
 export function tooltipKeyAction(press: ITooltipKeyPress, isPinned: boolean): TooltipKeyAction {
@@ -41,9 +42,6 @@ export function tooltipKeyAction(press: ITooltipKeyPress, isPinned: boolean): To
     }
     if (press.isTyping) {
         return "none";
-    }
-    if (press.key === "Escape") {
-        return "close";
     }
     if (press.key.toLowerCase() !== PIN_KEY) {
         return "none";
