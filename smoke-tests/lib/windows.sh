@@ -52,25 +52,50 @@ ziggy_platform_start() {
     echo "$pgid" > "$test_dir/$WINDOWS_PGID_FILE_NAME"
 }
 
+#
+# TEMPORARY ROOT-CAUSE INSTRUMENTATION: prints every graft.exe and every msedgewebview2.exe with
+# its parent, its start time and its command line, so the log shows which WebView2 process outlives
+# its app, which process started it and which scenario's data folder it holds.
+#
+print_teardown_snapshot() {
+    local label="$1"
+    echo "TEARDOWN $label at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { \$_.Name -eq 'msedgewebview2.exe' -or \$_.Name -eq 'graft.exe' } | ForEach-Object { Write-Output (\"{0}|{1}|{2}|{3}|{4}\" -f \$_.Name, \$_.ProcessId, \$_.ParentProcessId, \$_.CreationDate.ToString('o'), \$_.CommandLine) }" || echo "TEARDOWN powershell failed"
+}
+
 ziggy_platform_stop() {
     local test_dir="$1"
+    local scenario_name
+    scenario_name="$(basename "$test_dir")"
+    print_teardown_snapshot "before-stop $scenario_name"
     if [ -f "$test_dir/$WINDOWS_PGID_FILE_NAME" ]; then
+        echo "TEARDOWN killing pgid $(cat "$test_dir/$WINDOWS_PGID_FILE_NAME") for $scenario_name"
         kill_process_group "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" || true
     fi
+    print_teardown_snapshot "after-stop $scenario_name"
     if [ "${2:-}" = "keep-device" ]; then
         # The app is about to start again on the same data. WebView2 refuses to create its controller while the first run's browser
         # process still holds the user data folder: the Windows job of Graft workflow failed scenario 17-ui-storage
         # on its restart with "ziggy native app: creating the WebView2 controller failed with HRESULT 0x800700AA" (ERROR_BUSY). So the
         # restart waits until no WebView2 process is left.
         local waited=0
+        local started_at
+        started_at="$(date +%s)"
         while tasklist //fo csv //nh //fi "IMAGENAME eq msedgewebview2.exe" | grep -q "msedgewebview2.exe"; do
             if [ "$waited" -ge 120 ]; then
+                echo "TEARDOWN wait-timed-out $scenario_name waited=$waited half-seconds elapsed=$(( $(date +%s) - started_at ))s" >&2
+                print_teardown_snapshot "timed-out $scenario_name"
                 echo "A WebView2 process was still running 60 seconds after the app was stopped." >&2
                 return 1
+            fi
+            if [ "$((waited % 10))" -eq 0 ]; then
+                print_teardown_snapshot "waiting $scenario_name waited=$waited half-seconds"
             fi
             sleep 0.5
             waited=$((waited + 1))
         done
+        echo "TEARDOWN wait-ended $scenario_name waited=$waited half-seconds elapsed=$(( $(date +%s) - started_at ))s"
+        print_teardown_snapshot "wait-done $scenario_name"
     fi
 }
 
