@@ -1,23 +1,23 @@
 name: tmp root cause windows fork
 
-# Experiment 8: does the app surviving its teardown cause the fork failure?
+# Experiment 9: memory and commit at the moment of the fork failure.
 #
-# Experiment 7b reproduced the fatal exit on image 20261129.326.1: job 7 died with code 3840 in
-# changes-stage, the tenth scenario, after eight tests. Its job cleanup then found two graft
-# processes and three bun processes still running, more than the test that died had started. The
-# suite's Windows teardown kills the app and server through a process group, and the code's own
-# comment says the group is what kill_process_tree would walk from a pid, but the Windows stop
-# calls only kill_process_group. If the group kill misses, the app and its WebView2 tree survive,
-# hold memory and handles, and the next app starts on top of them.
+# Experiment 7b reproduced the fatal exit once in eight full suites on image 20261129.326.1, at
+# changes-stage, the tenth scenario, but its telemetry held only process counts. Experiment 8
+# showed the app and up to thirty WebView2 processes still alive after every teardown, in both its
+# control and its tree kill variant, and no fork failure in ten suites, so the extra kill neither
+# removed the overlap nor reproduced the failure.
 #
-# This runs the same full suite with two variants: the current teardown, and the current teardown
-# followed by kill_process_tree on the recorded pid of the app and of the server. Every scenario's
-# stop line prints how many graft and WebView2 processes are still running. A telemetry loop
-# prints the same counts every five seconds.
+# Cygwin's fork child reserves the parent's cygheap at a fixed address and fails with
+# STATUS_DLL_INIT_FAILED (0xC0000142) when that reservation cannot be made. A shortage of free
+# memory or commit is one way that reservation fails. This experiment runs the full suite eight
+# times and records, every ten seconds, free physical memory, total memory, committed bytes, the
+# sum of all working sets, and the counts of graft, WebView2, and bash processes. The suite's
+# stderr goes to a file, so the dofork line survives the fatal exit.
 #
-# Stated before the runs: the control variant fails with code 3840 in at least one of its six
-# suites, and the tree kill variant has zero, with its stop lines showing graft=0 webview=0. If the
-# control variant has no 3840, the experiment cannot answer the question and is repeated.
+# Stated before the runs: if a suite dies with the fork failure, the telemetry sample before it
+# shows the free memory and commit at that moment. Eight suites give one failure if the rate seen
+# in experiment 7b holds.
 
 on:
   push:
@@ -25,16 +25,13 @@ on:
       - tmp-root-cause-windows-fork
 
 jobs:
-  teardown-variant:
+  suite-memory:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, treekill]
-        attempt: [1, 2, 3, 4, 5, 6]
+        attempt: [1, 2, 3, 4, 5, 6, 7, 8]
     timeout-minutes: 70
     runs-on: windows-2025
-    env:
-      ZIGGY_EXPERIMENT_TREE_KILL: ${{ matrix.variant == 'treekill' && '1' || '0' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -79,38 +76,37 @@ jobs:
           bun run build:windows --prefix "$build"
           echo "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"
 
-      - name: Run the full suite
+      - name: Run the full suite with memory telemetry
         timeout-minutes: 45
         shell: bash
         run: |
           set +e
-          echo "image $ImageVersion variant $ZIGGY_EXPERIMENT_TREE_KILL"
           telem="$RUNNER_TEMP/telemetry.log"
           (
             while true; do
-              graft="$(tasklist //fo csv //nh 2>/dev/null | grep -c '"graft.exe"')"
-              webview="$(tasklist //fo csv //nh 2>/dev/null | grep -c '"msedgewebview2.exe"')"
-              bash="$(tasklist //fo csv //nh 2>/dev/null | grep -c '"bash.exe"')"
-              echo "TELEMETRY $(date +%H:%M:%S) image=$ImageVersion variant=$ZIGGY_EXPERIMENT_TREE_KILL graft=$graft webview=$webview bash=$bash"
-              sleep 5
+              counts="$(tasklist //fo csv //nh 2>/dev/null)"
+              graft="$(printf '%s\n' "$counts" | grep -c '"graft.exe"')"
+              webview="$(printf '%s\n' "$counts" | grep -c '"msedgewebview2.exe"')"
+              bash="$(printf '%s\n' "$counts" | grep -c '"bash.exe"')"
+              mem="$(powershell -NoProfile -Command "\$os=Get-CimInstance Win32_OperatingSystem; \$ctr=(Get-Counter '\Memory\Committed Bytes').CounterSamples.CookedValue; \$ws=(Get-Process | Measure-Object -Property WorkingSet64 -Sum).Sum; Write-Output ('free_kb={0} total_kb={1} committed={2} workingset={3}' -f \$os.FreePhysicalMemory,\$os.TotalVisibleMemorySize,[int64]\$ctr,[int64]\$ws)" 2>/dev/null | tr -d '\r')"
+              echo "TELEMETRY $(date +%H:%M:%S) image=$ImageVersion graft=$graft webview=$webview bash=$bash $mem"
+              sleep 10
             done
           ) > "$telem" 2>&1 &
           telem_pid=$!
 
-          # The output goes straight to a file rather than through tee: experiment 7b's fatal exit
-          # left no error line in the tee'd log, so the error goes where nothing can drop it.
           out="$RUNNER_TEMP/suite.out"
           err="$RUNNER_TEMP/suite.err"
+          echo "image $ImageVersion"
           bun run test:smoke > "$out" 2> "$err"
           status=$?
           kill "$telem_pid" 2>/dev/null || true
 
-          echo "suite status $status image $ImageVersion variant $ZIGGY_EXPERIMENT_TREE_KILL"
+          echo "suite status $status on image $ImageVersion"
           echo "last lines of stderr:"
           tail -15 "$err"
           grep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$out" | tail -20
-          echo "stop lines with a survivor:"
-          grep -E "^STOP " "$out" | grep -vE "graft=0 webview=0" | tail -20
+          tail -5 "$telem"
           if [ "$status" -eq 3840 ] || grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$out" "$err"; then
             exit 1
           fi
@@ -119,7 +115,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.variant }}-${{ matrix.attempt }}
+          name: memory-${{ matrix.attempt }}
           path: |
             ${{ runner.temp }}/suite.out
             ${{ runner.temp }}/suite.err
