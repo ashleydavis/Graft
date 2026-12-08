@@ -82,10 +82,13 @@ ziggy_platform_stop() {
         local started_at
         started_at="$(date +%s)"
         while tasklist //fo csv //nh //fi "IMAGENAME eq msedgewebview2.exe" | grep -q "msedgewebview2.exe"; do
-            if [ "$waited" -ge 120 ]; then
+            # TEMPORARY ROOT-CAUSE EXPERIMENT: the normal limit is 120 half-seconds (60 seconds).
+            # Experiment 1 measured the linger at about 60 seconds on every restart, so half of it
+            # makes the same linger fail every restart instead of only on a slower run.
+            if [ "$waited" -ge 60 ]; then
                 echo "TEARDOWN wait-timed-out $scenario_name waited=$waited half-seconds elapsed=$(( $(date +%s) - started_at ))s" >&2
                 print_teardown_snapshot "timed-out $scenario_name"
-                echo "A WebView2 process was still running 60 seconds after the app was stopped." >&2
+                echo "A WebView2 process was still running 30 seconds after the app was stopped." >&2
                 return 1
             fi
             if [ "$((waited % 10))" -eq 0 ]; then
