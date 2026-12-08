@@ -66,6 +66,13 @@ fi
 # desktop-only that holds one too.
 #
 list_scenarios() {
+    # TEMPORARY ROOT-CAUSE EXPERIMENT: run only the named scenarios when the list is set.
+    if [ -n "${ZIGGY_SCENARIO_LIST:-}" ]; then
+        for name in $ZIGGY_SCENARIO_LIST; do
+            printf '%s\n' "$SMOKE_DIR/$name"
+        done
+        return
+    fi
     {
         ls -d "$SMOKE_DIR"/*/
 

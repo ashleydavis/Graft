@@ -63,34 +63,11 @@ print_teardown_snapshot() {
     powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { \$_.Name -eq 'msedgewebview2.exe' -or \$_.Name -eq 'graft.exe' } | ForEach-Object { Write-Output (\"{0}|{1}|{2}|{3}|{4}\" -f \$_.Name, \$_.ProcessId, \$_.ParentProcessId, \$_.CreationDate.ToString('o'), \$_.CommandLine) }" || echo "TEARDOWN powershell failed"
 }
 
-#
-# TEMPORARY ROOT-CAUSE EXPERIMENT: closes the app's window through the File menu, so the app shuts
-# its WebView2 environment down itself, and waits for the process to exit. Does nothing when the
-# app has already gone or the control connection is closed.
-#
-ziggy_platform_close_app() {
-    local test_dir="$1"
-    local pgid
-    pgid="$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME" 2>/dev/null || true)"
-    if [ -z "$pgid" ] || ! process_group_alive "$pgid"; then
-        return 0
-    fi
-    echo "TEARDOWN graceful-close $(basename "$test_dir") at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    ( choose_menu_item close-window ) >/dev/null 2>&1 || true
-    if ziggy_platform_wait_exit "$test_dir" 20; then
-        echo "TEARDOWN graceful-close exited $(basename "$test_dir")"
-    else
-        echo "TEARDOWN graceful-close did not exit $(basename "$test_dir")"
-    fi
-    return 0
-}
-
 ziggy_platform_stop() {
     local test_dir="$1"
     local scenario_name
     scenario_name="$(basename "$test_dir")"
     print_teardown_snapshot "before-stop $scenario_name"
-    ziggy_platform_close_app "$test_dir"
     if [ -f "$test_dir/$WINDOWS_PGID_FILE_NAME" ]; then
         echo "TEARDOWN killing pgid $(cat "$test_dir/$WINDOWS_PGID_FILE_NAME") for $scenario_name"
         kill_process_group "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" || true
