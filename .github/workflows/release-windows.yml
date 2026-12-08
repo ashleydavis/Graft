@@ -75,6 +75,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
 
+      # The smoke tests' shell scripts run under the runtime that `bash` resolves to on PATH. Git
+      # for Windows' runtime DLL (msys-2.0.dll 3.6.10) is not DYNAMIC_BASE capable, so a fork child
+      # whose other modules occupy its fixed base dies with STATUS_DLL_INIT_FAILED, and bash exits
+      # after three dofork retries. The image's MSYS2 runtime is 3.6.12, where the DLL is
+      # DYNAMIC_BASE again, so put that runtime first for the smoke tests.
+      - name: Use the MSYS2 runtime for the smoke tests
+        shell: bash
+        run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+
       # A step that hits its own timeout fails normally and keeps its log, so a hang shows up in the log.
       #
       # The output is kept in a file as well, so the failing test can still be read when the job's own
