@@ -48,30 +48,32 @@ The file pane has no `graft-pane-out` class and is not inert, so its closing nev
 
 ## Experiments
 
-Every run is on this machine, under `xvfb-run -a -s "-screen 0 1280x1024x24"` as the Linux runner does, with `WEBKIT_DISABLE_DMABUF_RENDERER=1` because the runner has no render device, on the same WebKitGTK version as the failing run.
+Every run is on this machine, under `xvfb-run -a -s "-screen 0 1280x1024x24"` as the Linux runner does, with `WEBKIT_DISABLE_DMABUF_RENDERER=1` because the runner has no render device, on WebKitGTK 2.52.6, the same version the failing run installed.
 
 1. The debug command: reports the last key the page saw and its target, whether the explorer accepted it, the file pane's column class and inert flag, running animations, the pointer's last event and position, and the `-tip` elements open at each keydown. Logs: the failing runs below.
 2. Time markers: the failing wait is the third of the three waits for the file pane to close, not the first or second.
 3. Window-level key and pointer records: the Escape reaches the window but not the explorer's document listener in every reproduction.
-4. Pointer record: the pointer rests at `(450, 373)` and the lists scroll rows under it, so the last mouseover changes as the lists scroll.
-5. Tooltip observer: pinnable tooltips open during a normal run with no test hover, for example `commit-title-...-tip`, `commit-hash-...-tip` and `changed-file-file-06.txt-tip`.
-6. Samples: 32 runs, four at a time, produced 2 failures at that wait, and a further 32 runs produced 2 more. Every one has an open tooltip at the Escape.
-7. Cause present, deterministic: with the smoke test resting the pointer on the file pane's own path first, 3 of 3 runs fail, every one with `file-pane-path-tip` in `openTipsAtKey` and `lastKey` still `Enter`. Logs: `logs/present-hover/`.
-8. Cause removed: the only change is that an unpinned tooltip leaves Escape to the page (a pinned tooltip still closes with Escape). The same deterministic test passes 3 of 3 runs, and the real test passes 32 of 32. Logs: `logs/removed-hover/` and `logs/removed-real/`.
+4. Debug after a passing close: it shows the state the test expects, with `filePane` null, `lastKey` Escape accepted and no tooltip open.
+5. Pointer position: the pointer rests at `(450, 373)` and the lists scroll rows under it, so the last mouseover changes as the lists scroll.
+6. Tooltip observer: pinnable tooltips open during a normal run with no test hover, for example `commit-title-...-tip`, `commit-hash-...-tip` and `changed-file-file-06.txt-tip`.
+7. Open tooltips at each key: the failing Escape has a `-tip` in `openTipsAtKey` and is missing from `lastKey`.
+8. Cause present, deterministic: with the smoke test resting the pointer on the file pane's own path first, 3 of 3 runs fail, every one with `file-pane-path-tip` in `openTipsAtKey` and `lastKey` still `Enter`. Logs: `logs/present-hover/`.
+9. Cause removed: the only change is that an unpinned tooltip leaves Escape to the page (a pinned tooltip still closes with Escape). The same deterministic test passes 3 of 3 runs. Logs: `logs/removed-hover/`.
+10. The real test against the cause removed: 32 runs, four at a time, every one passing. Logs: `logs/removed-real/`.
 
-The bar for the removed side was stated before those runs: 32 runs, and any failure at that wait is a failure. The real test also passed 32 of 32 in the run of experiment 10 with no startup failures. One run of the cause-present side, run 23, is not this failure: the app was killed before it answered the ready command, and it is kept in `logs/present-real/run-23.log` so the count is not hidden.
+Two samples of the real test with the cause present, 64 runs in all, four at a time, produced four failures at that wait, and every one has an open tooltip at the Escape. The bar for the removed side was stated before its runs: 32 runs, and any failure at that wait is a failure. One run of the cause-present side, run 23, is not this failure: the app was killed before it answered the ready command, and it is kept in `logs/present-real/run-23.log` so the count is not hidden.
 
 ## Fix options
 
 1. In `PinnableTooltip`, let Escape through when the tooltip is open only because the pointer rests on its element, so only a pinned tooltip takes Escape. This is the experiment 9 change, five lines in one listener.
-2. In the smoke test, move the pointer off the panes before pressing Escape, which removes the flake from CI without changing what a user sees.
+2. In the smoke test, press Escape a second time when the file pane is still there, which removes the flake from CI without changing what a user sees.
 3. Close a hovered tooltip when its element scrolls away, or on any key that is not P, so it cannot hold Escape while the user works in the panes.
 4. Register the repo explorer's listener on the window in the capture phase before the tooltips register theirs, so pane keys win over a hovered tooltip.
 5. Have the smoke tests start with the X pointer outside the window, so no list row can open a tooltip by passing under it.
 
 ## What was not checked
 
-The CI runner's own pointer and tooltip state was not recorded, because the app that ran there had no debug command. The match to the CI failure rests on the same scenario, the same wait, the same message and the same 30 second timeout, on the same WebKitGTK version, and on the local proof that this is the only condition that produces that failure in this scenario. The harness changes, the debug command and the experiment 8 tooltip condition stay on this branch only.
+The CI runner's own pointer and tooltip state was not recorded, because the app that ran there had no debug command. The match to the CI failure rests on the same scenario, the same wait, the same message and the same 30 second timeout, on the same WebKitGTK version, and on the local proof that this is the only condition that produces that failure in this scenario. The harness changes, the debug command and the experiment 9 tooltip condition stay on this branch only.
 
 ## Files
 
