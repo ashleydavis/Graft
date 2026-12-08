@@ -175,6 +175,9 @@ wait_for_text file-pane-path "$(file_name 1)" 30
 press_key Escape
 stamp before-file-missing
 wait_for_missing_element file-pane 30
+# TEMPORARY ROOT-CAUSE INSTRUMENTATION: show what the page saw while the wait passed.
+stamp after-file-missing
+echo "DEBUG-AFTER-CLOSE: $(control '{"command":"debug-pane"}')" >&2
 press_key End
 wait_for_in_view_of "changed-file-$(file_name "$FILE_COUNT")" commit-details-scroll 30
 press_key Home
