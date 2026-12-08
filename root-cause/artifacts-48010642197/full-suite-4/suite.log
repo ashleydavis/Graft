@@ -1,0 +1,365 @@
+$ bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke
+Building the template for windows...
+--- about-page
+PASSED: about-page
+--- active-pane-in-view
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-active-pane-in-view-XCDqF7/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+/d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+/d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+PASSED: active-pane-in-view
+--- breadcrumb-collapse
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-collapse-MOPjct/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-collapse
+--- breadcrumb-drop-downs
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-drop-downs-ug7lc0/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-drop-downs
+--- breadcrumb-trail
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-trail-Zr4OXr/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-trail
+--- changes-commit
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-Ba27Hl/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: changes-commit
+--- changes-commit-cancel
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-cancel-91N3aa/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: changes-commit-cancel
+--- changes-stage
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-stage-X0ZqiC/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: changes-stage
+--- command-palette
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-command-palette-7Pt4Z6/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: command-palette
+--- commit-author-row
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-author-row-GMLylD/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+PASSED: commit-author-row
+--- commit-badges
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-badges-2sDc8J/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-badges
+--- commit-branch-options
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branch-options-8bVEM5/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-branch-options
+--- commit-branches
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branches-nylylr/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+PASSED: commit-branches
+--- commit-columns
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-HzxEVH/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-HzxEVH/long-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-columns
+--- commit-columns-close
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-close-FreECo/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-columns-close
+--- commit-file-in-view
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-in-view-mmnffT/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-file-in-view
+--- commit-file-keys
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-keys-dVrl6u/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+PASSED: commit-file-keys
+--- commit-file-literal-path
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-literal-path-5UijpS/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-file-literal-path
+--- commit-hash-file
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-hash-file-iPP5nz/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-hash-file
+--- commit-info-copy
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-M7GKUc/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+FAILED: the page never showed commit-details-copy-summary-copied. The last answer was: {"ok":false}
+FAILED: commit-info-copy (exit 1). Its files are in C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-M7GKUc
+--- the end of app.log:
+The state file C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-M7GKUc/state\state.json does not exist yet, so the app starts with an empty state.
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:52589, the script on 127.0.0.1:52590.
+--- commit-info-pane
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-pane-2fD279/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-info-pane
+--- commit-info-refs
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-refs-X8taip/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-info-refs
+--- commit-keys
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-keys-ruEphn/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-keys
+--- commit-list-empty
+PASSED: commit-list-empty
+--- commit-pages
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-Howx1L/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-pages
+--- commit-pages-merge
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-merge-n8OKZ4/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: commit-pages-merge
+--- commit-pane-stays-open
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pane-stays-open-uO9nC8/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+PASSED: commit-pane-stays-open
+--- commits-error-toast
+PASSED: commits-error-toast
+--- copy-key
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-copy-key-SEPLRl/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+warning: in the working copy of 'docs/new.txt', LF will be replaced by CRLF the next time Git touches it
+PASSED: copy-key
+--- file-pane-width
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-pane-width-9z5fLE/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: file-pane-width
+--- file-path-menu
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-path-menu-r6z4sR/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: file-path-menu
+--- git-commands
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-Hs2W83/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-Hs2W83/repo; git for-each-ref --sort=refname '--format=%(refname:strip=2)' refs/tags
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-Hs2W83/repo; git for-each-ref --sort=refname '--format=%(HEAD) %(refname)' refs/heads/
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-Hs2W83/repo; git log --no-show-signature --max-count=50 --branches --remotes HEAD --
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-Hs2W83/repo; git diff-tree -r --root --no-commit-id --numstat 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-Hs2W83/repo; git diff-tree -r --root --no-commit-id --name-status 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-Hs2W83/repo; git diff-tree -r -p --root --no-commit-id 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b -- notes.txt
+PASSED: git-commands
+--- git-not-on-path
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-not-on-path-1nlSna/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: git-not-on-path
+--- help-page
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-page-eYXljn/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: help-page
+--- help-pane
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-pane-XKjw3o/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: help-pane
+--- left-sidebar
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-left-sidebar-13HV8e/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: left-sidebar
+--- list-home-end
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-list-home-end-sNBlMS/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: list-home-end
+--- new-window
+PASSED: new-window
+--- open-repo
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-wqFoQg/first-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-wqFoQg/second-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: open-repo
+--- open-repo-shortcut
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-shortcut-tyVhPh/shortcut-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: open-repo-shortcut
+--- page-keys
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-kxHuNp/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+A page of the commit list is 15 rows.
+FAILED: commit-fdec50827e8a78304eed8599cdcd123f0160c27d never came into view in commit-list-scroll. The last answer was: {"ok":false,"error":"The element with the data-id commit-fdec50827e8a78304eed8599cdcd123f0160c27d is outside commit-list-scroll: its top edge is at 669 and its bottom edge at 705, and commit-list-scroll runs from 143 to 689."}
+FAILED: page-keys (exit 1). Its files are in C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-kxHuNp
+--- the end of app.log:
+The state file C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-kxHuNp/state\state.json does not exist yet, so the app starts with an empty state.
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:61291, the script on 127.0.0.1:61292.
+--- page-links
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-links-BXqDap/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: page-links
+--- pane-click
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-click-uNw1xK/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: pane-click
+--- pane-collapse
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-collapse-xT6xt5/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: pane-collapse
+--- pane-maximise
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-maximise-Bdqawj/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: pane-maximise
+--- pane-resize
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-resize-pYpA3W/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: pane-resize
+--- refused-task-data
+PASSED: refused-task-data
+--- repo-details-branches
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-branches-LJsVlV/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: repo-details-branches
+--- repo-details-tags
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-tags-EIqRnw/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: repo-details-tags
+--- repo-explorer-page
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-explorer-page-YJTYo7/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: repo-explorer-page
+--- right-sidebar
+PASSED: right-sidebar
+--- shortcuts-overlay
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-plE7Ki/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: shortcuts-overlay
+--- shortcuts-overlay-panes
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-panes-Trq0RZ/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: shortcuts-overlay-panes
+--- sidebar-state
+PASSED: sidebar-state
+--- signed-commits
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-signed-commits-aAbhPI/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+error: gpg.ssh.allowedSignersFile needs to be configured and exist for ssh signature verification
+PASSED: signed-commits
+--- theme-menu
+PASSED: theme-menu
+--- tooltips
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-tooltips-B1j6cV/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+PASSED: tooltips
+--- tree-view-page
+PASSED: tree-view-page
+--- welcome-page
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-welcome-page-DMevHX/welcome-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: welcome-page
+--- zoom-keys
+PASSED: zoom-keys
+--- zoom-saved
+PASSED: zoom-saved
+Passed 59, failed 2.
+Failed: commit-info-copy page-keys
+error: script "test:smoke" exited with code 1

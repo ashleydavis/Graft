@@ -1,0 +1,16 @@
+TELEMETRY 08:37:02 image=20261129.326.1 graft=0 webview=0 bash=6 free_kb=12828096 total_kb=16771836 committed=3916201984 workingset=4060270592
+TELEMETRY 08:37:15 image=20261129.326.1 graft=2 webview=10 bash=10 free_kb=12925948 total_kb=16771836 committed=3874508800 workingset=4246859776
+TELEMETRY 08:37:28 image=20261129.326.1 graft=2 webview=14 bash=10 free_kb=12888204 total_kb=16771836 committed=4070944768 workingset=4592939008
+TELEMETRY 08:37:42 image=20261129.326.1 graft=2 webview=18 bash=11 free_kb=12794420 total_kb=16771836 committed=4159647744 workingset=4801478656
+TELEMETRY 08:37:55 image=20261129.326.1 graft=2 webview=21 bash=11 free_kb=12773536 total_kb=16771836 committed=4186742784 workingset=4932198400
+TELEMETRY 08:38:08 image=20261129.326.1 graft=1 webview=17 bash=11 free_kb=12840360 total_kb=16771836 committed=3736838144 workingset=4500213760
+TELEMETRY 08:38:22 image=20261129.326.1 graft=1 webview=17 bash=11 free_kb=12707988 total_kb=16771836 committed=4191461376 workingset=4806946816
+TELEMETRY 08:38:34 image=20261129.326.1 graft=1 webview=12 bash=11 free_kb=12936572 total_kb=16771836 committed=3616915456 workingset=4267728896
+TELEMETRY 08:38:47 image=20261129.326.1 graft=1 webview=14 bash=10 free_kb=12835092 total_kb=16771836 committed=4022751232 workingset=4475928576
+TELEMETRY 08:39:00 image=20261129.326.1 graft=2 webview=17 bash=10 free_kb=12785672 total_kb=16771836 committed=4148891648 workingset=4701503488
+TELEMETRY 08:39:13 image=20261129.326.1 graft=1 webview=10 bash=11 free_kb=13015468 total_kb=16771836 committed=4090146816 workingset=4600225792
+TELEMETRY 08:39:25 image=20261129.326.1 graft=1 webview=15 bash=10 free_kb=12855376 total_kb=16771836 committed=3967664128 workingset=4369788928
+TELEMETRY 08:39:38 image=20261129.326.1 graft=1 webview=14 bash=9 free_kb=13081976 total_kb=16771836 committed=4118061056 workingset=4686286848
+TELEMETRY 08:39:51 image=20261129.326.1 graft=2 webview=23 bash=11 free_kb=12887152 total_kb=16771836 committed=4251832320 workingset=4835119104
+TELEMETRY 08:40:04 image=20261129.326.1 graft=2 webview=23 bash=11 free_kb=12814904 total_kb=16771836 committed=4302692352 workingset=4927766528
+TELEMETRY 08:40:17 image=20261129.326.1 graft=2 webview=24 bash=12 free_kb=12767704 total_kb=16771836 committed=4269621248 workingset=4917440512

@@ -1,0 +1,411 @@
+Building the template for windows...
+--- about-page
+STOP graft-about-page-2jqzVu tree_kill=0 graft=1 webview=4
+PASSED: about-page
+--- active-pane-in-view
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-active-pane-in-view-Fu8t0K/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-active-pane-in-view-Fu8t0K tree_kill=0 graft=1 webview=8
+PASSED: active-pane-in-view
+--- breadcrumb-collapse
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-collapse-O0uu7x/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-breadcrumb-collapse-O0uu7x tree_kill=0 graft=1 webview=11
+PASSED: breadcrumb-collapse
+--- breadcrumb-drop-downs
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-drop-downs-o7nvkH/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-breadcrumb-drop-downs-o7nvkH tree_kill=0 graft=1 webview=15
+PASSED: breadcrumb-drop-downs
+--- breadcrumb-trail
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-trail-kiHNDb/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-breadcrumb-trail-kiHNDb tree_kill=0 graft=1 webview=19
+PASSED: breadcrumb-trail
+--- changes-commit
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-miKx58/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-changes-commit-miKx58 tree_kill=0 graft=1 webview=15
+PASSED: changes-commit
+--- changes-commit-cancel
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-cancel-0SZaXq/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-changes-commit-cancel-0SZaXq tree_kill=0 graft=1 webview=15
+PASSED: changes-commit-cancel
+--- changes-stage
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-stage-Fx5jdN/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-changes-stage-Fx5jdN tree_kill=0 graft=1 webview=14
+PASSED: changes-stage
+--- command-palette
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-command-palette-KGJufi/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-command-palette-KGJufi tree_kill=0 graft=1 webview=14
+PASSED: command-palette
+--- commit-author-row
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-author-row-V1BVxt/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-author-row-V1BVxt tree_kill=0 graft=2 webview=14
+PASSED: commit-author-row
+--- commit-badges
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-badges-gzwKWK/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-badges-gzwKWK tree_kill=0 graft=1 webview=18
+PASSED: commit-badges
+--- commit-branch-options
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branch-options-pUlrDv/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-branch-options-pUlrDv tree_kill=0 graft=1 webview=19
+PASSED: commit-branch-options
+--- commit-branches
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branches-2v3Rkr/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-branches-2v3Rkr tree_kill=0 graft=1 webview=22
+PASSED: commit-branches
+--- commit-columns
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-mF5hsG/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-mF5hsG/long-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-columns-mF5hsG tree_kill=0 graft=1 webview=22
+PASSED: commit-columns
+--- commit-columns-close
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-close-wCTbOV/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-columns-close-wCTbOV tree_kill=0 graft=1 webview=18
+PASSED: commit-columns-close
+--- commit-file-in-view
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-in-view-a2FrcX/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-file-in-view-a2FrcX tree_kill=0 graft=1 webview=11
+PASSED: commit-file-in-view
+--- commit-file-keys
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-keys-qYGJ7d/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-file-keys-qYGJ7d tree_kill=0 graft=1 webview=12
+PASSED: commit-file-keys
+--- commit-file-literal-path
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-literal-path-Hv8TV6/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-file-literal-path-Hv8TV6 tree_kill=0 graft=1 webview=12
+PASSED: commit-file-literal-path
+--- commit-hash-file
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-hash-file-Sqc076/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-hash-file-Sqc076 tree_kill=0 graft=1 webview=15
+PASSED: commit-hash-file
+--- commit-info-copy
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-t6mJ9G/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-info-copy-t6mJ9G tree_kill=0 graft=1 webview=15
+PASSED: commit-info-copy
+--- commit-info-pane
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-pane-7u0Luh/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-info-pane-7u0Luh tree_kill=0 graft=1 webview=19
+PASSED: commit-info-pane
+--- commit-info-refs
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-refs-dC4hen/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-info-refs-dC4hen tree_kill=0 graft=2 webview=20
+PASSED: commit-info-refs
+--- commit-keys
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-keys-0vU6Fb/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-keys-0vU6Fb tree_kill=0 graft=1 webview=15
+PASSED: commit-keys
+--- commit-list-empty
+STOP graft-commit-list-empty-SHjJXe tree_kill=0 graft=2 webview=19
+PASSED: commit-list-empty
+--- commit-pages
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-z5RwSO/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-pages-z5RwSO tree_kill=0 graft=1 webview=14
+PASSED: commit-pages
+--- commit-pages-merge
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-merge-wPiFP3/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-pages-merge-wPiFP3 tree_kill=0 graft=1 webview=8
+PASSED: commit-pages-merge
+--- commit-pane-stays-open
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pane-stays-open-D3j3Xq/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-commit-pane-stays-open-D3j3Xq tree_kill=0 graft=1 webview=12
+PASSED: commit-pane-stays-open
+--- commits-error-toast
+STOP graft-commits-error-toast-AbG0Go tree_kill=0 graft=2 webview=16
+PASSED: commits-error-toast
+--- copy-key
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-copy-key-yhP8bL/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-copy-key-yhP8bL tree_kill=0 graft=1 webview=16
+PASSED: copy-key
+--- file-pane-width
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-pane-width-etACQq/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-file-pane-width-etACQq tree_kill=0 graft=1 webview=20
+PASSED: file-pane-width
+--- file-path-menu
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-path-menu-zBurVU/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-file-path-menu-zBurVU tree_kill=0 graft=1 webview=19
+PASSED: file-path-menu
+--- git-commands
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-1c930c/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-1c930c/repo; git for-each-ref --sort=refname '--format=%(refname:strip=2)' refs/tags
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-1c930c/repo; git for-each-ref --sort=refname '--format=%(HEAD) %(refname)' refs/heads/
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-1c930c/repo; git log --no-show-signature --max-count=50 --branches --remotes HEAD --
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-1c930c/repo; git diff-tree -r --root --no-commit-id --numstat 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-1c930c/repo; git diff-tree -r --root --no-commit-id --name-status 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-1c930c/repo; git diff-tree -r -p --root --no-commit-id 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b -- notes.txt
+STOP graft-git-commands-1c930c tree_kill=0 graft=1 webview=18
+PASSED: git-commands
+--- git-not-on-path
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-not-on-path-AqV6ed/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-git-not-on-path-AqV6ed tree_kill=0 graft=2 webview=18
+PASSED: git-not-on-path
+--- help-page
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-page-BuFDXp/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-help-page-BuFDXp tree_kill=0 graft=1 webview=22
+PASSED: help-page
+--- help-pane
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-pane-2DROzD/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-help-pane-2DROzD tree_kill=0 graft=1 webview=22
+PASSED: help-pane
+--- left-sidebar
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-left-sidebar-IHAVhL/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-left-sidebar-IHAVhL tree_kill=0 graft=1 webview=22
+PASSED: left-sidebar
+--- list-home-end
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-list-home-end-gJtHWv/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-list-home-end-gJtHWv tree_kill=0 graft=1 webview=18
+PASSED: list-home-end
+--- new-window
+STOP graft-new-window-uRtfXL tree_kill=0 graft=1 webview=19
+PASSED: new-window
+--- open-repo
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-7xc04A/first-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-7xc04A/second-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-open-repo-7xc04A tree_kill=0 graft=1 webview=20
+PASSED: open-repo
+--- open-repo-shortcut
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-shortcut-HtSVP1/shortcut-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-open-repo-shortcut-HtSVP1 tree_kill=0 graft=2 webview=20
+PASSED: open-repo-shortcut
+--- page-keys
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-BIlKMS/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+A page of the commit list is 15 rows.
+STOP graft-page-keys-BIlKMS tree_kill=0 graft=1 webview=8
+FAILED: page-keys (exit 1). Its files are in C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-BIlKMS
+--- the end of app.log:
+The state file C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-BIlKMS/state\state.json does not exist yet, so the app starts with an empty state.
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:64593, the script on 127.0.0.1:64594.
+--- page-links
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-links-vTD405/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-page-links-vTD405 tree_kill=0 graft=2 webview=8
+STOP graft-page-links-vTD405 tree_kill=0 graft=1 webview=4
+PASSED: page-links
+--- pane-click
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-click-XObB01/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-pane-click-XObB01 tree_kill=0 graft=2 webview=8
+PASSED: pane-click
+--- pane-collapse
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-collapse-5E1Qak/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-pane-collapse-5E1Qak tree_kill=0 graft=2 webview=12
+PASSED: pane-collapse
+--- pane-maximise
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-maximise-CBaogW/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-pane-maximise-CBaogW tree_kill=0 graft=1 webview=16
+PASSED: pane-maximise
+--- pane-resize
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-resize-P4dbIp/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-pane-resize-P4dbIp tree_kill=0 graft=2 webview=20
+STOP graft-pane-resize-P4dbIp tree_kill=0 graft=1 webview=4
+PASSED: pane-resize
+--- refused-task-data
+STOP graft-refused-task-data-EDnt9J tree_kill=0 graft=2 webview=8
+PASSED: refused-task-data
+--- repo-details-branches
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-branches-RSIJaX/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-repo-details-branches-RSIJaX tree_kill=0 graft=2 webview=12
+PASSED: repo-details-branches
+--- repo-details-tags
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-tags-kLnl70/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-repo-details-tags-kLnl70 tree_kill=0 graft=1 webview=16
+PASSED: repo-details-tags
+--- repo-explorer-page
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-explorer-page-UXWJaZ/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-repo-explorer-page-UXWJaZ tree_kill=0 graft=2 webview=20
+PASSED: repo-explorer-page
+--- right-sidebar
+STOP graft-right-sidebar-puPayK tree_kill=0 graft=2 webview=24
+PASSED: right-sidebar
+--- shortcuts-overlay
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-bLMPbv/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-shortcuts-overlay-bLMPbv tree_kill=0 graft=1 webview=24
+PASSED: shortcuts-overlay
+--- shortcuts-overlay-panes
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-panes-gpsSGQ/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-shortcuts-overlay-panes-gpsSGQ tree_kill=0 graft=1 webview=20
+PASSED: shortcuts-overlay-panes
+--- sidebar-state
+STOP graft-sidebar-state-B69hJc tree_kill=0 graft=2 webview=24
+STOP graft-sidebar-state-B69hJc tree_kill=0 graft=1 webview=4
+STOP graft-sidebar-state-B69hJc tree_kill=0 graft=1 webview=4
+PASSED: sidebar-state
+--- signed-commits
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-signed-commits-jyVoDg/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-signed-commits-jyVoDg tree_kill=0 graft=2 webview=8
+PASSED: signed-commits
+--- theme-menu
+STOP graft-theme-menu-s4nTN1 tree_kill=0 graft=1 webview=12
+PASSED: theme-menu
+--- tooltips
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-tooltips-sIQYQY/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-tooltips-sIQYQY tree_kill=0 graft=1 webview=16
+PASSED: tooltips
+--- tree-view-page
+STOP graft-tree-view-page-X9Lj5t tree_kill=0 graft=1 webview=20
+PASSED: tree-view-page
+--- welcome-page
+Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-welcome-page-LPvWuh/welcome-repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+STOP graft-welcome-page-LPvWuh tree_kill=0 graft=1 webview=20
+PASSED: welcome-page
+--- zoom-keys
+STOP graft-zoom-keys-HajGau tree_kill=0 graft=1 webview=20
+PASSED: zoom-keys
+--- zoom-saved
+STOP graft-zoom-saved-R2hMc2 tree_kill=0 graft=2 webview=20
+STOP graft-zoom-saved-R2hMc2 tree_kill=0 graft=1 webview=4
+STOP graft-zoom-saved-R2hMc2 tree_kill=0 graft=1 webview=4
+PASSED: zoom-saved
+Passed 60, failed 1.
+Failed: page-keys

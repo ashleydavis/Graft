@@ -1,0 +1,321 @@
+ImageOS=win25-vs2026 ImageVersion=20261129.326.1
+
+RunspaceId                       : 83ca7b26-7275-4c93-983e-a4ebeccf1af5
+AMEngineVersion                  : 1.1.26100.4
+AMProductVersion                 : 4.18.26100.4
+AMRunningMode                    : Normal
+AMServiceEnabled                 : True
+AMServiceVersion                 : 4.18.26100.4
+AntispywareEnabled               : True
+AntispywareSignatureAge          : 0
+AntispywareSignatureLastUpdated  : 12/7/2026 10:20:46 PM
+AntispywareSignatureVersion      : 1.463.660.0
+AntivirusEnabled                 : True
+AntivirusSignatureAge            : 0
+AntivirusSignatureLastUpdated    : 12/7/2026 10:20:45 PM
+AntivirusSignatureVersion        : 1.463.660.0
+BehaviorMonitorEnabled           : False
+ComputerID                       : D3280CDB-A6FE-4AC9-BD4A-3F51CE2AB581
+ComputerState                    : 0
+ConfigurationProtection          : 0
+DefenderSignaturesOutOfDate      : False
+DeviceControlDefaultEnforcement  : 
+DeviceControlPoliciesLastUpdated : 1/1/1601 12:00:00 AM
+DeviceControlState               : Disabled
+FullScanAge                      : 4294967295
+FullScanEndTime                  : 
+FullScanOverdue                  : False
+FullScanRequired                 : False
+FullScanSignatureVersion         : 
+FullScanStartTime                : 
+InitializationProgress           : ServiceStartedSuccessfully
+IoavProtectionEnabled            : False
+IsTamperProtected                : False
+IsVirtualMachine                 : False
+LastFullScanSource               : 0
+LastQuickScanSource              : 0
+NISEnabled                       : False
+NISEngineVersion                 : 0.0.0.0
+NISSignatureAge                  : 65535
+NISSignatureLastUpdated          : 
+NISSignatureVersion              : 
+OnAccessProtectionEnabled        : False
+ProductStatus                    : 524288
+QuickScanAge                     : 4294967295
+QuickScanEndTime                 : 
+QuickScanOverdue                 : False
+QuickScanSignatureVersion        : 
+QuickScanStartTime               : 
+RealTimeProtectionEnabled        : False
+RealTimeScanDirection            : 0
+RebootRequired                   : False
+SmartAppControlExpiration        : 
+SmartAppControlState             : Off
+TamperProtectionSource           : Signatures
+TroubleShootingDailyMaxQuota     : 
+TroubleShootingDailyQuotaLeft    : 
+TroubleShootingEndTime           : 
+TroubleShootingExpirationLeft    : 
+TroubleShootingMode              : 
+TroubleShootingModeSource        : 
+TroubleShootingQuotaResetTime    : 
+TroubleShootingStartTime         : 
+
+
+RunspaceId                                            : 83ca7b26-7275-4c93-983e-a4ebeccf1af5
+AiAgentNetworkInspection                              : 0
+AiAgentProtection                                     : 0
+AllowDatagramProcessingOnWinServer                    : False
+AllowNetworkProtectionDownLevel                       : False
+AllowNetworkProtectionOnWinServer                     : False
+AllowSwitchToAsyncInspection                          : True
+ApplyDisableNetworkScanningToIOAV                     : False
+AttackSurfaceReductionOnlyExclusions                  : 
+AttackSurfaceReductionRules_Actions                   : 
+AttackSurfaceReductionRules_Ids                       : 
+AttackSurfaceReductionRules_RuleSpecificExclusions    : 
+AttackSurfaceReductionRules_RuleSpecificExclusions_Id : 
+BruteForceProtectionAggressiveness                    : 0
+BruteForceProtectionConfiguredState                   : 0
+BruteForceProtectionExclusions                        : 
+BruteForceProtectionLocalNetworkBlocking              : False
+BruteForceProtectionMaxBlockTime                      : 0
+BruteForceProtectionSkipLearningPeriod                : False
+CheckForSignaturesBeforeRunningScan                   : False
+CloudBlockLevel                                       : 0
+CloudExtendedTimeout                                  : 0
+ComputerID                                            : D3280CDB-A6FE-4AC9-BD4A-3F51CE2AB581
+ControlledFolderAccessAllowedApplications             : 
+ControlledFolderAccessDefaultProtectedFolders         : {N/A: Controlled Folder Access is disabled}
+ControlledFolderAccessProtectedFolders                : 
+DefinitionUpdatesChannel                              : 0
+DeploymentChannel                                     : 0
+DisableArchiveScanning                                : True
+DisableAutoExclusions                                 : True
+DisableBehaviorMonitoring                             : True
+DisableBlockAtFirstSeen                               : True
+DisableCacheMaintenance                               : False
+DisableCatchupFullScan                                : True
+DisableCatchupQuickScan                               : True
+DisableCoreServiceECSIntegration                      : False
+DisableCoreServiceTelemetry                           : False
+DisableCpuThrottleOnIdleScans                         : True
+DisableDatagramProcessing                             : False
+DisableDnsOverTcpParsing                              : False
+DisableDnsParsing                                     : False
+DisableEmailScanning                                  : True
+DisableFtpParsing                                     : False
+DisableGradualRelease                                 : False
+DisableHttpParsing                                    : False
+DisableInboundConnectionFiltering                     : False
+DisableIOAVProtection                                 : True
+DisableNetworkProtectionPerfTelemetry                 : False
+DisablePrivacyMode                                    : True
+DisableQuicParsing                                    : True
+DisableRdpParsing                                     : False
+DisableRealtimeMonitoring                             : True
+DisableRemovableDriveScanning                         : True
+DisableRestorePoint                                   : True
+DisableScanningMappedNetworkDrivesForFullScan         : True
+DisableScanningNetworkFiles                           : True
+DisableScriptScanning                                 : True
+DisableSmtpParsing                                    : False
+DisableSshParsing                                     : False
+DisableTamperProtection                               : True
+DisableTlsParsing                                     : False
+EnableControlledFolderAccess                          : 0
+EnableConvertWarnToBlock                              : False
+EnableDnsSinkhole                                     : True
+EnableFileHashComputation                             : False
+EnableFullScanOnBatteryPower                          : False
+EnableLowCpuPriority                                  : False
+EnableNetworkProtection                               : 0
+EnablePackageInspection                               : 0
+EnableUdpReceiveOffload                               : False
+EnableUdpSegmentationOffload                          : False
+EngineUpdatesChannel                                  : 0
+ExclusionExtension                                    : 
+ExclusionIpAddress                                    : 
+ExclusionPath                                         : {C:\, D:\}
+ExclusionProcess                                      : 
+ForceUseProxyOnly                                     : False
+HideExclusionsFromLocalUsers                          : True
+HighThreatDefaultAction                               : 0
+IntelTDTEnabled                                       : False
+LowThreatDefaultAction                                : 0
+MAPSReporting                                         : 0
+MeteredConnectionUpdates                              : False
+ModerateThreatDefaultAction                           : 0
+NetworkProtectionReputationMode                       : 0
+OobeEnableRtpAndSigUpdate                             : False
+PerformanceModeStatus                                 : 1
+PlatformUpdatesChannel                                : 0
+PromptEvidenceCollection                              : False
+ProxyBypass                                           : 
+ProxyPacUrl                                           : 
+ProxyServer                                           : 
+PUAProtection                                         : 0
+QuarantinePurgeItemsAfterDelay                        : 90
+QuickScanIncludeExclusions                            : 0
+RandomizeScheduleTaskTimes                            : True
+RealTimeScanDirection                                 : 0
+RemediationScheduleDay                                : 0
+RemediationScheduleTime                               : 02:00:00
+RemoteEncryptionProtectionAggressiveness              : 0
+RemoteEncryptionProtectionConfiguredState             : 0
+RemoteEncryptionProtectionExclusions                  : 
+RemoteEncryptionProtectionMaxBlockTime                : 0
+RemoveScanningThreadPoolCap                           : False
+ReportDynamicSignatureDroppedEvent                    : False
+ReportingAdditionalActionTimeOut                      : 10080
+ReportingCriticalFailureTimeOut                       : 10080
+ReportingNonCriticalTimeOut                           : 1440
+ScanAvgCPULoadFactor                                  : 5
+ScanOnlyIfIdleEnabled                                 : True
+ScanParameters                                        : 1
+ScanPurgeItemsAfterDelay                              : 15
+ScanScheduleDay                                       : 8
+ScanScheduleOffset                                    : 120
+ScanScheduleQuickScanTime                             : 00:00:00
+ScanScheduleTime                                      : 02:00:00
+SchedulerRandomizationTime                            : 4
+ServiceHealthReportInterval                           : 60
+SevereThreatDefaultAction                             : 0
+SharedSignaturesPath                                  : 
+SharedSignaturesPathUpdateAtScheduledTimeOnly         : False
+SignatureAuGracePeriod                                : 0
+SignatureBlobFileSharesSources                        : 
+SignatureBlobUpdateInterval                           : 60
+SignatureDefinitionUpdateFileSharesSources            : 
+SignatureDisableUpdateOnStartupWithoutEngine          : True
+SignatureFallbackOrder                                : MicrosoftUpdateServer|MMPC
+SignatureFirstAuGracePeriod                           : 120
+SignatureScheduleDay                                  : 8
+SignatureScheduleTime                                 : 01:45:00
+SignatureUpdateCatchupInterval                        : 1
+SignatureUpdateInterval                               : 0
+SubmitSamplesConsent                                  : 2
+ThreatIDDefaultAction_Actions                         : 
+ThreatIDDefaultAction_Ids                             : 
+ThrottleForScheduledScanOnly                          : True
+TrustLabelProtectionStatus                            : 0
+UILockdown                                            : False
+UnknownThreatDefaultAction                            : 0
+
+
+ProcessName                      : System
+Source                           : System Defaults
+Id                               : 0
+
+DEP:
+    Enable                             : NOTSET
+    EmulateAtlThunks                   : NOTSET
+    Override DEP                       : False
+
+ASLR:
+    BottomUp                           : NOTSET
+    Override BottomUp                  : False
+    ForceRelocateImages                : NOTSET
+    RequireInfo                        : NOTSET
+    Override ForceRelocate             : False
+    HighEntropy                        : NOTSET
+    Override High Entropy              : False
+
+StrictHandle:
+    Enable                             : NOTSET
+    Override StrictHandle              : False
+
+System Call:
+    DisableWin32kSystemCalls           : NOTSET
+    Audit                              : NOTSET
+    Override SystemCall                : False
+    DisableFsctlSystemCalls            : NOTSET
+    AuditFsctlSystemCalls              : NOTSET
+    Override FsctlSystemCall           : False
+
+ExtensionPoint:
+    DisableExtensionPoints             : NOTSET
+    Override ExtensionPoint            : False
+
+DynamicCode:
+    BlockDynamicCode                   : NOTSET
+    AllowThreadsToOptOut               : NOTSET
+    Audit                              : NOTSET
+    Override DynamicCode               : False
+
+CFG:
+    Enable                             : NOTSET
+    SuppressExports                    : NOTSET
+    Override CFG                       : False
+    StrictControlFlowGuard             : NOTSET
+    Override StrictCFG                 : False
+
+BinarySignature:
+    MicrosoftSignedOnly                : NOTSET
+    AllowStoreSignedBinaries           : NOTSET
+    EnforceModuleDependencySigning     : NOTSET
+    AuditMicrosoftSignedOnly           : NOTSET
+    AuditStoreSigned                   : NOTSET
+    AuditEnforceModuleDependencySigning: NOTSET
+    Override MicrosoftSignedOnly       : False
+    Override DependencySigning         : False
+
+FontDisable:
+    DisableNonSystemFonts              : NOTSET
+    Audit                              : NOTSET
+    Override FontDisable               : False
+
+ImageLoad:
+    BlockRemoteImageLoads              : NOTSET
+    AuditRemoteImageLoads              : NOTSET
+    Override BlockRemoteImages         : False
+    BlockLowLabelImageLoads            : NOTSET
+    AuditLowLabelImageLoads            : NOTSET
+    Override BlockLowLabel             : False
+    PreferSystem32                     : NOTSET
+    AuditPreferSystem32                : NOTSET
+    Override PreferSystem32            : False
+
+Payload:
+    EnableExportAddressFilter          : NOTSET
+    AuditEnableExportAddressFilter     : NOTSET
+    Override ExportAddressFilter       : False
+    EnableExportAddressFilterPlus      : NOTSET
+    AuditEnableExportAddressFilterPlus : NOTSET
+    Override ExportAddressFilterPlus   : False
+    EAFModules                         : {}
+    EnableImportAddressFilter          : NOTSET
+    AuditEnableImportAddressFilter     : NOTSET
+    Override ImportAddressFilter       : False
+    EnableRopStackPivot                : NOTSET
+    AuditEnableRopStackPivot           : NOTSET
+    Override EnableRopStackPivot       : False
+    EnableRopCallerCheck               : NOTSET
+    AuditEnableRopCallerCheck          : NOTSET
+    Override EnableRopCallerCheck      : False
+    EnableRopSimExec                   : NOTSET
+    AuditEnableRopSimExec              : NOTSET
+    Override EnableRopSimExec          : False
+
+SEHOP:
+    Enable                             : NOTSET
+    TelemetryOnly                      : NOTSET
+    Audit                              : NOTSET
+    Override SEHOP                     : False
+
+Heap:
+    TerminateOnError                   : NOTSET
+    Override HEAP                      : False
+
+Child Process:
+    DisallowChildProcessCreation       : NOTSET
+    Audit                              : NOTSET
+    Override ChildProcess              : False
+
+User Shadow Stack:
+    UserShadowStack                    : NOTSET
+    UserShadowStackStrictMode          : NOTSET
+    AuditUserShadowStack               : NOTSET
+    Override UserShadowStack           : False
+
+

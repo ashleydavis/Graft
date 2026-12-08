@@ -54,6 +54,9 @@ fail() {
 stop_app_on_exit() {
     ziggy_platform_stop "$ZIGGY_TEST_DIR" || true
     stop_remote_control_server
+    if [ "${ZIGGY_EXPERIMENT_WAIT_FOR_APP_EXIT:-}" = "1" ] && [ "$(type -t windows_wait_for_app_exit)" = "function" ]; then
+        windows_wait_for_app_exit || true
+    fi
 }
 trap stop_app_on_exit EXIT
 

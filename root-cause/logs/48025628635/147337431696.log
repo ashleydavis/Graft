@@ -1,0 +1,198 @@
+﻿2026-12-08T09:04:19.2138712Z Current runner version: '2.338.2'
+2026-12-08T09:04:19.2169132Z ##[group]Runner Image Provisioner
+2026-12-08T09:04:19.2170129Z Hosted Compute Agent
+2026-12-08T09:04:19.2170832Z Version: 20261111.635
+2026-12-08T09:04:19.2171560Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T09:04:19.2172649Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T09:04:19.2173456Z Worker ID: {2444dcdb-92a5-416d-9940-0fcedd9fc7f9}
+2026-12-08T09:04:19.2174305Z Region: eastus2
+2026-12-08T09:04:19.2174969Z Cloud: Azure
+2026-12-08T09:04:19.2175604Z ##[endgroup]
+2026-12-08T09:04:19.2177184Z ##[group]Operating System
+2026-12-08T09:04:19.2177971Z Microsoft Windows Server 2025
+2026-12-08T09:04:19.2178670Z 10.0.26100
+2026-12-08T09:04:19.2179317Z Datacenter
+2026-12-08T09:04:19.2179928Z ##[endgroup]
+2026-12-08T09:04:19.2180593Z ##[group]Runner Image
+2026-12-08T09:04:19.2181259Z Image: windows-2025-vs2026
+2026-12-08T09:04:19.2181944Z Version: 20261129.326.1
+2026-12-08T09:04:19.2184143Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T09:04:19.2186435Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T09:04:19.2187719Z ##[endgroup]
+2026-12-08T09:04:19.2189172Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T09:04:19.2191019Z Contents: read
+2026-12-08T09:04:19.2191648Z Metadata: read
+2026-12-08T09:04:19.2192294Z Packages: read
+2026-12-08T09:04:19.2192885Z ##[endgroup]
+2026-12-08T09:04:19.2195177Z Secret source: Actions
+2026-12-08T09:04:19.2196216Z Cache mode: write
+2026-12-08T09:04:19.2196995Z Prepare workflow directory
+2026-12-08T09:04:19.2468506Z Prepare all required actions
+2026-12-08T09:04:19.2547687Z Complete job name: runtime-fork (git)
+2026-12-08T09:04:19.4178952Z ##[group]Run if ("git" -eq "git") {
+2026-12-08T09:04:19.4179723Z [36;1mif ("git" -eq "git") {[0m
+2026-12-08T09:04:19.4180357Z [36;1m  $bash = "C:\Program Files\Git\usr\bin\bash.exe"[0m
+2026-12-08T09:04:19.4181036Z [36;1m  $copy = "C:\Program Files\Git\usr\bin\fexpr-gitbash.exe"[0m
+2026-12-08T09:04:19.4181629Z [36;1m} else {[0m
+2026-12-08T09:04:19.4182053Z [36;1m  $bash = "C:\msys64\usr\bin\bash.exe"[0m
+2026-12-08T09:04:19.4182602Z [36;1m  $copy = "C:\msys64\usr\bin\fexpr-msys2bash.exe"[0m
+2026-12-08T09:04:19.4183175Z [36;1m}[0m
+2026-12-08T09:04:19.4183561Z [36;1mCopy-Item $bash $copy -Force[0m
+2026-12-08T09:04:19.4184195Z [36;1mSet-ProcessMitigation -Name $copy -Enable ForceRelocateImages[0m
+2026-12-08T09:04:19.4184890Z [36;1m"runtime=git image=$env:ImageVersion copy=$copy"[0m
+2026-12-08T09:04:19.4185714Z [36;1mGet-ProcessMitigation -Name $copy | Out-String -Width 300[0m
+2026-12-08T09:04:19.4186879Z [36;1m$dll = Join-Path (Split-Path $bash) "msys-2.0.dll"[0m
+2026-12-08T09:04:19.4187485Z [36;1m$bytes = [IO.File]::ReadAllBytes($dll)[0m
+2026-12-08T09:04:19.4188100Z [36;1m$pe = [BitConverter]::ToInt32($bytes, 0x3C)[0m
+2026-12-08T09:04:19.4188713Z [36;1m$chars = [BitConverter]::ToUInt16($bytes, $pe + 0x18 + 0x46)[0m
+2026-12-08T09:04:19.4189359Z [36;1m$info = (Get-Item $dll).VersionInfo[0m
+2026-12-08T09:04:19.4190195Z [36;1m"dll=$dll version=$($info.FileVersion) dllchars=0x{0:X4} dynamic_base={1}" -f $chars, (($chars -band 0x0040) -ne 0)[0m
+2026-12-08T09:04:19.4830211Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T09:04:19.4831066Z ##[endgroup]
+2026-12-08T09:04:20.1670858Z runtime=git image=20261129.326.1 copy=C:\Program Files\Git\usr\bin\fexpr-gitbash.exe
+2026-12-08T09:04:20.3014213Z 
+2026-12-08T09:04:20.3015357Z ProcessName                      : C:\Program Files\Git\usr\bin\fexpr-gitbash.exe
+2026-12-08T09:04:20.3017221Z Source                           : Registry
+2026-12-08T09:04:20.3018391Z Id                               : 0
+2026-12-08T09:04:20.3019071Z 
+2026-12-08T09:04:20.3019409Z DEP:
+2026-12-08T09:04:20.3020512Z     Enable                             : NOTSET
+2026-12-08T09:04:20.3021548Z     EmulateAtlThunks                   : OFF
+2026-12-08T09:04:20.3026114Z     Override DEP                       : False
+2026-12-08T09:04:20.3027824Z 
+2026-12-08T09:04:20.3028433Z ASLR:
+2026-12-08T09:04:20.3030050Z     BottomUp                           : NOTSET
+2026-12-08T09:04:20.3032540Z     Override BottomUp                  : False
+2026-12-08T09:04:20.3034834Z     ForceRelocateImages                : ON
+2026-12-08T09:04:20.3036037Z     RequireInfo                        : OFF
+2026-12-08T09:04:20.3037428Z     Override ForceRelocate             : False
+2026-12-08T09:04:20.3038685Z     HighEntropy                        : NOTSET
+2026-12-08T09:04:20.3040217Z     Override High Entropy              : False
+2026-12-08T09:04:20.3041107Z 
+2026-12-08T09:04:20.3041456Z StrictHandle:
+2026-12-08T09:04:20.3042521Z     Enable                             : NOTSET
+2026-12-08T09:04:20.3044098Z     Override StrictHandle              : False
+2026-12-08T09:04:20.3045376Z 
+2026-12-08T09:04:20.3045845Z System Call:
+2026-12-08T09:04:20.3047156Z     DisableWin32kSystemCalls           : NOTSET
+2026-12-08T09:04:20.3048662Z     Audit                              : NOTSET
+2026-12-08T09:04:20.3051620Z     Override SystemCall                : False
+2026-12-08T09:04:20.3053420Z     DisableFsctlSystemCalls            : NOTSET
+2026-12-08T09:04:20.3055187Z     AuditFsctlSystemCalls              : NOTSET
+2026-12-08T09:04:20.3056912Z     Override FsctlSystemCall           : False
+2026-12-08T09:04:20.3057864Z 
+2026-12-08T09:04:20.3058724Z ExtensionPoint:
+2026-12-08T09:04:20.3060574Z     DisableExtensionPoints             : NOTSET
+2026-12-08T09:04:20.3063492Z     Override ExtensionPoint            : False
+2026-12-08T09:04:20.3065277Z 
+2026-12-08T09:04:20.3066158Z DynamicCode:
+2026-12-08T09:04:20.3072543Z     BlockDynamicCode                   : NOTSET
+2026-12-08T09:04:20.3074946Z     AllowThreadsToOptOut               : NOTSET
+2026-12-08T09:04:20.3076930Z     Audit                              : NOTSET
+2026-12-08T09:04:20.3078661Z     Override DynamicCode               : False
+2026-12-08T09:04:20.3079961Z 
+2026-12-08T09:04:20.3080517Z CFG:
+2026-12-08T09:04:20.3081716Z     Enable                             : NOTSET
+2026-12-08T09:04:20.3083272Z     SuppressExports                    : OFF
+2026-12-08T09:04:20.3084780Z     Override CFG                       : False
+2026-12-08T09:04:20.3086584Z     StrictControlFlowGuard             : NOTSET
+2026-12-08T09:04:20.3088165Z     Override StrictCFG                 : False
+2026-12-08T09:04:20.3089116Z 
+2026-12-08T09:04:20.3089712Z BinarySignature:
+2026-12-08T09:04:20.3091059Z     MicrosoftSignedOnly                : NOTSET
+2026-12-08T09:04:20.3093077Z     AllowStoreSignedBinaries           : OFF
+2026-12-08T09:04:20.3094704Z     EnforceModuleDependencySigning     : NOTSET
+2026-12-08T09:04:20.3096419Z     AuditMicrosoftSignedOnly           : NOTSET
+2026-12-08T09:04:20.3098059Z     AuditStoreSigned                   : OFF
+2026-12-08T09:04:20.3099580Z     AuditEnforceModuleDependencySigning: NOTSET
+2026-12-08T09:04:20.3101859Z     Override MicrosoftSignedOnly       : False
+2026-12-08T09:04:20.3103513Z     Override DependencySigning         : False
+2026-12-08T09:04:20.3104485Z 
+2026-12-08T09:04:20.3104901Z FontDisable:
+2026-12-08T09:04:20.3105958Z     DisableNonSystemFonts              : NOTSET
+2026-12-08T09:04:20.3107535Z     Audit                              : NOTSET
+2026-12-08T09:04:20.3109771Z     Override FontDisable               : False
+2026-12-08T09:04:20.3112062Z 
+2026-12-08T09:04:20.3112808Z ImageLoad:
+2026-12-08T09:04:20.3114584Z     BlockRemoteImageLoads              : NOTSET
+2026-12-08T09:04:20.3116993Z     AuditRemoteImageLoads              : NOTSET
+2026-12-08T09:04:20.3119891Z     Override BlockRemoteImages         : False
+2026-12-08T09:04:20.3122840Z     BlockLowLabelImageLoads            : NOTSET
+2026-12-08T09:04:20.3125614Z     AuditLowLabelImageLoads            : NOTSET
+2026-12-08T09:04:20.3128940Z     Override BlockLowLabel             : False
+2026-12-08T09:04:20.3134068Z     PreferSystem32                     : NOTSET
+2026-12-08T09:04:20.3136599Z     AuditPreferSystem32                : NOTSET
+2026-12-08T09:04:20.3138535Z     Override PreferSystem32            : False
+2026-12-08T09:04:20.3139691Z 
+2026-12-08T09:04:20.3140184Z Payload:
+2026-12-08T09:04:20.3141773Z     EnableExportAddressFilter          : NOTSET
+2026-12-08T09:04:20.3143872Z     AuditEnableExportAddressFilter     : NOTSET
+2026-12-08T09:04:20.3147866Z     Override ExportAddressFilter       : False
+2026-12-08T09:04:20.3149985Z     EnableExportAddressFilterPlus      : NOTSET
+2026-12-08T09:04:20.3152288Z     AuditEnableExportAddressFilterPlus : NOTSET
+2026-12-08T09:04:20.3154317Z     Override ExportAddressFilterPlus   : False
+2026-12-08T09:04:20.3156216Z     EAFModules                         : {}
+2026-12-08T09:04:20.3158179Z     EnableImportAddressFilter          : NOTSET
+2026-12-08T09:04:20.3159846Z     AuditEnableImportAddressFilter     : NOTSET
+2026-12-08T09:04:20.3161421Z     Override ImportAddressFilter       : False
+2026-12-08T09:04:20.3162954Z     EnableRopStackPivot                : NOTSET
+2026-12-08T09:04:20.3164463Z     AuditEnableRopStackPivot           : NOTSET
+2026-12-08T09:04:20.3166008Z     Override EnableRopStackPivot       : False
+2026-12-08T09:04:20.3167519Z     EnableRopCallerCheck               : NOTSET
+2026-12-08T09:04:20.3169049Z     AuditEnableRopCallerCheck          : NOTSET
+2026-12-08T09:04:20.3170842Z     Override EnableRopCallerCheck      : False
+2026-12-08T09:04:20.3172657Z     EnableRopSimExec                   : NOTSET
+2026-12-08T09:04:20.3174537Z     AuditEnableRopSimExec              : NOTSET
+2026-12-08T09:04:20.3176323Z     Override EnableRopSimExec          : False
+2026-12-08T09:04:20.3177188Z 
+2026-12-08T09:04:20.3178213Z SEHOP:
+2026-12-08T09:04:20.3179412Z     Enable                             : NOTSET
+2026-12-08T09:04:20.3180821Z     TelemetryOnly                      : OFF
+2026-12-08T09:04:20.3182645Z     Audit                              : NOTSET
+2026-12-08T09:04:20.3184072Z     Override SEHOP                     : False
+2026-12-08T09:04:20.3184989Z 
+2026-12-08T09:04:20.3185346Z Heap:
+2026-12-08T09:04:20.3186304Z     TerminateOnError                   : NOTSET
+2026-12-08T09:04:20.3188035Z     Override HEAP                      : False
+2026-12-08T09:04:20.3188963Z 
+2026-12-08T09:04:20.3189357Z Child Process:
+2026-12-08T09:04:20.3190719Z     DisallowChildProcessCreation       : NOTSET
+2026-12-08T09:04:20.3192376Z     Audit                              : NOTSET
+2026-12-08T09:04:20.3193708Z     Override ChildProcess              : False
+2026-12-08T09:04:20.3194916Z 
+2026-12-08T09:04:20.3195352Z User Shadow Stack:
+2026-12-08T09:04:20.3196701Z     UserShadowStack                    : NOTSET
+2026-12-08T09:04:20.3198425Z     UserShadowStackStrictMode          : OFF
+2026-12-08T09:04:20.3199822Z     AuditUserShadowStack               : NOTSET
+2026-12-08T09:04:20.3201223Z     Override UserShadowStack           : False
+2026-12-08T09:04:20.3202157Z 
+2026-12-08T09:04:20.3202169Z 
+2026-12-08T09:04:20.3202179Z 
+2026-12-08T09:04:20.3608634Z dll=C:\Program Files\Git\usr\bin\msys-2.0.dll version=3.6.10-5a1665c8a0fb24930e55f1621441dfd98a798c15 dllchars=0x0000 dynamic_base=False
+2026-12-08T09:04:20.4364898Z ##[group]Run if ("git" -eq "git") {
+2026-12-08T09:04:20.4365909Z [36;1mif ("git" -eq "git") {[0m
+2026-12-08T09:04:20.4367029Z [36;1m  $copy = "C:\Program Files\Git\usr\bin\fexpr-gitbash.exe"[0m
+2026-12-08T09:04:20.4368087Z [36;1m} else {[0m
+2026-12-08T09:04:20.4368895Z [36;1m  $copy = "C:\msys64\usr\bin\fexpr-msys2bash.exe"[0m
+2026-12-08T09:04:20.4369875Z [36;1m}[0m
+2026-12-08T09:04:20.4370803Z [36;1m$script = 'for ((i = 0; i < 50; i++)); do ( : ) || exit 90; done; echo "FORKED 50"'[0m
+2026-12-08T09:04:20.4371979Z [36;1m$out = & $copy -c $script 2>&1[0m
+2026-12-08T09:04:20.4372916Z [36;1m$status = $LASTEXITCODE[0m
+2026-12-08T09:04:20.4373816Z [36;1m"runtime=git exit=$status"[0m
+2026-12-08T09:04:20.4374675Z [36;1m$out | Select-Object -Last 30[0m
+2026-12-08T09:04:20.4375846Z [36;1mif ($status -ne 0) { exit 1 }[0m
+2026-12-08T09:04:20.4435513Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T09:04:20.4436604Z ##[endgroup]
+2026-12-08T09:04:36.2449319Z runtime=git exit=254
+2026-12-08T09:04:36.4005050Z [31;1m      0 [main] fexpr-gitbash 990 dofork: child -1 - forked process 8548 died unexpectedly, retry 0, exit code 0xC0000142, errno 11[0m
+2026-12-08T09:04:36.4005996Z [31;1m/usr/bin/fexpr-gitbash: fork: retry: Resource temporarily unavailable[0m
+2026-12-08T09:04:36.4006652Z [31;1m1048800 [main] fexpr-gitbash 990 dofork: child -1 - forked process 5328 died unexpectedly, retry 0, exit code 0xC0000142, errno 11[0m
+2026-12-08T09:04:36.4007275Z [31;1m/usr/bin/fexpr-gitbash: fork: retry: Resource temporarily unavailable[0m
+2026-12-08T09:04:36.4008134Z [31;1m3095035 [main] fexpr-gitbash 990 dofork: child -1 - forked process 2360 died unexpectedly, retry 0, exit code 0xC0000142, errno 11[0m
+2026-12-08T09:04:36.4008758Z [31;1m/usr/bin/fexpr-gitbash: fork: retry: Resource temporarily unavailable[0m
+2026-12-08T09:04:36.4009439Z [31;1m7145450 [main] fexpr-gitbash 990 dofork: child -1 - forked process 7684 died unexpectedly, retry 0, exit code 0xC0000142, errno 11[0m
+2026-12-08T09:04:36.4010015Z [31;1m/usr/bin/fexpr-gitbash: fork: retry: Resource temporarily unavailable[0m
+2026-12-08T09:04:36.4010635Z [31;1m15194316 [main] fexpr-gitbash 990 dofork: child -1 - forked process 6572 died unexpectedly, retry 0, exit code 0xC0000142, errno 11[0m
+2026-12-08T09:04:36.4011208Z [31;1m/usr/bin/fexpr-gitbash: fork: Resource temporarily unavailable[0m
+2026-12-08T09:04:36.4019653Z ##[error]Process completed with exit code 1.
+2026-12-08T09:04:36.4114907Z Cleaning up orphan processes

@@ -1,0 +1,1090 @@
+﻿2026-12-08T07:26:29.2980900Z Current runner version: '2.338.2'
+2026-12-08T07:26:29.3004079Z ##[group]Runner Image Provisioner
+2026-12-08T07:26:29.3004618Z Hosted Compute Agent
+2026-12-08T07:26:29.3004961Z Version: 20261111.635
+2026-12-08T07:26:29.3005333Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T07:26:29.3005756Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T07:26:29.3006136Z Worker ID: {0ee6d8f5-4527-4550-8f31-e34638acae8e}
+2026-12-08T07:26:29.3006573Z Region: eastus2
+2026-12-08T07:26:29.3007298Z Cloud: Azure
+2026-12-08T07:26:29.3007633Z ##[endgroup]
+2026-12-08T07:26:29.3008442Z ##[group]Operating System
+2026-12-08T07:26:29.3008789Z Microsoft Windows Server 2025
+2026-12-08T07:26:29.3009191Z 10.0.26100
+2026-12-08T07:26:29.3009507Z Datacenter
+2026-12-08T07:26:29.3009848Z ##[endgroup]
+2026-12-08T07:26:29.3010151Z ##[group]Runner Image
+2026-12-08T07:26:29.3010556Z Image: windows-2025-vs2026
+2026-12-08T07:26:29.3010902Z Version: 20261129.326.1
+2026-12-08T07:26:29.3011898Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T07:26:29.3012856Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T07:26:29.3013485Z ##[endgroup]
+2026-12-08T07:26:29.3014236Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T07:26:29.3015583Z Contents: read
+2026-12-08T07:26:29.3015887Z Metadata: read
+2026-12-08T07:26:29.3016242Z Packages: read
+2026-12-08T07:26:29.3016565Z ##[endgroup]
+2026-12-08T07:26:29.3017987Z Secret source: Actions
+2026-12-08T07:26:29.3018508Z Cache mode: write
+2026-12-08T07:26:29.3018966Z Prepare workflow directory
+2026-12-08T07:26:29.3268862Z Prepare all required actions
+2026-12-08T07:26:29.3301417Z Getting action download info
+2026-12-08T07:26:29.5139413Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T07:26:29.5945127Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-12-08T07:26:29.7439633Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-08T07:26:29.8560346Z Download action repository 'jdx/mise-action@v2' (SHA:c37c93293d6b742fc901e1406b8f764f6fb19dac)
+2026-12-08T07:26:29.9953964Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-08T07:26:30.0938592Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T07:26:30.3481901Z Complete job name: full-suite-on-prerelease (5)
+2026-12-08T07:26:30.4656725Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T07:26:30.4657588Z with:
+2026-12-08T07:26:30.4657820Z   repository: ashleydavis/Graft
+2026-12-08T07:26:30.4660081Z   token: ***
+2026-12-08T07:26:30.4660301Z   ssh-strict: true
+2026-12-08T07:26:30.4660528Z   ssh-user: git
+2026-12-08T07:26:30.4660760Z   persist-credentials: true
+2026-12-08T07:26:30.4661050Z   clean: true
+2026-12-08T07:26:30.4661285Z   sparse-checkout-cone-mode: true
+2026-12-08T07:26:30.4661552Z   fetch-depth: 1
+2026-12-08T07:26:30.4661770Z   fetch-tags: false
+2026-12-08T07:26:30.4662006Z   show-progress: true
+2026-12-08T07:26:30.4662235Z   lfs: false
+2026-12-08T07:26:30.4662497Z   submodules: false
+2026-12-08T07:26:30.4662746Z   set-safe-directory: true
+2026-12-08T07:26:30.4663013Z   allow-unsafe-pr-checkout: false
+2026-12-08T07:26:30.4663444Z ##[endgroup]
+2026-12-08T07:26:30.5723664Z Syncing repository: ashleydavis/Graft
+2026-12-08T07:26:30.5724816Z ##[group]Getting Git version info
+2026-12-08T07:26:30.5725127Z Working directory is 'D:\a\Graft\Graft'
+2026-12-08T07:26:30.6138445Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T07:26:30.8846892Z git version 2.56.1.windows.1
+2026-12-08T07:26:30.8884606Z ##[endgroup]
+2026-12-08T07:26:30.8899671Z Temporarily overriding HOME='D:\a\_temp\1d36b415-4f62-4f99-9a89-07d00a914147' before making global git config changes
+2026-12-08T07:26:30.8902467Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T07:26:30.8907107Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+2026-12-08T07:26:30.9470948Z Deleting the contents of 'D:\a\Graft\Graft'
+2026-12-08T07:26:30.9475923Z ##[group]Initializing the repository
+2026-12-08T07:26:30.9483064Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Graft\Graft
+2026-12-08T07:26:31.0335371Z Initialized empty Git repository in D:/a/Graft/Graft/.git/
+2026-12-08T07:26:31.0376589Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ashleydavis/Graft
+2026-12-08T07:26:31.0908385Z ##[endgroup]
+2026-12-08T07:26:31.0909415Z ##[group]Disabling automatic garbage collection
+2026-12-08T07:26:31.0913734Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T07:26:31.1183570Z ##[endgroup]
+2026-12-08T07:26:31.1184560Z ##[group]Setting up auth
+2026-12-08T07:26:31.1192849Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T07:26:31.1457593Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T07:26:32.3848427Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T07:26:32.4162471Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T07:26:32.8526784Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T07:26:32.8779687Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T07:26:33.2999468Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T07:26:33.3299501Z ##[endgroup]
+2026-12-08T07:26:33.3299884Z ##[group]Fetching the repository
+2026-12-08T07:26:33.3311623Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +683c20daa407d57fa9f146c2944447a7fea882f2:refs/remotes/origin/tmp-root-cause-windows-fork
+2026-12-08T07:26:34.7636489Z From https://github.com/ashleydavis/Graft
+2026-12-08T07:26:34.7637644Z  * [new ref]         683c20daa407d57fa9f146c2944447a7fea882f2 -> origin/tmp-root-cause-windows-fork
+2026-12-08T07:26:34.7668776Z ##[endgroup]
+2026-12-08T07:26:34.7669167Z ##[group]Determining the checkout info
+2026-12-08T07:26:34.7672286Z ##[endgroup]
+2026-12-08T07:26:34.7681545Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-08T07:26:34.8197615Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-08T07:26:34.8756090Z ##[group]Checking out the ref
+2026-12-08T07:26:34.8764421Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B tmp-root-cause-windows-fork refs/remotes/origin/tmp-root-cause-windows-fork
+2026-12-08T07:26:35.2733096Z Switched to a new branch 'tmp-root-cause-windows-fork'
+2026-12-08T07:26:35.2749176Z branch 'tmp-root-cause-windows-fork' set up to track 'origin/tmp-root-cause-windows-fork'.
+2026-12-08T07:26:35.2800261Z ##[endgroup]
+2026-12-08T07:26:35.3158431Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T07:26:35.3411212Z 683c20daa407d57fa9f146c2944447a7fea882f2
+2026-12-08T07:26:35.3763248Z ##[group]Run oven-sh/setup-bun@v2
+2026-12-08T07:26:35.3763444Z with:
+2026-12-08T07:26:35.3763553Z   bun-version: 1.3.14
+2026-12-08T07:26:35.3764238Z   no-cache: false
+2026-12-08T07:26:35.3766001Z   token: ***
+2026-12-08T07:26:35.3766113Z ##[endgroup]
+2026-12-08T07:26:35.7152001Z Cache hit for: bun-xETSyylFWPAobx/lMzEMUmGLIN4=
+2026-12-08T07:26:36.2608797Z Received 36521310 of 36521310 (100.0%), 71.1 MBs/sec
+2026-12-08T07:26:36.2609860Z Cache Size: ~35 MB (36521310 B)
+2026-12-08T07:26:36.2634054Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/37088f81-746d-41c8-b7b2-d524f1eabbfc/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+2026-12-08T07:26:36.5126883Z Cache restored successfully
+2026-12-08T07:26:36.5163366Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+2026-12-08T07:26:37.7018517Z 1.3.14+0d9b296af
+2026-12-08T07:26:37.7038575Z Using a cached version of Bun: 1.3.14+0d9b296af
+2026-12-08T07:26:37.7308310Z ##[group]Run actions/setup-node@v4
+2026-12-08T07:26:37.7308503Z with:
+2026-12-08T07:26:37.7308611Z   node-version: 24.15.0
+2026-12-08T07:26:37.7308731Z   always-auth: false
+2026-12-08T07:26:37.7308856Z   check-latest: false
+2026-12-08T07:26:37.7310245Z   token: ***
+2026-12-08T07:26:37.7310360Z ##[endgroup]
+2026-12-08T07:26:37.8503751Z Attempting to download 24.15.0...
+2026-12-08T07:26:37.8631065Z (node:788) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T07:26:37.8631849Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T07:26:38.4122180Z Acquiring 24.15.0 - x64 from https://github.com/actions/node-versions/releases/download/24.15.0-24511264946/node-24.15.0-win32-x64.7z
+2026-12-08T07:26:38.7282883Z Extracting ...
+2026-12-08T07:26:40.2380543Z Adding to the cache ...
+2026-12-08T07:26:42.9373861Z ##[group]Environment details
+2026-12-08T07:26:43.7320638Z node: v24.15.0
+2026-12-08T07:26:43.7320817Z npm: 11.12.1
+2026-12-08T07:26:43.7320928Z yarn: 1.22.22
+2026-12-08T07:26:43.7321340Z ##[endgroup]
+2026-12-08T07:26:43.7582739Z ##[group]Run jdx/mise-action@v2
+2026-12-08T07:26:43.7582925Z with:
+2026-12-08T07:26:43.7583038Z   install_args: zig jq
+2026-12-08T07:26:43.7583154Z   install: true
+2026-12-08T07:26:43.7583257Z   cache: true
+2026-12-08T07:26:43.7583362Z   cache_save: true
+2026-12-08T07:26:43.7583474Z   cache_key_prefix: mise-v0
+2026-12-08T07:26:43.7583599Z   experimental: false
+2026-12-08T07:26:43.7583708Z   log_level: info
+2026-12-08T07:26:43.7583823Z   reshim: false
+2026-12-08T07:26:43.7585199Z   github_token: ***
+2026-12-08T07:26:43.7585319Z   fetch_from_github: true
+2026-12-08T07:26:43.7585445Z ##[endgroup]
+2026-12-08T07:26:43.8485948Z ##[group]Restoring mise cache
+2026-12-08T07:26:44.1884790Z Cache hit for: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+2026-12-08T07:26:45.2464990Z Received 163236886 of 163236886 (100.0%), 152.8 MBs/sec
+2026-12-08T07:26:45.2466998Z Cache Size: ~156 MB (163236886 B)
+2026-12-08T07:26:45.2532790Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/8ab6affd-b099-4b1c-b1ea-9387e009836b/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+2026-12-08T07:27:07.5609831Z Cache restored successfully
+2026-12-08T07:27:07.5725263Z mise cache restored from key: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+2026-12-08T07:27:07.5730412Z ##[group]Setting env vars
+2026-12-08T07:27:07.5730969Z Setting MISE_LOG_LEVEL=info
+2026-12-08T07:27:07.5735641Z Setting GITHUB_TOKEN=***
+2026-12-08T07:27:07.5735967Z Setting MISE_TRUSTED_CONFIG_PATHS=D:\a\Graft\Graft
+2026-12-08T07:27:07.5738436Z Setting MISE_YES=1
+2026-12-08T07:27:07.5740372Z Adding C:\Users\runneradmin\AppData\Local\mise\shims to PATH
+2026-12-08T07:27:07.5743112Z ##[group]Running mise --version
+2026-12-08T07:27:07.6105802Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe --version
+2026-12-08T07:27:07.6385271Z 2026.11.8 windows-x64 (2026-11-13)
+2026-12-08T07:27:07.6451427Z ##[endgroup]
+2026-12-08T07:27:07.6451848Z ##[group]Running mise install zig jq
+2026-12-08T07:27:07.6750914Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe install zig jq
+2026-12-08T07:27:07.7008092Z [2mmise[0m [2mby @jdx[0m – installing 2 tools
+2026-12-08T07:27:07.8764207Z [2mmise[0m [38;5;11m⇢[0m [34mzig[0m@0.16.0  174ms · already installed
+2026-12-08T07:27:07.8983139Z [2mmise[0m [38;5;11m⇢[0m [34mjq[0m@1.7.1    196ms · already installed
+2026-12-08T07:27:07.8986881Z [2mmise[0m [36m████████████████[0m[31m[0m[2m[0m 2/2 · installed 0 tools · 2 already installed in 198ms
+2026-12-08T07:27:08.5858161Z [33mmise[0m [33mWARN[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+2026-12-08T07:27:08.6054467Z ##[endgroup]
+2026-12-08T07:27:08.6055067Z ##[group]Running mise ls
+2026-12-08T07:27:08.6351201Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe ls
+2026-12-08T07:27:08.6773342Z bun                              1.3.14 (missing)   D:\a\Graft\Graft\mise.toml  1.3.14
+2026-12-08T07:27:08.6773986Z github:ashleydavis/what-changed  0.0.6 (missing)    D:\a\Graft\Graft\mise.toml  0.0.6
+2026-12-08T07:27:08.6774493Z jq                               1.7.1              D:\a\Graft\Graft\mise.toml  1.7.1
+2026-12-08T07:27:08.6774917Z node                             24.15.0 (missing)  D:\a\Graft\Graft\mise.toml  24.15.0
+2026-12-08T07:27:08.6775373Z zig                              0.16.0             D:\a\Graft\Graft\mise.toml  0.16.0
+2026-12-08T07:27:08.6819868Z ##[endgroup]
+2026-12-08T07:27:08.8069999Z ##[group]Run actions/cache@v4
+2026-12-08T07:27:08.8070298Z with:
+2026-12-08T07:27:08.8070415Z   path: ~/.bun/install/cache
+2026-12-08T07:27:08.8070657Z   key: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+2026-12-08T07:27:08.8070929Z   restore-keys: Windows-bun-
+
+2026-12-08T07:27:08.8071084Z   enableCrossOsArchive: false
+2026-12-08T07:27:08.8071251Z   fail-on-cache-miss: false
+2026-12-08T07:27:08.8071382Z   lookup-only: false
+2026-12-08T07:27:08.8071497Z   save-always: false
+2026-12-08T07:27:08.8071613Z env:
+2026-12-08T07:27:08.8071716Z   MISE_LOG_LEVEL: info
+2026-12-08T07:27:08.8073456Z   GITHUB_TOKEN: ***
+2026-12-08T07:27:08.8073592Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:27:08.8073756Z   MISE_YES: 1
+2026-12-08T07:27:08.8073866Z ##[endgroup]
+2026-12-08T07:27:08.8932724Z (node:5372) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T07:27:08.8933365Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T07:27:09.0085856Z Cache hit for: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+2026-12-08T07:27:09.0156689Z (node:5372) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T07:27:09.4593339Z Received 43928017 of 43928017 (100.0%), 104.2 MBs/sec
+2026-12-08T07:27:09.4595058Z Cache Size: ~42 MB (43928017 B)
+2026-12-08T07:27:09.4614938Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/d673893f-e51e-4fbb-bc26-20d4207cc11c/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+2026-12-08T07:27:24.1037289Z Cache restored successfully
+2026-12-08T07:27:24.1144498Z Cache restored from key: Windows-bun-5a3885afe829b78ef95f631b45517cd5e72560cb58a0ed939209a1bf443f7615
+2026-12-08T07:27:24.1369349Z ##[group]Run bun install
+2026-12-08T07:27:24.1369553Z [36;1mbun install[0m
+2026-12-08T07:27:24.1382607Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-08T07:27:24.1382852Z env:
+2026-12-08T07:27:24.1382969Z   MISE_LOG_LEVEL: info
+2026-12-08T07:27:24.1384532Z   GITHUB_TOKEN: ***
+2026-12-08T07:27:24.1384870Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:27:24.1385039Z   MISE_YES: 1
+2026-12-08T07:27:24.1385160Z ##[endgroup]
+2026-12-08T07:27:24.2979243Z bun install v1.3.14 (0d9b296a)
+2026-12-08T07:27:28.0810355Z 
+2026-12-08T07:27:28.0810954Z + @tailwindcss/vite@4.3.3
+2026-12-08T07:27:28.0811284Z + @testing-library/dom@10.4.2
+2026-12-08T07:27:28.0811984Z + @testing-library/react@16.3.3
+2026-12-08T07:27:28.0812581Z + @types/jest@29.5.14
+2026-12-08T07:27:28.0812969Z + @types/node@22.20.5
+2026-12-08T07:27:28.0813256Z + @types/react@19.3.0
+2026-12-08T07:27:28.0813607Z + @types/react-dom@19.3.0
+2026-12-08T07:27:28.0813955Z + jest@29.7.0
+2026-12-08T07:27:28.0814116Z + jest-environment-jsdom@29.7.0
+2026-12-08T07:27:28.0814278Z + ts-jest@29.4.15
+2026-12-08T07:27:28.0814411Z + typescript@5.9.3
+2026-12-08T07:27:28.0814543Z + vite@5.4.21
+2026-12-08T07:27:28.0814761Z + ziggy-remote-control-server@github:ashleydavis/ziggy#cb8c448
+2026-12-08T07:27:28.0814987Z + @emotion/react@11.14.0
+2026-12-08T07:27:28.0815150Z + @emotion/styled@11.14.1
+2026-12-08T07:27:28.0815310Z + @fontsource/mona-sans@5.3.0
+2026-12-08T07:27:28.0815485Z + @fontsource/monaspace-neon@5.3.0
+2026-12-08T07:27:28.0815672Z + @fortawesome/fontawesome-svg-core@7.3.1
+2026-12-08T07:27:28.0815871Z + @fortawesome/free-solid-svg-icons@7.3.1
+2026-12-08T07:27:28.0816236Z + @fortawesome/react-fontawesome@3.5.0
+2026-12-08T07:27:28.0816473Z + @mui/material@9.5.0
+2026-12-08T07:27:28.0816694Z + @tanstack/react-router@1.170.46
+2026-12-08T07:27:28.0816934Z + @tanstack/react-virtual@3.14.28
+2026-12-08T07:27:28.0817142Z + react@19.3.1
+2026-12-08T07:27:28.0817318Z + react-dom@19.3.1
+2026-12-08T07:27:28.0817585Z + tailwindcss@4.3.3
+2026-12-08T07:27:28.0817813Z + ziggy@github:ashleydavis/ziggy#cb8c448
+2026-12-08T07:27:28.0817973Z 
+2026-12-08T07:27:28.0818091Z 490 packages installed [3.79s]
+2026-12-08T07:27:28.1079627Z ##[group]Run bun run setup
+2026-12-08T07:27:28.1079849Z [36;1mbun run setup[0m
+2026-12-08T07:27:28.1089301Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-08T07:27:28.1089533Z env:
+2026-12-08T07:27:28.1089649Z   MISE_LOG_LEVEL: info
+2026-12-08T07:27:28.1091311Z   GITHUB_TOKEN: ***
+2026-12-08T07:27:28.1091471Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:27:28.1091639Z   MISE_YES: 1
+2026-12-08T07:27:28.1091752Z ##[endgroup]
+2026-12-08T07:27:28.1536719Z $ bash ./scripts/setup.sh
+2026-12-08T07:27:28.3798910Z Downloading https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3856.49/microsoft.web.webview2.1.0.3856.49.nupkg
+2026-12-08T07:27:28.8837711Z Downloading https://raw.githubusercontent.com/mirror/mingw-w64/b70f2474437017368c99ca202809f20c4f773855/mingw-w64-headers/include/eventtoken.h
+2026-12-08T07:27:29.5813689Z WebView2 SDK 1.0.3856.49 is in D:/a/Graft/Graft/webview2-sdk
+2026-12-08T07:27:29.6637862Z Downloading https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
+2026-12-08T07:27:30.8486070Z WiX Toolset 3.14.1 is in D:/a/Graft/Graft/wix/wix-3.14.1
+2026-12-08T07:27:31.1635225Z Microsoft's C++ toolchain and the Windows SDK are installed.
+2026-12-08T07:27:31.1851164Z ##[group]Run actions/cache/restore@v4
+2026-12-08T07:27:31.1851388Z with:
+2026-12-08T07:27:31.1851501Z   path: .zig-cache
+
+2026-12-08T07:27:31.1851750Z   key: Windows-X64-graft-zig-build-683c20daa407d57fa9f146c2944447a7fea882f2-smoke-windows
+2026-12-08T07:27:31.1852039Z   restore-keys: Windows-X64-graft-zig-build-
+
+2026-12-08T07:27:31.1852218Z   enableCrossOsArchive: false
+2026-12-08T07:27:31.1852365Z   fail-on-cache-miss: false
+2026-12-08T07:27:31.1852503Z   lookup-only: false
+2026-12-08T07:27:31.1852618Z env:
+2026-12-08T07:27:31.1852728Z   MISE_LOG_LEVEL: info
+2026-12-08T07:27:31.1854280Z   GITHUB_TOKEN: ***
+2026-12-08T07:27:31.1854421Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:27:31.1854584Z   MISE_YES: 1
+2026-12-08T07:27:31.1854697Z ##[endgroup]
+2026-12-08T07:27:31.3000100Z (node:8288) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T07:27:31.3001601Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T07:27:31.4131943Z Cache hit for restore-key: Windows-X64-graft-zig-build-cc2855a9461246f8535bfde8ba4396d505da8036-smoke-windows
+2026-12-08T07:27:31.4209255Z (node:8288) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T07:27:32.4502449Z Received 138412032 of 232769173 (59.5%), 131.5 MBs/sec
+2026-12-08T07:27:33.1629453Z Received 232769173 of 232769173 (100.0%), 129.3 MBs/sec
+2026-12-08T07:27:33.1634924Z Cache Size: ~222 MB (232769173 B)
+2026-12-08T07:27:33.1664476Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/8a0491bf-2675-46e3-ad60-bede5c3dbae7/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+2026-12-08T07:27:34.4836405Z Cache restored successfully
+2026-12-08T07:27:34.5068351Z Cache restored from key: Windows-X64-graft-zig-build-cc2855a9461246f8535bfde8ba4396d505da8036-smoke-windows
+2026-12-08T07:27:34.5360545Z ##[group]Run "ImageOS=$env:ImageOS ImageVersion=$env:ImageVersion" | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"
+2026-12-08T07:27:34.5361474Z [36;1m"ImageOS=$env:ImageOS ImageVersion=$env:ImageVersion" | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"[0m
+2026-12-08T07:27:34.5362191Z [36;1mGet-MpComputerStatus | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"[0m
+2026-12-08T07:27:34.5362812Z [36;1mGet-MpPreference | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"[0m
+2026-12-08T07:27:34.5363451Z [36;1mGet-ProcessMitigation -System | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"[0m
+2026-12-08T07:27:34.5364221Z [36;1mGet-ProcessMitigation -Name "C:\Program Files\Git\usr\bin\bash.exe" | Out-File -Append -Encoding utf8 "$env:RUNNER_TEMP/environment.log"[0m
+2026-12-08T07:27:34.6413339Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T07:27:34.6413604Z env:
+2026-12-08T07:27:34.6413719Z   MISE_LOG_LEVEL: info
+2026-12-08T07:27:34.6415379Z   GITHUB_TOKEN: ***
+2026-12-08T07:27:34.6415523Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:27:34.6415692Z   MISE_YES: 1
+2026-12-08T07:27:34.6415808Z ##[endgroup]
+2026-12-08T07:27:42.6014633Z ##[group]Run set -euo pipefail
+2026-12-08T07:27:42.6014916Z [36;1mset -euo pipefail[0m
+2026-12-08T07:27:42.6015105Z [36;1mbuild="$(cygpath -m "$RUNNER_TEMP/graft-suite-build")"[0m
+2026-12-08T07:27:42.6015334Z [36;1mbun run build:windows --prefix "$build"[0m
+2026-12-08T07:27:42.6015538Z [36;1mecho "ZIGGY_SMOKE_BUILD=$build" >> "$GITHUB_ENV"[0m
+2026-12-08T07:27:42.6030122Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-08T07:27:42.6030502Z env:
+2026-12-08T07:27:42.6030700Z   MISE_LOG_LEVEL: info
+2026-12-08T07:27:42.6033740Z   GITHUB_TOKEN: ***
+2026-12-08T07:27:42.6033958Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:27:42.6034185Z   MISE_YES: 1
+2026-12-08T07:27:42.6034296Z ##[endgroup]
+2026-12-08T07:27:42.6688209Z $ bash ./scripts/build-windows.sh --prefix D:/a/_temp/graft-suite-build
+2026-12-08T07:27:42.8572017Z $ bash ./scripts/bundle-ui.sh
+2026-12-08T07:27:43.2638401Z [36mvite v5.4.21 [32mbuilding for production...[36m[39m
+2026-12-08T07:27:43.3042063Z transforming...
+2026-12-08T07:27:43.4393313Z node_modules/@tanstack/react-router/dist/esm/index.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/index.js" was ignored.
+2026-12-08T07:27:43.5079273Z node_modules/@tanstack/react-router/dist/esm/utils.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/utils.js" was ignored.
+2026-12-08T07:27:43.5095094Z node_modules/@tanstack/react-router/dist/esm/ClientOnly.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/ClientOnly.js" was ignored.
+2026-12-08T07:27:43.5112095Z node_modules/@tanstack/react-router/dist/esm/useNavigate.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useNavigate.js" was ignored.
+2026-12-08T07:27:43.5189508Z node_modules/@tanstack/react-router/dist/esm/RouterProvider.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/RouterProvider.js" was ignored.
+2026-12-08T07:27:43.5196952Z node_modules/@tanstack/react-router/dist/esm/useBlocker.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useBlocker.js" was ignored.
+2026-12-08T07:27:43.5207464Z node_modules/@tanstack/react-router/dist/esm/useRouterState.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouterState.js" was ignored.
+2026-12-08T07:27:43.5213668Z node_modules/@tanstack/react-router/dist/esm/useLocation.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useLocation.js" was ignored.
+2026-12-08T07:27:43.5237420Z node_modules/@tanstack/react-router/dist/esm/HeadContent.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/HeadContent.js" was ignored.
+2026-12-08T07:27:43.5413588Z node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js" was ignored.
+2026-12-08T07:27:43.6345429Z node_modules/@mui/material/styles/styled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/styled.mjs" was ignored.
+2026-12-08T07:27:43.6355645Z node_modules/@mui/material/styles/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProvider.mjs" was ignored.
+2026-12-08T07:27:43.6366828Z node_modules/@mui/material/styles/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useThemeProps.mjs" was ignored.
+2026-12-08T07:27:43.6793330Z node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs" was ignored.
+2026-12-08T07:27:43.6804550Z node_modules/@tanstack/react-router/dist/esm/useRouter.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouter.js" was ignored.
+2026-12-08T07:27:43.6882806Z node_modules/@tanstack/react-router/dist/esm/Match.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Match.js" was ignored.
+2026-12-08T07:27:43.6909422Z node_modules/@tanstack/react-router/dist/esm/useMatch.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useMatch.js" was ignored.
+2026-12-08T07:27:43.6917566Z node_modules/@tanstack/react-router/dist/esm/link.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/link.js" was ignored.
+2026-12-08T07:27:43.6934642Z node_modules/@tanstack/react-router/dist/esm/Matches.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Matches.js" was ignored.
+2026-12-08T07:27:43.7000779Z node_modules/@tanstack/react-router/dist/esm/Asset.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Asset.js" was ignored.
+2026-12-08T07:27:43.7085089Z node_modules/@tanstack/react-router/dist/esm/routerContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/routerContext.js" was ignored.
+2026-12-08T07:27:43.7718618Z node_modules/@mui/material/styles/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useTheme.mjs" was ignored.
+2026-12-08T07:27:43.7730265Z node_modules/@mui/material/styles/ThemeProviderWithVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderWithVars.mjs" was ignored.
+2026-12-08T07:27:43.7802232Z node_modules/@mui/material/styles/adaptV4Theme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/adaptV4Theme.mjs" was ignored.
+2026-12-08T07:27:43.8688518Z node_modules/@mui/material/styles/ThemeProviderNoVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderNoVars.mjs" was ignored.
+2026-12-08T07:27:43.8692717Z node_modules/@mui/material/styles/defaultTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/defaultTheme.mjs" was ignored.
+2026-12-08T07:27:43.8867992Z node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js" was ignored.
+2026-12-08T07:27:43.9530765Z node_modules/@tanstack/react-router/dist/esm/matchContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/matchContext.js" was ignored.
+2026-12-08T07:27:43.9931528Z node_modules/@mui/material/utils/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/index.mjs" was ignored.
+2026-12-08T07:27:44.0299019Z node_modules/@mui/system/RtlProvider/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/RtlProvider/index.mjs" was ignored.
+2026-12-08T07:27:44.0311152Z node_modules/@mui/styled-engine/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/index.mjs" was ignored.
+2026-12-08T07:27:44.0331004Z node_modules/@mui/system/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/Stack.mjs" was ignored.
+2026-12-08T07:27:44.0337878Z node_modules/@tanstack/react-router/dist/esm/Transitioner.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Transitioner.js" was ignored.
+2026-12-08T07:27:44.0348875Z node_modules/@mui/system/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/Grid.mjs" was ignored.
+2026-12-08T07:27:44.0355028Z node_modules/@mui/system/Container/createContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/createContainer.mjs" was ignored.
+2026-12-08T07:27:44.0375325Z node_modules/@mui/system/cssVars/createCssVarsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/createCssVarsProvider.mjs" was ignored.
+2026-12-08T07:27:44.0514431Z node_modules/@mui/system/useThemeProps/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeProps/useThemeProps.mjs" was ignored.
+2026-12-08T07:27:44.1363879Z node_modules/@mui/material/FormControl/useFormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/useFormControl.mjs" was ignored.
+2026-12-08T07:27:44.1429801Z node_modules/@mui/material/RadioGroup/useRadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/useRadioGroup.mjs" was ignored.
+2026-12-08T07:27:44.1510825Z node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs" was ignored.
+2026-12-08T07:27:44.1513074Z node_modules/@mui/material/usePagination/usePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/usePagination/usePagination.mjs" was ignored.
+2026-12-08T07:27:44.1770065Z node_modules/@mui/system/createBox/createBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/createBox/createBox.mjs" was ignored.
+2026-12-08T07:27:44.1783742Z node_modules/@mui/system/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useTheme/useTheme.mjs" was ignored.
+2026-12-08T07:27:44.1787205Z node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs" was ignored.
+2026-12-08T07:27:44.1795520Z node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs" was ignored.
+2026-12-08T07:27:44.2362239Z node_modules/@mui/material/utils/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEnhancedEffect.mjs" was ignored.
+2026-12-08T07:27:44.2370466Z node_modules/@mui/material/utils/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useId.mjs" was ignored.
+2026-12-08T07:27:44.2373117Z node_modules/@mui/material/utils/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useControlled.mjs" was ignored.
+2026-12-08T07:27:44.2374187Z node_modules/@mui/material/utils/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEventCallback.mjs" was ignored.
+2026-12-08T07:27:44.2375005Z node_modules/@mui/material/utils/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useForkRef.mjs" was ignored.
+2026-12-08T07:27:44.2390404Z node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs" was ignored.
+2026-12-08T07:27:44.2392934Z node_modules/@mui/material/Pagination/Pagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Pagination/Pagination.mjs" was ignored.
+2026-12-08T07:27:44.2408952Z node_modules/@mui/material/Popper/Popper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/Popper.mjs" was ignored.
+2026-12-08T07:27:44.2420399Z node_modules/@mui/material/Autocomplete/Autocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Autocomplete/Autocomplete.mjs" was ignored.
+2026-12-08T07:27:44.2451104Z node_modules/@mui/material/Portal/Portal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Portal/Portal.mjs" was ignored.
+2026-12-08T07:27:44.2462257Z node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs" was ignored.
+2026-12-08T07:27:44.2479684Z node_modules/@mui/material/Fab/Fab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fab/Fab.mjs" was ignored.
+2026-12-08T07:27:44.2492550Z node_modules/@mui/material/PaginationItem/PaginationItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/PaginationItem/PaginationItem.mjs" was ignored.
+2026-12-08T07:27:44.2511486Z node_modules/@mui/material/DialogContentText/DialogContentText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContentText/DialogContentText.mjs" was ignored.
+2026-12-08T07:27:44.2520584Z node_modules/@mui/material/ListItemText/ListItemText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemText/ListItemText.mjs" was ignored.
+2026-12-08T07:27:44.2531107Z node_modules/@mui/material/ListItemButton/ListItemButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemButton/ListItemButton.mjs" was ignored.
+2026-12-08T07:27:44.2546652Z node_modules/@mui/material/Rating/Rating.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Rating/Rating.mjs" was ignored.
+2026-12-08T07:27:44.2571406Z node_modules/@mui/material/ImageListItem/ImageListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItem/ImageListItem.mjs" was ignored.
+2026-12-08T07:27:44.2581865Z node_modules/@mui/material/Stepper/Stepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/Stepper.mjs" was ignored.
+2026-12-08T07:27:44.2593147Z node_modules/@mui/material/AccordionActions/AccordionActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionActions/AccordionActions.mjs" was ignored.
+2026-12-08T07:27:44.2600238Z node_modules/@mui/material/Chip/Chip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Chip/Chip.mjs" was ignored.
+2026-12-08T07:27:44.2620129Z node_modules/@mui/material/Icon/Icon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Icon/Icon.mjs" was ignored.
+2026-12-08T07:27:44.2629205Z node_modules/@mui/material/Switch/Switch.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Switch/Switch.mjs" was ignored.
+2026-12-08T07:27:44.2645814Z node_modules/@mui/material/Step/Step.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/Step.mjs" was ignored.
+2026-12-08T07:27:44.2655010Z node_modules/@mui/material/ButtonBase/ButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/ButtonBase.mjs" was ignored.
+2026-12-08T07:27:44.2672593Z node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs" was ignored.
+2026-12-08T07:27:44.2694572Z node_modules/@mui/material/Radio/Radio.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/Radio.mjs" was ignored.
+2026-12-08T07:27:44.3004850Z node_modules/@mui/material/Button/Button.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Button/Button.mjs" was ignored.
+2026-12-08T07:27:44.3118340Z node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs" was ignored.
+2026-12-08T07:27:44.3133582Z node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs" was ignored.
+2026-12-08T07:27:44.3150818Z node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs" was ignored.
+2026-12-08T07:27:44.3167838Z node_modules/@mui/material/Select/Select.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/Select.mjs" was ignored.
+2026-12-08T07:27:44.3182965Z node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs" was ignored.
+2026-12-08T07:27:44.3193047Z node_modules/@mui/material/StepButton/StepButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepButton/StepButton.mjs" was ignored.
+2026-12-08T07:27:44.3206133Z node_modules/@mui/material/Fade/Fade.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fade/Fade.mjs" was ignored.
+2026-12-08T07:27:44.3217684Z node_modules/@mui/material/Grow/Grow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grow/Grow.mjs" was ignored.
+2026-12-08T07:27:44.3227484Z node_modules/@mui/material/StepLabel/StepLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepLabel/StepLabel.mjs" was ignored.
+2026-12-08T07:27:44.3240174Z node_modules/@mui/material/Slide/Slide.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slide/Slide.mjs" was ignored.
+2026-12-08T07:27:44.3255408Z node_modules/@mui/material/StepContent/StepContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepContent/StepContent.mjs" was ignored.
+2026-12-08T07:27:44.3265977Z node_modules/@mui/material/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stack/Stack.mjs" was ignored.
+2026-12-08T07:27:44.3272082Z node_modules/@mui/material/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Box/Box.mjs" was ignored.
+2026-12-08T07:27:44.3277625Z node_modules/@mui/material/StepConnector/StepConnector.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepConnector/StepConnector.mjs" was ignored.
+2026-12-08T07:27:44.3286675Z node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs" was ignored.
+2026-12-08T07:27:44.3288433Z node_modules/@mui/material/Stepper/StepperContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/StepperContext.mjs" was ignored.
+2026-12-08T07:27:44.3290355Z node_modules/@mui/material/Step/StepContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/StepContext.mjs" was ignored.
+2026-12-08T07:27:44.3292559Z node_modules/@mui/material/Slider/Slider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/Slider.mjs" was ignored.
+2026-12-08T07:27:44.3318198Z node_modules/@mui/material/InputAdornment/InputAdornment.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputAdornment/InputAdornment.mjs" was ignored.
+2026-12-08T07:27:44.3330162Z node_modules/@mui/material/StepIcon/StepIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepIcon/StepIcon.mjs" was ignored.
+2026-12-08T07:27:44.3341826Z node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs" was ignored.
+2026-12-08T07:27:44.3350961Z node_modules/@mui/material/Checkbox/Checkbox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Checkbox/Checkbox.mjs" was ignored.
+2026-12-08T07:27:44.3370121Z node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs" was ignored.
+2026-12-08T07:27:44.3395294Z node_modules/@mui/material/Input/Input.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Input/Input.mjs" was ignored.
+2026-12-08T07:27:44.3396664Z node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs" was ignored.
+2026-12-08T07:27:44.3406027Z node_modules/@mui/material/Popover/Popover.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popover/Popover.mjs" was ignored.
+2026-12-08T07:27:44.3424308Z node_modules/@mui/material/CardActionArea/CardActionArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActionArea/CardActionArea.mjs" was ignored.
+2026-12-08T07:27:44.3435525Z node_modules/@mui/material/IconButton/IconButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/IconButton/IconButton.mjs" was ignored.
+2026-12-08T07:27:44.3451150Z node_modules/@mui/material/InputLabel/InputLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputLabel/InputLabel.mjs" was ignored.
+2026-12-08T07:27:44.3464529Z node_modules/@mui/material/DialogTitle/DialogTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogTitle/DialogTitle.mjs" was ignored.
+2026-12-08T07:27:44.3474652Z node_modules/@mui/material/DialogActions/DialogActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogActions/DialogActions.mjs" was ignored.
+2026-12-08T07:27:44.3481351Z node_modules/@mui/material/SpeedDial/SpeedDial.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDial/SpeedDial.mjs" was ignored.
+2026-12-08T07:27:44.3502241Z node_modules/@mui/material/InputBase/InputBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputBase/InputBase.mjs" was ignored.
+2026-12-08T07:27:44.3523283Z node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs" was ignored.
+2026-12-08T07:27:44.3530877Z node_modules/@mui/material/Link/Link.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Link/Link.mjs" was ignored.
+2026-12-08T07:27:44.3544320Z node_modules/@mui/material/Divider/Divider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Divider/Divider.mjs" was ignored.
+2026-12-08T07:27:44.3554156Z node_modules/@mui/material/Badge/Badge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/Badge.mjs" was ignored.
+2026-12-08T07:27:44.3569129Z node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs" was ignored.
+2026-12-08T07:27:44.3576217Z node_modules/@mui/material/NoSsr/NoSsr.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NoSsr/NoSsr.mjs" was ignored.
+2026-12-08T07:27:44.3579619Z node_modules/@mui/material/Collapse/Collapse.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Collapse/Collapse.mjs" was ignored.
+2026-12-08T07:27:44.3598363Z node_modules/@mui/material/Alert/Alert.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Alert/Alert.mjs" was ignored.
+2026-12-08T07:27:44.3618135Z node_modules/@mui/material/FormGroup/FormGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormGroup/FormGroup.mjs" was ignored.
+2026-12-08T07:27:44.3626688Z node_modules/@mui/material/Menu/Menu.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Menu/Menu.mjs" was ignored.
+2026-12-08T07:27:44.3637985Z node_modules/@mui/material/CardActions/CardActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActions/CardActions.mjs" was ignored.
+2026-12-08T07:27:44.3645693Z node_modules/@mui/material/LinearProgress/LinearProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/LinearProgress/LinearProgress.mjs" was ignored.
+2026-12-08T07:27:44.3682926Z node_modules/@mui/material/ImageList/ImageList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageList.mjs" was ignored.
+2026-12-08T07:27:44.3693402Z node_modules/@mui/material/TableCell/TableCell.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableCell/TableCell.mjs" was ignored.
+2026-12-08T07:27:44.3709636Z node_modules/@mui/material/Accordion/Accordion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/Accordion.mjs" was ignored.
+2026-12-08T07:27:44.3724726Z node_modules/@mui/material/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Container/Container.mjs" was ignored.
+2026-12-08T07:27:44.3730930Z node_modules/@mui/material/Snackbar/Snackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/Snackbar.mjs" was ignored.
+2026-12-08T07:27:44.3747392Z node_modules/@mui/material/AppBar/AppBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AppBar/AppBar.mjs" was ignored.
+2026-12-08T07:27:44.3760678Z node_modules/@mui/material/FormHelperText/FormHelperText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormHelperText/FormHelperText.mjs" was ignored.
+2026-12-08T07:27:44.3770653Z node_modules/@mui/material/Drawer/Drawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Drawer/Drawer.mjs" was ignored.
+2026-12-08T07:27:44.3790761Z node_modules/@mui/material/DialogContent/DialogContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContent/DialogContent.mjs" was ignored.
+2026-12-08T07:27:44.3952454Z node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs" was ignored.
+2026-12-08T07:27:44.3967185Z node_modules/@mui/material/CircularProgress/CircularProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CircularProgress/CircularProgress.mjs" was ignored.
+2026-12-08T07:27:44.3981660Z node_modules/@mui/material/MenuList/MenuList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuList.mjs" was ignored.
+2026-12-08T07:27:44.4002527Z node_modules/@mui/material/Table/Table.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Table.mjs" was ignored.
+2026-12-08T07:27:44.4011514Z node_modules/@mui/material/FormControl/FormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControl.mjs" was ignored.
+2026-12-08T07:27:44.4023141Z node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs" was ignored.
+2026-12-08T07:27:44.4033527Z node_modules/@mui/material/ToggleButton/ToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/ToggleButton.mjs" was ignored.
+2026-12-08T07:27:44.4048897Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs" was ignored.
+2026-12-08T07:27:44.4062699Z node_modules/@mui/material/Toolbar/Toolbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Toolbar/Toolbar.mjs" was ignored.
+2026-12-08T07:27:44.4069804Z node_modules/@mui/material/TableRow/TableRow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableRow/TableRow.mjs" was ignored.
+2026-12-08T07:27:44.4077568Z node_modules/@mui/material/NativeSelect/NativeSelect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelect.mjs" was ignored.
+2026-12-08T07:27:44.4088613Z node_modules/@mui/material/TablePagination/TablePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePagination/TablePagination.mjs" was ignored.
+2026-12-08T07:27:44.4106756Z node_modules/@mui/material/ListSubheader/ListSubheader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListSubheader/ListSubheader.mjs" was ignored.
+2026-12-08T07:27:44.4114710Z node_modules/@mui/material/Avatar/Avatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Avatar/Avatar.mjs" was ignored.
+2026-12-08T07:27:44.4126668Z node_modules/@mui/material/TextField/TextField.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextField/TextField.mjs" was ignored.
+2026-12-08T07:27:44.4141678Z node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs" was ignored.
+2026-12-08T07:27:44.4152869Z node_modules/@mui/material/Modal/Modal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/Modal.mjs" was ignored.
+2026-12-08T07:27:44.4167114Z node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs" was ignored.
+2026-12-08T07:27:44.4177765Z node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs" was ignored.
+2026-12-08T07:27:44.4195106Z node_modules/@mui/material/Zoom/Zoom.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Zoom/Zoom.mjs" was ignored.
+2026-12-08T07:27:44.4205689Z node_modules/@mui/material/Tooltip/Tooltip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tooltip/Tooltip.mjs" was ignored.
+2026-12-08T07:27:44.4226535Z node_modules/@mui/material/Tabs/Tabs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/Tabs.mjs" was ignored.
+2026-12-08T07:27:44.4253677Z node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs" was ignored.
+2026-12-08T07:27:44.4261867Z node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs" was ignored.
+2026-12-08T07:27:44.4267655Z node_modules/@mui/material/TableContainer/TableContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableContainer/TableContainer.mjs" was ignored.
+2026-12-08T07:27:44.4273452Z node_modules/@mui/material/TableBody/TableBody.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableBody/TableBody.mjs" was ignored.
+2026-12-08T07:27:44.4284757Z node_modules/@mui/material/Typography/Typography.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Typography/Typography.mjs" was ignored.
+2026-12-08T07:27:44.4297610Z node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs" was ignored.
+2026-12-08T07:27:44.4320291Z node_modules/@mui/material/CardMedia/CardMedia.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardMedia/CardMedia.mjs" was ignored.
+2026-12-08T07:27:44.4327127Z node_modules/@mui/material/TableFooter/TableFooter.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableFooter/TableFooter.mjs" was ignored.
+2026-12-08T07:27:44.4334557Z node_modules/@mui/material/TableHead/TableHead.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableHead/TableHead.mjs" was ignored.
+2026-12-08T07:27:44.4340576Z node_modules/@mui/material/AlertTitle/AlertTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AlertTitle/AlertTitle.mjs" was ignored.
+2026-12-08T07:27:44.4347937Z node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs" was ignored.
+2026-12-08T07:27:44.4357478Z node_modules/@mui/material/MobileStepper/MobileStepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MobileStepper/MobileStepper.mjs" was ignored.
+2026-12-08T07:27:44.4370608Z node_modules/@mui/material/FilledInput/FilledInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FilledInput/FilledInput.mjs" was ignored.
+2026-12-08T07:27:44.4385473Z node_modules/@mui/material/ListItem/ListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItem/ListItem.mjs" was ignored.
+2026-12-08T07:27:44.4397541Z node_modules/@mui/material/FormLabel/FormLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormLabel/FormLabel.mjs" was ignored.
+2026-12-08T07:27:44.4406730Z node_modules/@mui/material/SvgIcon/createSvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/createSvgIcon.mjs" was ignored.
+2026-12-08T07:27:44.4410831Z node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs" was ignored.
+2026-12-08T07:27:44.4421844Z node_modules/@mui/material/SvgIcon/SvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/SvgIcon.mjs" was ignored.
+2026-12-08T07:27:44.4430724Z node_modules/@mui/material/List/List.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/List.mjs" was ignored.
+2026-12-08T07:27:44.4438673Z node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs" was ignored.
+2026-12-08T07:27:44.4449625Z node_modules/@mui/material/CardContent/CardContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardContent/CardContent.mjs" was ignored.
+2026-12-08T07:27:44.4467083Z node_modules/@mui/material/CardHeader/CardHeader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardHeader/CardHeader.mjs" was ignored.
+2026-12-08T07:27:44.4475384Z node_modules/@mui/material/CssBaseline/CssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CssBaseline/CssBaseline.mjs" was ignored.
+2026-12-08T07:27:44.4481511Z node_modules/@mui/material/Paper/Paper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Paper/Paper.mjs" was ignored.
+2026-12-08T07:27:44.4491794Z node_modules/@mui/material/Skeleton/Skeleton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Skeleton/Skeleton.mjs" was ignored.
+2026-12-08T07:27:44.4501463Z node_modules/@mui/material/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grid/Grid.mjs" was ignored.
+2026-12-08T07:27:44.4509034Z node_modules/@mui/material/Dialog/Dialog.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/Dialog.mjs" was ignored.
+2026-12-08T07:27:44.4524137Z node_modules/@mui/material/Card/Card.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Card/Card.mjs" was ignored.
+2026-12-08T07:27:44.4531609Z node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs" was ignored.
+2026-12-08T07:27:44.4543384Z node_modules/@mui/material/RadioGroup/RadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroup.mjs" was ignored.
+2026-12-08T07:27:44.4552729Z node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs" was ignored.
+2026-12-08T07:27:44.4559897Z node_modules/@mui/material/Tab/Tab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tab/Tab.mjs" was ignored.
+2026-12-08T07:27:44.4572212Z node_modules/@mui/material/MenuItem/MenuItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuItem/MenuItem.mjs" was ignored.
+2026-12-08T07:27:44.4590082Z node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs" was ignored.
+2026-12-08T07:27:44.4598013Z node_modules/@mui/material/Backdrop/Backdrop.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Backdrop/Backdrop.mjs" was ignored.
+2026-12-08T07:27:44.4606187Z node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs" was ignored.
+2026-12-08T07:27:44.4614666Z node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs" was ignored.
+2026-12-08T07:27:44.4620880Z node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs" was ignored.
+2026-12-08T07:27:44.4625350Z node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs" was ignored.
+2026-12-08T07:27:44.4640795Z node_modules/@mui/system/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/Container.mjs" was ignored.
+2026-12-08T07:27:44.4644283Z node_modules/@mui/system/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Box/Box.mjs" was ignored.
+2026-12-08T07:27:44.4667573Z node_modules/@mui/system/Stack/createStack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/createStack.mjs" was ignored.
+2026-12-08T07:27:44.4676049Z node_modules/@mui/system/Grid/createGrid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/createGrid.mjs" was ignored.
+2026-12-08T07:27:44.5117529Z node_modules/@mui/material/internal/svg-icons/Close.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Close.mjs" was ignored.
+2026-12-08T07:27:44.5125542Z node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs" was ignored.
+2026-12-08T07:27:44.5128330Z node_modules/@mui/material/utils/useSlot.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useSlot.mjs" was ignored.
+2026-12-08T07:27:44.5148801Z node_modules/@mui/material/transitions/useReducedMotion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/transitions/useReducedMotion.mjs" was ignored.
+2026-12-08T07:27:44.5152184Z node_modules/@mui/material/internal/svg-icons/FirstPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/FirstPage.mjs" was ignored.
+2026-12-08T07:27:44.5154693Z node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs" was ignored.
+2026-12-08T07:27:44.5156924Z node_modules/@mui/material/internal/svg-icons/LastPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/LastPage.mjs" was ignored.
+2026-12-08T07:27:44.5159172Z node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs" was ignored.
+2026-12-08T07:27:44.5167113Z node_modules/@mui/material/internal/svg-icons/Star.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Star.mjs" was ignored.
+2026-12-08T07:27:44.5170460Z node_modules/@mui/material/internal/svg-icons/StarBorder.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/StarBorder.mjs" was ignored.
+2026-12-08T07:27:44.5173740Z node_modules/@mui/material/internal/svg-icons/Cancel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Cancel.mjs" was ignored.
+2026-12-08T07:27:44.5177938Z node_modules/@mui/material/useLazyRipple/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/index.mjs" was ignored.
+2026-12-08T07:27:44.5211722Z node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs" was ignored.
+2026-12-08T07:27:44.5214496Z node_modules/@mui/material/FormControl/FormControlContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControlContext.mjs" was ignored.
+2026-12-08T07:27:44.5216735Z node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs" was ignored.
+2026-12-08T07:27:44.5229312Z node_modules/@mui/material/Popper/BasePopper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/BasePopper.mjs" was ignored.
+2026-12-08T07:27:44.5342010Z node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs" was ignored.
+2026-12-08T07:27:44.5359660Z node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs" was ignored.
+2026-12-08T07:27:44.5362341Z node_modules/@mui/material/internal/svg-icons/Warning.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Warning.mjs" was ignored.
+2026-12-08T07:27:44.5365514Z node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs" was ignored.
+2026-12-08T07:27:44.5367491Z node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs" was ignored.
+2026-12-08T07:27:44.5369598Z node_modules/@mui/material/internal/svg-icons/CheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBox.mjs" was ignored.
+2026-12-08T07:27:44.5384606Z node_modules/@mui/material/Badge/useBadge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/useBadge.mjs" was ignored.
+2026-12-08T07:27:44.5388398Z node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs" was ignored.
+2026-12-08T07:27:44.5390701Z node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs" was ignored.
+2026-12-08T07:27:44.5392854Z node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs" was ignored.
+2026-12-08T07:27:44.5394970Z node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs" was ignored.
+2026-12-08T07:27:44.5398174Z node_modules/@mui/material/Slider/useSlider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/useSlider.mjs" was ignored.
+2026-12-08T07:27:44.5416697Z node_modules/@mui/material/utils/focusWithVisible.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/focusWithVisible.mjs" was ignored.
+2026-12-08T07:27:44.5417884Z node_modules/@mui/material/Snackbar/useSnackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/useSnackbar.mjs" was ignored.
+2026-12-08T07:27:44.5425885Z node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs" was ignored.
+2026-12-08T07:27:44.5430135Z node_modules/@mui/material/internal/svg-icons/Person.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Person.mjs" was ignored.
+2026-12-08T07:27:44.5432816Z node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs" was ignored.
+2026-12-08T07:27:44.5435268Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs" was ignored.
+2026-12-08T07:27:44.5437709Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs" was ignored.
+2026-12-08T07:27:44.5440491Z node_modules/@mui/material/Modal/useModal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/useModal.mjs" was ignored.
+2026-12-08T07:27:44.5446983Z node_modules/@mui/material/internal/svg-icons/Add.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Add.mjs" was ignored.
+2026-12-08T07:27:44.5532386Z node_modules/@mui/material/Table/Tablelvl2Context.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Tablelvl2Context.mjs" was ignored.
+2026-12-08T07:27:44.5534569Z node_modules/@mui/material/ImageList/ImageListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageListContext.mjs" was ignored.
+2026-12-08T07:27:44.5536338Z node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs" was ignored.
+2026-12-08T07:27:44.5547327Z node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs" was ignored.
+2026-12-08T07:27:44.5553196Z node_modules/@mui/material/List/ListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/ListContext.mjs" was ignored.
+2026-12-08T07:27:44.5556024Z node_modules/@mui/material/Slider/SliderValueLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/SliderValueLabel.mjs" was ignored.
+2026-12-08T07:27:44.5560116Z node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs" was ignored.
+2026-12-08T07:27:44.5562887Z node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs" was ignored.
+2026-12-08T07:27:44.5573001Z node_modules/@mui/material/MenuList/MenuListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuListContext.mjs" was ignored.
+2026-12-08T07:27:44.5575410Z node_modules/@mui/material/Radio/RadioButtonIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/RadioButtonIcon.mjs" was ignored.
+2026-12-08T07:27:44.5583559Z node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs" was ignored.
+2026-12-08T07:27:44.5592065Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs" was ignored.
+2026-12-08T07:27:44.5593365Z node_modules/@mui/material/Dialog/DialogContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/DialogContext.mjs" was ignored.
+2026-12-08T07:27:44.5595191Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs" was ignored.
+2026-12-08T07:27:44.5596498Z node_modules/@mui/material/Table/TableContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/TableContext.mjs" was ignored.
+2026-12-08T07:27:44.5598146Z node_modules/@mui/material/internal/Transition.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/Transition.mjs" was ignored.
+2026-12-08T07:27:44.5615826Z node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs" was ignored.
+2026-12-08T07:27:44.5621798Z node_modules/@mui/material/Accordion/AccordionContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/AccordionContext.mjs" was ignored.
+2026-12-08T07:27:44.5624011Z node_modules/@mui/material/internal/SwitchBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/SwitchBase.mjs" was ignored.
+2026-12-08T07:27:44.5635407Z node_modules/@mui/material/Tabs/ScrollbarSize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/ScrollbarSize.mjs" was ignored.
+2026-12-08T07:27:44.5640209Z node_modules/@mui/material/ButtonBase/TouchRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/TouchRipple.mjs" was ignored.
+2026-12-08T07:27:44.5653437Z node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs" was ignored.
+2026-12-08T07:27:44.5661946Z node_modules/@mui/utils/useControlled/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useControlled/useControlled.mjs" was ignored.
+2026-12-08T07:27:44.5667467Z node_modules/@mui/material/ButtonBase/useButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/useButtonBase.mjs" was ignored.
+2026-12-08T07:27:44.5679135Z node_modules/@mui/material/Select/SelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/SelectInput.mjs" was ignored.
+2026-12-08T07:27:44.5757313Z node_modules/@mui/utils/useId/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useId/useId.mjs" was ignored.
+2026-12-08T07:27:44.5759967Z node_modules/@mui/utils/useEventCallback/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEventCallback/useEventCallback.mjs" was ignored.
+2026-12-08T07:27:44.5765814Z node_modules/@mui/utils/useForkRef/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForkRef/useForkRef.mjs" was ignored.
+2026-12-08T07:27:44.5779827Z node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs" was ignored.
+2026-12-08T07:27:44.5796323Z node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs" was ignored.
+2026-12-08T07:27:44.5891982Z node_modules/@mui/utils/useSlotProps/useSlotProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useSlotProps/useSlotProps.mjs" was ignored.
+2026-12-08T07:27:44.5897106Z node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs" was ignored.
+2026-12-08T07:27:44.5899745Z node_modules/@mui/utils/useTimeout/useTimeout.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useTimeout/useTimeout.mjs" was ignored.
+2026-12-08T07:27:44.5916828Z node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs" was ignored.
+2026-12-08T07:27:44.5933154Z node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+2026-12-08T07:27:44.6119982Z node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs" was ignored.
+2026-12-08T07:27:44.6123820Z node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs" was ignored.
+2026-12-08T07:27:44.6136896Z node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs" was ignored.
+2026-12-08T07:27:44.6140271Z node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs" was ignored.
+2026-12-08T07:27:44.6141780Z node_modules/@mui/private-theming/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/useTheme.mjs" was ignored.
+2026-12-08T07:27:44.6150951Z node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+2026-12-08T07:27:44.6155886Z node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs" was ignored.
+2026-12-08T07:27:44.6222234Z node_modules/@mui/material/ButtonBase/Ripple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/Ripple.mjs" was ignored.
+2026-12-08T07:27:44.6292295Z node_modules/@mui/utils/useLazyRef/useLazyRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useLazyRef/useLazyRef.mjs" was ignored.
+2026-12-08T07:27:44.6300965Z node_modules/@mui/utils/useOnMount/useOnMount.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useOnMount/useOnMount.mjs" was ignored.
+2026-12-08T07:27:44.6347177Z node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs" was ignored.
+2026-12-08T07:27:44.6399267Z node_modules/@mui/private-theming/useTheme/ThemeContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/ThemeContext.mjs" was ignored.
+2026-12-08T07:27:45.6326176Z [32m✓[39m 1132 modules transformed.
+2026-12-08T07:27:46.0645883Z rendering chunks...
+2026-12-08T07:27:46.0735169Z computing gzip size...
+2026-12-08T07:27:46.1092824Z [2m../dist-build.VQbL12/[22m[32mindex.html                                             [39m[1m[2m    0.84 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+2026-12-08T07:27:46.1093695Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-vietnamese-500-normal-D5uyRgRh.woff2  [39m[1m[2m    4.40 kB[22m[1m[22m
+2026-12-08T07:27:46.1094767Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-vietnamese-400-normal-Bnau2CLm.woff2  [39m[1m[2m    4.41 kB[22m[1m[22m
+2026-12-08T07:27:46.1095382Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-vietnamese-600-normal-H15QO8_e.woff2  [39m[1m[2m    4.42 kB[22m[1m[22m
+2026-12-08T07:27:46.1095937Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-vietnamese-400-normal-CqhFJi2d.woff   [39m[1m[2m    6.10 kB[22m[1m[22m
+2026-12-08T07:27:46.1096819Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-vietnamese-500-normal-CEBkARC3.woff   [39m[1m[2m    6.11 kB[22m[1m[22m
+2026-12-08T07:27:46.1097374Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-vietnamese-600-normal-CSUGlkn-.woff   [39m[1m[2m    6.12 kB[22m[1m[22m
+2026-12-08T07:27:46.1098153Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-ext-400-normal-BwhSUGox.woff2   [39m[1m[2m    8.88 kB[22m[1m[22m
+2026-12-08T07:27:46.1099215Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-ext-600-normal-BQP2yqCw.woff2   [39m[1m[2m    8.88 kB[22m[1m[22m
+2026-12-08T07:27:46.1100389Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-ext-500-normal-Cxyf1Dy_.woff2   [39m[1m[2m    8.90 kB[22m[1m[22m
+2026-12-08T07:27:46.1101547Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-ext-400-normal-CDNMqcO0.woff    [39m[1m[2m   11.72 kB[22m[1m[22m
+2026-12-08T07:27:46.1102417Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-ext-500-normal-C8wyNoyf.woff    [39m[1m[2m   11.73 kB[22m[1m[22m
+2026-12-08T07:27:46.1103284Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-ext-600-normal-zG757KrV.woff    [39m[1m[2m   11.74 kB[22m[1m[22m
+2026-12-08T07:27:46.1104116Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-600-normal-D3kMOEdx.woff2       [39m[1m[2m   20.82 kB[22m[1m[22m
+2026-12-08T07:27:46.1104945Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-400-normal-CwTt76Nb.woff2       [39m[1m[2m   20.94 kB[22m[1m[22m
+2026-12-08T07:27:46.1105819Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-500-normal-D4gjcAEH.woff2       [39m[1m[2m   20.96 kB[22m[1m[22m
+2026-12-08T07:27:46.1107132Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-600-normal-DrhsX45A.woff        [39m[1m[2m   26.16 kB[22m[1m[22m
+2026-12-08T07:27:46.1107920Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-400-normal-DbL9V62D.woff        [39m[1m[2m   26.16 kB[22m[1m[22m
+2026-12-08T07:27:46.1108469Z [2m../dist-build.VQbL12/[22m[32massets/mona-sans-latin-500-normal-B6hf8f-Q.woff        [39m[1m[2m   26.20 kB[22m[1m[22m
+2026-12-08T07:27:46.1109027Z [2m../dist-build.VQbL12/[22m[32massets/monaspace-neon-latin-400-normal-BZtV1wRa.woff2  [39m[1m[2m   44.48 kB[22m[1m[22m
+2026-12-08T07:27:46.1109706Z [2m../dist-build.VQbL12/[22m[32massets/monaspace-neon-latin-600-normal-BVZIHbcX.woff2  [39m[1m[2m   44.63 kB[22m[1m[22m
+2026-12-08T07:27:46.1110260Z [2m../dist-build.VQbL12/[22m[32massets/monaspace-neon-latin-600-normal-De8kyBBo.woff   [39m[1m[2m   49.12 kB[22m[1m[22m
+2026-12-08T07:27:46.1110816Z [2m../dist-build.VQbL12/[22m[32massets/monaspace-neon-latin-400-normal-DVFelWsN.woff   [39m[1m[2m   49.36 kB[22m[1m[22m
+2026-12-08T07:27:46.1111382Z [2m../dist-build.VQbL12/[22m[36massets/main.js                                         [39m[1m[33m2,231.45 kB[39m[22m[2m │ gzip: 433.55 kB[22m
+2026-12-08T07:27:46.1111752Z [32m✓ built in 2.83s[39m
+2026-12-08T07:27:47.6441222Z [2mmise[0m [2mby @jdx[0m – installing 3 tools
+2026-12-08T07:27:49.3098736Z [2mmise[0m [38;5;10m✓[0m [34mgithub:ashleydavis/what-changed[0m@0.0.6  1.7s  [2mwhat-changed-windows-x64.zip[0m
+2026-12-08T07:27:50.6455910Z [2mmise[0m [36m██████████████[0m[31m[0m[2m░░[0m 1/3 · 3.0s
+2026-12-08T07:27:50.6457125Z   [34mbun[0m@1.3.14                             bun -v      3.0s
+2026-12-08T07:27:50.6457396Z   [34mnode[0m@24.15.0                           extracting  3.0s
+2026-12-08T07:27:51.1320465Z [2mmise[0m [34mbun[0m@1.3.14 1.3.14
+2026-12-08T07:27:51.1784833Z [2mmise[0m [38;5;10m✓[0m [34mbun[0m@1.3.14                             3.5s  [2mbun-windows-x64.zip[0m
+2026-12-08T07:27:52.7624220Z [2mmise[0m [34mnode[0m@24.15.0 v24.15.0
+2026-12-08T07:27:52.9698579Z [2mmise[0m [34mnode[0m@24.15.0 11.12.1
+2026-12-08T07:27:53.1088382Z [2mmise[0m [38;5;10m✓[0m [34mnode[0m@24.15.0                           5.5s  [2mnode-v24.15.0-win-x64.zip[0m
+2026-12-08T07:27:53.1091610Z [2mmise[0m [36m████████████████[0m[31m[0m[2m[0m 3/3 · installed 3 tools in 5.5s
+2026-12-08T07:27:53.1454061Z [33mmise[0m [33mWARN[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+2026-12-08T07:27:55.9953255Z Built into D:/a/_temp/graft-suite-build/graft
+2026-12-08T07:27:56.0147374Z ##[group]Run set +e
+2026-12-08T07:27:56.0147568Z [36;1mset +e[0m
+2026-12-08T07:27:56.0147707Z [36;1mtelem="$RUNNER_TEMP/telemetry.log"[0m
+2026-12-08T07:27:56.0147874Z [36;1m([0m
+2026-12-08T07:27:56.0148011Z [36;1m  while true; do[0m
+2026-12-08T07:27:56.0148315Z [36;1m    free_kb="$(wmic OS get FreePhysicalMemory /value 2>/dev/null | tr -d '\r' | awk -F= '/FreePhysicalMemory=/{print $2}')"[0m
+2026-12-08T07:27:56.0148666Z [36;1m    procs="$(tasklist //fo csv //nh 2>/dev/null | wc -l)"[0m
+2026-12-08T07:27:56.0148960Z [36;1m    echo "TELEMETRY $(date +%H:%M:%S) image=$ImageVersion free_kb=$free_kb processes=$procs"[0m
+2026-12-08T07:27:56.0149209Z [36;1m    sleep 10[0m
+2026-12-08T07:27:56.0149334Z [36;1m  done[0m
+2026-12-08T07:27:56.0149455Z [36;1m) > "$telem" 2>&1 &[0m
+2026-12-08T07:27:56.0149593Z [36;1mtelem_pid=$![0m
+2026-12-08T07:27:56.0149712Z [36;1m[0m
+2026-12-08T07:27:56.0149822Z [36;1mlog="$RUNNER_TEMP/suite.log"[0m
+2026-12-08T07:27:56.0150008Z [36;1mecho "image $ImageVersion"[0m
+2026-12-08T07:27:56.0150174Z [36;1mbun run test:smoke 2>&1 | tee "$log"[0m
+2026-12-08T07:27:56.0150349Z [36;1mstatus=${PIPESTATUS[0]}[0m
+2026-12-08T07:27:56.0150516Z [36;1mkill "$telem_pid" 2>/dev/null || true[0m
+2026-12-08T07:27:56.0150856Z [36;1m[0m
+2026-12-08T07:27:56.0151006Z [36;1mecho "suite status $status on image $ImageVersion"[0m
+2026-12-08T07:27:56.0151342Z [36;1mgrep -E "dofork|fork: retry|Resource temporarily unavailable|FAILED:|Passed [0-9]+, failed" "$log" | tail -30[0m
+2026-12-08T07:27:56.0151645Z [36;1mecho "free memory at the end:"[0m
+2026-12-08T07:27:56.0152031Z [36;1mwmic OS get FreePhysicalMemory,TotalVisibleMemorySize /value 2>/dev/null | tr -d '\r' | grep -E "Memory|Size"[0m
+2026-12-08T07:27:56.0152383Z [36;1m[0m
+2026-12-08T07:27:56.0152574Z [36;1mif grep -qE "dofork|fork: retry|Resource temporarily unavailable" "$log"; then[0m
+2026-12-08T07:27:56.0153019Z [36;1m  pwsh -NoProfile -Command "Get-WinEvent -LogName Application -MaxEvents 100 | Format-List | Out-File -Encoding utf8 '$RUNNER_TEMP/events.log'" || true[0m
+2026-12-08T07:27:56.0153720Z [36;1m  pwsh -NoProfile -Command "Get-WinEvent -LogName System -MaxEvents 100 | Format-List | Out-File -Append -Encoding utf8 '$RUNNER_TEMP/events.log'" || true[0m
+2026-12-08T07:27:56.0154077Z [36;1m  exit 1[0m
+2026-12-08T07:27:56.0154191Z [36;1mfi[0m
+2026-12-08T07:27:56.0154307Z [36;1mif [ "$status" -ne 0 ]; then[0m
+2026-12-08T07:27:56.0154454Z [36;1m  exit 1[0m
+2026-12-08T07:27:56.0154562Z [36;1mfi[0m
+2026-12-08T07:27:56.0163363Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-08T07:27:56.0163591Z env:
+2026-12-08T07:27:56.0163707Z   MISE_LOG_LEVEL: info
+2026-12-08T07:27:56.0165229Z   GITHUB_TOKEN: ***
+2026-12-08T07:27:56.0165369Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:27:56.0165525Z   MISE_YES: 1
+2026-12-08T07:27:56.0165659Z   ZIGGY_SMOKE_BUILD: D:/a/_temp/graft-suite-build
+2026-12-08T07:27:56.0165841Z ##[endgroup]
+2026-12-08T07:27:56.0487449Z image 20261129.326.1
+2026-12-08T07:27:56.1502314Z $ bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke
+2026-12-08T07:27:56.3715313Z Building the template for windows...
+2026-12-08T07:27:56.5775056Z --- about-page
+2026-12-08T07:28:02.6286854Z PASSED: about-page
+2026-12-08T07:28:02.6924499Z --- active-pane-in-view
+2026-12-08T07:28:03.1503741Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-active-pane-in-view-AAnixb/repo:
+2026-12-08T07:28:03.1817212Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:28:03.1817492Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:28:03.1817661Z 45fd1d6 Add the readme
+2026-12-08T07:28:05.5890964Z /d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+2026-12-08T07:28:08.0553810Z /d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+2026-12-08T07:28:11.8483332Z PASSED: active-pane-in-view
+2026-12-08T07:28:11.9276674Z --- breadcrumb-collapse
+2026-12-08T07:28:12.4499018Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-collapse-A5XWn3/repo:
+2026-12-08T07:28:12.5288419Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:28:12.5288720Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:28:12.5288900Z 45fd1d6 Add the readme
+2026-12-08T07:28:24.3185289Z PASSED: breadcrumb-collapse
+2026-12-08T07:28:24.3977167Z --- breadcrumb-drop-downs
+2026-12-08T07:28:24.8399448Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-drop-downs-NsxPQW/repo:
+2026-12-08T07:28:24.8716471Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:28:24.8716927Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:28:24.8717188Z 45fd1d6 Add the readme
+2026-12-08T07:28:34.6184946Z PASSED: breadcrumb-drop-downs
+2026-12-08T07:28:34.6818379Z --- breadcrumb-trail
+2026-12-08T07:28:35.1395839Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-breadcrumb-trail-xbCYnm/repo:
+2026-12-08T07:28:35.1551807Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:28:35.1552191Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:28:35.1552752Z 45fd1d6 Add the readme
+2026-12-08T07:28:45.5418712Z PASSED: breadcrumb-trail
+2026-12-08T07:28:45.5934071Z --- changes-commit
+2026-12-08T07:28:46.0477659Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-dqTJwU/repo:
+2026-12-08T07:28:46.0799542Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:28:46.0799822Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:28:46.0799996Z 45fd1d6 Add the readme
+2026-12-08T07:28:57.7233413Z PASSED: changes-commit
+2026-12-08T07:28:57.7863952Z --- changes-commit-cancel
+2026-12-08T07:28:58.2139141Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-commit-cancel-RsLPyU/repo:
+2026-12-08T07:28:58.2446707Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:28:58.2447007Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:28:58.2447192Z 45fd1d6 Add the readme
+2026-12-08T07:29:11.8243276Z PASSED: changes-commit-cancel
+2026-12-08T07:29:11.8989222Z --- changes-stage
+2026-12-08T07:29:12.3422500Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-changes-stage-mAzjgv/repo:
+2026-12-08T07:29:12.3739361Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:29:12.3739664Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:29:12.3739841Z 45fd1d6 Add the readme
+2026-12-08T07:29:26.4461406Z PASSED: changes-stage
+2026-12-08T07:29:26.5253053Z --- command-palette
+2026-12-08T07:29:26.9683979Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-command-palette-eLMMbT/repo:
+2026-12-08T07:29:26.9843404Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:29:26.9843693Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:29:26.9843877Z 45fd1d6 Add the readme
+2026-12-08T07:29:40.5826846Z PASSED: command-palette
+2026-12-08T07:29:40.6458695Z --- commit-author-row
+2026-12-08T07:29:41.1199254Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-author-row-dyXWJy/repo:
+2026-12-08T07:29:41.1515323Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:29:41.1515724Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:29:41.1515997Z 45fd1d6 Add the readme
+2026-12-08T07:29:41.1833361Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:29:41.2936010Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:29:46.5421362Z PASSED: commit-author-row
+2026-12-08T07:29:46.6169880Z --- commit-badges
+2026-12-08T07:29:47.1020495Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-badges-YdJzxo/repo:
+2026-12-08T07:29:47.1334525Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:29:47.1335764Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:29:47.1335948Z 45fd1d6 Add the readme
+2026-12-08T07:29:54.7109220Z PASSED: commit-badges
+2026-12-08T07:29:54.7898193Z --- commit-branch-options
+2026-12-08T07:29:55.2324318Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branch-options-GWf2aP/repo:
+2026-12-08T07:29:55.2635891Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:29:55.2636291Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:29:55.2636573Z 45fd1d6 Add the readme
+2026-12-08T07:30:03.8032967Z PASSED: commit-branch-options
+2026-12-08T07:30:03.8826137Z --- commit-branches
+2026-12-08T07:30:04.3720980Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-branches-pibq5e/repo:
+2026-12-08T07:30:04.4031602Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:30:04.4031904Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:30:04.4032090Z 45fd1d6 Add the readme
+2026-12-08T07:30:04.8770872Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:30:10.1304710Z PASSED: commit-branches
+2026-12-08T07:30:10.2093817Z --- commit-columns
+2026-12-08T07:30:10.6833152Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-vvJzWj/repo:
+2026-12-08T07:30:10.7153449Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:30:10.7154352Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:30:10.7155180Z 45fd1d6 Add the readme
+2026-12-08T07:30:16.6755617Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-vvJzWj/long-repo:
+2026-12-08T07:30:16.7071437Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:30:16.7071734Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:30:16.7071912Z 45fd1d6 Add the readme
+2026-12-08T07:30:22.5943602Z PASSED: commit-columns
+2026-12-08T07:30:22.6580771Z --- commit-columns-close
+2026-12-08T07:30:23.4776545Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-columns-close-rV0jpD/repo:
+2026-12-08T07:30:23.5093819Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:30:23.5094311Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:30:23.5094590Z 45fd1d6 Add the readme
+2026-12-08T07:30:38.8117224Z PASSED: commit-columns-close
+2026-12-08T07:30:38.8839393Z --- commit-file-in-view
+2026-12-08T07:30:39.3349616Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-in-view-DX0G2R/repo:
+2026-12-08T07:30:39.3610855Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:30:39.3611251Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:30:39.3611523Z 45fd1d6 Add the readme
+2026-12-08T07:31:01.3660045Z PASSED: commit-file-in-view
+2026-12-08T07:31:01.4451478Z --- commit-file-keys
+2026-12-08T07:31:01.9193235Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-keys-6ijw1J/repo:
+2026-12-08T07:31:01.9510751Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:31:01.9511208Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:31:01.9511479Z 45fd1d6 Add the readme
+2026-12-08T07:31:01.9828420Z warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:31:01.9829314Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:31:15.1995719Z PASSED: commit-file-keys
+2026-12-08T07:31:15.2629546Z --- commit-file-literal-path
+2026-12-08T07:31:15.7056786Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-file-literal-path-FERgoD/repo:
+2026-12-08T07:31:15.7371372Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:31:15.7371663Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:31:15.7371849Z 45fd1d6 Add the readme
+2026-12-08T07:31:21.7774239Z PASSED: commit-file-literal-path
+2026-12-08T07:31:21.8697130Z --- commit-hash-file
+2026-12-08T07:31:22.3269884Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-hash-file-YQ6HiK/repo:
+2026-12-08T07:31:22.3417786Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:31:22.3418146Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:31:22.3418411Z 45fd1d6 Add the readme
+2026-12-08T07:31:28.6943805Z PASSED: commit-hash-file
+2026-12-08T07:31:28.7725116Z --- commit-info-copy
+2026-12-08T07:31:29.2300069Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-uTwiCk/repo:
+2026-12-08T07:31:29.2456393Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:31:29.2456755Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:31:29.2457028Z 45fd1d6 Add the readme
+2026-12-08T07:31:38.6628705Z FAILED: the page never showed commit-details-copy-summary-copied. The last answer was: {"ok":false}
+2026-12-08T07:31:40.1492510Z FAILED: commit-info-copy (exit 1). Its files are in C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-uTwiCk
+2026-12-08T07:31:40.1650022Z --- the end of app.log:
+2026-12-08T07:31:40.1809048Z The state file C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-uTwiCk/state\state.json does not exist yet, so the app starts with an empty state.
+2026-12-08T07:31:40.1968918Z --- the end of remote-control-server.log:
+2026-12-08T07:31:40.2125485Z The remote control server is listening: the app on 127.0.0.1:62915, the script on 127.0.0.1:62916.
+2026-12-08T07:31:40.2760688Z --- commit-info-pane
+2026-12-08T07:31:40.7201515Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-pane-viodO6/repo:
+2026-12-08T07:31:40.7497689Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:31:40.7497977Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:31:40.7498158Z 45fd1d6 Add the readme
+2026-12-08T07:31:47.8682853Z PASSED: commit-info-pane
+2026-12-08T07:31:47.9473296Z --- commit-info-refs
+2026-12-08T07:31:48.4082231Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-refs-ObpvOG/repo:
+2026-12-08T07:31:48.4372071Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:31:48.4372481Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:31:48.4372753Z 45fd1d6 Add the readme
+2026-12-08T07:31:54.4189264Z PASSED: commit-info-refs
+2026-12-08T07:31:54.4822567Z --- commit-keys
+2026-12-08T07:31:54.9412772Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-keys-SfOmx0/repo:
+2026-12-08T07:31:54.9730201Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:31:54.9730494Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:31:54.9730669Z 45fd1d6 Add the readme
+2026-12-08T07:32:13.1802410Z PASSED: commit-keys
+2026-12-08T07:32:13.2589773Z --- commit-list-empty
+2026-12-08T07:32:17.3987529Z PASSED: commit-list-empty
+2026-12-08T07:32:17.4782470Z --- commit-pages
+2026-12-08T07:32:17.9521824Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-QRKvuD/repo:
+2026-12-08T07:32:17.9839992Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:32:17.9840295Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:32:17.9840476Z 45fd1d6 Add the readme
+2026-12-08T07:32:38.6368117Z PASSED: commit-pages
+2026-12-08T07:32:38.7003706Z --- commit-pages-merge
+2026-12-08T07:32:39.1737373Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pages-merge-R6TLeM/repo:
+2026-12-08T07:32:39.1912036Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:32:39.1912513Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:32:39.1912853Z 45fd1d6 Add the readme
+2026-12-08T07:32:59.9979077Z PASSED: commit-pages-merge
+2026-12-08T07:33:00.0631490Z --- commit-pane-stays-open
+2026-12-08T07:33:00.5843137Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-pane-stays-open-dd1jMm/repo:
+2026-12-08T07:33:00.6137319Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:33:00.6138198Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:33:00.6138589Z 45fd1d6 Add the readme
+2026-12-08T07:33:00.6451331Z warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:33:00.6610141Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:33:18.3065569Z PASSED: commit-pane-stays-open
+2026-12-08T07:33:18.3699295Z --- commits-error-toast
+2026-12-08T07:33:22.5535874Z PASSED: commits-error-toast
+2026-12-08T07:33:22.6324416Z --- copy-key
+2026-12-08T07:33:23.1081906Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-copy-key-qBZDO1/repo:
+2026-12-08T07:33:23.1398395Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:33:23.1398848Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:33:23.1399168Z 45fd1d6 Add the readme
+2026-12-08T07:33:23.1715940Z warning: in the working copy of 'docs/new.txt', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:33:38.1887399Z PASSED: copy-key
+2026-12-08T07:33:38.2520441Z --- file-pane-width
+2026-12-08T07:33:38.7564729Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-pane-width-fMzV6S/repo:
+2026-12-08T07:33:38.7876729Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:33:38.7877834Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:33:38.7878104Z 45fd1d6 Add the readme
+2026-12-08T07:33:46.4515041Z PASSED: file-pane-width
+2026-12-08T07:33:46.5305042Z --- file-path-menu
+2026-12-08T07:33:47.1318313Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-file-path-menu-PTijTL/repo:
+2026-12-08T07:33:47.1475939Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:33:47.1476310Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:33:47.1476560Z 45fd1d6 Add the readme
+2026-12-08T07:33:54.8710996Z PASSED: file-path-menu
+2026-12-08T07:33:54.9503928Z --- git-commands
+2026-12-08T07:33:55.4899985Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-2maWOF/repo:
+2026-12-08T07:33:55.5196958Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:33:55.5197449Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:33:55.5197810Z 45fd1d6 Add the readme
+2026-12-08T07:33:58.9548527Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-2maWOF/repo; git for-each-ref --sort=refname '--format=%(HEAD) %(refname)' refs/heads/
+2026-12-08T07:33:59.2110718Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-2maWOF/repo; git for-each-ref --sort=refname '--format=%(refname:strip=2)' refs/tags
+2026-12-08T07:34:00.1320724Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-2maWOF/repo; git log --no-show-signature --max-count=50 --branches --remotes HEAD --
+2026-12-08T07:34:03.0635999Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-2maWOF/repo; git diff-tree -r --root --no-commit-id --numstat 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+2026-12-08T07:34:03.3330391Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-2maWOF/repo; git diff-tree -r --root --no-commit-id --name-status 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+2026-12-08T07:34:05.1070059Z Running the shown command: cd C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-commands-2maWOF/repo; git diff-tree -r -p --root --no-commit-id 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b -- notes.txt
+2026-12-08T07:34:08.0102804Z PASSED: git-commands
+2026-12-08T07:34:08.1537373Z --- git-not-on-path
+2026-12-08T07:34:08.7703048Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-git-not-on-path-5M4xHJ/repo:
+2026-12-08T07:34:08.8020568Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:34:08.8024486Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:34:08.8026249Z 45fd1d6 Add the readme
+2026-12-08T07:34:13.1584103Z PASSED: git-not-on-path
+2026-12-08T07:34:13.2377365Z --- help-page
+2026-12-08T07:34:14.1193609Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-page-hleQzQ/repo:
+2026-12-08T07:34:14.1512176Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:34:14.1512540Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:34:14.1512813Z 45fd1d6 Add the readme
+2026-12-08T07:34:20.9685005Z PASSED: help-page
+2026-12-08T07:34:21.0478690Z --- help-pane
+2026-12-08T07:34:21.5680829Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-help-pane-jzCxrC/repo:
+2026-12-08T07:34:21.6002739Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:34:21.6003338Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:34:29.8456157Z 45fd1d6 Add the readme
+2026-12-08T07:34:29.8456631Z PASSED: help-pane
+2026-12-08T07:34:29.9246278Z --- left-sidebar
+2026-12-08T07:34:30.4471967Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-left-sidebar-O0XhCh/repo:
+2026-12-08T07:34:30.4785701Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:34:30.4786184Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:34:30.4786500Z 45fd1d6 Add the readme
+2026-12-08T07:34:37.3252035Z PASSED: left-sidebar
+2026-12-08T07:34:37.4041987Z --- list-home-end
+2026-12-08T07:34:37.9238681Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-list-home-end-WV8uLa/repo:
+2026-12-08T07:34:37.9414362Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:34:37.9414742Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:34:37.9414963Z 45fd1d6 Add the readme
+2026-12-08T07:34:53.2925840Z PASSED: list-home-end
+2026-12-08T07:34:53.3718132Z --- new-window
+2026-12-08T07:35:00.3377759Z PASSED: new-window
+2026-12-08T07:35:00.4329055Z --- open-repo
+2026-12-08T07:35:00.9703802Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-uuRcJt/first-repo:
+2026-12-08T07:35:00.9864595Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:35:00.9865151Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:35:00.9865503Z 45fd1d6 Add the readme
+2026-12-08T07:35:01.3974345Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-uuRcJt/second-repo:
+2026-12-08T07:35:01.4284057Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:35:01.4284769Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:35:01.4285121Z 45fd1d6 Add the readme
+2026-12-08T07:35:11.1507548Z PASSED: open-repo
+2026-12-08T07:35:11.2297581Z --- open-repo-shortcut
+2026-12-08T07:35:11.7336782Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-open-repo-shortcut-LauEJM/shortcut-repo:
+2026-12-08T07:35:11.7494921Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:35:11.7495415Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:35:11.7496177Z 45fd1d6 Add the readme
+2026-12-08T07:35:16.0460475Z PASSED: open-repo-shortcut
+2026-12-08T07:35:16.1094252Z --- page-keys
+2026-12-08T07:35:18.6779373Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-keys-Z2yx5E/repo:
+2026-12-08T07:35:18.7096313Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:35:18.7096805Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:35:18.7097045Z 45fd1d6 Add the readme
+2026-12-08T07:35:50.0957742Z A page of the commit list is 15 rows.
+2026-12-08T07:35:51.1026642Z Page Down moved the selection to row 60, on the second page of commits.
+2026-12-08T07:35:52.5534065Z Zoomed in, a page of the commit list is 11 rows.
+2026-12-08T07:35:55.6152132Z A page of the changed files is 16 rows.
+2026-12-08T07:36:02.0411730Z PASSED: page-keys
+2026-12-08T07:36:02.1203796Z --- page-links
+2026-12-08T07:36:02.6428548Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-page-links-H8L2aG/repo:
+2026-12-08T07:36:02.6743698Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:36:02.6744238Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:36:02.6744563Z 45fd1d6 Add the readme
+2026-12-08T07:37:09.7945323Z PASSED: page-links
+2026-12-08T07:37:09.8738254Z --- pane-click
+2026-12-08T07:37:10.3624132Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-click-mt9liA/repo:
+2026-12-08T07:37:10.3942023Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:37:10.3942439Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:37:16.0995965Z 45fd1d6 Add the readme
+2026-12-08T07:37:16.0996412Z PASSED: pane-click
+2026-12-08T07:37:16.2108114Z --- pane-collapse
+2026-12-08T07:37:16.7157596Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-collapse-Mt2lnp/repo:
+2026-12-08T07:37:16.7475527Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:37:16.7476012Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:37:16.7476390Z 45fd1d6 Add the readme
+2026-12-08T07:37:21.8709873Z PASSED: pane-collapse
+2026-12-08T07:37:21.9501510Z --- pane-maximise
+2026-12-08T07:37:22.4402622Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-maximise-A0JoyC/repo:
+2026-12-08T07:37:22.4718645Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:37:22.4719031Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:37:22.4719271Z 45fd1d6 Add the readme
+2026-12-08T07:37:29.9201380Z PASSED: pane-maximise
+2026-12-08T07:37:29.9991995Z --- pane-resize
+2026-12-08T07:37:30.4734476Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-pane-resize-SeVsdi/repo:
+2026-12-08T07:37:30.5043285Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:37:30.5043794Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:37:30.5044111Z 45fd1d6 Add the readme
+2026-12-08T07:38:37.4696041Z PASSED: pane-resize
+2026-12-08T07:38:37.5488053Z --- refused-task-data
+2026-12-08T07:38:42.3724492Z PASSED: refused-task-data
+2026-12-08T07:38:42.4516148Z --- repo-details-branches
+2026-12-08T07:38:42.9267270Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-branches-jCgoQB/repo:
+2026-12-08T07:38:42.9420846Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:38:42.9421362Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:38:42.9421878Z 45fd1d6 Add the readme
+2026-12-08T07:38:48.2200544Z PASSED: repo-details-branches
+2026-12-08T07:38:48.2835275Z --- repo-details-tags
+2026-12-08T07:38:48.7725486Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-details-tags-R5MMYl/repo:
+2026-12-08T07:38:48.8042915Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:38:48.8043409Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:38:48.8043750Z 45fd1d6 Add the readme
+2026-12-08T07:38:54.8597365Z PASSED: repo-details-tags
+2026-12-08T07:38:54.9387665Z --- repo-explorer-page
+2026-12-08T07:38:55.3850014Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-repo-explorer-page-RlOkUm/repo:
+2026-12-08T07:38:55.4121190Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:38:55.4121656Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:38:55.4121976Z 45fd1d6 Add the readme
+2026-12-08T07:39:00.3269640Z PASSED: repo-explorer-page
+2026-12-08T07:39:00.4057960Z --- right-sidebar
+2026-12-08T07:39:04.4788554Z PASSED: right-sidebar
+2026-12-08T07:39:04.5575835Z --- shortcuts-overlay
+2026-12-08T07:39:05.0325585Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-IZC0GL/repo:
+2026-12-08T07:39:05.0641279Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:39:05.0641628Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:39:05.0641855Z 45fd1d6 Add the readme
+2026-12-08T07:39:26.0787205Z PASSED: shortcuts-overlay
+2026-12-08T07:39:26.1578976Z --- shortcuts-overlay-panes
+2026-12-08T07:39:26.6186957Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-shortcuts-overlay-panes-aCmpNG/repo:
+2026-12-08T07:39:26.6483009Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:39:26.6483486Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:39:26.6483813Z 45fd1d6 Add the readme
+2026-12-08T07:39:36.4205022Z PASSED: shortcuts-overlay-panes
+2026-12-08T07:39:36.4996363Z --- sidebar-state
+2026-12-08T07:41:45.4766140Z PASSED: sidebar-state
+2026-12-08T07:41:45.5559379Z --- signed-commits
+2026-12-08T07:41:46.0773086Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-signed-commits-XuHYrT/repo:
+2026-12-08T07:41:46.1091048Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:41:46.1091566Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:41:46.1091895Z 45fd1d6 Add the readme
+2026-12-08T07:41:46.6884773Z error: gpg.ssh.allowedSignersFile needs to be configured and exist for ssh signature verification
+2026-12-08T07:41:52.6472055Z PASSED: signed-commits
+2026-12-08T07:41:52.7103275Z --- theme-menu
+2026-12-08T07:42:00.7994074Z PASSED: theme-menu
+2026-12-08T07:42:00.8626910Z --- tooltips
+2026-12-08T07:42:01.3687793Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-tooltips-4NZ6wU/repo:
+2026-12-08T07:42:01.3845977Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:42:01.3846748Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:42:01.3847146Z 45fd1d6 Add the readme
+2026-12-08T07:42:01.4320641Z warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:42:01.5746565Z warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+2026-12-08T07:42:21.8362388Z PASSED: tooltips
+2026-12-08T07:42:21.9155464Z --- tree-view-page
+2026-12-08T07:42:30.1580075Z PASSED: tree-view-page
+2026-12-08T07:42:30.2370624Z --- welcome-page
+2026-12-08T07:42:30.7107921Z Created the test repo at C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-welcome-page-t7ugHS/welcome-repo:
+2026-12-08T07:42:30.7433102Z 3c4f50f (HEAD -> main) Change the note
+2026-12-08T07:42:30.7433789Z eef13fb (tag: v1.0) Add the notes
+2026-12-08T07:42:30.7434272Z 45fd1d6 Add the readme
+2026-12-08T07:42:40.0943688Z PASSED: welcome-page
+2026-12-08T07:42:40.1730282Z --- zoom-keys
+2026-12-08T07:42:47.2965420Z PASSED: zoom-keys
+2026-12-08T07:42:47.3757219Z --- zoom-saved
+2026-12-08T07:44:55.7097488Z PASSED: zoom-saved
+2026-12-08T07:44:55.7414482Z Passed 60, failed 1.
+2026-12-08T07:44:55.7414843Z Failed: commit-info-copy
+2026-12-08T07:45:01.1375535Z error: script "test:smoke" exited with code 1
+2026-12-08T07:45:04.6540379Z suite status 1 on image 20261129.326.1
+2026-12-08T07:45:04.6854664Z FAILED: the page never showed commit-details-copy-summary-copied. The last answer was: {"ok":false}
+2026-12-08T07:45:04.6858692Z FAILED: commit-info-copy (exit 1). Its files are in C:/Users/runneradmin/AppData/Local/Temp/ziggy-tests/graft-commit-info-copy-uTwiCk
+2026-12-08T07:45:04.6860263Z Passed 60, failed 1.
+2026-12-08T07:45:04.6860659Z free memory at the end:
+2026-12-08T07:45:04.7336484Z ##[error]Process completed with exit code 1.
+2026-12-08T07:45:04.7498823Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T07:45:04.7499121Z with:
+2026-12-08T07:45:04.7499313Z   name: full-suite-5
+2026-12-08T07:45:04.7499637Z   path: D:\a\_temp/suite.log
+D:\a\_temp/telemetry.log
+D:\a\_temp/environment.log
+D:\a\_temp/events.log
+
+2026-12-08T07:45:04.7499982Z   if-no-files-found: warn
+2026-12-08T07:45:04.7500171Z   compression-level: 6
+2026-12-08T07:45:04.7500392Z   overwrite: false
+2026-12-08T07:45:04.7500567Z   include-hidden-files: false
+2026-12-08T07:45:04.7500778Z env:
+2026-12-08T07:45:04.7500952Z   MISE_LOG_LEVEL: info
+2026-12-08T07:45:04.7502705Z   GITHUB_TOKEN: ***
+2026-12-08T07:45:04.7502917Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+2026-12-08T07:45:04.7503154Z   MISE_YES: 1
+2026-12-08T07:45:04.7503343Z   ZIGGY_SMOKE_BUILD: D:/a/_temp/graft-suite-build
+2026-12-08T07:45:04.7503580Z ##[endgroup]
+2026-12-08T07:45:04.8870644Z (node:7644) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T07:45:04.8871217Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T07:45:04.8917706Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-08T07:45:04.8919525Z The least common ancestor is D:\a\_temp. This will be the root directory of the artifact
+2026-12-08T07:45:04.8919973Z With the provided path, there will be 3 files uploaded
+2026-12-08T07:45:04.8922955Z Artifact name is valid!
+2026-12-08T07:45:04.8924001Z Root directory input is valid!
+2026-12-08T07:45:05.0892285Z Beginning upload of artifact content to blob storage
+2026-12-08T07:45:05.1064152Z (node:7644) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T07:45:05.1814913Z Uploaded bytes 6463
+2026-12-08T07:45:05.1999332Z Finished uploading artifact content to blob storage!
+2026-12-08T07:45:05.1999896Z SHA256 digest of uploaded artifact zip is d63d1222c6ca92916a2046e7038243c1599446e5a5e834f8de3c8db7c5945a4a
+2026-12-08T07:45:05.2000735Z Finalizing artifact upload
+2026-12-08T07:45:05.5243162Z Artifact full-suite-5.zip successfully finalized. Artifact ID 16146254386
+2026-12-08T07:45:05.5243952Z Artifact full-suite-5 has been successfully uploaded! Final size is 6463 bytes. Artifact ID is 16146254386
+2026-12-08T07:45:05.5254647Z Artifact download URL: https://github.com/ashleydavis/Graft/actions/runs/48010642197/artifacts/16146254386
+2026-12-08T07:45:05.5565716Z Post job cleanup.
+2026-12-08T07:45:05.6714483Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T07:45:05.6987968Z git version 2.56.1.windows.1
+2026-12-08T07:45:05.7039491Z Temporarily overriding HOME='D:\a\_temp\f94e4614-4cfe-497e-aba4-11e3d3baef51' before making global git config changes
+2026-12-08T07:45:05.7040050Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T07:45:05.7047267Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+2026-12-08T07:45:05.7344951Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T07:45:05.7677937Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T07:45:06.2159262Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T07:45:06.2404496Z http.https://github.com/.extraheader
+2026-12-08T07:45:06.2440995Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T07:45:06.2727987Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T07:45:06.6948891Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T07:45:06.7220848Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T07:45:07.1864062Z Cleaning up orphan processes
+2026-12-08T07:45:07.2196207Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache@v4, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@v4, actions/upload-artifact@v4, jdx/mise-action@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

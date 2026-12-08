@@ -61,6 +61,30 @@ windows_process_count() {
     tasklist //fo csv //nh 2>/dev/null | grep -c "\"$1\""
 }
 
+#
+# Waits until the app and its WebView2 processes have gone, so the next scenario starts with the
+# previous one's browser tree gone. Used only by the experiment, when ZIGGY_EXPERIMENT_WAIT_FOR_APP_EXIT
+# is 1; a normal run returns as soon as the kill has been sent.
+#
+windows_wait_for_app_exit() {
+    local waited=0
+    local graft webview
+    while true; do
+        graft="$(windows_process_count graft.exe)"
+        webview="$(windows_process_count msedgewebview2.exe)"
+        if [ "$graft" -eq 0 ] && [ "$webview" -eq 0 ]; then
+            echo "WAIT app gone after $((waited / 2)) seconds"
+            return 0
+        fi
+        if [ "$waited" -ge 120 ]; then
+            echo "WAIT app did not exit after 60 seconds: graft=$graft webview=$webview" >&2
+            return 1
+        fi
+        sleep 0.5
+        waited=$((waited + 1))
+    done
+}
+
 ziggy_platform_stop() {
     local test_dir="$1"
     local stopped_pid=""

@@ -1,0 +1,16 @@
+$ bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke
+/d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+/d/a/Graft/Graft/smoke-tests/active-pane-in-view/test.sh: line 42: wait_for_commit_title: command not found
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/new.txt', LF will be replaced by CRLF the next time Git touches it
+FAILED: commit-1e2bb51252f8121abe66ee15b2b7be6a93b5dc1b never came into view in commit-list-scroll. The last answer was: {"ok":false,"error":"The element with the data-id commit-1e2bb51252f8121abe66ee15b2b7be6a93b5dc1b is outside commit-list-scroll: its top edge is at 669 and its bottom edge at 705, and commit-list-scroll runs from 143 to 689."}
+error: gpg.ssh.allowedSignersFile needs to be configured and exist for ssh signature verification
+warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+error: script "test:smoke" exited with code 1
