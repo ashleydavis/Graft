@@ -1,0 +1,30 @@
+name: tmp root cause windows fork
+
+# Experiment 7, step 1: which image builds does the windows-2025 label serve now?
+#
+# The fork failure happened on image 20261129.326.1, a prerelease build. The full suite has not
+# been run on a known 20261129 runner yet: the earlier passes on windows-2025 were on
+# 20261123.321.1, and the prefix runs on 20261129 each ran their scenarios in a fresh process. To
+# test the full suite on the failing build, first find out whether the label still serves it.
+#
+# Stated before the runs: the jobs print the build each one lands on. That is all this step answers.
+
+on:
+  push:
+    branches:
+      - tmp-root-cause-windows-fork
+
+jobs:
+  probe-image:
+    strategy:
+      fail-fast: false
+      matrix:
+        attempt: [1, 2, 3, 4, 5, 6, 7, 8]
+    timeout-minutes: 10
+    runs-on: windows-2025
+    steps:
+      - name: Print the image
+        shell: bash
+        run: |
+          echo "ImageOS=$ImageOS ImageVersion=$ImageVersion"
+          echo "runner=$RUNNER_NAME"
