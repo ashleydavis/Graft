@@ -132,6 +132,34 @@ export function showSplashScreen(page: IDocumentLike | Document): void {
 //
 export function listenForTestCommands(search: string, page: Document): void {
     if (new URLSearchParams(search).get("testMode") === "1") {
+        // TEMPORARY ROOT-CAUSE INSTRUMENTATION: record every key and pointer event, including the
+        // ones a window-level listener stops before the repo explorer's document listener sees them.
+        const debugWindow = window as unknown as {
+            __graftAllKeys?: unknown[];
+            __graftPointer?: unknown;
+            __graftLastKey?: unknown;
+        };
+        window.addEventListener("keydown", event => {
+            const target = event.target instanceof HTMLElement ? event.target : null;
+            debugWindow.__graftAllKeys = [...(debugWindow.__graftAllKeys ?? []), {
+                key: event.key,
+                targetTag: target?.tagName,
+                targetDataId: target?.getAttribute("data-id"),
+            }].slice(-30);
+        }, true);
+        for (const type of ["mouseover", "mouseout", "mousemove"]) {
+            window.addEventListener(type, event => {
+                if (type === "mousemove" && debugWindow.__graftPointer !== undefined) {
+                    return;
+                }
+                const target = event.target instanceof HTMLElement ? event.target : null;
+                debugWindow.__graftPointer = {
+                    type,
+                    targetTag: target?.tagName,
+                    targetDataId: target?.getAttribute("data-id"),
+                };
+            }, true);
+        }
         window.ziggy.onTestCommand<ITestCommand>(event => {
             function sendResult(result: ITestResult): void {
                 window.ziggy.sendTestResult(event.requestId, testResultToJson(result))
@@ -156,7 +184,7 @@ export function listenForTestCommands(search: string, page: Document): void {
                     currentTime: animation.currentTime,
                 }));
                 const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-                const debugWindow = window as unknown as { __graftLastKey?: unknown };
+                const openTooltips = Array.from(document.querySelectorAll('[data-id$="-tip"]')).map(element => element.getAttribute("data-id"));
                 sendResult({
                     ok: true,
                     value: JSON.stringify({
@@ -170,6 +198,9 @@ export function listenForTestCommands(search: string, page: Document): void {
                             dataId: active.getAttribute("data-id"),
                         },
                         lastKey: debugWindow.__graftLastKey ?? null,
+                        allKeys: debugWindow.__graftAllKeys ?? [],
+                        pointer: debugWindow.__graftPointer ?? null,
+                        openTooltips,
                         animations,
                     }),
                 });
