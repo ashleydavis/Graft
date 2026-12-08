@@ -1,0 +1,66 @@
+﻿2026-12-08T09:03:05.2833075Z Current runner version: '2.338.2'
+2026-12-08T09:03:05.2853065Z ##[group]Runner Image Provisioner
+2026-12-08T09:03:05.2853716Z Hosted Compute Agent
+2026-12-08T09:03:05.2854077Z Version: 20261111.635
+2026-12-08T09:03:05.2854439Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T09:03:05.2854867Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T09:03:05.2855323Z Worker ID: {1febdadc-ef02-436e-9f40-20b2db4e5c5d}
+2026-12-08T09:03:05.2856043Z Region: westus3
+2026-12-08T09:03:05.2856378Z Cloud: Azure
+2026-12-08T09:03:05.2856700Z ##[endgroup]
+2026-12-08T09:03:05.2857544Z ##[group]Operating System
+2026-12-08T09:03:05.2858025Z Microsoft Windows Server 2025
+2026-12-08T09:03:05.2858461Z 10.0.26100
+2026-12-08T09:03:05.2858759Z Datacenter
+2026-12-08T09:03:05.2859042Z ##[endgroup]
+2026-12-08T09:03:05.2859389Z ##[group]Runner Image
+2026-12-08T09:03:05.2859722Z Image: windows-2025-vs2026
+2026-12-08T09:03:05.2860055Z Version: 20261129.326.1
+2026-12-08T09:03:05.2860971Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T09:03:05.2862005Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T09:03:05.2862604Z ##[endgroup]
+2026-12-08T09:03:05.2863408Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T09:03:05.2864680Z Contents: read
+2026-12-08T09:03:05.2865035Z Metadata: read
+2026-12-08T09:03:05.2865362Z Packages: read
+2026-12-08T09:03:05.2865754Z ##[endgroup]
+2026-12-08T09:03:05.2867210Z Secret source: Actions
+2026-12-08T09:03:05.2867691Z Cache mode: write
+2026-12-08T09:03:05.2868168Z Prepare workflow directory
+2026-12-08T09:03:05.3090995Z Prepare all required actions
+2026-12-08T09:03:05.3157271Z Complete job name: dll-flags
+2026-12-08T09:03:05.4463516Z ##[group]Run "ImageOS=$env:ImageOS ImageVersion=$env:ImageVersion"
+2026-12-08T09:03:05.4464347Z [36;1m"ImageOS=$env:ImageOS ImageVersion=$env:ImageVersion"[0m
+2026-12-08T09:03:05.4464934Z [36;1m$paths = @([0m
+2026-12-08T09:03:05.4465319Z [36;1m  "C:\Program Files\Git\usr\bin\msys-2.0.dll",[0m
+2026-12-08T09:03:05.4465833Z [36;1m  "C:\Program Files\Git\bin\msys-2.0.dll",[0m
+2026-12-08T09:03:05.4466256Z [36;1m  "C:\msys64\usr\bin\msys-2.0.dll"[0m
+2026-12-08T09:03:05.4466637Z [36;1m)[0m
+2026-12-08T09:03:05.4466962Z [36;1mforeach ($p in $paths) {[0m
+2026-12-08T09:03:05.4467330Z [36;1m  if (Test-Path $p) {[0m
+2026-12-08T09:03:05.4467724Z [36;1m    $info = (Get-Item $p).VersionInfo[0m
+2026-12-08T09:03:05.4468215Z [36;1m    $bytes = [IO.File]::ReadAllBytes($p)[0m
+2026-12-08T09:03:05.4468685Z [36;1m    $pe = [BitConverter]::ToInt32($bytes, 0x3C)[0m
+2026-12-08T09:03:05.4469188Z [36;1m    $chars = [BitConverter]::ToUInt16($bytes, $pe + 0x18 + 0x46)[0m
+2026-12-08T09:03:05.4469730Z [36;1m    "PATH=$p"[0m
+2026-12-08T09:03:05.4470202Z [36;1m    "  FileVersion=$($info.FileVersion) ProductVersion=$($info.ProductVersion)"[0m
+2026-12-08T09:03:05.4471195Z [36;1m    "  DllCharacteristics=0x{0:X4} DYNAMIC_BASE={1} HIGH_ENTROPY_VA={2} NX={3}" -f $chars, (($chars -band 0x0040) -ne 0), (($chars -band 0x0020) -ne 0), (($chars -band 0x0100) -ne 0)[0m
+2026-12-08T09:03:05.4472014Z [36;1m  } else {[0m
+2026-12-08T09:03:05.4472330Z [36;1m    "MISSING $p"[0m
+2026-12-08T09:03:05.4472654Z [36;1m  }[0m
+2026-12-08T09:03:05.4473051Z [36;1m}[0m
+2026-12-08T09:03:05.4473438Z [36;1m& "C:\Program Files\Git\bin\git.exe" --version[0m
+2026-12-08T09:03:05.4474126Z [36;1mif (Test-Path "C:\msys64\usr\bin\bash.exe") { & "C:\msys64\usr\bin\bash.exe" --version | Select-Object -First 1 }[0m
+2026-12-08T09:03:05.4945490Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T09:03:05.4946258Z ##[endgroup]
+2026-12-08T09:03:05.7769512Z ImageOS=win25-vs2026 ImageVersion=20261129.326.1
+2026-12-08T09:03:05.8874471Z PATH=C:\Program Files\Git\usr\bin\msys-2.0.dll
+2026-12-08T09:03:05.8890784Z   FileVersion=3.6.10-5a1665c8a0fb24930e55f1621441dfd98a798c15 ProductVersion=3.6.10-5a1665c8a0fb24930e55f1621441dfd98a798c15
+2026-12-08T09:03:05.8901980Z   DllCharacteristics=0x0000 DYNAMIC_BASE=False HIGH_ENTROPY_VA=False NX=False
+2026-12-08T09:03:05.8906750Z MISSING C:\Program Files\Git\bin\msys-2.0.dll
+2026-12-08T09:03:05.9675237Z PATH=C:\msys64\usr\bin\msys-2.0.dll
+2026-12-08T09:03:05.9676510Z   FileVersion=3.6.12-50c44b7c03c8a3298dc838b8768973e2020b9ed6 ProductVersion=3.6.12-50c44b7c03c8a3298dc838b8768973e2020b9ed6
+2026-12-08T09:03:05.9677423Z   DllCharacteristics=0x0040 DYNAMIC_BASE=True HIGH_ENTROPY_VA=False NX=False
+2026-12-08T09:03:06.2299320Z git version 2.56.1.windows.1
+2026-12-08T09:03:06.3929610Z GNU bash, version 5.3.20(3)-release (x86_64-pc-cygwin)
+2026-12-08T09:03:06.4552525Z Cleaning up orphan processes

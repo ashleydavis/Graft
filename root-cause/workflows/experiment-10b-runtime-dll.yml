@@ -1,0 +1,68 @@
+name: tmp root cause windows fork
+
+# Experiment 10b: the runtime DLL with DYNAMIC_BASE against the one without it, under the same
+# forced relocation.
+#
+# Git for Windows ships msys-2.0.dll 3.6.10 with DllCharacteristics 0x0000, so DYNAMIC_BASE is off:
+# the DLL cannot be relocated and must load at its preferred base. The standalone MSYS2 on the image
+# ships 3.6.12 with DYNAMIC_BASE on. msys2-runtime PR #381 links the DLL with --dynamicbase again
+# to fix the dofork failure, so the 3.6.10 runtime is the bug.
+#
+# A fork child must load msys-2.0.dll; if another module already occupies its fixed base, the child
+# dies in DLL initialization with STATUS_DLL_INIT_FAILED (0xC0000142), which is the failing run's
+# error. Forcing module relocation makes the fixed-base collision certain, so one run of each
+# runtime shows the difference. Both copies get the same mitigation, and the only difference
+# between the two jobs is the DLL beside the copied bash.
+#
+# Stated before the runs: the Git runtime copy fails its fork with dofork and 0xC0000142; the MSYS2
+# runtime copy forks all fifty children and exits 0.
+
+on:
+  push:
+    branches:
+      - tmp-root-cause-windows-fork
+
+jobs:
+  runtime-fork:
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [git, msys2]
+    timeout-minutes: 15
+    runs-on: windows-2025
+    steps:
+      - name: Copy the runtime's bash and turn relocation on for it
+        shell: pwsh
+        run: |
+          if ("${{ matrix.runtime }}" -eq "git") {
+            $bash = "C:\Program Files\Git\usr\bin\bash.exe"
+            $copy = "C:\Program Files\Git\usr\bin\fexpr-gitbash.exe"
+          } else {
+            $bash = "C:\msys64\usr\bin\bash.exe"
+            $copy = "C:\msys64\usr\bin\fexpr-msys2bash.exe"
+          }
+          Copy-Item $bash $copy -Force
+          Set-ProcessMitigation -Name $copy -Enable ForceRelocateImages
+          "runtime=${{ matrix.runtime }} image=$env:ImageVersion copy=$copy"
+          Get-ProcessMitigation -Name $copy | Out-String -Width 300
+          $dll = Join-Path (Split-Path $bash) "msys-2.0.dll"
+          $bytes = [IO.File]::ReadAllBytes($dll)
+          $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+          $chars = [BitConverter]::ToUInt16($bytes, $pe + 0x18 + 0x46)
+          $info = (Get-Item $dll).VersionInfo
+          "dll=$dll version=$($info.FileVersion) dllchars=0x{0:X4} dynamic_base={1}" -f $chars, (($chars -band 0x0040) -ne 0)
+
+      - name: Fork fifty children with the copied bash
+        shell: pwsh
+        run: |
+          if ("${{ matrix.runtime }}" -eq "git") {
+            $copy = "C:\Program Files\Git\usr\bin\fexpr-gitbash.exe"
+          } else {
+            $copy = "C:\msys64\usr\bin\fexpr-msys2bash.exe"
+          }
+          $script = 'for ((i = 0; i < 50; i++)); do ( : ) || exit 90; done; echo "FORKED 50"'
+          $out = & $copy -c $script 2>&1
+          $status = $LASTEXITCODE
+          "runtime=${{ matrix.runtime }} exit=$status"
+          $out | Select-Object -Last 30
+          if ($status -ne 0) { exit 1 }
