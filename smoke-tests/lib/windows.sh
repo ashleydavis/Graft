@@ -9,6 +9,9 @@
 # The file the app's process group is recorded in, per scenario.
 WINDOWS_PGID_FILE_NAME="app.pgid"
 
+# The file the app's Windows process id is recorded in, per scenario.
+WINDOWS_WINPID_FILE_NAME="app.winpid"
+
 #
 # Prints a path in the form a native Windows program understands (D:/a/...), and the path unchanged where there is no
 # cygpath (a cross check from Linux).
@@ -41,51 +44,41 @@ ziggy_platform_start() {
     local test_dir="$1"
     local app="$ZIGGY_SMOKE_RUN_DIR/app/graft.exe"
     local log="$test_dir/app.log"
+    rm -f "$test_dir/$WINDOWS_WINPID_FILE_NAME"
     mkdir -p "$test_dir/data"
-    local pgid
-    read -r _ pgid < <(launch_in_process_group "$log" env \
+    # WebView2 refuses to create its controller while the browser process of an earlier run of the app on the same data still holds the
+    # user data folder (ERROR_BUSY, HRESULT 0x800700AA), and that process can outlive the app. The browser holds the folder's lockfile
+    # open with no sharing and deletes it when it closes, so the folder is free when the lockfile is gone or can be opened. Only this
+    # scenario's own folder is looked at: the WebView2 processes of other scenarios and other programs have nothing to do with it.
+    local webview_lockfile="$test_dir/data/au.com.codecapers.graft/WebView2/EBWebView/lockfile"
+    local webview_waited=0
+    while [ -e "$webview_lockfile" ] && ! ( : >> "$webview_lockfile" ) 2>/dev/null; do
+        if [ "$webview_waited" -ge 120 ]; then
+            echo "The WebView2 user data folder of the last run was still in use 60 seconds after the app was stopped: $webview_lockfile" >&2
+            return 1
+        fi
+        sleep 0.5
+        webview_waited=$((webview_waited + 1))
+    done
+    local pid pgid
+    read -r pid pgid < <(launch_in_process_group "$log" env \
         LOCALAPPDATA="$(windows_native_path "$test_dir/data")" \
         GRAFT_CONFIG_DIR="$(windows_native_path "$test_dir/config")" \
         GRAFT_STATE_DIR="$(windows_native_path "$test_dir/state")" \
         ${ZIGGY_APP_PATH:+PATH="$ZIGGY_APP_PATH"} \
         "$app" ${ZIGGY_REMOTE_CONTROL:+--remote-control "$ZIGGY_REMOTE_CONTROL"} ${ZIGGY_THEME:+--theme "$ZIGGY_THEME"}) || return 1
     echo "$pgid" > "$test_dir/$WINDOWS_PGID_FILE_NAME"
-}
-
-ziggy_platform_stop() {
-    local test_dir="$1"
-    if [ -f "$test_dir/$WINDOWS_PGID_FILE_NAME" ]; then
-        kill_process_group "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" || true
-    fi
-    if [ "${2:-}" = "keep-device" ]; then
-        # The app is about to start again on the same data. WebView2 refuses to create its controller while the first run's browser
-        # process still holds the user data folder: the Windows job of Graft workflow failed scenario 17-ui-storage
-        # on its restart with "ziggy native app: creating the WebView2 controller failed with HRESULT 0x800700AA" (ERROR_BUSY). So the
-        # restart waits until no WebView2 process is left.
-        local waited=0
-        while tasklist //fo csv //nh //fi "IMAGENAME eq msedgewebview2.exe" | grep -q "msedgewebview2.exe"; do
-            if [ "$waited" -ge 120 ]; then
-                echo "A WebView2 process was still running 60 seconds after the app was stopped." >&2
-                return 1
-            fi
-            sleep 0.5
-            waited=$((waited + 1))
-        done
-    fi
-}
-
-ziggy_platform_data_dir() {
-    printf '%s\n' "$1/data/au.com.codecapers.graft"
-}
-
-ziggy_platform_wait_exit() {
-    local test_dir="$1"
-    local seconds="$2"
-    local pgid
-    pgid="$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")"
+    # Windows tools take the Windows pid, which is not the shell's pid of a native program. Until the shell has handed over to the
+    # program the shell's pid can still name the launcher, so the Windows pid is read until it names the app's process.
     local waited=0
-    while process_group_alive "$pgid"; do
-        if [ "$waited" -ge "$((seconds * 10))" ]; then
+    until cat "/proc/$pid/winpid" > "$test_dir/$WINDOWS_WINPID_FILE_NAME" 2>/dev/null && windows_app_process_running "$test_dir"; do
+        if ! kill -0 "$pid" 2>/dev/null; then
+            echo "The app exited as it started. Its log:" >&2
+            cat "$log" >&2
+            return 1
+        fi
+        if [ "$waited" -ge 600 ]; then
+            echo "Could not find the Windows process of the app (shell pid $pid) within 60 seconds." >&2
             return 1
         fi
         sleep 0.1
@@ -93,9 +86,69 @@ ziggy_platform_wait_exit() {
     done
 }
 
-ziggy_platform_is_running() {
+#
+# Succeeds when the app's Windows process, whose Windows pid was recorded when it was started, is still running.
+# Usage: windows_app_process_running <test_dir>
+#
+windows_app_process_running() {
+    local winpid_file="$1/$WINDOWS_WINPID_FILE_NAME"
+    if [ ! -s "$winpid_file" ]; then
+        return 1
+    fi
+    tasklist //fo csv //nh //fi "PID eq $(cat "$winpid_file")" //fi "IMAGENAME eq graft.exe" | grep -q '"graft.exe"'
+}
+
+#
+# Stops the app and everything it started. Signalling the process group ends the shell's view of the app at once, but the Windows
+# process goes on running, and so do the WebView2 processes it started, which hold the scenario's user data folder. So the app's
+# Windows process and its whole tree are ended by the Windows pid recorded when it was started, and the stop waits until it is gone.
+#
+ziggy_platform_stop() {
     local test_dir="$1"
-    process_group_alive "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")"
+    if windows_app_process_running "$test_dir"; then
+        local winpid
+        winpid="$(cat "$test_dir/$WINDOWS_WINPID_FILE_NAME")"
+        if ! taskkill //PID "$winpid" //T //F > /dev/null && windows_app_process_running "$test_dir"; then
+            echo "Could not end the app's Windows process $winpid and its tree." >&2
+            return 1
+        fi
+    fi
+    if [ -f "$test_dir/$WINDOWS_PGID_FILE_NAME" ]; then
+        kill_process_group "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" || true
+    fi
+    local waited=0
+    while windows_app_process_running "$test_dir"; do
+        if [ "$waited" -ge 60 ]; then
+            echo "The app's Windows process $(cat "$test_dir/$WINDOWS_WINPID_FILE_NAME") was still running 30 seconds after it was ended." >&2
+            return 1
+        fi
+        sleep 0.5
+        waited=$((waited + 1))
+    done
+}
+
+ziggy_platform_data_dir() {
+    printf '%s\n' "$1/data/au.com.codecapers.graft"
+}
+
+#
+# Waits for the app to end: its process group and its Windows process both. Usage: ziggy_platform_wait_exit <test_dir> <seconds>
+#
+ziggy_platform_wait_exit() {
+    local test_dir="$1"
+    local seconds="$2"
+    wait_for_process_group_exit "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" "$seconds" || return 1
+    local deadline=$((SECONDS + seconds))
+    while windows_app_process_running "$test_dir"; do
+        if [ "$SECONDS" -ge "$deadline" ]; then
+            return 1
+        fi
+        sleep 0.25
+    done
+}
+
+ziggy_platform_is_running() {
+    windows_app_process_running "$1"
 }
 
 #
