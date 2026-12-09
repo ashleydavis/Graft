@@ -39,6 +39,7 @@ open_commit_pane
 wait_for_element "commit-$same_hash" 30
 click "commit-$same_hash"
 wait_for_text commit-details-heading "${same_hash:0:7}" 30
+wait_for_element commit-details-row 30
 click commit-details-row
 wait_for_text commit-details-title "Add the third note" 30
 wait_for_text commit-details-author-label "Author" 30
@@ -51,6 +52,7 @@ label="$(text_of commit-details-author-label)"
 # The commit Ada made a day after she wrote it shows the "Authored" and "Committed" rows.
 click "commit-$later_hash"
 wait_for_text commit-details-heading "${later_hash:0:7}" 30
+wait_for_element commit-details-row 30
 click commit-details-row
 wait_for_text commit-details-title "Add the fourth note" 30
 wait_for_text commit-details-author-label "Authored" 30

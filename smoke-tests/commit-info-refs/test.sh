@@ -29,6 +29,7 @@ open_commit_pane
 wait_for_element "commit-$head_hash" 30
 click "commit-$head_hash"
 wait_for_text commit-details-heading "${head_hash:0:7}" 30
+wait_for_element commit-details-row 30
 click commit-details-row
 wait_for_element commit-info-pane 30
 wait_for_text commit-details-title "Change the note" 30
@@ -44,6 +45,7 @@ press_key Escape
 wait_for_missing_element commit-info-pane 30
 click "commit-$notes_hash"
 wait_for_commit_heading "${notes_hash:0:7}"
+wait_for_element commit-details-row 30
 click commit-details-row
 wait_for_element commit-info-pane 30
 wait_for_text commit-details-title "Add the notes" 30
