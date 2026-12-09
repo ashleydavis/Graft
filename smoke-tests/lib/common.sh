@@ -137,11 +137,6 @@ start_app_on_start_page() {
 # window 1.
 #
 restart_test_app() {
-    # TEMPORARY ROOT-CAUSE EXPERIMENT: quit while the control connection is still open, so the app
-    # shuts its WebView2 down itself instead of being killed.
-    if declare -F ziggy_platform_quit_app > /dev/null; then
-        ziggy_platform_quit_app "$ZIGGY_TEST_DIR"
-    fi
     exec 3>&-
     ziggy_platform_stop "$ZIGGY_TEST_DIR" keep-device || fail "the app did not stop cleanly before it was started again"
     stop_remote_control_server

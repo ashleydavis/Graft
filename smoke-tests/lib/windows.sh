@@ -64,25 +64,15 @@ print_teardown_snapshot() {
 }
 
 #
-# TEMPORARY ROOT-CAUSE EXPERIMENT: asks the app to quit through the File menu while the control
-# connection is open, so the app shuts its WebView2 environment down itself, and waits for the
-# process group to exit. The reply is not read because the app may exit before the server answers.
+# Force-closes the WebView2 processes that hold this scenario's data folder. The command line of
+# every WebView2 process names the scenario's temporary folder, whose name is unique, so another
+# application's WebView2 processes are left alone.
 #
-ziggy_platform_quit_app() {
+kill_scenario_webview2() {
     local test_dir="$1"
-    local pgid
-    pgid="$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME" 2>/dev/null || true)"
-    if [ -z "$pgid" ] || ! process_group_alive "$pgid"; then
-        return 0
-    fi
-    echo "TEARDOWN graceful-quit $(basename "$test_dir") at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    ( printf '{"command":"menu","action":"quit"}\n' >&3 ) 2>/dev/null || true
-    if ziggy_platform_wait_exit "$test_dir" 20; then
-        echo "TEARDOWN graceful-quit exited $(basename "$test_dir")"
-    else
-        echo "TEARDOWN graceful-quit did not exit $(basename "$test_dir")"
-    fi
-    return 0
+    local marker
+    marker="$(basename "$test_dir")"
+    powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='msedgewebview2.exe'\" | Where-Object { \$_.CommandLine -like '*$marker*' } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" 2>/dev/null || true
 }
 
 ziggy_platform_stop() {
@@ -90,11 +80,11 @@ ziggy_platform_stop() {
     local scenario_name
     scenario_name="$(basename "$test_dir")"
     print_teardown_snapshot "before-stop $scenario_name"
-    ziggy_platform_quit_app "$test_dir"
     if [ -f "$test_dir/$WINDOWS_PGID_FILE_NAME" ]; then
         echo "TEARDOWN killing pgid $(cat "$test_dir/$WINDOWS_PGID_FILE_NAME") for $scenario_name"
         kill_process_group "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" || true
     fi
+    kill_scenario_webview2 "$test_dir"
     print_teardown_snapshot "after-stop $scenario_name"
     if [ "${2:-}" = "keep-device" ]; then
         # The app is about to start again on the same data. WebView2 refuses to create its controller while the first run's browser
