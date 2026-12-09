@@ -1,3 +1,5 @@
+# The jobs name ubuntu-26.04 rather than ubuntu-latest, the image that label resolves to, so an Ubuntu promotion in the
+# runner fleet cannot change CI under unchanged code.
 name: CI
 
 # The checks every change gets, all on Linux: the TypeScript compile, the TypeScript unit tests, the cross-build of the Zig code
@@ -23,7 +25,7 @@ jobs:
   typescript-compile:
     # Compiles the TypeScript, which is the only check of its types: the unit tests run it without checking them.
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -65,7 +67,7 @@ jobs:
   typescript-unit-tests:
     # The TypeScript unit tests (the app's frontend).
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -109,7 +111,7 @@ jobs:
     # Cross-builds the app's backend for every platform and compiles the Windows native app. Zig
     # cross-builds from any machine, so this runs once, on Linux.
     timeout-minutes: 40
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -182,7 +184,7 @@ jobs:
   zig-unit-tests:
     # The Zig unit tests of the app's backend (`zig build test`), on the runner.
     timeout-minutes: 50
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

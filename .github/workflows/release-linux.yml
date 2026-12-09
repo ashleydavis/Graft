@@ -1,3 +1,5 @@
+# The jobs name ubuntu-26.04 rather than ubuntu-latest, the image that label resolves to, so an Ubuntu promotion in the
+# runner fleet cannot change CI under unchanged code.
 name: Release Linux
 
 # Smoke tests Graft on Linux, packages it for Linux and, when both passed on the default branch, publishes the
@@ -29,7 +31,7 @@ jobs:
   app-smoke-tests:
     # The app's smoke tests on Linux, on a virtual display.
     timeout-minutes: 75
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -100,7 +102,7 @@ jobs:
     # and starts from the Zig build cache they saved, so the Zig part of the release build is not compiled a second time.
     needs: app-smoke-tests
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -167,7 +169,7 @@ jobs:
     if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
     needs: [app-smoke-tests, package-release]
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:

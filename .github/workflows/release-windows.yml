@@ -1,3 +1,6 @@
+# The Windows jobs name windows-2022 rather than windows-latest: the windows-2025-vs2026 image built on 2026-12-07 carries no
+# unzip, which mise-action and the ffmpeg install unpack their downloads with, and windows-latest draws either that image or the one
+# before it. The Linux job names ubuntu-26.04, the image ubuntu-latest resolves to.
 name: Release Windows
 
 # Smoke tests Graft on Windows, packages it for Windows and, when both passed on the default branch, publishes the
@@ -29,7 +32,7 @@ jobs:
   app-smoke-tests:
     # The app's smoke tests on Windows. Windows needs the WebView2 SDK and the WiX Toolset, which the setup step fetches.
     timeout-minutes: 75
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -128,7 +131,7 @@ jobs:
     # they saved, so the Zig part of the release build is not compiled a second time.
     needs: app-smoke-tests
     timeout-minutes: 60
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -193,7 +196,7 @@ jobs:
     if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
     needs: [app-smoke-tests, package-release]
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:

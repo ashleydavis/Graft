@@ -1,3 +1,5 @@
+# Every job names a fixed image rather than a -latest one: ubuntu-26.04 and macos-26 are what ubuntu-latest and macos-latest
+# resolve to, and windows-2022 is the Windows image that carries unzip (the windows-2025-vs2026 image built on 2026-12-07 does not).
 name: Splash videos
 
 # Builds Graft on Linux, Windows and macOS, starts it and records the screen from before it opens until after its splash screen
@@ -14,7 +16,7 @@ on:
 jobs:
   splash-video-linux:
     timeout-minutes: 45
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -63,7 +65,7 @@ jobs:
 
   splash-video-windows:
     timeout-minutes: 45
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -131,7 +133,7 @@ jobs:
 
   splash-video-macos:
     timeout-minutes: 45
-    runs-on: macos-latest
+    runs-on: macos-26
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

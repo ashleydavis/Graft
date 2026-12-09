@@ -1,3 +1,5 @@
+# The Linux jobs name ubuntu-26.04 rather than ubuntu-latest, the image that label resolves to, so an Ubuntu promotion cannot
+# change CI under unchanged code. The x64 Mac job names macos-15-intel, the x64 image.
 name: Release macOS x64
 
 # Packages Graft for macOS x64 on an Intel runner and, when that passed on the default branch, publishes the
@@ -102,7 +104,7 @@ jobs:
     if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
     needs: [package-release]
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
