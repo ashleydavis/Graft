@@ -63,34 +63,11 @@ print_teardown_snapshot() {
     powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { \$_.Name -eq 'msedgewebview2.exe' -or \$_.Name -eq 'graft.exe' } | ForEach-Object { Write-Output (\"{0}|{1}|{2}|{3}|{4}\" -f \$_.Name, \$_.ProcessId, \$_.ParentProcessId, \$_.CreationDate.ToString('o'), \$_.CommandLine) }" || echo "TEARDOWN powershell failed"
 }
 
-#
-# TEMPORARY ROOT-CAUSE EXPERIMENT: asks the app to quit through the File menu while the control
-# connection is open, so the app shuts its WebView2 environment down itself, and waits for the
-# process group to exit. The reply is not read because the app may exit before the server answers.
-#
-ziggy_platform_quit_app() {
-    local test_dir="$1"
-    local pgid
-    pgid="$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME" 2>/dev/null || true)"
-    if [ -z "$pgid" ] || ! process_group_alive "$pgid"; then
-        return 0
-    fi
-    echo "TEARDOWN graceful-quit $(basename "$test_dir") at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    ( printf '{"command":"menu","action":"quit"}\n' >&3 ) 2>/dev/null || true
-    if ziggy_platform_wait_exit "$test_dir" 20; then
-        echo "TEARDOWN graceful-quit exited $(basename "$test_dir")"
-    else
-        echo "TEARDOWN graceful-quit did not exit $(basename "$test_dir")"
-    fi
-    return 0
-}
-
 ziggy_platform_stop() {
     local test_dir="$1"
     local scenario_name
     scenario_name="$(basename "$test_dir")"
     print_teardown_snapshot "before-stop $scenario_name"
-    ziggy_platform_quit_app "$test_dir"
     if [ -f "$test_dir/$WINDOWS_PGID_FILE_NAME" ]; then
         echo "TEARDOWN killing pgid $(cat "$test_dir/$WINDOWS_PGID_FILE_NAME") for $scenario_name"
         kill_process_group "$(cat "$test_dir/$WINDOWS_PGID_FILE_NAME")" || true

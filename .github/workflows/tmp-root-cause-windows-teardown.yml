@@ -52,7 +52,7 @@ jobs:
         timeout-minutes: 45
         shell: bash
         env:
-          ZIGGY_SCENARIO_LIST: "new-window open-repo open-repo-shortcut page-keys page-links pane-resize"
+          ZIGGY_SCENARIO_LIST: "open-repo open-repo-shortcut page-keys page-links pane-resize"
         run: |
           set -o pipefail
           bun run test:smoke 2>&1 | tee smoke-tests.log
