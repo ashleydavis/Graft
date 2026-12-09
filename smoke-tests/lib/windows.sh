@@ -87,6 +87,24 @@ ziggy_platform_start() {
 }
 
 #
+# Gives the app's web view the focus, as a click into its window by a user does. The app's focus-window action brings the window
+# to the front, and WM_SETFOCUS to the window runs the focus handover into the web view. WebView2 refuses clipboard writes while
+# the document does not have focus, and the window is shown before the web view is visible, so that handover can be missed: the
+# smoke tests' clicks come from inside the page and never give the document focus themselves.
+#
+ziggy_platform_focus() {
+    local test_dir="$1"
+    local winpid_file="$test_dir/$WINDOWS_WINPID_FILE_NAME"
+    if [ ! -s "$winpid_file" ]; then
+        return 1
+    fi
+    choose_menu_item focus-window
+    powershell -NoProfile -ExecutionPolicy Bypass -File \
+        "$(windows_native_path "$(dirname "${BASH_SOURCE[0]}")/windows-focus-web-view.ps1")" \
+        "$(cat "$winpid_file")" > /dev/null
+}
+
+#
 # Succeeds when the app's Windows process, whose Windows pid was recorded when it was started, is still running.
 # Usage: windows_app_process_running <test_dir>
 #

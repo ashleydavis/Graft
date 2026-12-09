@@ -10,6 +10,11 @@ LINUX_EXAMPLE_DIR="$ZIGGY_SMOKE_APP_DIR"
 # The file the app's process group is recorded in, per scenario.
 LINUX_PGID_FILE_NAME="app.pgid"
 
+# Nothing is needed here: the clipboard writes of the smoke tests have not been refused on this platform.
+ziggy_platform_focus() {
+    return 0
+}
+
 ziggy_platform_prepare() {
     local run_dir="$1"
     local build="${ZIGGY_SMOKE_BUILD:-}"

@@ -9,6 +9,11 @@
 # The file the app's process group is recorded in, per scenario.
 MACOS_PGID_FILE_NAME="app.pgid"
 
+# Nothing is needed here: the clipboard writes of the smoke tests have not been refused on this platform.
+ziggy_platform_focus() {
+    return 0
+}
+
 # The size of the app's content area in every scenario, passed as -geometry so the window fits the macOS runner's 1024x768
 # screen. The app's own 900x800 does not fit there, and macOS shrank the window to a height that changed from one start to
 # the next (900x642, 900x643 and 900x645 with no zoom), so zoom-saved failed in the Release macOS arm64 workflow with "the area

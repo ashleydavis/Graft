@@ -16,6 +16,10 @@
 #       start_test_app started. Returns non-zero when the app did not start. With keep-data it starts the app again on the data the
 #       last run left, instead of fresh data.
 #
+#   ziggy_platform_focus <test_dir>
+#       Gives the app's web view the focus, as a click into its window by a user does, so the page can do what needs it, such
+#       as WebView2's clipboard writes. Returns non-zero when the focus could not be given.
+#
 #   ziggy_platform_stop <test_dir> [keep-device]
 #       Stops the app and everything it started.
 #
@@ -126,6 +130,7 @@ start_test_app() {
 start_app_on_start_page() {
     start_test_app
     wait_for_element welcome-page 30
+    ziggy_platform_focus "$ZIGGY_TEST_DIR" || fail "the app's web view could not be given the focus"
 }
 
 #
@@ -153,6 +158,7 @@ restart_test_app() {
 restart_app_on_start_page() {
     restart_test_app
     wait_for_element welcome-page 30
+    ziggy_platform_focus "$ZIGGY_TEST_DIR" || fail "the app's web view could not be given the focus"
 }
 
 #
