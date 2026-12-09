@@ -1,0 +1,845 @@
+windows-smoke	Set up job	﻿2026-12-09T00:43:57.4780232Z Current runner version: '2.338.2'
+windows-smoke	Set up job	2026-12-09T00:43:57.4832087Z ##[group]Runner Image Provisioner
+windows-smoke	Set up job	2026-12-09T00:43:57.4833437Z Hosted Compute Agent
+windows-smoke	Set up job	2026-12-09T00:43:57.4834356Z Version: 20261111.635
+windows-smoke	Set up job	2026-12-09T00:43:57.4835364Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+windows-smoke	Set up job	2026-12-09T00:43:57.4836550Z Build Date: 2026-11-11T01:49:01Z
+windows-smoke	Set up job	2026-12-09T00:43:57.4837634Z Worker ID: {29ac0c89-8e99-418a-adb6-991cb11edd24}
+windows-smoke	Set up job	2026-12-09T00:43:57.4839233Z Region: westus2
+windows-smoke	Set up job	2026-12-09T00:43:57.4840087Z Cloud: Azure
+windows-smoke	Set up job	2026-12-09T00:43:57.4840873Z ##[endgroup]
+windows-smoke	Set up job	2026-12-09T00:43:57.4843212Z ##[group]Operating System
+windows-smoke	Set up job	2026-12-09T00:43:57.4844414Z Microsoft Windows Server 2025
+windows-smoke	Set up job	2026-12-09T00:43:57.4845471Z 10.0.26100
+windows-smoke	Set up job	2026-12-09T00:43:57.4846289Z Datacenter
+windows-smoke	Set up job	2026-12-09T00:43:57.4847071Z ##[endgroup]
+windows-smoke	Set up job	2026-12-09T00:43:57.4847970Z ##[group]Runner Image
+windows-smoke	Set up job	2026-12-09T00:43:57.4848928Z Image: windows-2025-vs2026
+windows-smoke	Set up job	2026-12-09T00:43:57.4849897Z Version: 20261129.326.1
+windows-smoke	Set up job	2026-12-09T00:43:57.4851875Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+windows-smoke	Set up job	2026-12-09T00:43:57.4855379Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+windows-smoke	Set up job	2026-12-09T00:43:57.4857108Z ##[endgroup]
+windows-smoke	Set up job	2026-12-09T00:43:57.4859526Z ##[group]GITHUB_TOKEN Permissions
+windows-smoke	Set up job	2026-12-09T00:43:57.4862192Z Contents: read
+windows-smoke	Set up job	2026-12-09T00:43:57.4863122Z Metadata: read
+windows-smoke	Set up job	2026-12-09T00:43:57.4864097Z Packages: read
+windows-smoke	Set up job	2026-12-09T00:43:57.4865008Z ##[endgroup]
+windows-smoke	Set up job	2026-12-09T00:43:57.4867993Z Secret source: Actions
+windows-smoke	Set up job	2026-12-09T00:43:57.4869367Z Cache mode: write
+windows-smoke	Set up job	2026-12-09T00:43:57.4870429Z Prepare workflow directory
+windows-smoke	Set up job	2026-12-09T00:43:57.5376505Z Prepare all required actions
+windows-smoke	Set up job	2026-12-09T00:43:57.5442143Z Getting action download info
+windows-smoke	Set up job	2026-12-09T00:43:57.9305213Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+windows-smoke	Set up job	2026-12-09T00:43:58.0606024Z Download action repository 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+windows-smoke	Set up job	2026-12-09T00:43:58.2597599Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+windows-smoke	Set up job	2026-12-09T00:43:58.4360365Z Download action repository 'jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac' (SHA:c37c93293d6b742fc901e1406b8f764f6fb19dac)
+windows-smoke	Set up job	2026-12-09T00:43:58.8283357Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+windows-smoke	Set up job	2026-12-09T00:43:59.1755411Z Complete job name: windows-smoke
+windows-smoke	Checkout code	﻿2026-12-09T00:43:59.3420368Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+windows-smoke	Checkout code	2026-12-09T00:43:59.3421908Z with:
+windows-smoke	Checkout code	2026-12-09T00:43:59.3422645Z   repository: ashleydavis/Graft
+windows-smoke	Checkout code	2026-12-09T00:43:59.3428156Z   token: ***
+windows-smoke	Checkout code	2026-12-09T00:43:59.3428916Z   ssh-strict: true
+windows-smoke	Checkout code	2026-12-09T00:43:59.3429611Z   ssh-user: git
+windows-smoke	Checkout code	2026-12-09T00:43:59.3430317Z   persist-credentials: true
+windows-smoke	Checkout code	2026-12-09T00:43:59.3431126Z   clean: true
+windows-smoke	Checkout code	2026-12-09T00:43:59.3431817Z   sparse-checkout-cone-mode: true
+windows-smoke	Checkout code	2026-12-09T00:43:59.3432469Z   fetch-depth: 1
+windows-smoke	Checkout code	2026-12-09T00:43:59.3433012Z   fetch-tags: false
+windows-smoke	Checkout code	2026-12-09T00:43:59.3433560Z   show-progress: true
+windows-smoke	Checkout code	2026-12-09T00:43:59.3434253Z   lfs: false
+windows-smoke	Checkout code	2026-12-09T00:43:59.3434777Z   submodules: false
+windows-smoke	Checkout code	2026-12-09T00:43:59.3435337Z   set-safe-directory: true
+windows-smoke	Checkout code	2026-12-09T00:43:59.3435964Z   allow-unsafe-pr-checkout: false
+windows-smoke	Checkout code	2026-12-09T00:43:59.3436865Z env:
+windows-smoke	Checkout code	2026-12-09T00:43:59.3437423Z   BUN_VERSION: 1.3.14
+windows-smoke	Checkout code	2026-12-09T00:43:59.3437996Z   NODE_VERSION: 24.15.0
+windows-smoke	Checkout code	2026-12-09T00:43:59.3438551Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:43:59.4922698Z Syncing repository: ashleydavis/Graft
+windows-smoke	Checkout code	2026-12-09T00:43:59.4924584Z ##[group]Getting Git version info
+windows-smoke	Checkout code	2026-12-09T00:43:59.4925227Z Working directory is 'D:\a\Graft\Graft'
+windows-smoke	Checkout code	2026-12-09T00:43:59.5906756Z [command]"C:\Program Files\Git\bin\git.exe" version
+windows-smoke	Checkout code	2026-12-09T00:43:59.9034089Z git version 2.56.1.windows.1
+windows-smoke	Checkout code	2026-12-09T00:43:59.9090543Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:43:59.9109552Z Temporarily overriding HOME='D:\a\_temp\9153db71-34fe-4071-a718-49183120dc87' before making global git config changes
+windows-smoke	Checkout code	2026-12-09T00:43:59.9110934Z Adding repository directory to the temporary git global config as a safe directory
+windows-smoke	Checkout code	2026-12-09T00:43:59.9120270Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+windows-smoke	Checkout code	2026-12-09T00:43:59.9816177Z Deleting the contents of 'D:\a\Graft\Graft'
+windows-smoke	Checkout code	2026-12-09T00:43:59.9822365Z ##[group]Initializing the repository
+windows-smoke	Checkout code	2026-12-09T00:43:59.9831154Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Graft\Graft
+windows-smoke	Checkout code	2026-12-09T00:44:00.0829424Z Initialized empty Git repository in D:/a/Graft/Graft/.git/
+windows-smoke	Checkout code	2026-12-09T00:44:00.0880054Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ashleydavis/Graft
+windows-smoke	Checkout code	2026-12-09T00:44:00.1610131Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:44:00.1610954Z ##[group]Disabling automatic garbage collection
+windows-smoke	Checkout code	2026-12-09T00:44:00.1619124Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+windows-smoke	Checkout code	2026-12-09T00:44:00.1999624Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:44:00.2001038Z ##[group]Setting up auth
+windows-smoke	Checkout code	2026-12-09T00:44:00.2012733Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+windows-smoke	Checkout code	2026-12-09T00:44:00.2436117Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+windows-smoke	Checkout code	2026-12-09T00:44:01.6619130Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+windows-smoke	Checkout code	2026-12-09T00:44:01.6993345Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+windows-smoke	Checkout code	2026-12-09T00:44:02.2615981Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+windows-smoke	Checkout code	2026-12-09T00:44:02.2992514Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+windows-smoke	Checkout code	2026-12-09T00:44:02.8578902Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+windows-smoke	Checkout code	2026-12-09T00:44:02.8976115Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:44:02.8976685Z ##[group]Fetching the repository
+windows-smoke	Checkout code	2026-12-09T00:44:02.8995321Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e6d0ba38a424f5516203e2b0273d7aa24b42ce0e:refs/remotes/origin/tmp-root-cause-windows-webview2-linger
+windows-smoke	Checkout code	2026-12-09T00:44:04.5073402Z From https://github.com/ashleydavis/Graft
+windows-smoke	Checkout code	2026-12-09T00:44:04.5077429Z  * [new ref]         e6d0ba38a424f5516203e2b0273d7aa24b42ce0e -> origin/tmp-root-cause-windows-webview2-linger
+windows-smoke	Checkout code	2026-12-09T00:44:04.5120525Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:44:04.5121224Z ##[group]Determining the checkout info
+windows-smoke	Checkout code	2026-12-09T00:44:04.5122000Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:44:04.5131970Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+windows-smoke	Checkout code	2026-12-09T00:44:04.5658321Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+windows-smoke	Checkout code	2026-12-09T00:44:04.6038415Z ##[group]Checking out the ref
+windows-smoke	Checkout code	2026-12-09T00:44:04.6049075Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B tmp-root-cause-windows-webview2-linger refs/remotes/origin/tmp-root-cause-windows-webview2-linger
+windows-smoke	Checkout code	2026-12-09T00:44:04.9717880Z Switched to a new branch 'tmp-root-cause-windows-webview2-linger'
+windows-smoke	Checkout code	2026-12-09T00:44:04.9742219Z branch 'tmp-root-cause-windows-webview2-linger' set up to track 'origin/tmp-root-cause-windows-webview2-linger'.
+windows-smoke	Checkout code	2026-12-09T00:44:04.9803745Z ##[endgroup]
+windows-smoke	Checkout code	2026-12-09T00:44:05.0267244Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+windows-smoke	Checkout code	2026-12-09T00:44:05.0616900Z e6d0ba38a424f5516203e2b0273d7aa24b42ce0e
+windows-smoke	Setup Bun	﻿2026-12-09T00:44:05.1086101Z ##[group]Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1086566Z with:
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1086752Z   bun-version: 1.3.14
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1086966Z   no-cache: false
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1089937Z   token: ***
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1090137Z env:
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1090310Z   BUN_VERSION: 1.3.14
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1090535Z   NODE_VERSION: 24.15.0
+windows-smoke	Setup Bun	2026-12-09T00:44:05.1090761Z ##[endgroup]
+windows-smoke	Setup Bun	2026-12-09T00:44:05.7397669Z Cache hit for: bun-xETSyylFWPAobx/lMzEMUmGLIN4=
+windows-smoke	Setup Bun	2026-12-09T00:44:07.0275490Z Received 23938398 of 36521310 (65.5%), 22.8 MBs/sec
+windows-smoke	Setup Bun	2026-12-09T00:44:07.1124776Z Received 36521310 of 36521310 (100.0%), 32.1 MBs/sec
+windows-smoke	Setup Bun	2026-12-09T00:44:07.1127027Z Cache Size: ~35 MB (36521310 B)
+windows-smoke	Setup Bun	2026-12-09T00:44:07.1161062Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/454f51db-5bea-44cf-bd16-58caae9e0323/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+windows-smoke	Setup Bun	2026-12-09T00:44:07.4868768Z Cache restored successfully
+windows-smoke	Setup Bun	2026-12-09T00:44:07.4901322Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+windows-smoke	Setup Bun	2026-12-09T00:44:07.9484589Z 1.3.14+0d9b296af
+windows-smoke	Setup Bun	2026-12-09T00:44:07.9523613Z Using a cached version of Bun: 1.3.14+0d9b296af
+windows-smoke	Setup Node.js	﻿2026-12-09T00:44:07.9883122Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9883573Z with:
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9883759Z   node-version: 24.15.0
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9883968Z   always-auth: false
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9884173Z   check-latest: false
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9886711Z   token: ***
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9886891Z env:
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9887052Z   BUN_VERSION: 1.3.14
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9887251Z   NODE_VERSION: 24.15.0
+windows-smoke	Setup Node.js	2026-12-09T00:44:07.9887445Z ##[endgroup]
+windows-smoke	Setup Node.js	2026-12-09T00:44:08.1528271Z Attempting to download 24.15.0...
+windows-smoke	Setup Node.js	2026-12-09T00:44:08.1700611Z (node:6492) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+windows-smoke	Setup Node.js	2026-12-09T00:44:08.1701736Z (Use `node --trace-deprecation ...` to show where the warning was created)
+windows-smoke	Setup Node.js	2026-12-09T00:44:08.6460617Z Acquiring 24.15.0 - x64 from https://github.com/actions/node-versions/releases/download/24.15.0-24511264946/node-24.15.0-win32-x64.7z
+windows-smoke	Setup Node.js	2026-12-09T00:44:09.1604405Z Extracting ...
+windows-smoke	Setup Node.js	2026-12-09T00:44:11.3756912Z Adding to the cache ...
+windows-smoke	Setup Node.js	2026-12-09T00:44:14.6196866Z ##[group]Environment details
+windows-smoke	Setup Node.js	2026-12-09T00:44:15.9095288Z node: v24.15.0
+windows-smoke	Setup Node.js	2026-12-09T00:44:15.9095631Z npm: 11.12.1
+windows-smoke	Setup Node.js	2026-12-09T00:44:15.9095816Z yarn: 1.22.22
+windows-smoke	Setup Node.js	2026-12-09T00:44:15.9096277Z ##[endgroup]
+windows-smoke	Setup Zig (version from mise.toml)	﻿2026-12-09T00:44:15.9424953Z ##[group]Run jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9425398Z with:
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9425579Z   install_args: zig jq
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9425787Z   install: true
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9425963Z   cache: true
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9426131Z   cache_save: true
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9426321Z   cache_key_prefix: mise-v0
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9426538Z   experimental: false
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9426799Z   log_level: info
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9426985Z   reshim: false
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9429512Z   github_token: ***
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9429715Z   fetch_from_github: true
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9429914Z env:
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9430072Z   BUN_VERSION: 1.3.14
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9430265Z   NODE_VERSION: 24.15.0
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:15.9430459Z ##[endgroup]
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:16.0855194Z ##[group]Restoring mise cache
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:16.8152139Z Cache hit for: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:18.1240139Z Received 33554432 of 163236886 (20.6%), 31.8 MBs/sec
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:19.1330993Z Received 159042582 of 163236886 (97.4%), 75.3 MBs/sec
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:19.2359290Z Received 163236886 of 163236886 (100.0%), 73.5 MBs/sec
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:19.2362480Z Cache Size: ~156 MB (163236886 B)
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:19.2430091Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/37f2dd6e-905e-4dea-abc5-496d58985948/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6647029Z Cache restored successfully
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6729154Z mise cache restored from key: mise-v0-windows-x64-6aaefa6b57f09baeb1588a5d0b0ad817f9060c9a1f3ccc858c9433a2f54f7f76-3bf4a0d67d88dc5aa5be7ff0ac03c5258bf51c307989c5c5477fdc7134d93fb1
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6736740Z ##[group]Setting env vars
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6738064Z Setting MISE_LOG_LEVEL=info
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6745997Z Setting GITHUB_TOKEN=***
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6746756Z Setting MISE_TRUSTED_CONFIG_PATHS=D:\a\Graft\Graft
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6751798Z Setting MISE_YES=1
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6755351Z Adding C:\Users\runneradmin\AppData\Local\mise\shims to PATH
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.6760278Z ##[group]Running mise --version
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.7894325Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe --version
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.9369589Z 2026.11.8 windows-x64 (2026-11-13)
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.9470333Z ##[endgroup]
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:37.9471424Z ##[group]Running mise install zig jq
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.0283792Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe install zig jq
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.0646326Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 2 tools
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.2784825Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mjq^[[0m@1.7.1    211ms · already installed
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.3000672Z ^[[2mmise^[[0m ^[[38;5;11m⇢^[[0m ^[[34mzig^[[0m@0.16.0  233ms · already installed
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.3005345Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 2/2 · installed 0 tools · 2 already installed in 236ms
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.5188772Z ^[[33mmise^[[0m ^[[33mWARN^[[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.5505016Z ##[endgroup]
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.5505591Z ##[group]Running mise ls
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.6290123Z [command]C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe ls
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.6721224Z bun                              1.3.14 (missing)   D:\a\Graft\Graft\mise.toml  1.3.14
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.6722492Z github:ashleydavis/what-changed  0.0.6 (missing)    D:\a\Graft\Graft\mise.toml  0.0.6
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.6723223Z jq                               1.7.1              D:\a\Graft\Graft\mise.toml  1.7.1
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.6723830Z node                             24.15.0 (missing)  D:\a\Graft\Graft\mise.toml  24.15.0
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.6724480Z zig                              0.16.0             D:\a\Graft\Graft\mise.toml  0.16.0
+windows-smoke	Setup Zig (version from mise.toml)	2026-12-09T00:44:38.6776358Z ##[endgroup]
+windows-smoke	Install dependencies	﻿2026-12-09T00:44:38.7190695Z Prepare all required actions
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7255951Z ##[group]Run ./.github/actions/retry-install
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7256255Z with:
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7256432Z   run: bun install
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7256620Z   attempts: 3
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7257115Z   delay-seconds: 15
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7257301Z env:
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7257482Z   BUN_VERSION: 1.3.14
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7257682Z   NODE_VERSION: 24.15.0
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7257877Z   MISE_LOG_LEVEL: info
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7260431Z   GITHUB_TOKEN: ***
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7260670Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7260942Z   MISE_YES: 1
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7261111Z ##[endgroup]
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7325928Z ##[start-action display=Run set -uo pipefail;id=__self.__run]
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7483378Z ##[group]Run set -uo pipefail
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7483730Z ^[[36;1mset -uo pipefail^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7483959Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7484116Z ^[[36;1m#^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7484511Z ^[[36;1m# Prints the verify entries that are not satisfied, each preceded by a space. Empty when they^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7485223Z ^[[36;1m# all resolve. Word splitting on the input is intended: it is a space-separated list. An entry^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7485872Z ^[[36;1m# holding "|"-separated alternatives is satisfied by any one of them.^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7486486Z ^[[36;1m#^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7486666Z ^[[36;1mmissing_tools() {^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7486898Z ^[[36;1m    local missing=""^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7487122Z ^[[36;1m    local entry^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7487338Z ^[[36;1m    local alternative^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7487575Z ^[[36;1m    local found^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7487820Z ^[[36;1m    for entry in $RETRY_INSTALL_VERIFY; do^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7488106Z ^[[36;1m        found=""^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7488360Z ^[[36;1m        for alternative in ${entry//|/ }; do^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7488722Z ^[[36;1m            if command -v "$alternative" >/dev/null 2>&1; then^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7489060Z ^[[36;1m                found="yes"^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7489303Z ^[[36;1m                break^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7489521Z ^[[36;1m            fi^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7489721Z ^[[36;1m        done^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7489927Z ^[[36;1m        if [ -z "$found" ]; then^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7490212Z ^[[36;1m            missing="$missing $entry"^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7490472Z ^[[36;1m        fi^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7490655Z ^[[36;1m    done^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7490848Z ^[[36;1m    echo "$missing"^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7491055Z ^[[36;1m}^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7491215Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7491390Z ^[[36;1minstallStatus=0^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7491597Z ^[[36;1mmissing=""^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7491785Z ^[[36;1mattempt=1^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7491965Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7492206Z ^[[36;1mwhile [ "$attempt" -le "$RETRY_INSTALL_ATTEMPTS" ]; do^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7492619Z ^[[36;1m    installStatus=0^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7492920Z ^[[36;1m    bash -c "$RETRY_INSTALL_RUN" || installStatus=$?^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7493254Z ^[[36;1m    missing="$(missing_tools)"^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7493496Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7494009Z ^[[36;1m    if [ "$installStatus" -eq 0 ] && [ -z "$missing" ]; then^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7494356Z ^[[36;1m        exit 0^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7494720Z ^[[36;1m    fi^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7494974Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7495177Z ^[[36;1m    if [ "$installStatus" -ne 0 ]; then^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7495601Z ^[[36;1m        echo "Attempt $attempt of $RETRY_INSTALL_ATTEMPTS exited $installStatus."^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7495997Z ^[[36;1m    fi^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7496186Z ^[[36;1m    if [ -n "$missing" ]; then^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7496669Z ^[[36;1m        echo "Attempt $attempt of $RETRY_INSTALL_ATTEMPTS reported success but left these missing:$missing"^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7497136Z ^[[36;1m    fi^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7497304Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7497559Z ^[[36;1m    if [ "$attempt" -eq "$RETRY_INSTALL_ATTEMPTS" ]; then^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7499592Z ^[[36;1m        break^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7499802Z ^[[36;1m    fi^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7499976Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7500197Z ^[[36;1m    delay=$((RETRY_INSTALL_DELAY * attempt))^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7500542Z ^[[36;1m    echo "Waiting ${delay}s before retrying."^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7500838Z ^[[36;1m    sleep "$delay"^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7501069Z ^[[36;1m    attempt=$((attempt + 1))^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7501322Z ^[[36;1mdone^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7501492Z ^[[36;1m^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7501673Z ^[[36;1mif [ -n "$missing" ]; then^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7502119Z ^[[36;1m    echo "::error::Install failed after $RETRY_INSTALL_ATTEMPTS attempts; still missing:$missing"^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7502560Z ^[[36;1melse^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7502961Z ^[[36;1m    echo "::error::Install failed after $RETRY_INSTALL_ATTEMPTS attempts (last exit $installStatus)."^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7503421Z ^[[36;1mfi^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7503587Z ^[[36;1mexit 1^[[0m
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7538891Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7539314Z env:
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7539486Z   BUN_VERSION: 1.3.14
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7539693Z   NODE_VERSION: 24.15.0
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7540638Z   MISE_LOG_LEVEL: info
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7543283Z   GITHUB_TOKEN: ***
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7543530Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7543800Z   MISE_YES: 1
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7543992Z   RETRY_INSTALL_RUN: bun install
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7544227Z   RETRY_INSTALL_VERIFY: 
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7544444Z   RETRY_INSTALL_ATTEMPTS: 3
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7544670Z   RETRY_INSTALL_DELAY: 15
+windows-smoke	Install dependencies	2026-12-09T00:44:38.7544873Z ##[endgroup]
+windows-smoke	Install dependencies	2026-12-09T00:44:39.1769374Z bun install v1.3.14 (0d9b296a)
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6165770Z 
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6166444Z + @tailwindcss/vite@4.3.3
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6166920Z + @testing-library/dom@10.4.2
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6169270Z + @testing-library/react@16.3.3
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6169752Z + @types/jest@29.5.14
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6170148Z + @types/node@22.20.5
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6170507Z + @types/react@19.3.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6170879Z + @types/react-dom@19.3.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6171263Z + jest@29.7.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6171688Z + jest-environment-jsdom@29.7.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6172118Z + ts-jest@29.4.15
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6172455Z + typescript@5.9.3
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6172782Z + vite@5.4.21
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6173362Z + ziggy-remote-control-server@github:ashleydavis/ziggy#cb8c448
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6173997Z + @emotion/react@11.14.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6174394Z + @emotion/styled@11.14.1
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6174830Z + @fontsource/mona-sans@5.3.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6175340Z + @fontsource/monaspace-neon@5.3.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6175895Z + @fortawesome/fontawesome-svg-core@7.3.1
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6176514Z + @fortawesome/free-solid-svg-icons@7.3.1
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6177447Z + @fortawesome/react-fontawesome@3.5.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6177959Z + @mui/material@9.5.0
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6178357Z + @tanstack/react-router@1.170.46
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6178803Z + @tanstack/react-virtual@3.14.28
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6179209Z + react@19.3.1
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6179545Z + react-dom@19.3.1
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6179895Z + tailwindcss@4.3.3
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6180336Z + ziggy@github:ashleydavis/ziggy#cb8c448
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6180674Z 
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6180900Z 490 packages installed [38.45s]
+windows-smoke	Install dependencies	2026-12-09T00:45:17.6533996Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=38919]
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	﻿2026-12-09T00:45:17.6720675Z ##[group]Run bun run setup
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6721043Z ^[[36;1mbun run setup^[[0m
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6738874Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6739292Z env:
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6739470Z   BUN_VERSION: 1.3.14
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6739682Z   NODE_VERSION: 24.15.0
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6739896Z   MISE_LOG_LEVEL: info
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6742594Z   GITHUB_TOKEN: ***
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6742855Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6743136Z   MISE_YES: 1
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.6743323Z ##[endgroup]
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:17.7415988Z $ bash ./scripts/setup.sh
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:18.1013271Z Downloading https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3856.49/microsoft.web.webview2.1.0.3856.49.nupkg
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:18.4562983Z Downloading https://raw.githubusercontent.com/mirror/mingw-w64/b70f2474437017368c99ca202809f20c4f773855/mingw-w64-headers/include/eventtoken.h
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:20.3751557Z WebView2 SDK 1.0.3856.49 is in D:/a/Graft/Graft/webview2-sdk
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:20.5023791Z Downloading https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:22.2484383Z WiX Toolset 3.14.1 is in D:/a/Graft/Graft/wix/wix-3.14.1
+windows-smoke	Fetch the WebView2 SDK and the WiX Toolset (Windows)	2026-12-09T00:45:22.9846939Z Microsoft's C++ toolchain and the Windows SDK are installed.
+windows-smoke	Use the MSYS2 runtime for the smoke tests	﻿2026-12-09T00:45:23.0144389Z ##[group]Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0144887Z ^[[36;1mecho "C:/msys64/usr/bin" >> "$GITHUB_PATH"^[[0m
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0164950Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0165356Z env:
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0165727Z   BUN_VERSION: 1.3.14
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0165939Z   NODE_VERSION: 24.15.0
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0166142Z   MISE_LOG_LEVEL: info
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0169338Z   GITHUB_TOKEN: ***
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0169623Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0169903Z   MISE_YES: 1
+windows-smoke	Use the MSYS2 runtime for the smoke tests	2026-12-09T00:45:23.0170089Z ##[endgroup]
+windows-smoke	Run the smoke tests	﻿2026-12-09T00:45:23.0732058Z ##[group]Run set -o pipefail
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.0732445Z ^[[36;1mset -o pipefail^[[0m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.0732743Z ^[[36;1mbun run test:smoke 2>&1 | tee smoke-tests.log^[[0m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1079707Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1080187Z env:
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1080373Z   BUN_VERSION: 1.3.14
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1080586Z   NODE_VERSION: 24.15.0
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1080798Z   MISE_LOG_LEVEL: info
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1083544Z   GITHUB_TOKEN: ***
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1083799Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1084083Z   MISE_YES: 1
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1084456Z   ZIGGY_SCENARIO_LIST: open-repo open-repo-shortcut page-keys page-links pane-resize
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.1084897Z ##[endgroup]
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.6424592Z $ bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke
+windows-smoke	Run the smoke tests	2026-12-09T00:45:23.9818398Z Building the template for windows...
+windows-smoke	Run the smoke tests	2026-12-09T00:45:24.0454409Z $ bash ./scripts/build-windows.sh --prefix "C:/msys64/tmp/ziggy-tests/graft-run-9OClRV/build"
+windows-smoke	Run the smoke tests	2026-12-09T00:45:24.3147873Z $ bash ./scripts/bundle-ui.sh
+windows-smoke	Run the smoke tests	2026-12-09T00:45:24.8697660Z ^[[36mvite v5.4.21 ^[[32mbuilding for production...^[[36m^[[39m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:24.9491049Z transforming...
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.1380780Z node_modules/@tanstack/react-router/dist/esm/index.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/index.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2315468Z node_modules/@tanstack/react-router/dist/esm/utils.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/utils.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2318818Z node_modules/@tanstack/react-router/dist/esm/ClientOnly.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/ClientOnly.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2321774Z node_modules/@tanstack/react-router/dist/esm/useNavigate.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useNavigate.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2476368Z node_modules/@tanstack/react-router/dist/esm/RouterProvider.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/RouterProvider.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2478708Z node_modules/@tanstack/react-router/dist/esm/useBlocker.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useBlocker.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2480769Z node_modules/@tanstack/react-router/dist/esm/useRouterState.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouterState.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2482521Z node_modules/@tanstack/react-router/dist/esm/useLocation.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useLocation.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.2484147Z node_modules/@tanstack/react-router/dist/esm/HeadContent.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/HeadContent.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.3098605Z node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4677247Z node_modules/@mui/material/styles/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useThemeProps.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4680381Z node_modules/@mui/material/styles/styled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/styled.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4689642Z node_modules/@mui/material/styles/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProvider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4692375Z node_modules/@tanstack/react-router/dist/esm/Asset.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Asset.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4695611Z node_modules/@tanstack/react-router/dist/esm/useRouter.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouter.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4698453Z node_modules/@tanstack/react-router/dist/esm/Matches.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Matches.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4834133Z node_modules/@tanstack/react-router/dist/esm/Match.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Match.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4837038Z node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4848238Z node_modules/@tanstack/react-router/dist/esm/useMatch.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useMatch.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.4851076Z node_modules/@tanstack/react-router/dist/esm/link.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/link.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.5768888Z node_modules/@tanstack/react-router/dist/esm/routerContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/routerContext.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.6281189Z node_modules/@mui/material/styles/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useTheme.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.7021488Z node_modules/@mui/material/styles/defaultTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/defaultTheme.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.7023496Z node_modules/@mui/material/styles/ThemeProviderNoVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderNoVars.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.7025493Z node_modules/@tanstack/react-router/dist/esm/matchContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/matchContext.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.7335796Z node_modules/@mui/material/styles/ThemeProviderWithVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderWithVars.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.8437516Z node_modules/@mui/material/styles/adaptV4Theme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/adaptV4Theme.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.9527754Z node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:25.9844051Z node_modules/@mui/material/utils/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/index.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.0022103Z node_modules/@tanstack/react-router/dist/esm/Transitioner.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Transitioner.js" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.0819073Z node_modules/@mui/system/useThemeProps/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeProps/useThemeProps.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.1305512Z node_modules/@mui/material/FormControl/useFormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/useFormControl.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.1438598Z node_modules/@mui/material/RadioGroup/useRadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/useRadioGroup.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.1663167Z node_modules/@mui/material/usePagination/usePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/usePagination/usePagination.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.1666215Z node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3772311Z node_modules/@mui/material/utils/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEnhancedEffect.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3774927Z node_modules/@mui/material/utils/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useId.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3777537Z node_modules/@mui/material/utils/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useControlled.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3780828Z node_modules/@mui/material/utils/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEventCallback.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3783556Z node_modules/@mui/material/utils/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useForkRef.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3933894Z node_modules/@mui/material/DialogActions/DialogActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogActions/DialogActions.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3936988Z node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3941574Z node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3944630Z node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3949372Z node_modules/@mui/material/Pagination/Pagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Pagination/Pagination.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.3952322Z node_modules/@mui/material/Icon/Icon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Icon/Icon.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4091583Z node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4094558Z node_modules/@mui/material/RadioGroup/RadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroup.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4097625Z node_modules/@mui/material/TableCell/TableCell.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableCell/TableCell.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4100358Z node_modules/@mui/material/IconButton/IconButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/IconButton/IconButton.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4103207Z node_modules/@mui/material/ImageListItem/ImageListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItem/ImageListItem.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4248258Z node_modules/@mui/material/Tab/Tab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tab/Tab.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4249757Z node_modules/@mui/material/Select/Select.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/Select.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4251239Z node_modules/@mui/material/Switch/Switch.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Switch/Switch.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4252755Z node_modules/@mui/material/Skeleton/Skeleton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Skeleton/Skeleton.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4254380Z node_modules/@mui/material/NativeSelect/NativeSelect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelect.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4255882Z node_modules/@mui/material/Fab/Fab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fab/Fab.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4406589Z node_modules/@mui/material/Card/Card.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Card/Card.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4409342Z node_modules/@mui/material/Alert/Alert.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Alert/Alert.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4412050Z node_modules/@mui/material/StepContent/StepContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepContent/StepContent.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4414871Z node_modules/@mui/material/InputBase/InputBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputBase/InputBase.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4417708Z node_modules/@mui/material/DialogContent/DialogContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContent/DialogContent.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4629509Z node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4631086Z node_modules/@mui/material/Modal/Modal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/Modal.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4632581Z node_modules/@mui/material/TablePagination/TablePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePagination/TablePagination.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4634346Z node_modules/@mui/material/Badge/Badge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/Badge.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4726171Z node_modules/@mui/material/SpeedDial/SpeedDial.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDial/SpeedDial.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4729560Z node_modules/@mui/material/TableBody/TableBody.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableBody/TableBody.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4746249Z node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4883171Z node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4885771Z node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4887362Z node_modules/@mui/material/TextField/TextField.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextField/TextField.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4889067Z node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4890714Z node_modules/@mui/material/TableRow/TableRow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableRow/TableRow.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.4892163Z node_modules/@mui/material/CardActions/CardActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActions/CardActions.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5042582Z node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5044169Z node_modules/@mui/material/Toolbar/Toolbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Toolbar/Toolbar.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5045491Z node_modules/@mui/material/Tabs/Tabs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/Tabs.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5046847Z node_modules/@mui/material/Tooltip/Tooltip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tooltip/Tooltip.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5062754Z node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5064526Z node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5202012Z node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5203555Z node_modules/@mui/material/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Box/Box.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5205240Z node_modules/@mui/material/ToggleButton/ToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/ToggleButton.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5207432Z node_modules/@mui/material/Zoom/Zoom.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Zoom/Zoom.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5208703Z node_modules/@mui/material/Input/Input.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Input/Input.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5209993Z node_modules/@mui/material/Avatar/Avatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Avatar/Avatar.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5211367Z node_modules/@mui/material/Typography/Typography.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Typography/Typography.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5360785Z node_modules/@mui/material/Accordion/Accordion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/Accordion.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5365101Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5368563Z node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5371832Z node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5374865Z node_modules/@mui/material/CardMedia/CardMedia.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardMedia/CardMedia.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5377680Z node_modules/@mui/material/TableFooter/TableFooter.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableFooter/TableFooter.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5380859Z node_modules/@mui/material/Checkbox/Checkbox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Checkbox/Checkbox.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5512565Z node_modules/@mui/material/Autocomplete/Autocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Autocomplete/Autocomplete.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5515207Z node_modules/@mui/material/Chip/Chip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Chip/Chip.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5518036Z node_modules/@mui/material/TableHead/TableHead.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableHead/TableHead.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5521018Z node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5670426Z node_modules/@mui/material/MenuItem/MenuItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuItem/MenuItem.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5672981Z node_modules/@mui/material/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stack/Stack.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5676205Z node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5679421Z node_modules/@mui/material/CircularProgress/CircularProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CircularProgress/CircularProgress.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5683272Z node_modules/@mui/material/DialogTitle/DialogTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogTitle/DialogTitle.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5686380Z node_modules/@mui/material/Step/StepContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/StepContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5689014Z node_modules/@mui/material/Divider/Divider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Divider/Divider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5696655Z node_modules/@mui/material/Collapse/Collapse.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Collapse/Collapse.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5825683Z node_modules/@mui/material/List/List.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/List.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5827608Z node_modules/@mui/material/FormHelperText/FormHelperText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormHelperText/FormHelperText.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5829179Z node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5830756Z node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5832356Z node_modules/@mui/material/PaginationItem/PaginationItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/PaginationItem/PaginationItem.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5848022Z node_modules/@mui/material/Stepper/StepperContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/StepperContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5850675Z node_modules/@mui/material/Drawer/Drawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Drawer/Drawer.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5984519Z node_modules/@mui/material/ListItemButton/ListItemButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemButton/ListItemButton.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5986589Z node_modules/@mui/material/StepLabel/StepLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepLabel/StepLabel.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5988123Z node_modules/@mui/material/InputLabel/InputLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputLabel/InputLabel.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5990961Z node_modules/@mui/material/CardContent/CardContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardContent/CardContent.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.5992545Z node_modules/@mui/material/ListItemText/ListItemText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemText/ListItemText.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6144645Z node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6147283Z node_modules/@mui/material/TableContainer/TableContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableContainer/TableContainer.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6148827Z node_modules/@mui/system/RtlProvider/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/RtlProvider/index.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6150272Z node_modules/@mui/material/FilledInput/FilledInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FilledInput/FilledInput.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6151628Z node_modules/@mui/material/Menu/Menu.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Menu/Menu.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6152874Z node_modules/@mui/material/Radio/Radio.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/Radio.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6154148Z node_modules/@mui/material/Paper/Paper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Paper/Paper.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6303815Z node_modules/@mui/material/Popper/Popper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/Popper.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6307251Z node_modules/@mui/material/Grow/Grow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grow/Grow.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6308662Z node_modules/@mui/material/Popover/Popover.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popover/Popover.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6309966Z node_modules/@mui/system/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/Grid.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6311234Z node_modules/@mui/material/Rating/Rating.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Rating/Rating.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6312514Z node_modules/@mui/material/Table/Table.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Table.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6313753Z node_modules/@mui/material/Step/Step.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/Step.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6315167Z node_modules/@mui/material/MobileStepper/MobileStepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MobileStepper/MobileStepper.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6462389Z node_modules/@mui/material/FormLabel/FormLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormLabel/FormLabel.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6588756Z node_modules/@mui/material/Stepper/Stepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/Stepper.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6590640Z node_modules/@mui/system/Container/createContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/createContainer.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6592030Z node_modules/@mui/material/Link/Link.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Link/Link.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6594186Z node_modules/@mui/material/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Container/Container.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6595797Z node_modules/@mui/material/FormControl/FormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControl.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6597444Z node_modules/@mui/material/ListItem/ListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItem/ListItem.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6625189Z node_modules/@mui/material/Fade/Fade.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fade/Fade.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6661747Z node_modules/@mui/material/Snackbar/Snackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/Snackbar.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6780631Z node_modules/@mui/material/InputAdornment/InputAdornment.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputAdornment/InputAdornment.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6783767Z node_modules/@mui/material/AccordionActions/AccordionActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionActions/AccordionActions.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6786560Z node_modules/@mui/material/Dialog/Dialog.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/Dialog.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6788976Z node_modules/@mui/material/Slide/Slide.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slide/Slide.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6791681Z node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6939343Z node_modules/@mui/material/Portal/Portal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Portal/Portal.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6941967Z node_modules/@mui/material/StepIcon/StepIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepIcon/StepIcon.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6944680Z node_modules/@mui/material/CardHeader/CardHeader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardHeader/CardHeader.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6947501Z node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6950599Z node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6953495Z node_modules/@mui/material/ImageList/ImageList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageList.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6956173Z node_modules/@mui/material/AppBar/AppBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AppBar/AppBar.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6959342Z node_modules/@mui/material/CardActionArea/CardActionArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActionArea/CardActionArea.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.6962754Z node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7097690Z node_modules/@mui/system/cssVars/createCssVarsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/createCssVarsProvider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7101734Z node_modules/@mui/material/DialogContentText/DialogContentText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContentText/DialogContentText.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7105248Z node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7108740Z node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7111538Z node_modules/@mui/material/Button/Button.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Button/Button.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7248825Z node_modules/@mui/material/LinearProgress/LinearProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/LinearProgress/LinearProgress.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7251529Z node_modules/@mui/styled-engine/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/index.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7254082Z node_modules/@mui/material/SvgIcon/createSvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/createSvgIcon.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7257298Z node_modules/@mui/material/AlertTitle/AlertTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AlertTitle/AlertTitle.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7260131Z node_modules/@mui/material/ListSubheader/ListSubheader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListSubheader/ListSubheader.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7262765Z node_modules/@mui/material/NoSsr/NoSsr.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NoSsr/NoSsr.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7265442Z node_modules/@mui/material/CssBaseline/CssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CssBaseline/CssBaseline.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7268076Z node_modules/@mui/material/Slider/Slider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/Slider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7276304Z node_modules/@mui/material/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grid/Grid.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7412137Z node_modules/@mui/material/FormGroup/FormGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormGroup/FormGroup.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7414707Z node_modules/@mui/system/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/Stack.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7417227Z node_modules/@mui/material/MenuList/MenuList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuList.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7420180Z node_modules/@mui/material/Backdrop/Backdrop.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Backdrop/Backdrop.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7423119Z node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7426961Z node_modules/@mui/material/StepButton/StepButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepButton/StepButton.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7429592Z node_modules/@mui/material/SvgIcon/SvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/SvgIcon.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7562991Z node_modules/@mui/material/StepConnector/StepConnector.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepConnector/StepConnector.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.7566283Z node_modules/@mui/material/ButtonBase/ButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/ButtonBase.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.8670161Z node_modules/@mui/system/createBox/createBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/createBox/createBox.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.8671674Z node_modules/@mui/system/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useTheme/useTheme.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.8673306Z node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.8675215Z node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9297630Z node_modules/@mui/material/utils/useSlot.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useSlot.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9300569Z node_modules/@mui/material/transitions/useReducedMotion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/transitions/useReducedMotion.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9303685Z node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9306965Z node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9310319Z node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9313805Z node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9316898Z node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9319831Z node_modules/@mui/material/internal/svg-icons/Close.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Close.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9323929Z node_modules/@mui/material/Modal/useModal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/useModal.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9326789Z node_modules/@mui/material/Badge/useBadge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/useBadge.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9329650Z node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9333295Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9336593Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9339728Z node_modules/@mui/material/internal/svg-icons/LastPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/LastPage.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9342741Z node_modules/@mui/material/internal/svg-icons/FirstPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/FirstPage.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9447716Z node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9450762Z node_modules/@mui/material/internal/svg-icons/Person.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Person.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9453791Z node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9456913Z node_modules/@mui/material/internal/svg-icons/CheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBox.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9460087Z node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9463207Z node_modules/@mui/material/internal/svg-icons/Cancel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Cancel.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9466448Z node_modules/@mui/material/utils/focusWithVisible.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/focusWithVisible.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9469448Z node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9472510Z node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9475392Z node_modules/@mui/material/internal/svg-icons/Star.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Star.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9478482Z node_modules/@mui/material/internal/svg-icons/StarBorder.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/StarBorder.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9480352Z node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9481892Z node_modules/@mui/material/Snackbar/useSnackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/useSnackbar.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9483389Z node_modules/@mui/material/internal/svg-icons/Warning.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Warning.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9485263Z node_modules/@mui/material/internal/svg-icons/Add.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Add.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9486779Z node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9604144Z node_modules/@mui/material/useLazyRipple/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/index.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9606302Z node_modules/@mui/material/Slider/useSlider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/useSlider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9622703Z node_modules/@mui/system/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Box/Box.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9624740Z node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9762413Z node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9764870Z node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9766695Z node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9768394Z node_modules/@mui/system/Grid/createGrid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/createGrid.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9769868Z node_modules/@mui/system/Stack/createStack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/createStack.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9771525Z node_modules/@mui/material/FormControl/FormControlContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControlContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9773268Z node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9782866Z node_modules/@mui/system/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/Container.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:26.9807267Z node_modules/@mui/material/List/ListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/ListContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0390239Z node_modules/@mui/material/Table/TableContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/TableContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0393684Z node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0395680Z node_modules/@mui/material/ImageList/ImageListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageListContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0397917Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0399780Z node_modules/@mui/material/Dialog/DialogContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/DialogContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0401474Z node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0403090Z node_modules/@mui/material/Tabs/ScrollbarSize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/ScrollbarSize.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0404970Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0407558Z node_modules/@mui/material/MenuList/MenuListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuListContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0409558Z node_modules/@mui/material/Table/Tablelvl2Context.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Tablelvl2Context.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0411043Z node_modules/@mui/material/Slider/SliderValueLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/SliderValueLabel.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0412541Z node_modules/@mui/material/Accordion/AccordionContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/AccordionContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0414111Z node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0415648Z node_modules/@mui/material/Radio/RadioButtonIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/RadioButtonIcon.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0417059Z node_modules/@mui/material/internal/Transition.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/Transition.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0418617Z node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0549133Z node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0550785Z node_modules/@mui/material/ButtonBase/useButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/useButtonBase.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0552542Z node_modules/@mui/material/internal/SwitchBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/SwitchBase.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0553967Z node_modules/@mui/material/ButtonBase/TouchRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/TouchRipple.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0708074Z node_modules/@mui/material/Popper/BasePopper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/BasePopper.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0710782Z node_modules/@mui/material/Select/SelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/SelectInput.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0868161Z node_modules/@mui/utils/useControlled/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useControlled/useControlled.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0872444Z node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0875261Z node_modules/@mui/utils/useId/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useId/useId.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0878053Z node_modules/@mui/utils/useEventCallback/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEventCallback/useEventCallback.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0880936Z node_modules/@mui/utils/useForkRef/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForkRef/useForkRef.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0884174Z node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0887576Z node_modules/@mui/utils/useTimeout/useTimeout.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useTimeout/useTimeout.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0889741Z node_modules/@mui/utils/useSlotProps/useSlotProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useSlotProps/useSlotProps.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.0891448Z node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1025281Z node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1028590Z node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1203649Z node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1210172Z node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1213844Z node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1220958Z node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1336869Z node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1340818Z node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1343920Z node_modules/@mui/utils/useLazyRef/useLazyRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useLazyRef/useLazyRef.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1345388Z node_modules/@mui/utils/useOnMount/useOnMount.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useOnMount/useOnMount.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1490236Z node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1495523Z node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1497916Z node_modules/@mui/material/ButtonBase/Ripple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/Ripple.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1499417Z node_modules/@mui/private-theming/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/useTheme.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1501076Z node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.1512299Z node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:27.2273474Z node_modules/@mui/private-theming/useTheme/ThemeContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/ThemeContext.mjs" was ignored.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:28.7034206Z ^[[32m✓^[[39m 1132 modules transformed.
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.3231016Z rendering chunks...
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.3492738Z computing gzip size...
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4117078Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32mindex.html                                             ^[[39m^[[1m^[[2m    0.84 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.48 kB^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4119024Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-D5uyRgRh.woff2  ^[[39m^[[1m^[[2m    4.40 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4121265Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-Bnau2CLm.woff2  ^[[39m^[[1m^[[2m    4.41 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4122342Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-H15QO8_e.woff2  ^[[39m^[[1m^[[2m    4.42 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4123380Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-CqhFJi2d.woff   ^[[39m^[[1m^[[2m    6.10 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4124652Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-CEBkARC3.woff   ^[[39m^[[1m^[[2m    6.11 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4125708Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-CSUGlkn-.woff   ^[[39m^[[1m^[[2m    6.12 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4126739Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-BwhSUGox.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4127765Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-BQP2yqCw.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4128777Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-Cxyf1Dy_.woff2   ^[[39m^[[1m^[[2m    8.90 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4130036Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-CDNMqcO0.woff    ^[[39m^[[1m^[[2m   11.72 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4131117Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-C8wyNoyf.woff    ^[[39m^[[1m^[[2m   11.73 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4132165Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-zG757KrV.woff    ^[[39m^[[1m^[[2m   11.74 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4133174Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-600-normal-D3kMOEdx.woff2       ^[[39m^[[1m^[[2m   20.82 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4134177Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-400-normal-CwTt76Nb.woff2       ^[[39m^[[1m^[[2m   20.94 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4135166Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-500-normal-D4gjcAEH.woff2       ^[[39m^[[1m^[[2m   20.96 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4136402Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-600-normal-DrhsX45A.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4137427Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-400-normal-DbL9V62D.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4138435Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/mona-sans-latin-500-normal-B6hf8f-Q.woff        ^[[39m^[[1m^[[2m   26.20 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4139578Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/monaspace-neon-latin-400-normal-BZtV1wRa.woff2  ^[[39m^[[1m^[[2m   44.48 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4141495Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/monaspace-neon-latin-600-normal-BVZIHbcX.woff2  ^[[39m^[[1m^[[2m   44.63 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4143383Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/monaspace-neon-latin-600-normal-De8kyBBo.woff   ^[[39m^[[1m^[[2m   49.12 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4145283Z ^[[2m../dist-build.MGFhRf/^[[22m^[[32massets/monaspace-neon-latin-400-normal-DVFelWsN.woff   ^[[39m^[[1m^[[2m   49.36 kB^[[22m^[[1m^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4147205Z ^[[2m../dist-build.MGFhRf/^[[22m^[[36massets/main.js                                         ^[[39m^[[1m^[[33m2,231.38 kB^[[39m^[[22m^[[2m │ gzip: 433.54 kB^[[22m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:29.4148272Z ^[[32m✓ built in 4.51s^[[39m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:31.6872792Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 3 tools
+windows-smoke	Run the smoke tests	2026-12-09T00:45:32.2365677Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mgithub:ashleydavis/what-changed^[[0m@0.0.6  543ms  ^[[2mwhat-changed-windows-x64.zip^[[0m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:34.6897251Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/3 · 3.0s
+windows-smoke	Run the smoke tests	2026-12-09T00:45:34.6898013Z   ^[[34mbun^[[0m@1.3.14                             bun -v      3.0s
+windows-smoke	Run the smoke tests	2026-12-09T00:45:34.6898618Z   ^[[34mnode^[[0m@24.15.0                           extracting  3.0s
+windows-smoke	Run the smoke tests	2026-12-09T00:45:35.0377299Z ^[[2mmise^[[0m ^[[34mbun^[[0m@1.3.14 1.3.14
+windows-smoke	Run the smoke tests	2026-12-09T00:45:35.0857554Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mbun^[[0m@1.3.14                             3.4s  ^[[2mbun-windows-x64.zip^[[0m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:37.6512544Z ^[[2mmise^[[0m ^[[34mnode^[[0m@24.15.0 v24.15.0
+windows-smoke	Run the smoke tests	2026-12-09T00:45:37.6988686Z ^[[2mmise^[[0m ^[[36m███████████████^[[0m^[[31m^[[0m^[[2m░^[[0m 2/3 · 6.0s
+windows-smoke	Run the smoke tests	2026-12-09T00:45:37.6990724Z   ^[[34mnode^[[0m@24.15.0                           npm -v  6.0s
+windows-smoke	Run the smoke tests	2026-12-09T00:45:37.9212010Z ^[[2mmise^[[0m ^[[34mnode^[[0m@24.15.0 11.12.1
+windows-smoke	Run the smoke tests	2026-12-09T00:45:38.1431306Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mnode^[[0m@24.15.0                           6.5s  ^[[2mnode-v24.15.0-win-x64.zip^[[0m
+windows-smoke	Run the smoke tests	2026-12-09T00:45:38.1432601Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 3/3 · installed 3 tools in 6.5s
+windows-smoke	Run the smoke tests	2026-12-09T00:45:38.3019145Z ^[[33mmise^[[0m ^[[33mWARN^[[0m  mise-shim.exe not found next to C:\Users\runneradmin\AppData\Local\mise\bin\mise.exe or on PATH, falling back to "file" shim mode
+windows-smoke	Run the smoke tests	2026-12-09T00:48:32.5506182Z Built into C:/msys64/tmp/ziggy-tests/graft-run-9OClRV/build/graft
+windows-smoke	Run the smoke tests	2026-12-09T00:48:33.1209230Z --- open-repo
+windows-smoke	Run the smoke tests	2026-12-09T00:48:35.4181716Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-open-repo-MKhweu/first-repo:
+windows-smoke	Run the smoke tests	2026-12-09T00:48:35.4659934Z 3c4f50f (HEAD -> main) Change the note
+windows-smoke	Run the smoke tests	2026-12-09T00:48:35.4663676Z eef13fb (tag: v1.0) Add the notes
+windows-smoke	Run the smoke tests	2026-12-09T00:48:35.4665046Z 45fd1d6 Add the readme
+windows-smoke	Run the smoke tests	2026-12-09T00:48:36.6390354Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-open-repo-MKhweu/second-repo:
+windows-smoke	Run the smoke tests	2026-12-09T00:48:36.6864333Z 3c4f50f (HEAD -> main) Change the note
+windows-smoke	Run the smoke tests	2026-12-09T00:48:36.6864951Z eef13fb (tag: v1.0) Add the notes
+windows-smoke	Run the smoke tests	2026-12-09T00:48:36.6865429Z 45fd1d6 Add the readme
+windows-smoke	Run the smoke tests	2026-12-09T00:48:53.7827216Z TEARDOWN before-stop graft-open-repo-MKhweu at 2026-12-09T00:48:53Z
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.4754218Z graft.exe|7472|948|2026-12-09T00:48:37.6084280+00:00|C:\msys64\tmp\ziggy-tests\graft-run-9OClRV\app\graft.exe --remote-control 127.0.0.1:52517 --theme light
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.4760508Z msedgewebview2.exe|1216|7472|2026-12-09T00:48:38.8376730+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=graft.exe --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-MKhweu\data\au.com.codecapers.graft\WebView2\EBWebView" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --mojo-named-platform-channel-pipe=7472.8832.17003687427760881466 /pfhostedapp:f3a02649709647db74bfc7467dc97863995df35e
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.4767430Z msedgewebview2.exe|1012|1216|2026-12-09T00:48:39.3330430+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\msys64\tmp\ziggy-tests\graft-open-repo-MKhweu\data\au.com.codecapers.graft\WebView2\EBWebView /prefetch:4 /pfhostedapp:f3a02649709647db74bfc7467dc97863995df35e --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=316,65568 --database=C:\msys64\tmp\ziggy-tests\graft-open-repo-MKhweu\data\au.com.codecapers.graft\WebView2\EBWebView\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 "--annotation=exe=C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --annotation=plat=Win64 "--annotation=prod=Edge WebView2" --annotation=ver=158.0.4370.45 --initial-client-data=0x180,0x184,0x188,0x15c,0x190,0x7ffc9d8d4650,0x7ffc9d8d4660,0x7ffc9d8d4670
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.4775163Z msedgewebview2.exe|2104|1216|2026-12-09T00:48:40.0975570+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-MKhweu\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2044,i,16222688244718946183,14814192344502251465,524288 --field-trial-handle=2060,i,10750091062509422888,10064507181318890945,262144 --variations-seed-version --pseudonymization-salt-handle=2064,i,4922044167884301326,3257235437152709209,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=3356 /prefetch:11 /pfhostedapp:f3a02649709647db74bfc7467dc97863995df35e
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.4783690Z msedgewebview2.exe|2156|1216|2026-12-09T00:48:40.1678360+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-MKhweu\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=1788,i,7047441769820507590,15766129981365408018,262144 --field-trial-handle=2060,i,10750091062509422888,10064507181318890945,262144 --variations-seed-version --pseudonymization-salt-handle=2064,i,4922044167884301326,3257235437152709209,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2056 /prefetch:2 /pfhostedapp:f3a02649709647db74bfc7467dc97863995df35e
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.4791941Z msedgewebview2.exe|5248|1216|2026-12-09T00:48:40.2471870+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-MKhweu\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2396,i,5496745738202903819,17836764589429121212,524288 --field-trial-handle=2060,i,10750091062509422888,10064507181318890945,262144 --variations-seed-version --pseudonymization-salt-handle=2064,i,4922044167884301326,3257235437152709209,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=3388 /prefetch:13 /pfhostedapp:f3a02649709647db74bfc7467dc97863995df35e
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.4799988Z msedgewebview2.exe|9396|1216|2026-12-09T00:48:41.0841630+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-MKhweu\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1 --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=714084117 --metrics-shmem-handle=3836,i,15730928283492827770,17176994903723142967,1048576 --field-trial-handle=2060,i,10750091062509422888,10064507181318890945,262144 --variations-seed-version --pseudonymization-salt-handle=2064,i,4922044167884301326,3257235437152709209,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3976 /pfhostedapp:f3a02649709647db74bfc7467dc97863995df35e /prefetch:1
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.6201220Z TEARDOWN graceful-quit graft-open-repo-MKhweu at 2026-12-09T00:48:56Z
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.7438253Z TEARDOWN graceful-quit exited graft-open-repo-MKhweu
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.7907898Z TEARDOWN killing pgid 1543 for graft-open-repo-MKhweu
+windows-smoke	Run the smoke tests	2026-12-09T00:48:56.9183232Z TEARDOWN after-stop graft-open-repo-MKhweu at 2026-12-09T00:48:56Z
+windows-smoke	Run the smoke tests	2026-12-09T00:48:57.5057546Z PASSED: open-repo
+windows-smoke	Run the smoke tests	2026-12-09T00:48:57.6013163Z --- open-repo-shortcut
+windows-smoke	Run the smoke tests	2026-12-09T00:48:58.3153300Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-open-repo-shortcut-MANvhv/shortcut-repo:
+windows-smoke	Run the smoke tests	2026-12-09T00:48:58.3464933Z 3c4f50f (HEAD -> main) Change the note
+windows-smoke	Run the smoke tests	2026-12-09T00:48:58.3466087Z eef13fb (tag: v1.0) Add the notes
+windows-smoke	Run the smoke tests	2026-12-09T00:48:58.3466849Z 45fd1d6 Add the readme
+windows-smoke	Run the smoke tests	2026-12-09T00:49:04.7040276Z TEARDOWN before-stop graft-open-repo-shortcut-MANvhv at 2026-12-09T00:49:04Z
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.2188810Z graft.exe|2792|7340|2026-12-09T00:48:59.1439700+00:00|C:\msys64\tmp\ziggy-tests\graft-run-9OClRV\app\graft.exe --remote-control 127.0.0.1:54340 --theme light
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.2194084Z msedgewebview2.exe|1544|2792|2026-12-09T00:48:59.1935930+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=graft.exe --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-shortcut-MANvhv\data\au.com.codecapers.graft\WebView2\EBWebView" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --mojo-named-platform-channel-pipe=2792.3684.1026107844464804289 /pfhostedapp:a85721bf45146e9b5eab944a8c04bfcbbf2bbc54
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.2204573Z msedgewebview2.exe|2508|1544|2026-12-09T00:48:59.2065990+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\msys64\tmp\ziggy-tests\graft-open-repo-shortcut-MANvhv\data\au.com.codecapers.graft\WebView2\EBWebView /prefetch:4 /pfhostedapp:a85721bf45146e9b5eab944a8c04bfcbbf2bbc54 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=316,65568 --database=C:\msys64\tmp\ziggy-tests\graft-open-repo-shortcut-MANvhv\data\au.com.codecapers.graft\WebView2\EBWebView\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 "--annotation=exe=C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --annotation=plat=Win64 "--annotation=prod=Edge WebView2" --annotation=ver=158.0.4370.45 --initial-client-data=0x180,0x184,0x188,0x15c,0x190,0x7ffcad754650,0x7ffcad754660,0x7ffcad754670
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.2216512Z msedgewebview2.exe|2864|1544|2026-12-09T00:48:59.3204600+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-shortcut-MANvhv\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=1820,i,3605696362327289333,15185653825237166141,262144 --field-trial-handle=2068,i,9705447110534840211,3903000833002318218,262144 --variations-seed-version --pseudonymization-salt-handle=2076,i,16709839467694499933,8844026852376720394,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2064 /prefetch:2 /pfhostedapp:a85721bf45146e9b5eab944a8c04bfcbbf2bbc54
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.2228439Z msedgewebview2.exe|1196|1544|2026-12-09T00:48:59.3225710+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-shortcut-MANvhv\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2108,i,599359263219815674,7567648450551890535,524288 --field-trial-handle=2068,i,9705447110534840211,3903000833002318218,262144 --variations-seed-version --pseudonymization-salt-handle=2076,i,16709839467694499933,8844026852376720394,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2100 /prefetch:11 /pfhostedapp:a85721bf45146e9b5eab944a8c04bfcbbf2bbc54
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.2242749Z msedgewebview2.exe|9260|1544|2026-12-09T00:48:59.3555950+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-shortcut-MANvhv\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2600,i,7266097773063454090,3367263639325215939,524288 --field-trial-handle=2068,i,9705447110534840211,3903000833002318218,262144 --variations-seed-version --pseudonymization-salt-handle=2076,i,16709839467694499933,8844026852376720394,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2620 /prefetch:13 /pfhostedapp:a85721bf45146e9b5eab944a8c04bfcbbf2bbc54
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.2253842Z msedgewebview2.exe|9516|1544|2026-12-09T00:48:59.4718890+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-open-repo-shortcut-MANvhv\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --disable-gpu-compositing --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1 --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=732466754 --metrics-shmem-handle=3624,i,4351303265010112568,1475327355758296536,1048576 --field-trial-handle=2068,i,9705447110534840211,3903000833002318218,262144 --variations-seed-version --pseudonymization-salt-handle=2076,i,16709839467694499933,8844026852376720394,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3632 /pfhostedapp:a85721bf45146e9b5eab944a8c04bfcbbf2bbc54 /prefetch:1
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.3436507Z TEARDOWN graceful-quit graft-open-repo-shortcut-MANvhv at 2026-12-09T00:49:05Z
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.5277406Z TEARDOWN graceful-quit exited graft-open-repo-shortcut-MANvhv
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.5598279Z TEARDOWN killing pgid 1914 for graft-open-repo-shortcut-MANvhv
+windows-smoke	Run the smoke tests	2026-12-09T00:49:05.6854888Z TEARDOWN after-stop graft-open-repo-shortcut-MANvhv at 2026-12-09T00:49:05Z
+windows-smoke	Run the smoke tests	2026-12-09T00:49:06.3128409Z PASSED: open-repo-shortcut
+windows-smoke	Run the smoke tests	2026-12-09T00:49:06.4067726Z --- page-keys
+windows-smoke	Run the smoke tests	2026-12-09T00:49:07.2065217Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-page-keys-4XzpWY/repo:
+windows-smoke	Run the smoke tests	2026-12-09T00:49:07.2542620Z 3c4f50f (HEAD -> main) Change the note
+windows-smoke	Run the smoke tests	2026-12-09T00:49:07.2543873Z eef13fb (tag: v1.0) Add the notes
+windows-smoke	Run the smoke tests	2026-12-09T00:49:07.2544859Z 45fd1d6 Add the readme
+windows-smoke	Run the smoke tests	2026-12-09T00:49:26.8834377Z A page of the commit list is 15 rows.
+windows-smoke	Run the smoke tests	2026-12-09T00:49:29.7362982Z Page Down moved the selection to row 60, on the second page of commits.
+windows-smoke	Run the smoke tests	2026-12-09T00:49:32.1610578Z Zoomed in, a page of the commit list is 11 rows.
+windows-smoke	Run the smoke tests	2026-12-09T00:49:39.8193431Z A page of the changed files is 16 rows.
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.0964557Z TEARDOWN before-stop graft-page-keys-4XzpWY at 2026-12-09T00:49:51Z
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.5869435Z graft.exe|1780|6816|2026-12-09T00:49:20.4949250+00:00|C:\msys64\tmp\ziggy-tests\graft-run-9OClRV\app\graft.exe --remote-control 127.0.0.1:62885 --theme light
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.5872284Z msedgewebview2.exe|3308|1780|2026-12-09T00:49:20.5454830+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=graft.exe --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-keys-4XzpWY\data\au.com.codecapers.graft\WebView2\EBWebView" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --mojo-named-platform-channel-pipe=1780.8140.11380787952262978726 /pfhostedapp:2dc0cc27e2ea7e68d3a721e5f1461b322dfdfb8c
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.5897934Z msedgewebview2.exe|3640|3308|2026-12-09T00:49:20.5584590+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\msys64\tmp\ziggy-tests\graft-page-keys-4XzpWY\data\au.com.codecapers.graft\WebView2\EBWebView /prefetch:4 /pfhostedapp:2dc0cc27e2ea7e68d3a721e5f1461b322dfdfb8c --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=316,65568 --database=C:\msys64\tmp\ziggy-tests\graft-page-keys-4XzpWY\data\au.com.codecapers.graft\WebView2\EBWebView\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 "--annotation=exe=C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --annotation=plat=Win64 "--annotation=prod=Edge WebView2" --annotation=ver=158.0.4370.45 --initial-client-data=0x180,0x184,0x188,0x15c,0x190,0x7ffc9d8d4650,0x7ffc9d8d4660,0x7ffc9d8d4670
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.5908748Z msedgewebview2.exe|7904|3308|2026-12-09T00:49:20.6719700+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-keys-4XzpWY\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=1828,i,8365940952939523451,11173882581835239696,262144 --field-trial-handle=2096,i,7124705640480050530,3190501352981811541,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,8926040143684235143,9708523075662858648,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2092 /prefetch:2 /pfhostedapp:2dc0cc27e2ea7e68d3a721e5f1461b322dfdfb8c
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.5917662Z msedgewebview2.exe|8248|3308|2026-12-09T00:49:20.6719340+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-keys-4XzpWY\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=1880,i,18245803626261435886,9604150673904600376,524288 --field-trial-handle=2096,i,7124705640480050530,3190501352981811541,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,8926040143684235143,9708523075662858648,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2156 /prefetch:11 /pfhostedapp:2dc0cc27e2ea7e68d3a721e5f1461b322dfdfb8c
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.5925290Z msedgewebview2.exe|1772|3308|2026-12-09T00:49:20.7094310+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-keys-4XzpWY\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2624,i,268753155156586845,10481184445419941592,524288 --field-trial-handle=2096,i,7124705640480050530,3190501352981811541,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,8926040143684235143,9708523075662858648,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2652 /prefetch:13 /pfhostedapp:2dc0cc27e2ea7e68d3a721e5f1461b322dfdfb8c
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.5933421Z msedgewebview2.exe|10004|3308|2026-12-09T00:49:20.8299990+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-keys-4XzpWY\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1 --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=753779601 --metrics-shmem-handle=3444,i,2725643516292187999,11154360126565712056,1048576 --field-trial-handle=2096,i,7124705640480050530,3190501352981811541,262144 --variations-seed-version --pseudonymization-salt-handle=2100,i,8926040143684235143,9708523075662858648,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3480 /pfhostedapp:2dc0cc27e2ea7e68d3a721e5f1461b322dfdfb8c /prefetch:1
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.7200502Z TEARDOWN graceful-quit graft-page-keys-4XzpWY at 2026-12-09T00:49:51Z
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.8775744Z TEARDOWN graceful-quit exited graft-page-keys-4XzpWY
+windows-smoke	Run the smoke tests	2026-12-09T00:49:51.9095873Z TEARDOWN killing pgid 2423 for graft-page-keys-4XzpWY
+windows-smoke	Run the smoke tests	2026-12-09T00:49:52.0367384Z TEARDOWN after-stop graft-page-keys-4XzpWY at 2026-12-09T00:49:52Z
+windows-smoke	Run the smoke tests	2026-12-09T00:49:52.5610074Z PASSED: page-keys
+windows-smoke	Run the smoke tests	2026-12-09T00:49:52.6402864Z --- page-links
+windows-smoke	Run the smoke tests	2026-12-09T00:49:53.3382475Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-page-links-i3xS94/repo:
+windows-smoke	Run the smoke tests	2026-12-09T00:49:53.3855606Z 3c4f50f (HEAD -> main) Change the note
+windows-smoke	Run the smoke tests	2026-12-09T00:49:53.3856298Z eef13fb (tag: v1.0) Add the notes
+windows-smoke	Run the smoke tests	2026-12-09T00:49:53.3856786Z 45fd1d6 Add the readme
+windows-smoke	Run the smoke tests	2026-12-09T00:50:00.4743924Z TEARDOWN graceful-quit graft-page-links-i3xS94 at 2026-12-09T00:50:00Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:00.6123166Z TEARDOWN graceful-quit exited graft-page-links-i3xS94
+windows-smoke	Run the smoke tests	2026-12-09T00:50:00.6598660Z TEARDOWN before-stop graft-page-links-i3xS94 at 2026-12-09T00:50:00Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:01.1986393Z TEARDOWN killing pgid 3205 for graft-page-links-i3xS94
+windows-smoke	Run the smoke tests	2026-12-09T00:50:01.2780082Z TEARDOWN after-stop graft-page-links-i3xS94 at 2026-12-09T00:50:01Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:01.8798933Z TEARDOWN wait-ended graft-page-links-i3xS94 waited=0 half-seconds elapsed=0s
+windows-smoke	Run the smoke tests	2026-12-09T00:50:01.8954133Z TEARDOWN wait-done graft-page-links-i3xS94 at 2026-12-09T00:50:01Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:05.8924600Z TEARDOWN before-stop graft-page-links-i3xS94 at 2026-12-09T00:50:05Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.3371546Z graft.exe|7688|7096|2026-12-09T00:50:03.1767660+00:00|C:\msys64\tmp\ziggy-tests\graft-run-9OClRV\app\graft.exe --remote-control 127.0.0.1:56721 --theme light
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.3376791Z msedgewebview2.exe|5944|7688|2026-12-09T00:50:03.2122870+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=graft.exe --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-links-i3xS94\data\au.com.codecapers.graft\WebView2\EBWebView" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --mojo-named-platform-channel-pipe=7688.5636.16469148009503095165 /pfhostedapp:2b5cc27c62ecd6c038e6d09ccaede0f6bef210d5
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.3384349Z msedgewebview2.exe|5628|5944|2026-12-09T00:50:03.2245250+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\msys64\tmp\ziggy-tests\graft-page-links-i3xS94\data\au.com.codecapers.graft\WebView2\EBWebView /prefetch:4 /pfhostedapp:2b5cc27c62ecd6c038e6d09ccaede0f6bef210d5 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=316,65568 --database=C:\msys64\tmp\ziggy-tests\graft-page-links-i3xS94\data\au.com.codecapers.graft\WebView2\EBWebView\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 "--annotation=exe=C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --annotation=plat=Win64 "--annotation=prod=Edge WebView2" --annotation=ver=158.0.4370.45 --initial-client-data=0x180,0x184,0x188,0x15c,0x190,0x7ffc9d8d4650,0x7ffc9d8d4660,0x7ffc9d8d4670
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.3392543Z msedgewebview2.exe|9328|5944|2026-12-09T00:50:03.3331650+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-links-i3xS94\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=1780,i,10735651225574358142,6085292140692528700,262144 --field-trial-handle=1988,i,10442149581610954190,13680800174403828767,262144 --variations-seed-version --pseudonymization-salt-handle=1992,i,11987394407478382868,9199207521768356579,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1984 /prefetch:2 /pfhostedapp:2b5cc27c62ecd6c038e6d09ccaede0f6bef210d5
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.3403284Z msedgewebview2.exe|6164|5944|2026-12-09T00:50:03.3364210+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-links-i3xS94\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2220,i,14150567642311437610,16856250861401974097,524288 --field-trial-handle=1988,i,10442149581610954190,13680800174403828767,262144 --variations-seed-version --pseudonymization-salt-handle=1992,i,11987394407478382868,9199207521768356579,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2224 /prefetch:11 /pfhostedapp:2b5cc27c62ecd6c038e6d09ccaede0f6bef210d5
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.3412068Z msedgewebview2.exe|4032|5944|2026-12-09T00:50:03.3684110+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-links-i3xS94\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2564,i,3107146034080994608,165750821882392153,524288 --field-trial-handle=1988,i,10442149581610954190,13680800174403828767,262144 --variations-seed-version --pseudonymization-salt-handle=1992,i,11987394407478382868,9199207521768356579,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2584 /prefetch:13 /pfhostedapp:2b5cc27c62ecd6c038e6d09ccaede0f6bef210d5
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.3420660Z msedgewebview2.exe|9332|5944|2026-12-09T00:50:03.4401110+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-page-links-i3xS94\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1 --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=796438327 --metrics-shmem-handle=3612,i,7413929991904356524,12739239903298897208,1048576 --field-trial-handle=1988,i,10442149581610954190,13680800174403828767,262144 --variations-seed-version --pseudonymization-salt-handle=1992,i,11987394407478382868,9199207521768356579,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3628 /pfhostedapp:2b5cc27c62ecd6c038e6d09ccaede0f6bef210d5 /prefetch:1
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.4480888Z TEARDOWN graceful-quit graft-page-links-i3xS94 at 2026-12-09T00:50:06Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.5847037Z TEARDOWN graceful-quit exited graft-page-links-i3xS94
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.6142281Z TEARDOWN killing pgid 3420 for graft-page-links-i3xS94
+windows-smoke	Run the smoke tests	2026-12-09T00:50:06.7414743Z TEARDOWN after-stop graft-page-links-i3xS94 at 2026-12-09T00:50:06Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:07.2794730Z PASSED: page-links
+windows-smoke	Run the smoke tests	2026-12-09T00:50:07.3588409Z --- pane-resize
+windows-smoke	Run the smoke tests	2026-12-09T00:50:08.0883645Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-pane-resize-sEzaLE/repo:
+windows-smoke	Run the smoke tests	2026-12-09T00:50:08.1361751Z 3c4f50f (HEAD -> main) Change the note
+windows-smoke	Run the smoke tests	2026-12-09T00:50:08.1362458Z eef13fb (tag: v1.0) Add the notes
+windows-smoke	Run the smoke tests	2026-12-09T00:50:08.1363048Z 45fd1d6 Add the readme
+windows-smoke	Run the smoke tests	2026-12-09T00:50:14.7777780Z TEARDOWN graceful-quit graft-pane-resize-sEzaLE at 2026-12-09T00:50:14Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:14.9178658Z TEARDOWN graceful-quit exited graft-pane-resize-sEzaLE
+windows-smoke	Run the smoke tests	2026-12-09T00:50:14.9656164Z TEARDOWN before-stop graft-pane-resize-sEzaLE at 2026-12-09T00:50:14Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:15.4901021Z TEARDOWN killing pgid 3576 for graft-pane-resize-sEzaLE
+windows-smoke	Run the smoke tests	2026-12-09T00:50:15.5698002Z TEARDOWN after-stop graft-pane-resize-sEzaLE at 2026-12-09T00:50:15Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:16.1253396Z TEARDOWN wait-ended graft-pane-resize-sEzaLE waited=0 half-seconds elapsed=0s
+windows-smoke	Run the smoke tests	2026-12-09T00:50:16.1411508Z TEARDOWN wait-done graft-pane-resize-sEzaLE at 2026-12-09T00:50:16Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.0721674Z TEARDOWN before-stop graft-pane-resize-sEzaLE at 2026-12-09T00:50:22Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.5164556Z graft.exe|3952|7136|2026-12-09T00:50:17.4504860+00:00|C:\msys64\tmp\ziggy-tests\graft-run-9OClRV\app\graft.exe --remote-control 127.0.0.1:53814 --theme light
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.5168117Z msedgewebview2.exe|9124|3952|2026-12-09T00:50:17.4861850+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=graft.exe --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-pane-resize-sEzaLE\data\au.com.codecapers.graft\WebView2\EBWebView" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --mojo-named-platform-channel-pipe=3952.7952.15784005665771772601 /pfhostedapp:15a74d7cae167d3c87ee06403d266147f4189714
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.5174363Z msedgewebview2.exe|8112|9124|2026-12-09T00:50:17.4988690+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\msys64\tmp\ziggy-tests\graft-pane-resize-sEzaLE\data\au.com.codecapers.graft\WebView2\EBWebView /prefetch:4 /pfhostedapp:15a74d7cae167d3c87ee06403d266147f4189714 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=316,65568 --database=C:\msys64\tmp\ziggy-tests\graft-pane-resize-sEzaLE\data\au.com.codecapers.graft\WebView2\EBWebView\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.89 "--annotation=exe=C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --annotation=plat=Win64 "--annotation=prod=Edge WebView2" --annotation=ver=158.0.4370.45 --initial-client-data=0x180,0x184,0x188,0x15c,0x190,0x7ffcad754650,0x7ffcad754660,0x7ffcad754670
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.5183805Z msedgewebview2.exe|8284|9124|2026-12-09T00:50:17.6095980+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-pane-resize-sEzaLE\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2024,i,163198620898321434,17548519648147796707,524288 --field-trial-handle=2072,i,2292807652411305979,6126653867895061650,262144 --variations-seed-version --pseudonymization-salt-handle=2084,i,3853277106750450241,17906910122174853279,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2160 /prefetch:11 /pfhostedapp:15a74d7cae167d3c87ee06403d266147f4189714
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.5200375Z msedgewebview2.exe|2032|9124|2026-12-09T00:50:17.6106880+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-pane-resize-sEzaLE\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll --metrics-shmem-handle=1760,i,14254681512177030173,5355984136165892591,262144 --field-trial-handle=2072,i,2292807652411305979,6126653867895061650,262144 --variations-seed-version --pseudonymization-salt-handle=2084,i,3853277106750450241,17906910122174853279,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2068 /prefetch:2 /pfhostedapp:15a74d7cae167d3c87ee06403d266147f4189714
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.5216386Z msedgewebview2.exe|8328|9124|2026-12-09T00:50:17.6428770+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-pane-resize-sEzaLE\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --startup-read-main-dll --metrics-shmem-handle=2604,i,4910048697500960622,14065306525288963250,524288 --field-trial-handle=2072,i,2292807652411305979,6126653867895061650,262144 --variations-seed-version --pseudonymization-salt-handle=2084,i,3853277106750450241,17906910122174853279,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2616 /prefetch:13 /pfhostedapp:15a74d7cae167d3c87ee06403d266147f4189714
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.5230521Z msedgewebview2.exe|5584|9124|2026-12-09T00:50:17.7132840+00:00|"C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\msys64\tmp\ziggy-tests\graft-pane-resize-sEzaLE\data\au.com.codecapers.graft\WebView2\EBWebView" --webview-exe-name=graft.exe --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1 --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=810711426 --metrics-shmem-handle=3620,i,11794226944832205705,7989818514487769233,1048576 --field-trial-handle=2072,i,2292807652411305979,6126653867895061650,262144 --variations-seed-version --pseudonymization-salt-handle=2084,i,3853277106750450241,17906910122174853279,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3628 /pfhostedapp:15a74d7cae167d3c87ee06403d266147f4189714 /prefetch:1
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.6276621Z TEARDOWN graceful-quit graft-pane-resize-sEzaLE at 2026-12-09T00:50:22Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.7600630Z TEARDOWN graceful-quit exited graft-pane-resize-sEzaLE
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.7919012Z TEARDOWN killing pgid 3772 for graft-pane-resize-sEzaLE
+windows-smoke	Run the smoke tests	2026-12-09T00:50:22.9036072Z TEARDOWN after-stop graft-pane-resize-sEzaLE at 2026-12-09T00:50:22Z
+windows-smoke	Run the smoke tests	2026-12-09T00:50:23.4596746Z PASSED: pane-resize
+windows-smoke	Run the smoke tests	2026-12-09T00:50:23.4912342Z Passed 5, failed 0.
+windows-smoke	Run the smoke tests	2026-12-09T00:50:24.4448440Z Captured the baseline for 1 target(s): test-smoke.
+windows-smoke	Keep the smoke tests' output	﻿2026-12-09T00:50:24.4819708Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4820282Z with:
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4820542Z   name: windows-smoke-tests-log
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4820882Z   path: smoke-tests.log
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4821158Z   if-no-files-found: warn
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4821457Z   compression-level: 6
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4821921Z   overwrite: false
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4822195Z   include-hidden-files: false
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4822505Z env:
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4822738Z   BUN_VERSION: 1.3.14
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4823006Z   NODE_VERSION: 24.15.0
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4823280Z   MISE_LOG_LEVEL: info
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4826013Z   GITHUB_TOKEN: ***
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4826320Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4826652Z   MISE_YES: 1
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.4826919Z ##[endgroup]
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.6698318Z (node:4248) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.6699361Z (Use `node --trace-deprecation ...` to show where the warning was created)
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.6752035Z With the provided path, there will be 1 file uploaded
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.6758196Z Artifact name is valid!
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:24.6760764Z Root directory input is valid!
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.0275050Z Beginning upload of artifact content to blob storage
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.0505467Z (node:4248) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.3322619Z Uploaded bytes 9174
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.4113240Z Finished uploading artifact content to blob storage!
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.4114694Z SHA256 digest of uploaded artifact zip is 875f237cdcc5d0606fc7c517312a02554cf0a0e82d40dfdb2e51aa59adc6577b
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.4117194Z Finalizing artifact upload
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.8929817Z Artifact windows-smoke-tests-log.zip successfully finalized. Artifact ID 16233679866
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.8931216Z Artifact windows-smoke-tests-log has been successfully uploaded! Final size is 9174 bytes. Artifact ID is 16233679866
+windows-smoke	Keep the smoke tests' output	2026-12-09T00:50:25.8942319Z Artifact download URL: https://github.com/ashleydavis/Graft/actions/runs/48198625115/artifacts/16233679866
+windows-smoke	Post Setup Node.js	﻿2026-12-09T00:50:25.9277092Z Post job cleanup.
+windows-smoke	Post Setup Node.js	2026-12-09T00:50:26.0743701Z (node:3684) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+windows-smoke	Post Setup Node.js	2026-12-09T00:50:26.0744568Z (Use `node --trace-deprecation ...` to show where the warning was created)
+windows-smoke	Post Setup Bun	﻿2026-12-09T00:50:26.1040661Z Post job cleanup.
+windows-smoke	Post Checkout code	﻿2026-12-09T00:50:26.3414932Z Post job cleanup.
+windows-smoke	Post Checkout code	2026-12-09T00:50:26.5404721Z [command]"C:\Program Files\Git\bin\git.exe" version
+windows-smoke	Post Checkout code	2026-12-09T00:50:26.5851969Z git version 2.56.1.windows.1
+windows-smoke	Post Checkout code	2026-12-09T00:50:26.5926385Z Temporarily overriding HOME='D:\a\_temp\bb848cfd-c595-4b3a-bb95-edacd386c252' before making global git config changes
+windows-smoke	Post Checkout code	2026-12-09T00:50:26.5927867Z Adding repository directory to the temporary git global config as a safe directory
+windows-smoke	Post Checkout code	2026-12-09T00:50:26.5940783Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+windows-smoke	Post Checkout code	2026-12-09T00:50:26.6334650Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+windows-smoke	Post Checkout code	2026-12-09T00:50:26.6706363Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+windows-smoke	Post Checkout code	2026-12-09T00:50:27.2384767Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+windows-smoke	Post Checkout code	2026-12-09T00:50:27.2725951Z http.https://github.com/.extraheader
+windows-smoke	Post Checkout code	2026-12-09T00:50:27.2770186Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+windows-smoke	Post Checkout code	2026-12-09T00:50:27.3142165Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+windows-smoke	Post Checkout code	2026-12-09T00:50:27.8662194Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+windows-smoke	Post Checkout code	2026-12-09T00:50:27.9031691Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+windows-smoke	Complete job	﻿2026-12-09T00:50:28.4779902Z Cleaning up orphan processes
+windows-smoke	Complete job	2026-12-09T00:50:28.5197544Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
