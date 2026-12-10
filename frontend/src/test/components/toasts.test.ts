@@ -1,16 +1,17 @@
 //
 // Tests the error toasts: renders a ToastProvider in Graft's MaterialUI theme with a button that
 // shows an error toast, and checks the toast shows the text with its line breaks and the error
-// icon, stacks each new toast under the older ones, closes on Dismiss and closes itself after
-// TOAST_DURATION_MS while another toast stays its own time. It checks showError outside a
-// ToastProvider logs the error.
+// icon, stacks each new toast under the older ones, stays on screen until Dismiss closes it, copies
+// its full text with Copy and closes the oldest toast when a new one goes past TOAST_LIMIT. It
+// checks showError outside a ToastProvider logs the error.
 //
 
 import { act, fireEvent, render } from "@testing-library/react";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { createElement, JSX } from "react";
 import { graftComponents } from "../../components/graft-theme";
-import { logToastOutsideProvider, TOAST_DURATION_MS, ToastProvider, useToasts } from "../../components/toasts";
+import { logToastOutsideProvider, ToastProvider, useToasts } from "../../components/toasts";
+import { TOAST_LIMIT } from "../../lib/toasts";
 
 //
 // What the test's button is given: the error text it shows.
@@ -67,6 +68,18 @@ function clickShowError(index: number): void {
     // narrow it because Jest's expect does not narrow the type.
     //
     fireEvent.click(button as Element);
+}
+
+//
+// Puts a fake clipboard on the navigator whose writeText is the mock, because jsdom has none.
+//
+function installFakeClipboard(writeText: jest.Mock): void {
+    Object.defineProperty(navigator, "clipboard", {
+        value: {
+            writeText,
+        },
+        configurable: true,
+    });
 }
 
 //
@@ -130,25 +143,47 @@ describe("ToastProvider", () => {
         expect(toastTexts()).toEqual(["Running git add failed."]);
     });
 
-    test("closes each toast itself after the toast time, counted from when it opened", () => {
+    test("keeps every toast on screen long after it opens, until its Dismiss button is clicked", () => {
         renderToasts(["Running git log failed.", "Running git add failed."]);
         clickShowError(0);
-        act(() => {
-            jest.advanceTimersByTime(TOAST_DURATION_MS - 1000);
-        });
         clickShowError(1);
         act(() => {
-            jest.advanceTimersByTime(999);
+            jest.advanceTimersByTime(60 * 60 * 1000);
         });
         expect(toastTexts()).toEqual(["Running git log failed.", "Running git add failed."]);
-        act(() => {
-            jest.advanceTimersByTime(1);
+        fireEvent.click(document.querySelectorAll("[data-id=\"error-toast-dismiss\"]")[1]);
+        expect(toastTexts()).toEqual(["Running git log failed."]);
+    });
+
+    test("has a Copy button beside the Dismiss button", () => {
+        renderToasts(["Running git log failed."]);
+        clickShowError(0);
+        const copy = document.querySelector("[data-id=\"error-toast-copy\"]");
+        expect(copy?.getAttribute("aria-label")).toBe("Copy");
+        expect(copy?.querySelector("svg[data-icon=\"copy\"]")).not.toBeNull();
+        expect(copy?.nextElementSibling?.getAttribute("data-id")).toBe("error-toast-dismiss");
+    });
+
+    test("copies the toast's full text with its line breaks when Copy is clicked and stays open", async () => {
+        const writeText = jest.fn().mockResolvedValue(undefined);
+        installFakeClipboard(writeText);
+        renderToasts(["Git did not make the commit:\nThe pre-commit hook found a problem.\nFix it and commit again."]);
+        clickShowError(0);
+        const copy = document.querySelector<HTMLElement>("[data-id=\"error-toast-copy\"]");
+        await act(async () => {
+            copy?.click();
         });
-        expect(toastTexts()).toEqual(["Running git add failed."]);
-        act(() => {
-            jest.advanceTimersByTime(TOAST_DURATION_MS - 1000);
-        });
-        expect(toastTexts()).toEqual([]);
+        expect(writeText).toHaveBeenCalledWith("Git did not make the commit:\nThe pre-commit hook found a problem.\nFix it and commit again.");
+        expect(document.querySelector("[data-id=\"error-toast-copy-copied\"]")).not.toBeNull();
+        expect(toastTexts()).toEqual(["Git did not make the commit:\nThe pre-commit hook found a problem.\nFix it and commit again."]);
+    });
+
+    test("closes the oldest toast when a new toast goes past the limit", () => {
+        const texts = ["Error 1.", "Error 2.", "Error 3.", "Error 4.", "Error 5.", "Error 6."];
+        expect(texts.length).toBe(TOAST_LIMIT + 1);
+        renderToasts(texts);
+        texts.forEach((_text, index) => clickShowError(index));
+        expect(toastTexts()).toEqual(["Error 2.", "Error 3.", "Error 4.", "Error 5.", "Error 6."]);
     });
 });
 
