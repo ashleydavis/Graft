@@ -47,7 +47,7 @@ bun run macos
     chmod +x /tmp/graft/test-repo/.git/hooks/pre-commit
     ```
 
-13. Type "Remove the readme" in the Summary box. Type "Add the new file too." in the Description box, press Enter and type "Both are in one commit.". Check the button is enabled, then click it. Check an error toast at the bottom left of the window shows "Git did not make the commit:" with "The pre-commit hook refused the commit." on the line under it, the commit section shows no error, both boxes keep their text and the Staged list still holds both files. Check the toast closes by itself after a few seconds. Click Commit again and click the toast's Dismiss button, and check it closes at once.
+13. Type "Remove the readme" in the Summary box. Type "Add the new file too." in the Description box, press Enter and type "Both are in one commit.". Check the button is enabled, then click it. Check an error toast at the bottom left of the window shows "Git did not make the commit:" with "The pre-commit hook refused the commit." on the line under it, the commit section shows no error, both boxes keep their text and the Staged list still holds both files. Wait at least 10 seconds and check the toast is still on screen. Click the toast's Dismiss button and check it closes at once.
 14. Replace the hook with one that waits until a file exists:
 
     ```bash

@@ -7,15 +7,10 @@
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Alert, IconButton, Slide, Stack } from "@mui/material";
-import { createContext, JSX, ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, JSX, ReactNode, useCallback, useContext, useRef, useState } from "react";
 import { IToast, toastsWithNew, toastsWithout } from "../lib/toasts";
+import { CopyButton } from "./copy-button";
 import { LabelTooltip } from "./tooltip";
-
-//
-// How long a toast stays before it closes itself, in milliseconds: the style guide's toast time,
-// long enough to read a short error and short enough to keep the stack short.
-//
-export const TOAST_DURATION_MS = 4000;
 
 //
 // What useToasts gives a component: the way to show an error toast.
@@ -58,9 +53,8 @@ export interface IToastProviderProps {
 
 //
 // Keeps the toasts on screen for the components inside it and draws them after its children, so
-// they float over the page. Each toast gets the next number as its id. Closing a toast is the same
-// function on every draw, so a toast's timer starts once, when the toast opens, and runs its full
-// time while other toasts open and close.
+// they float over the page. Each toast gets the next number as its id and stays until its Dismiss
+// button closes it or a new toast past TOAST_LIMIT pushes it out.
 //
 export function ToastProvider({ children }: IToastProviderProps): JSX.Element {
     const nextIdRef = useRef(1);
@@ -137,17 +131,13 @@ export interface IErrorToastProps {
 }
 
 //
-// Draws one toast as the style guide's error message: an error Alert with its icon and a Dismiss
-// button, sliding up into place. It closes itself after TOAST_DURATION_MS. The text keeps its line
-// breaks, so git's output reads as git wrote it, and scrolls when it is long, so a long hook output
-// stays inside the toast's 160 pixel height.
+// Draws one toast as the style guide's error message: an error Alert with its icon, a Copy button
+// and a Dismiss button, sliding up into place. It never closes itself, so the user has time to read
+// git's error and copy it out. Copy puts the whole text on the clipboard, and the text can also be
+// selected with the mouse. The text keeps its line breaks, so git's output reads as git wrote it,
+// and scrolls when it is long, so a long hook output stays inside the toast's 160 pixel height.
 //
 export function ErrorToast({ toast, onClose }: IErrorToastProps): JSX.Element {
-    useEffect(() => {
-        const timer = setTimeout(() => onClose(toast.id), TOAST_DURATION_MS);
-        return () => clearTimeout(timer);
-    }, [toast.id, onClose]);
-
     return (
         <Slide direction="up" in={true} appear={true}>
             <div>
@@ -155,11 +145,14 @@ export function ErrorToast({ toast, onClose }: IErrorToastProps): JSX.Element {
                     data-id="error-toast"
                     severity="error"
                     action={(
-                        <LabelTooltip label="Dismiss" placement="right">
-                            <IconButton data-id="error-toast-dismiss" aria-label="Dismiss" size="small" onClick={() => onClose(toast.id)}>
-                                <FontAwesomeIcon icon={faXmark} />
-                            </IconButton>
-                        </LabelTooltip>
+                        <Stack direction="row">
+                            <CopyButton dataId="error-toast-copy" text={toast.text} label="Copy" />
+                            <LabelTooltip label="Dismiss" placement="right">
+                                <IconButton data-id="error-toast-dismiss" aria-label="Dismiss" size="small" onClick={() => onClose(toast.id)}>
+                                    <FontAwesomeIcon icon={faXmark} />
+                                </IconButton>
+                            </LabelTooltip>
+                        </Stack>
                     )}
                 >
                     <span data-id="error-toast-text" className="block max-h-[160px] overflow-auto whitespace-pre-wrap">{toast.text}</span>

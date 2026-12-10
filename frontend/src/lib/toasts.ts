@@ -31,8 +31,8 @@ export function toastsWithNew(toasts: IToast[], toast: IToast): IToast[] {
 }
 
 //
-// Takes the toast with the id out of the list, when its Dismiss button is clicked or its time is
-// up, and leaves the others as they were.
+// Takes the toast with the id out of the list, when its Dismiss button is clicked, and leaves the
+// others as they were.
 //
 export function toastsWithout(toasts: IToast[], id: number): IToast[] {
     return toasts.filter(toast => toast.id !== id);
