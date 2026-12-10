@@ -19,13 +19,27 @@
 - Toasts: show toasts at the bottom middle of the window.
 - Commit details: moving between files in the commit's file list with Up and Down opens the newly selected file's diff in the file pane, also when no file pane was open. The keys spec (`docs/spec/repo-explorer/keys/detail.md`) says today that Up and Down open nothing while no file pane is open, so it needs correcting too.
 - Repo pane: give the repo details pane a close button that closes the repo. Closing it shows a toast with an Undo button that reopens the repo, in case it was closed by accident.
-- Breadcrumb trail: If we are displaying the name of the repo in the breadcrumb trail already I don't think we need to show `Repo explorer` there. Remove that. Clicking the name repo is what represents the Repo pane.
+- Breadcrumb trail: If we are displaying the name of the repo in the breadcrumb trail already I don't think we need to show `Repo explorer` there. Remove that. The name of repo is what represents the Repo pane. 
+- Directory browser: "Directories" should be called "Local filesystem".
+- Directory browser: Each directory / file needs the copy menu.
+- Directory browser: Show the Focus button on hover and selected item. Clicking it should drill down and make that directory the current root. There needs to be an Up button in the toolbar of the pane.
+- Directory browser: This should remember it's state when Graft is started. What directory was focused? Which directories expanded, collapsed and selected?
+- Repo/Commits: There is a flicker when chagning between Commits and different branches. What is need here is a quick but soft non-lineary cross fade between the different Commits panes with no "blank" part in between where nothing is shown. This should be the sane regardless of whether items or clicked or change with up/down keys. This should be the same for item click or selection change that causes a pane to change from one to another, so the same when changing between different commands, different files and everything else the user can change between. Mak sure you get all of them!
+- Horizontal/vertical scrollbars: Make it always be shown when there is something that can be scrolled. Hidden scrollbars are really annoying. Make sure it's 2x wider than it currently is by default and has a slight visual change on hover. Don't change the width on hover.
+- Left sidebar: This is too wide when collapsed with too much white space (border?) on left and right side.
+- Treeview page: This need to be removed now.
+- Navigating with up/down keys doesn't open the pane to the right. It should open it and not focus the pane so that up/down continue to work. This applies to the Directory browser, Repo, Commits and Files. Anything that can be navigated by up/down keys should automatically open (but not select) the next pane to the right. Clicking any item should open the pane and select it.
 
 ## Code Review
 
-
 ## Later
 
+- Selected: Pane when ever a pane is selected or focused, make sure it is scrolled fully into view. Same when minimizing/restoring or maximising/restoring a pane.
+- Pane titlebars: Double clicking should minimize the pan. Double clicking anywhere on the collapse pane should restore it.
+- Directory browser: Can we have it search several levels deep for repos and expand the tree to show them. Also make sure each repo is slightly bolder or brigher than other items in the tree so the repos stand out.
+- Directory browser: Breadcrumb trail: Items should be clickable, showing a dropdown list of other options that is searchable.
+- About: Center it in the page.
+- Help: Center it in the page.
 - Commits pane: Branches dropdown: The switch has a cosmetic issues where the nub in the middle isn't centered properly. 
 - In the diff view, each change in a file should have a copy to clipboard button that copies the formatted changes (with line numbers and +/- buttons) so that it can easily be pasted into an agent.
 - Need a "Story Player" like in Photosphere (a "Storybook" mode) that shows examples of every page and component for UI testing.
