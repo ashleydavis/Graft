@@ -1,10 +1,11 @@
 //
 // Tests the app's layout: renders it as the root of a router with a mock page and checks it
-// lays out the top bar, the left sidebar, the main content area holding the page and the right
-// sidebar, that the Keyboard Shortcuts action and the top bar's keyboard shortcuts button show the
-// keyboard shortcuts overlay over it, that the overlay lists the keys of the pane the page makes
-// active first, that the left sidebar starts expanded and the right sidebar
-// closed, that the top bar's buttons minimise and expand the left sidebar and slide the right
+// lays out the top bar, the toolbar while a repo is open, the left sidebar, the main content area
+// holding the page and the right sidebar, that the toolbar queues its tasks under the page shown
+// or the active pane, whose commands the Git commands panel shows, that the Keyboard Shortcuts
+// action and the top bar's keyboard shortcuts button show the keyboard shortcuts overlay over it,
+// that the overlay lists the keys of the pane the page makes active first, that the left sidebar
+// starts expanded and the right sidebar closed, that the top bar's buttons minimise and expand the left sidebar and slide the right
 // sidebar in and out, that both sidebars
 // are saved in Graft's state file and restored from it, that the top bar's breadcrumb trail
 // follows the page shown and its drop-down opens another page and that the right sidebar shows the
@@ -12,9 +13,9 @@
 // explorer page sets, and that the Command Palette action shows the command palette with the
 // commands of the page shown, or of the active pane the repo explorer page sets, first. It checks
 // the right sidebar shows the Git commands of the active pane, or of the page shown while the page
-// has no active pane. It also checks that with no repo open the trail has no repo step and the
-// Repo explorer link shows. The actions of the feature hooks the layout calls are tested beside
-// each hook.
+// has no active pane. It also checks that with no repo open the trail has no repo step, the
+// Repo explorer link shows and there is no toolbar. The actions of the feature hooks the layout
+// calls are tested beside each hook.
 //
 
 import { act, cleanup, screen, waitFor } from "@testing-library/react";
@@ -26,11 +27,12 @@ import { IFakeActionZiggy, makeFakeActionZiggy } from "../fake-action-ziggy";
 import { elementWithDataId, renderAppLayout, renderAppLayoutWithZiggy, renderFakedAppLayout, sendTaskEvent, taskEventListeners } from "../render-app-layout";
 
 describe("AppLayout", () => {
-    test("puts the top bar above the left sidebar, the main content area and the right sidebar, in that order", async () => {
+    test("puts the top bar above the toolbar and the toolbar above the left sidebar, the main content area and the right sidebar, in that order", async () => {
         const container = await renderAppLayout("/repos/graft");
         const layout = elementWithDataId(container, "app-layout");
         expect(layout?.children[0]).toBe(elementWithDataId(container, "top-bar"));
-        const row = layout?.children[1];
+        expect(layout?.children[1]).toBe(elementWithDataId(container, "toolbar"));
+        const row = layout?.children[2];
         expect(row?.children[0]).toBe(elementWithDataId(container, "left-sidebar"));
         expect(row?.children[1]).toBe(elementWithDataId(container, "main-content"));
         expect(row?.children[2]).toBe(elementWithDataId(container, "right-sidebar"));
@@ -361,6 +363,62 @@ describe("AppLayout with no repo open", () => {
         expect(elementWithDataId(container, "left-sidebar-about-link")).not.toBeUndefined();
         expect(elementWithDataId(container, "breadcrumb-repo")).toBeUndefined();
         expect(elementWithDataId(container, "breadcrumb-page")?.textContent).toBe("About");
+    });
+
+    test("shows no toolbar, so the left sidebar, the main content area and the right sidebar sit under the top bar", async () => {
+        const container = await renderAppLayout(undefined);
+        const layout = elementWithDataId(container, "app-layout");
+        expect(elementWithDataId(container, "toolbar")).toBeUndefined();
+        expect(layout?.children[1]?.children[0]).toBe(elementWithDataId(container, "left-sidebar"));
+    });
+});
+
+describe("AppLayout's toolbar", () => {
+    //
+    // Renders the layout with a repo open and a fake window.ziggy that records the tasks queued,
+    // and returns the container and the addTask mock.
+    //
+    async function renderWithTasks(): Promise<[HTMLElement, jest.Mock]> {
+        const addTask = jest.fn();
+        const { container } = await renderFakedAppLayout({
+            ...makeFakeThemeZiggy({
+                systemTheme: "light",
+            }),
+            ...makeFakeActionZiggy([]),
+            addTask,
+            onTaskCompleted: jest.fn(),
+            removeTaskCompletedListener: jest.fn(),
+        }, "/repos/graft");
+        return [container, addTask];
+    }
+
+    test("queues a pull under the page shown, whose commands the Git commands panel shows", async () => {
+        const [container, addTask] = await renderWithTasks();
+        act(() => {
+            elementWithDataId(container, "toolbar-pull")?.click();
+        });
+        expect(addTask.mock.calls[0][0]).toMatchObject({
+            taskType: "pull",
+            source: "/about",
+        });
+    });
+
+    test("queues a push under the active pane the repo explorer page sets", async () => {
+        const [container, addTask] = await renderWithTasks();
+        act(() => {
+            elementWithDataId(container, "left-sidebar-repo-explorer-link")?.click();
+        });
+        await screen.findByText("The repo explorer page");
+        act(() => {
+            elementWithDataId(container, "mock-activate-pane")?.click();
+        });
+        act(() => {
+            elementWithDataId(container, "toolbar-push")?.click();
+        });
+        expect(addTask.mock.calls[0][0]).toMatchObject({
+            taskType: "push",
+            source: "commit-pane",
+        });
     });
 });
 

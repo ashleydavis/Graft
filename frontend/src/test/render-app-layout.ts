@@ -97,10 +97,10 @@ export function MockRepoExplorerPage(): JSX.Element {
 
 //
 // The calls of window.ziggy a test may give the layout: AppTheme's, the action calls, the repo-root
-// task's calls, the folder picker's invoke and runAction, which the top bar's keyboard shortcuts
-// button calls.
+// task's calls, the folder picker's invoke, runAction, which the top bar's keyboard shortcuts
+// button calls, and the task calls the toolbar queues its pull and push tasks with.
 //
-export type LayoutZiggy = IFakeThemeZiggy & IFakeActionZiggy & IFakeRepoRootZiggy & Pick<IZiggyBridge, "invoke" | "newWindow" | "runAction">;
+export type LayoutZiggy = IFakeThemeZiggy & IFakeActionZiggy & IFakeRepoRootZiggy & Pick<IZiggyBridge, "invoke" | "newWindow" | "runAction" | "addTask" | "onTaskCompleted" | "removeTaskCompletedListener">;
 
 //
 // Renders the layout with the repo open, or none for undefined, around mocks of the About page, the

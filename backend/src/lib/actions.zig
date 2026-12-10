@@ -11,6 +11,7 @@ const repo_explorer = @import("../features/repo-explorer.zig");
 const new_window = @import("../features/new-window.zig");
 const open_repo = @import("../features/open-repo.zig");
 const shortcuts_overlay = @import("../features/shortcuts-overlay.zig");
+const toolbar = @import("../features/toolbar.zig");
 const zoom = @import("../features/zoom.zig");
 
 //
@@ -22,5 +23,6 @@ pub const actions: []const ziggy.action.Action =
     shortcuts_overlay.actions ++
     command_palette.actions ++
     repo_explorer.actions ++
+    toolbar.actions ++
     zoom.actions ++
     new_window.actions;

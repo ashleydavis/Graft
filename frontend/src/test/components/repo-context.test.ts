@@ -1,8 +1,8 @@
 //
 // Tests the open repo's context: RepoProvider starts with no repo open, openRepo opens a repo, or
 // another in place of the one open, for every component that reads it, openRepoWithCommits opens
-// one with its commits showing, each open counts, closeRepo closes the repo and useRepo refuses to
-// run outside a RepoProvider.
+// one with its commits showing, each open counts, closeRepo closes the repo, countSync counts each
+// pull or push that ends and useRepo refuses to run outside a RepoProvider.
 //
 
 import { act, render, screen } from "@testing-library/react";
@@ -153,6 +153,38 @@ describe("RepoProvider's opening and closing", () => {
             screen.getByText("Close").click();
         });
         expect(shown()).toBe("No repo 2 false");
+    });
+});
+
+//
+// Shows how many pulls and pushes have ended, with a button that counts one more, as the toolbar
+// does when a pull or a push ends.
+//
+function SyncCountReader(): JSX.Element {
+    const { syncCount, countSync } = useRepo();
+    return createElement("div", null,
+        createElement("p", {
+            "data-id": "sync-count",
+        }, `Synced ${syncCount}`),
+        createElement("button", {
+            onClick: countSync,
+        }, "Count a sync"),
+    );
+}
+
+describe("RepoProvider's sync count", () => {
+    test("starts at zero and counts each pull or push that ends", () => {
+        render(createElement(RepoProvider, {
+            children: createElement(SyncCountReader),
+        }));
+        expect(screen.getByText(/Synced/).textContent).toBe("Synced 0");
+        act(() => {
+            screen.getByText("Count a sync").click();
+        });
+        act(() => {
+            screen.getByText("Count a sync").click();
+        });
+        expect(screen.getByText(/Synced/).textContent).toBe("Synced 2");
     });
 });
 

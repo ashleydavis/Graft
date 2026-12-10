@@ -1,8 +1,8 @@
 //
 // Tests Graft's declaration to Ziggy: the app registers every feature's messages and tasks. It
 // checks the pick-repo-folder, zoom and startup-repo messages and the repo explorer's, the changes
-// pane's, open-repo's and the directory browser's tasks are registered, each found by its name, so
-// a feature that adds a message or a task leaves these tests as they are.
+// pane's, the toolbar's, open-repo's and the directory browser's tasks are registered, each found
+// by its name, so a feature that adds a message or a task leaves these tests as they are.
 //
 
 const std = @import("std");
@@ -53,6 +53,11 @@ test "the app registers the changes pane's tasks" {
     try std.testing.expect(has_task("stage-file"));
     try std.testing.expect(has_task("unstage-file"));
     try std.testing.expect(has_task("commit"));
+}
+
+test "the app registers the toolbar's pull and push tasks" {
+    try std.testing.expect(has_task("pull"));
+    try std.testing.expect(has_task("push"));
 }
 
 test "the app registers the directory browser's message and task" {

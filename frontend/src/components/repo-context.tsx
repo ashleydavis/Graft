@@ -31,6 +31,13 @@ export interface IRepoContext {
 
     // Closes the open repo, so no repo is open.
     closeRepo(): void;
+
+    // Counts the pulls and pushes that have ended, so the repo explorer reads the open repo's
+    // commits again after each, to show the commits pulled and the refs moved.
+    syncCount: number;
+
+    // Adds one to syncCount, which the toolbar calls each time a pull or a push ends.
+    countSync(): void;
 }
 
 //
@@ -54,6 +61,7 @@ export function RepoProvider({ children }: IRepoProviderProps): JSX.Element {
     const [repoPath, setRepoPath] = useState<string | undefined>(undefined);
     const [openCount, setOpenCount] = useState(0);
     const [showsCommitsAtStart, setShowsCommitsAtStart] = useState(false);
+    const [syncCount, setSyncCount] = useState(0);
 
     //
     // Opens the repo at the path, with its commits showing or not.
@@ -75,6 +83,8 @@ export function RepoProvider({ children }: IRepoProviderProps): JSX.Element {
             openRepo: newRepoPath => open(newRepoPath, false),
             openRepoWithCommits: newRepoPath => open(newRepoPath, true),
             closeRepo: () => setRepoPath(undefined),
+            syncCount,
+            countSync: () => setSyncCount(count => count + 1),
         }}>
             {children}
         </RepoContext.Provider>

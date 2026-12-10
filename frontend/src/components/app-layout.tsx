@@ -1,7 +1,7 @@
 //
-// The app's layout: the top bar across the window, the left sidebar, the main content area that
-// shows the current page, the right sidebar and the keyboard shortcuts overlay and the command
-// palette over them.
+// The app's layout: the top bar across the window, the toolbar under it, the left sidebar, the main
+// content area that shows the current page, the right sidebar and the keyboard shortcuts overlay
+// and the command palette over them.
 //
 
 import { Outlet, useLocation, useNavigate } from "@tanstack/react-router";
@@ -10,7 +10,7 @@ import type { ITaskEvent } from "ziggy";
 import { PaneOrPage, selectedPaneOrPage } from "../lib/active-pane";
 import { ITrailStep, pageTrail } from "../lib/breadcrumb-trail";
 import { viewHelp } from "../lib/context-help";
-import { addGitCommand, commandsShownMax, IPageGitCommands, isGitCommandEvent, selectedGitCommands } from "../lib/git-commands";
+import { addGitCommand, commandsShownMax, gitCommandsSource, IPageGitCommands, isGitCommandEvent, selectedGitCommands } from "../lib/git-commands";
 import { openPage } from "../lib/navigation";
 import { ActivePaneContext } from "./active-pane";
 import { CommandPalette } from "./command-palette";
@@ -28,6 +28,7 @@ import { ShortcutsOverlay } from "./shortcuts-overlay";
 import { useThemeSetting } from "./app-theme";
 import { StartupRepoOpener } from "./startup-repo-opener";
 import { ToastProvider } from "./toasts";
+import { Toolbar } from "./toolbar";
 import { TopBar } from "./top-bar";
 
 //
@@ -76,10 +77,11 @@ export function useSavedSwitch(stateKey: string, description: string): [boolean,
 }
 
 //
-// Lays out every page the same way: the top bar above, then the left sidebar, the page and the
-// right sidebar side by side. It owns whether the left sidebar is minimised and whether the right
-// sidebar is open, because the top bar's buttons change them and the sidebars show them. Both are
-// kept in Graft's state file, so Graft starts with the sidebars as they were left. With nothing
+// Lays out every page the same way: the top bar above, the toolbar under it while a repo is open,
+// then the left sidebar, the page and the right sidebar side by side. It owns whether the left
+// sidebar is minimised and whether the right sidebar is open, because the top bar's buttons change
+// them and the sidebars show them. Both are kept in Graft's state file, so Graft starts with the
+// sidebars as they were left. With nothing
 // saved, the left sidebar starts expanded and the right sidebar starts closed. It works out the
 // breadcrumb trail from the page the router shows, the open repo and the pane steps the page sets
 // through PaneTrailContext, so every page gets its trail without drawing it itself. It keeps the
@@ -140,6 +142,7 @@ export function AppLayout(): JSX.Element {
                     themeSetting={theme.setting}
                     onChooseThemeSetting={theme.onChooseSetting}
                 />
+                <Toolbar gitCommandsSource={gitCommandsSource(location.pathname, activePane)} />
                 <div className="flex min-h-0 flex-1">
                     <LeftSidebar isMinimised={isLeftSidebarMinimised} />
                     <div data-id="main-content" className="@container min-w-0 flex-1 overflow-auto">

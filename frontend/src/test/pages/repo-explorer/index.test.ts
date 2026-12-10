@@ -14,7 +14,8 @@
 // the user selected. Dates are checked against the browser's own locale and time zone, which
 // the page passes on. The page reads the open repo from a RepoProvider: it shows the directory
 // browser pane alone when no repo is open and reads another repo afresh when one is opened in its
-// place. It checks the page starts with its panes, the directory browser pane first, because the
+// place, and reads the commits again each time a pull or a push from the toolbar ends. It checks
+// the page starts with its panes, the directory browser pane first, because the
 // breadcrumb trail names it. It checks a repo opened from the directory browser pane opens with its
 // commits, that Left, Right and Escape move between the directory browser pane and the repo's panes
 // and that Escape with only the repo details pane open closes the repo.
@@ -289,10 +290,21 @@ function OpenOtherRepoButton(): JSX.Element {
 }
 
 //
+// Shows a button that counts a pull or a push ending, as the toolbar does, so a test can check the
+// page reads the commits again after one.
+//
+function CountSyncButton(): JSX.Element {
+    const { countSync } = useRepo();
+    return createElement("button", {
+        onClick: countSync,
+    }, "Count a sync");
+}
+
+//
 // Shows the repo explorer page as the only page of a router, as the app does, inside a RepoProvider
 // with the repo the test gives open, or none for undefined, beside a button that opens another
-// repo. The layout's PaneTrailContext and ActivePaneContext around the router give the page the
-// setPaneSteps and setActivePane mocks.
+// repo and a button that counts a pull or a push ending. The layout's PaneTrailContext and
+// ActivePaneContext around the router give the page the setPaneSteps and setActivePane mocks.
 //
 function renderRepoExplorerPage(repoPath: string | undefined): void {
     const rootRoute = createRootRoute();
@@ -301,6 +313,7 @@ function renderRepoExplorerPage(repoPath: string | undefined): void {
         path: "/",
         component: (): JSX.Element => createElement("div", null,
             createElement(OpenOtherRepoButton),
+            createElement(CountSyncButton),
             createElement(RepoExplorerPage),
         ),
     });
@@ -1547,6 +1560,19 @@ async function listFirstPage(ziggy: FakeTaskZiggy): Promise<void> {
 }
 
 describe("RepoExplorerPage commit pages", () => {
+    test("reads the first page of commits again when a pull or a push ends", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listFirstPage(ziggy);
+        const countBefore = paneTaskCount(ziggy);
+        act(() => {
+            screen.getByText("Count a sync").click();
+        });
+        expect(paneTaskCount(ziggy)).toBe(countBefore + 1);
+        const reread = paneTask(ziggy, countBefore);
+        expect(reread.taskType).toBe("commits");
+        expect(reread.data).toEqual(paneTask(ziggy, 0).data);
+    });
+
     test("reads no further page until the list scrolls near the end of the first", async () => {
         const ziggy = installFakeTaskZiggy();
         await listFirstPage(ziggy);

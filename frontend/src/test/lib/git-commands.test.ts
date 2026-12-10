@@ -1,11 +1,11 @@
 //
 // Tests the record of the Git commands each pane and page has run: which task data is a Git command
 // event, how a command is added to a pane's or page's commands, which commands the help panel shows
-// for the selected pane or the page, which of them it lists, the total time of the commands and how
-// a duration is written.
+// for the selected pane or the page, the source a task is queued under for the panel to show it,
+// which of them it lists, the total time of the commands and how a duration is written.
 //
 
-import { addGitCommand, commandsShownMax, COMMANDS_SHOWN_MAX, formatDuration, IGitCommandEvent, IPageGitCommands, isGitCommandEvent, MAX_COMMANDS_PER_PAGE, REPO_DETAILS_COMMANDS_SHOWN_MAX, selectedGitCommands, shownGitCommands, totalDurationMs } from "../../lib/git-commands";
+import { addGitCommand, commandsShownMax, COMMANDS_SHOWN_MAX, formatDuration, gitCommandsSource, IGitCommandEvent, IPageGitCommands, isGitCommandEvent, MAX_COMMANDS_PER_PAGE, REPO_DETAILS_COMMANDS_SHOWN_MAX, selectedGitCommands, shownGitCommands, totalDurationMs } from "../../lib/git-commands";
 
 //
 // Makes the event for the command run in /repo that took 5 ms.
@@ -286,5 +286,15 @@ describe("formatDuration", () => {
     test("writes a duration from a minute up in whole minutes and seconds", () => {
         expect(formatDuration(60000)).toBe("1 min 0 s");
         expect(formatDuration(125999)).toBe("2 min 5 s");
+    });
+});
+
+describe("gitCommandsSource", () => {
+    test("gives the active pane while a pane is active", () => {
+        expect(gitCommandsSource("/repo-explorer", "commit-pane")).toBe("commit-pane");
+    });
+
+    test("gives the page's path while no pane is active", () => {
+        expect(gitCommandsSource("/about", undefined)).toBe("/about");
     });
 });

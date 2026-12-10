@@ -118,10 +118,20 @@ export function addGitCommand(history: ReadonlyMap<string, IPageGitCommands>, so
 // pane is active it shows the page's own commands.
 //
 export function selectedGitCommands(history: ReadonlyMap<string, IPageGitCommands>, pagePath: string, activePane: string | undefined): IPageGitCommands | undefined {
+    return history.get(gitCommandsSource(pagePath, activePane));
+}
+
+//
+// Works out the source the Git commands panel shows the commands of: the active pane, or the
+// page's path while the page shown has no active pane. selectedGitCommands reads the commands
+// kept under it, and the toolbar queues its pull and push tasks under it, so the panel shown when
+// the user pulls or pushes lists the command.
+//
+export function gitCommandsSource(pagePath: string, activePane: string | undefined): string {
     if (activePane !== undefined) {
-        return history.get(activePane);
+        return activePane;
     }
-    return history.get(pagePath);
+    return pagePath;
 }
 
 //

@@ -2,13 +2,14 @@
 // Tests Graft's actions, each found by its name. It checks Open repo is declared with the shortcut
 // CmdOrCtrl+O, the Keyboard Shortcuts action with no shortcut, the Command Palette action with
 // the shortcut CmdOrCtrl+Shift+P, the Repo Explorer action with the shortcut `CmdOrCtrl+1`, Zoom
-// In, Zoom Out and Actual Size with the usual zoom keys and New window with the shortcut
-// CmdOrCtrl+N. It checks every action's shortcut is clear of the web view's own keys. It checks
-// running Keyboard Shortcuts, as the frontend does, and Command Palette and Repo Explorer, as their
-// shortcuts and the frontend do, sends the frontend the action event naming each, and that the
-// File menu's New window item and its shortcut send the frontend New window's action event. Each
-// running test starts the backend with Ziggy's fake native app and sends the system message the
-// native app or the frontend would.
+// In, Zoom Out and Actual Size with the usual zoom keys, New window with the shortcut CmdOrCtrl+N
+// and Pull and Push with the shortcuts CmdOrCtrl+Shift+L and CmdOrCtrl+Shift+K. It checks every
+// action's shortcut is clear of the web view's own keys. It checks running Keyboard Shortcuts, as
+// the frontend does, and Command Palette and Repo Explorer, as their shortcuts and the frontend
+// do, sends the frontend the action event naming each, that the File menu's New window item and
+// its shortcut send the frontend New window's action event and that the shortcuts of Pull and
+// Push send the frontend the action event naming each. Each running test starts the backend with
+// Ziggy's fake native app and sends the system message the native app or the frontend would.
 //
 
 const std = @import("std");
@@ -187,6 +188,19 @@ test "Repo Explorer is an action with the shortcut CmdOrCtrl+1" {
     });
 }
 
+test "Pull and Push are actions with the shortcuts CmdOrCtrl+Shift+L and CmdOrCtrl+Shift+K" {
+    try expect_action(.{
+        .name = "pull",
+        .label = "Pull",
+        .shortcut = "CmdOrCtrl+Shift+L",
+    });
+    try expect_action(.{
+        .name = "push",
+        .label = "Push",
+        .shortcut = "CmdOrCtrl+Shift+K",
+    });
+}
+
 test "Graft's app declares the actions" {
     try std.testing.expectEqual(actions.actions.ptr, app.app.actions.ptr);
 }
@@ -234,5 +248,23 @@ test "the File menu's New window item and its shortcut send the frontend New win
         .message = "{\"kind\":\"system\",\"id\":1,\"name\":\"menu-action\"," ++
             "\"data\":{\"action\":\"new-window\"}}",
         .event = new_window_event,
+    });
+}
+
+test "the shortcut of Pull sends the frontend the action event naming it" {
+    try expect_action_event(.{
+        .message = "{\"kind\":\"system\",\"id\":1,\"name\":\"menu-action\"," ++
+            "\"data\":{\"action\":\"pull\"}}",
+        .event = "{\"kind\":\"system\",\"name\":\"action\"," ++
+            "\"data\":{\"action\":\"pull\"}}",
+    });
+}
+
+test "the shortcut of Push sends the frontend the action event naming it" {
+    try expect_action_event(.{
+        .message = "{\"kind\":\"system\",\"id\":1,\"name\":\"menu-action\"," ++
+            "\"data\":{\"action\":\"push\"}}",
+        .event = "{\"kind\":\"system\",\"name\":\"action\"," ++
+            "\"data\":{\"action\":\"push\"}}",
     });
 }

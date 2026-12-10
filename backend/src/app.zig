@@ -11,6 +11,7 @@ const changes = @import("features/changes.zig");
 const directory_browser = @import("features/directory-browser.zig");
 const open_repo = @import("features/open-repo.zig");
 const open_file = @import("features/open-file.zig");
+const toolbar = @import("features/toolbar.zig");
 const zoom = @import("features/zoom.zig");
 const actions = @import("lib/actions.zig");
 const menu = @import("lib/menu.zig");
@@ -34,6 +35,7 @@ pub const app = ziggy.core.App(.{
     .tasks = merge_fields.merge_fields(.{
         repo_explorer.tasks,
         changes.tasks,
+        toolbar.tasks,
         open_repo.tasks,
         open_file.tasks,
         directory_browser.tasks,

@@ -87,6 +87,10 @@ export interface IRepoExplorerProps {
 
     // Called when Escape closes the repo details pane, which closes the repo.
     onCloseRepo(): void;
+
+    // Counts the pulls and pushes the toolbar has run, so the explorer reads the commits again
+    // each time one ends.
+    syncCount: number;
 }
 
 //
@@ -104,7 +108,7 @@ export interface IRepoExplorerProps {
 // first draw.
 //
 export function RepoExplorerPage(): JSX.Element {
-    const { repoPath, openCount, showsCommitsAtStart, openRepoWithCommits, closeRepo } = useRepo();
+    const { repoPath, openCount, showsCommitsAtStart, openRepoWithCommits, closeRepo, syncCount } = useRepo();
     const { setActivePane } = useActivePane();
     const { showError } = useToasts();
     const browser = useDirectoryBrowser();
@@ -153,6 +157,7 @@ export function RepoExplorerPage(): JSX.Element {
                         onBrowserActive={setBrowserActive}
                         onMaximisedChange={setMaximised}
                         onCloseRepo={closeRepo}
+                        syncCount={syncCount}
                     />
                 )}
             </div>
@@ -222,7 +227,9 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 // keyed by the number of reads, so its diff is read afresh with the lists. The Commit button
 // commits the staged files with the summary and the description in the commit section, then clears
 // both and reads the changes again, so the staged list empties. The commit pane shows the new
-// commit because it reads the commits afresh each time it opens. The Commit button becomes the
+// commit because it reads the commits afresh each time it opens. It reads the commits afresh each
+// time a pull or a push from the toolbar ends, too, so an open commit pane shows the commits pulled
+// and the refs moved. The Commit button becomes the
 // Cancel Commit button while a commit runs, which cancels the commit, keeps the summary and the
 // description and reads the changes again. It puts a step for each open pane in the breadcrumb
 // trail as panes open and close, and takes them out when the page closes, so the trail always ends
@@ -250,7 +257,7 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 // with the same pane active. Opening another link's pane ends the commit and changes searches, and
 // closing the commit details pane ends the file search.
 //
-export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowserActive, onBrowserActive, onMaximisedChange, onCloseRepo }: IRepoExplorerProps): JSX.Element {
+export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowserActive, onBrowserActive, onMaximisedChange, onCloseRepo, syncCount }: IRepoExplorerProps): JSX.Element {
     const [commitPages, setCommitPages] = useState<ICommitPages>(noCommitPages);
     const [explorer, setExplorerState] = useState(() => startingExplorerState(showsCommitsAtStart));
     const [openCommit, setOpenCommit] = useState<ICommit | undefined>(undefined);
@@ -579,7 +586,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             return;
         }
         readPage(undefined);
-    }, [repoPath, explorer.openLink, JSON.stringify(shownRefNames)]);
+    }, [repoPath, explorer.openLink, JSON.stringify(shownRefNames), syncCount]);
 
     useEffect(() => {
         readBranchList();
