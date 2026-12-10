@@ -14,8 +14,9 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
 #
 # How many times Ctrl+Minus is pressed: each zooms out a tenth, so seven take the zoom to 0.3 and
-# the smoke test's window shows more than three times as many pixels across, more than the repo
-# details, commit, commit details and file panes need side by side.
+# the smoke test's window shows more than three times as many pixels across, more than the
+# directory browser, the repo details strip, commit, commit details and file panes need side by
+# side.
 #
 ZOOM_OUT_STEPS=7
 
@@ -118,7 +119,9 @@ while [ "$step" -lt "$ZOOM_OUT_STEPS" ]; do
 done
 wait_for_filling_file_pane 30
 
-# A commit's file pane fills the rest too.
+# A commit's file pane fills the rest too. The directory browser pane takes room to the left of
+# the repo's panes, so the repo details pane is collapsed into its strip to leave the commit's file
+# pane more than 840 pixels.
 head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test repo's newest commit"
 open_commit_pane
 wait_for_element "commit-$head_hash" 30
@@ -126,6 +129,8 @@ click "commit-$head_hash"
 wait_for_element commit-details 30
 click changed-file-notes.txt
 wait_for_text file-diff "The second note." 30
+click repo-details-pane-collapse
+wait_for_element repo-details-pane-strip 30
 wait_for_filling_file_pane 30
 
 # Back at the actual size the commit's file pane narrows with the window.

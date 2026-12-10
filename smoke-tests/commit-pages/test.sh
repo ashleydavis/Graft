@@ -96,9 +96,11 @@ click right-sidebar-toggle
 # Escape closes the commit pane and Enter on the selected Commits link opens it again, reading the
 # first page afresh, with the commit pane active.
 # A tooltip the pointer left open over the scrolled list takes the first Escape, so press Escape
-# until the commit pane has closed.
+# until the commit pane has closed. The pane stays on the page while it animates closed, so each
+# check waits for the animation first: one Escape too many closes the repo.
 for attempt in 1 2 3 4 5; do
     press_key Escape
+    sleep 2
     if [ "$(control '{"command":"exists","dataId":"commit-pane"}' | jq -r '.ok')" != "true" ]; then
         break
     fi

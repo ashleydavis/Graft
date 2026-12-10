@@ -6,14 +6,31 @@
 import { createContext, JSX, ReactNode, useContext, useState } from "react";
 
 //
-// The open repo and how to open another, which RepoProvider gives every component inside it.
+// The open repo and how to open another or close it, which RepoProvider gives every component
+// inside it.
 //
 export interface IRepoContext {
     // The path of the open repo, or undefined while no repo is open.
     repoPath: string | undefined;
 
-    // Opens the repo at the path in place of the one open before.
+    // Counts the repos opened, so the repo explorer shows a repo afresh each time it is opened,
+    // even when it is the repo open before.
+    openCount: number;
+
+    // Whether the open repo was opened with its commits showing, as the directory browser and a
+    // new window opened on a repo open it, so the repo explorer opens the commit pane at once.
+    showsCommitsAtStart: boolean;
+
+    // Opens the repo at the path in place of the one open before, with only the repo details pane
+    // open, as File, then Open repo does.
     openRepo(repoPath: string): void;
+
+    // Opens the repo at the path in place of the one open before, with its commits showing, as
+    // the directory browser does.
+    openRepoWithCommits(repoPath: string): void;
+
+    // Closes the open repo, so no repo is open.
+    closeRepo(): void;
 }
 
 //
@@ -35,18 +52,29 @@ export const RepoContext = createContext<IRepoContext | undefined>(undefined);
 //
 export function RepoProvider({ children }: IRepoProviderProps): JSX.Element {
     const [repoPath, setRepoPath] = useState<string | undefined>(undefined);
+    const [openCount, setOpenCount] = useState(0);
+    const [showsCommitsAtStart, setShowsCommitsAtStart] = useState(false);
 
-    function openRepo(newRepoPath: string): void {
+    //
+    // Opens the repo at the path, with its commits showing or not.
+    //
+    function open(newRepoPath: string, showsCommits: boolean): void {
         if (newRepoPath.length === 0) {
             throw new Error("openRepo was given an empty path, so there is no directory to open. Pass the path of the directory the user chose.");
         }
         setRepoPath(newRepoPath);
+        setOpenCount(count => count + 1);
+        setShowsCommitsAtStart(showsCommits);
     }
 
     return (
         <RepoContext.Provider value={{
             repoPath,
-            openRepo,
+            openCount,
+            showsCommitsAtStart,
+            openRepo: newRepoPath => open(newRepoPath, false),
+            openRepoWithCommits: newRepoPath => open(newRepoPath, true),
+            closeRepo: () => setRepoPath(undefined),
         }}>
             {children}
         </RepoContext.Provider>
@@ -54,9 +82,9 @@ export function RepoProvider({ children }: IRepoProviderProps): JSX.Element {
 }
 
 //
-// Reads the open repo and its openRepo callback, for a component inside RepoProvider. It throws
-// when there is no RepoProvider around the component, because the component would otherwise never
-// see a repo.
+// Reads the open repo and the calls that open and close one, for a component inside RepoProvider.
+// It throws when there is no RepoProvider around the component, because the component would
+// otherwise never see a repo.
 //
 export function useRepo(): IRepoContext {
     const context = useContext(RepoContext);

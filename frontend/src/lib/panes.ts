@@ -39,3 +39,9 @@ export const WORKING_FILE_PANE = "working-file-pane";
 // The name of the tag pane, which shows the open tag's details.
 //
 export const TAG_PANE = "tag-pane";
+
+//
+// The name of the directory browser pane, the repo explorer's first pane, which lists the
+// directories on the computer and opens the repos among them.
+//
+export const DIRECTORY_BROWSER_PANE = "directory-browser-pane";

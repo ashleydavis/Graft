@@ -26,6 +26,7 @@ import { useRepo } from "./repo-context";
 import { RightSidebar } from "./right-sidebar";
 import { ShortcutsOverlay } from "./shortcuts-overlay";
 import { useThemeSetting } from "./app-theme";
+import { StartupRepoOpener } from "./startup-repo-opener";
 import { ToastProvider } from "./toasts";
 import { TopBar } from "./top-bar";
 
@@ -125,6 +126,7 @@ export function AppLayout(): JSX.Element {
 
     return (
         <ToastProvider>
+            <StartupRepoOpener />
             <div data-id="app-layout" className="flex h-screen flex-col overflow-hidden">
                 <TopBar
                     isLeftSidebarMinimised={isLeftSidebarMinimised}
@@ -137,7 +139,7 @@ export function AppLayout(): JSX.Element {
                     onChooseThemeSetting={theme.onChooseSetting}
                 />
                 <div className="flex min-h-0 flex-1">
-                    <LeftSidebar isMinimised={isLeftSidebarMinimised} isRepoOpen={Boolean(repoPath)} />
+                    <LeftSidebar isMinimised={isLeftSidebarMinimised} />
                     <div data-id="main-content" className="@container min-w-0 flex-1 overflow-auto">
                         <PaneTrailContext.Provider value={{
                             setPaneSteps,

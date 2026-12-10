@@ -39,7 +39,7 @@ bun run macos
 ## Steps
 
 1. Wait for Graft's window to open on the welcome page, then click "Open repo" and choose `/tmp/graft/test-repo`.
-2. Check the repo explorer page opens with one column, a rounded card headed "Repo" and "test-repo" in muted text, with its border in the theme's blue primary colour.
+2. Check the repo explorer page opens with the directory browser pane, then a rounded card headed "Repo" and "test-repo" in muted text, with its border in the theme's blue primary colour.
 3. Check the card shows "Name" with "test-repo" and "Path" with `/tmp/graft/test-repo` in the code font, then a "Commits" row with the commit icon and a "Changes" row with the pen-to-square icon. Hover the path and check its tooltip shows `/tmp/graft/test-repo`.
 4. Hover the "Commits" row and check it shows the hover colour.
 5. Click "Commits". Check the row is selected with a bar on its left edge, the commit pane opens to the right of the repo details pane listing the test repo's commits and the repo details pane keeps the blue border.
@@ -65,4 +65,4 @@ bun run macos
 
 ## Expected result
 
-Opening a repo shows the repo explorer page with the repo details pane as its only pane, showing the repo's name and path, the Commits and Changes links, the repo's local branches with the checked-out one marked HEAD and the repo's tags. Clicking Commits opens the commit pane to its right, and the commit details and file panes open to the right of that. Clicking Changes opens the changes pane in place of the commit pane. Clicking a branch opens the same commit pane, headed "Commits" and the branch's name, listing only its commits, in place of the commit pane, and clicking a tag, or Up and Enter on it, opens the tag pane with its commit and, for an annotated tag, its message and tagger, in the light and dark themes. A repo with no commits shows the Branches heading with no rows.
+Opening a repo shows the repo explorer page with the repo details pane to the right of the directory browser pane, showing the repo's name and path, the Commits and Changes links, the repo's local branches with the checked-out one marked HEAD and the repo's tags. Clicking Commits opens the commit pane to its right, and the commit details and file panes open to the right of that. Clicking Changes opens the changes pane in place of the commit pane. Clicking a branch opens the same commit pane, headed "Commits" and the branch's name, listing only its commits, in place of the commit pane, and clicking a tag, or Up and Enter on it, opens the tag pane with its commit and, for an annotated tag, its message and tagger, in the light and dark themes. A repo with no commits shows the Branches heading with no rows.

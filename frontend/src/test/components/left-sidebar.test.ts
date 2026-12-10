@@ -1,5 +1,5 @@
 //
-// Tests the left sidebar: renders it expanded and minimised, with a repo open or none, in a router
+// Tests the left sidebar: renders it expanded and minimised in a router
 // with a welcome page, an About page, a repo explorer page, a Help page and a Tree view page and
 // checks its width, which links it shows with which labels, where they go and which one is
 // highlighted.
@@ -21,12 +21,11 @@ jest.spyOn(window, "scrollTo").mockImplementation(() => {
 // Renders the left sidebar beside a mock of each of the pages its links open, starting at the
 // About page, because its links need a router as the app's have.
 //
-async function renderLeftSidebar(isMinimised: boolean, isRepoOpen: boolean): Promise<HTMLElement> {
+async function renderLeftSidebar(isMinimised: boolean): Promise<HTMLElement> {
     function Root(): JSX.Element {
         return createElement(Fragment, null,
             createElement(LeftSidebar, {
                 isMinimised,
-                isRepoOpen,
             }),
             createElement(Outlet),
         );
@@ -81,7 +80,7 @@ function elementWithDataId(container: HTMLElement, dataId: string): HTMLElement 
 
 describe("LeftSidebar", () => {
     test("is wide and shows each link's name while expanded", async () => {
-        const container = await renderLeftSidebar(false, true);
+        const container = await renderLeftSidebar(false);
         const sidebar = elementWithDataId(container, "left-sidebar");
         expect(sidebar?.classList.contains("w-[260px]")).toBe(true);
         expect(sidebar?.classList.contains("w-16")).toBe(false);
@@ -93,7 +92,7 @@ describe("LeftSidebar", () => {
     });
 
     test("narrows to a strip of icons with no names while minimised", async () => {
-        const container = await renderLeftSidebar(true, true);
+        const container = await renderLeftSidebar(true);
         const sidebar = elementWithDataId(container, "left-sidebar");
         expect(sidebar?.classList.contains("w-16")).toBe(true);
         expect(sidebar?.classList.contains("w-[260px]")).toBe(false);
@@ -111,7 +110,7 @@ describe("LeftSidebar", () => {
     });
 
     test("names each link in its label and tooltip, whether expanded or minimised", async () => {
-        const container = await renderLeftSidebar(true, true);
+        const container = await renderLeftSidebar(true);
         expect(elementWithDataId(container, "left-sidebar-welcome-link")?.getAttribute("aria-label")).toBe("Welcome");
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")?.getAttribute("aria-label")).toBe("Repo explorer");
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")?.getAttribute("aria-label")).toBe("Repo explorer");
@@ -123,7 +122,7 @@ describe("LeftSidebar", () => {
     });
 
     test("links to the welcome page, the repo explorer page, the Help page, the About page and the Tree view page", async () => {
-        const container = await renderLeftSidebar(false, true);
+        const container = await renderLeftSidebar(false);
         expect(elementWithDataId(container, "left-sidebar-welcome-link")?.getAttribute("href")).toBe("/");
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")?.getAttribute("href")).toBe("/repo-explorer");
         expect(elementWithDataId(container, "left-sidebar-help-link")?.getAttribute("href")).toBe("/help");
@@ -132,29 +131,24 @@ describe("LeftSidebar", () => {
     });
 
     test("holds only the links to the pages Graft has", async () => {
-        const container = await renderLeftSidebar(false, true);
+        const container = await renderLeftSidebar(false);
         const sidebar = elementWithDataId(container, "left-sidebar");
         expect(sidebar?.querySelectorAll("a").length).toBe(5);
         expect(sidebar?.querySelectorAll("button").length).toBe(0);
     });
 
-    test("hides the link to the repo explorer page while no repo is open, expanded or minimised", async () => {
-        const expanded = await renderLeftSidebar(false, false);
-        expect(elementWithDataId(expanded, "left-sidebar-repo-explorer-link")).toBeUndefined();
-        expect(elementWithDataId(expanded, "left-sidebar-welcome-link")).not.toBeUndefined();
-        expect(elementWithDataId(expanded, "left-sidebar-help-link")).not.toBeUndefined();
-        expect(elementWithDataId(expanded, "left-sidebar-about-link")).not.toBeUndefined();
-        expect(elementWithDataId(expanded, "left-sidebar-tree-view-link")).not.toBeUndefined();
-        expect(elementWithDataId(expanded, "left-sidebar")?.querySelectorAll("a").length).toBe(4);
+    test("shows the link to the repo explorer page among five links, expanded or minimised", async () => {
+        const expanded = await renderLeftSidebar(false);
+        expect(elementWithDataId(expanded, "left-sidebar-repo-explorer-link")).not.toBeUndefined();
+        expect(elementWithDataId(expanded, "left-sidebar")?.querySelectorAll("a").length).toBe(5);
         expanded.remove();
-        const minimised = await renderLeftSidebar(true, false);
-        expect(elementWithDataId(minimised, "left-sidebar-repo-explorer-link")).toBeUndefined();
-        expect(elementWithDataId(minimised, "left-sidebar-welcome-link")).not.toBeUndefined();
-        expect(elementWithDataId(minimised, "left-sidebar")?.querySelectorAll("a").length).toBe(4);
+        const minimised = await renderLeftSidebar(true);
+        expect(elementWithDataId(minimised, "left-sidebar-repo-explorer-link")).not.toBeUndefined();
+        expect(elementWithDataId(minimised, "left-sidebar")?.querySelectorAll("a").length).toBe(5);
     });
 
     test("puts the Help link above the About link and the About link above the Tree view link, apart from the commits link", async () => {
-        const container = await renderLeftSidebar(false, true);
+        const container = await renderLeftSidebar(false);
         const helpLink = elementWithDataId(container, "left-sidebar-help-link");
         expect(helpLink?.parentElement).toBe(elementWithDataId(container, "left-sidebar-about-link")?.parentElement);
         expect(helpLink?.nextElementSibling).toBe(elementWithDataId(container, "left-sidebar-about-link"));
@@ -163,14 +157,14 @@ describe("LeftSidebar", () => {
     });
 
     test("puts the Welcome link at the top, above the link to the repo explorer page", async () => {
-        const container = await renderLeftSidebar(false, true);
+        const container = await renderLeftSidebar(false);
         const welcomeLink = elementWithDataId(container, "left-sidebar-welcome-link");
         expect(welcomeLink?.parentElement?.firstElementChild).toBe(welcomeLink);
         expect(welcomeLink?.nextElementSibling).toBe(elementWithDataId(container, "left-sidebar-repo-explorer-link"));
     });
 
     test("opens the welcome page from the Welcome link and highlights only that link there", async () => {
-        const container = await renderLeftSidebar(false, true);
+        const container = await renderLeftSidebar(false);
         expect(elementWithDataId(container, "left-sidebar-welcome-link")?.classList.contains("bg-[var(--color-selected)]")).toBe(false);
         act(() => {
             elementWithDataId(container, "left-sidebar-welcome-link")?.click();
@@ -182,7 +176,7 @@ describe("LeftSidebar", () => {
     });
 
     test("highlights the link to the page being shown, and only that one", async () => {
-        const container = await renderLeftSidebar(false, true);
+        const container = await renderLeftSidebar(false);
         expect(elementWithDataId(container, "left-sidebar-about-link")?.classList.contains("bg-[var(--color-selected)]")).toBe(true);
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")?.classList.contains("bg-[var(--color-selected)]")).toBe(false);
         act(() => {

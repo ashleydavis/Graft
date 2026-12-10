@@ -73,7 +73,7 @@ export const PAGE_HELP: Record<PageView, IPageHelp> = {
     "repo-explorer-page": {
         id: "repo-explorer",
         name: "Repo explorer",
-        description: "Shows the open repo. Its Commits link lists the repo's commits.",
+        description: "Browses the directories on the computer and shows the repo opened from them. Its Commits link lists the repo's commits.",
     },
     "help-page": {
         id: "help",
@@ -113,6 +113,51 @@ const CLICK_TO_ACTIVATE = "Click anywhere in the pane to make it the active pane
 // and repo-details/detail.md describe. Each pane lists only the keys that do something in it.
 //
 export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
+    "directory-browser-pane": {
+        name: "Directory browser pane",
+        description: "The directories on the computer as a tree, starting in the directory browsed to last. Each Git repo shows the Git icon.",
+        keys: [
+            {
+                keys: ["Up", "Down"],
+                text: "Selects the directory above or below.",
+            },
+            {
+                keys: ["Enter"],
+                text: "Opens the selected repo, or goes into the selected directory.",
+            },
+            {
+                keys: ["Backspace"],
+                text: "Goes up a directory.",
+            },
+            {
+                keys: ["E", "Space"],
+                text: "Opens or closes the selected directory.",
+            },
+            {
+                keys: ["F"],
+                text: "Focuses the tree on the selected directory.",
+            },
+            {
+                keys: ["U"],
+                text: "Selects the directory above the selected one.",
+            },
+            {
+                keys: ["A"],
+                text: "Expands or collapses every directory.",
+            },
+            {
+                keys: ["Right"],
+                text: "Makes the repo details pane active, when a repo is open.",
+            },
+        ],
+        clicks: [
+            "Click a repo to open it with its commits.",
+            "Click a directory that is not a repo to select it.",
+            "Click Home directory or Up one directory, or a step of the path, to go to that directory.",
+            "Click a repo's menu button, then Open in this window or Open in new window.",
+            CLICK_TO_ACTIVATE,
+        ],
+    },
     "repo-details-pane": {
         name: "Repo details pane",
         description: "The open repo's name and path, with the Commits link to its commits and the Commit link to the changes in its working tree.",
@@ -122,6 +167,10 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
                 text: "Selects the Commits link or the Commit link.",
             },
             {
+                keys: ["Left"],
+                text: "Makes the directory browser pane active.",
+            },
+            {
                 keys: ["Right"],
                 text: "Makes the pane to the right active, when one is open.",
             },
@@ -129,7 +178,10 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
                 keys: ["Enter"],
                 text: "Opens the selected link's pane and makes it active.",
             },
-            ESCAPE_HELP,
+            {
+                keys: ["Escape"],
+                text: "Closes the rightmost pane and makes the pane to its left active. With no other pane open it closes the repo and makes the directory browser pane active.",
+            },
         ],
         clicks: [
             "Click Commits to list the repo's commits in the commit pane.",

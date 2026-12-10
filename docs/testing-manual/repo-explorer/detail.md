@@ -157,7 +157,7 @@ env PATH=/tmp/graft/empty-path ./native/linux/zig-out/bin/graft
 13. Choose File, then "Open repo", and choose `/tmp/graft/empty-repo`. Click the "Commits" link and check the commit pane shows "There are no commits." in grey text, with no error row and no placeholder rows.
 14. Run `mkdir -p /tmp/graft/not-a-repo` in a terminal. Choose File, then "Open repo", and choose `/tmp/graft/not-a-repo`. Click the "Commits" link and check an error toast at the bottom left of the window and the commit pane's error row both show "Running git log failed, so the commits could not be read.". Click the toast's Dismiss button and check the toast closes and the error row stays.
 15. Close the window. Start Graft with `PATH` set to an empty directory, so no directory on Graft's `PATH` holds `git`, with the two commands at the end of "Start Graft" above. Open `/tmp/graft/test-repo` and click the "Commits" link. Check an error toast at the bottom left of the window shows "Graft could not find git on PATH. Install git, or add the directory that holds git to PATH, then start Graft again." and the commit pane's error row shows it too. Click the toast's Dismiss button. Click the "Changes" link and check an error toast shows the same text. Close the window.
-16. Start Graft again. Press Ctrl+1 (Cmd+1 on macOS) on the welcome page. Check the breadcrumb trail ends with "Repo explorer" and the page shows only "No repo is open. Choose File, then Open repo, to open one."
+16. Start Graft again. Press Ctrl+1 (Cmd+1 on macOS) on the welcome page. Check the breadcrumb trail ends with "Repo explorer" and the page shows only the directory browser pane.
 17. Close the window.
 
 ## Expected result

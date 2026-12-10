@@ -94,11 +94,11 @@ describe("main", () => {
         expect(elementWithDataId("app-layout")?.contains(elementWithDataId("main-content") ?? null)).toBe(true);
     });
 
-    test("the app starts with no repo open: the trail is Welcome alone and the left sidebar has no Repo explorer link", async () => {
+    test("the app starts with no repo open: the trail is Welcome alone and the left sidebar has the Repo explorer link", async () => {
         await screen.findByText("Graft", {
             selector: "h1",
         });
-        expect(document.querySelector("[data-id=\"left-sidebar-repo-explorer-link\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"left-sidebar-repo-explorer-link\"]")).not.toBeNull();
         expect(document.querySelector("[data-id=\"breadcrumb-repo\"]")).toBeNull();
         expect(elementWithDataId("breadcrumb-page")?.textContent).toBe("Welcome");
     });

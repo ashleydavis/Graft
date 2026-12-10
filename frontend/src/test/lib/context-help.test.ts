@@ -24,7 +24,7 @@ describe("PAGE_HELP", () => {
             {
                 id: "repo-explorer",
                 name: "Repo explorer",
-                description: "Shows the open repo. Its Commits link lists the repo's commits.",
+                description: "Browses the directories on the computer and shows the repo opened from them. Its Commits link lists the repo's commits.",
             },
             {
                 id: "help",
@@ -86,7 +86,8 @@ describe("viewHelp", () => {
     });
 
     test("lists only the keys each pane handles, as the keys spec describes", () => {
-        expect(helpKeys(viewHelp("repo-details-pane"))).toEqual(["Up", "Down", "Right", "Enter", "Escape"]);
+        expect(helpKeys(viewHelp("directory-browser-pane"))).toEqual(["Up", "Down", "Enter", "Backspace", "E", "Space", "F", "U", "A", "Right"]);
+        expect(helpKeys(viewHelp("repo-details-pane"))).toEqual(["Up", "Down", "Left", "Right", "Enter", "Escape"]);
         expect(helpKeys(viewHelp("commit-pane"))).toEqual(["Up", "Down", "Left", "Right", "Enter", "Escape"]);
         expect(helpKeys(viewHelp("commit-details-pane"))).toEqual(["Up", "Down", "Left", "Right", "Enter", "Escape"]);
         expect(helpKeys(viewHelp("file-pane"))).toEqual(["Left", "Escape"]);

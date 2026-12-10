@@ -270,9 +270,9 @@ describe("BreadcrumbTrail", () => {
 });
 
 describe("BreadcrumbTrail with the trail of the repo explorer page", () => {
-    test("with a repo open, shows the repo's name before Repo explorer, with its full path in the tooltip", () => {
+    test("with a repo open, shows the repo's name before Repo explorer, with its full path in the tooltip, then Repo details", () => {
         renderTrail(pageTrail("/repo-explorer", "/home/user/projects/graft", []));
-        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorer");
+        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo details");
         expect(elementWithDataId("breadcrumb-repo")?.textContent).toBe("graft");
         expect(elementWithDataId("breadcrumb-repo")?.getAttribute("aria-label")).toBe("/home/user/projects/graft");
         expect(elementWithDataId("breadcrumb-page")?.textContent).toBe("Repo explorer");
@@ -285,7 +285,7 @@ describe("BreadcrumbTrail with the trail of the repo explorer page", () => {
             openHash: "0123456789abcdef0123456789abcdef01234567",
             openPath: "src/a-file-with-a-long-name.ts",
         }, undefined)));
-        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerCommits0123456a-file-with-a-lon…");
+        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo detailsCommits0123456a-file-with-a-lon…");
         expect(elementWithDataId("breadcrumb-pane-commit")?.getAttribute("aria-label")).toBe("0123456789abcdef0123456789abcdef01234567");
         expect(elementWithDataId("breadcrumb-pane-file")?.getAttribute("aria-label")).toBe("src/a-file-with-a-long-name.ts");
         expect(elementWithDataId("breadcrumb-pane-file")?.classList.contains("font-[var(--weight-medium)]")).toBe(true);
@@ -298,7 +298,7 @@ describe("BreadcrumbTrail with the trail of the repo explorer page", () => {
             ...initialRepoExplorerState,
             openLink: branchLink("feature/a-branch-with-a-long-name"),
         }, undefined)));
-        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerfeature/a-branch-with-a-long-name");
+        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo detailsfeature/a-branch-with-a-long-name");
         expect(elementWithDataId("breadcrumb-pane-branch")?.textContent).toBe("feature/a-branch-with-a-long-name");
         expect(elementWithDataId("breadcrumb-pane-branch")?.getAttribute("aria-label")).toBe("refs/heads/feature/a-branch-with-a-long-name");
     });
@@ -309,7 +309,7 @@ describe("BreadcrumbTrail with the trail of the repo explorer page", () => {
             openLink: "changes",
             openChange: "unstaged:notes.txt",
         }, "notes.txt")));
-        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerChangesnotes.txt");
+        expect(elementWithDataId("breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo detailsChangesnotes.txt");
     });
 
     test("with no repo open, shows Repo explorer alone, with no repo step", () => {
@@ -366,7 +366,7 @@ function laidOutWidth(element: Element): number {
 //
 // Lays the trail out as a browser would at the trail width: the trail is trailWidthPx wide and
 // each step and chevron sits after the one before it. With the trail of fullTrail the steps are
-// 50, 130, 70, 70 and 90 pixels wide, 490 pixels in full with the chevrons.
+// 50, 130, 120, 70, 70 and 90 pixels wide, 630 pixels in full with the chevrons.
 //
 function layOutTrail(trailWidthPx: number): void {
     jest.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function laidOutBounds(this: HTMLElement): DOMRect {
@@ -400,9 +400,9 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
     });
 
     test("shows every step, none allowed to shrink, when the trail fits", () => {
-        layOutTrail(490);
+        layOutTrail(630);
         renderTrail(fullTrail);
-        expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-page", "breadcrumb-pane-commits", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
+        expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-page", "breadcrumb-pane-repo-details", "breadcrumb-pane-commits", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
         expect(elementWithDataId("breadcrumb-collapsed")).toBeUndefined();
         const steps = document.querySelectorAll(".MuiBreadcrumbs-li");
         expect(Array.from(steps).every(step => step.classList.contains("shrink-0"))).toBe(true);
@@ -410,9 +410,9 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
     });
 
     test("collapses only the step after the first when that is enough", () => {
-        layOutTrail(400);
+        layOutTrail(540);
         renderTrail(fullTrail);
-        expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-collapsed", "breadcrumb-pane-commits", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
+        expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-collapsed", "breadcrumb-pane-repo-details", "breadcrumb-pane-commits", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
         expect(elementWithDataId("breadcrumb-collapsed")?.getAttribute("aria-label")).toBe("Show 1 hidden step");
         expect(elementWithDataId("breadcrumb-repo")?.parentElement?.classList.contains("shrink-0")).toBe(true);
     });
@@ -421,7 +421,7 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
         layOutTrail(250);
         renderTrail(fullTrail);
         expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-collapsed", "breadcrumb-pane-file"]);
-        expect(elementWithDataId("breadcrumb-collapsed")?.getAttribute("aria-label")).toBe("Show 3 hidden steps");
+        expect(elementWithDataId("breadcrumb-collapsed")?.getAttribute("aria-label")).toBe("Show 4 hidden steps");
         expect(elementWithDataId("breadcrumb-repo")?.parentElement?.classList.contains("min-w-0")).toBe(true);
         expect(elementWithDataId("breadcrumb-pane-file")?.parentElement?.classList.contains("min-w-0")).toBe(true);
         expect(elementWithDataId("breadcrumb-pane-file")?.classList.contains("truncate")).toBe(true);
@@ -436,8 +436,8 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
         });
         const list = elementWithDataId("breadcrumb-collapsed-menu");
         const entries = Array.from(list?.querySelectorAll("li") ?? []);
-        expect(entries.map(entry => entry.getAttribute("data-id"))).toEqual(["breadcrumb-page-collapsed", "breadcrumb-pane-commits-collapsed", "breadcrumb-pane-commit-collapsed"]);
-        expect(entries.map(entry => entry.textContent)).toEqual(["Repo explorer", "Commits", "0123456"]);
+        expect(entries.map(entry => entry.getAttribute("data-id"))).toEqual(["breadcrumb-page-collapsed", "breadcrumb-pane-repo-details-collapsed", "breadcrumb-pane-commits-collapsed", "breadcrumb-pane-commit-collapsed"]);
+        expect(entries.map(entry => entry.textContent)).toEqual(["Repo explorer", "Repo details", "Commits", "0123456"]);
         expect(elementWithDataId("breadcrumb-collapsed")?.getAttribute("aria-expanded")).toBe("true");
         fireEvent.keyDown(entries[0], {
             key: "Escape",
@@ -457,7 +457,7 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
                 dataId: "breadcrumb-long",
                 options: [],
             },
-            fullTrail[4],
+            fullTrail[5],
         ]);
         act(() => {
             elementWithDataId("breadcrumb-collapsed")?.click();
@@ -470,16 +470,16 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
         renderTrail(fullTrail);
         expect(elementWithDataId("breadcrumb-collapsed")).not.toBeUndefined();
         jest.restoreAllMocks();
-        layOutTrail(490);
+        layOutTrail(630);
         act(() => {
             window.dispatchEvent(new Event("resize"));
         });
         expect(elementWithDataId("breadcrumb-collapsed")).toBeUndefined();
-        expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-page", "breadcrumb-pane-commits", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
+        expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-page", "breadcrumb-pane-repo-details", "breadcrumb-pane-commits", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
     });
 
     test("narrowing the window collapses steps", () => {
-        layOutTrail(490);
+        layOutTrail(630);
         renderTrail(fullTrail);
         expect(elementWithDataId("breadcrumb-collapsed")).toBeUndefined();
         jest.restoreAllMocks();

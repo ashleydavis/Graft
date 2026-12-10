@@ -5,6 +5,7 @@
 //
 
 import { PANE_KEYS } from "./pane-keys";
+import { DIRECTORY_BROWSER_PANE } from "./panes";
 import { IWorkingChanges, IWorkingFile } from "./working-changes";
 
 //
@@ -258,8 +259,9 @@ export function hasKeyModifier(press: IKeyPress): boolean {
 //
 // Returns true when the key, as KeyboardEvent.key names it, is one the repo explorer acts on, so
 // the repo explorer page handles it and keeps it from the rest of the page, which would otherwise
-// scroll on an arrow key. The keys are those PANE_KEYS lists for any pane, so the keys the page
-// handles and the keys the shortcuts overlay lists come from one table.
+// scroll on an arrow key. The keys are those PANE_KEYS lists for any pane but the directory
+// browser pane, whose tree handles its own keys, so the keys the page handles and the keys the
+// shortcuts overlay lists come from one table.
 //
 export function isExplorerKey(key: string): boolean {
     if (isMaximiseKey(key)) {
@@ -268,7 +270,12 @@ export function isExplorerKey(key: string): boolean {
     if (isCollapseKey(key)) {
         return true;
     }
-    return Object.values(PANE_KEYS).some(paneKeys => paneKeys.some(paneKey => paneKey.eventKey === key));
+    return Object.entries(PANE_KEYS).some(([pane, paneKeys]) => {
+        if (pane === DIRECTORY_BROWSER_PANE) {
+            return false;
+        }
+        return paneKeys.some(paneKey => paneKey.eventKey === key);
+    });
 }
 
 //

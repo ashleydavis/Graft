@@ -74,6 +74,58 @@ function listJumpKeys(pageUpLabel: string, pageDownLabel: string, firstLabel: st
 // its own.
 //
 export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
+    "directory-browser-pane": [
+        {
+            eventKey: "ArrowUp",
+            keys: "Up",
+            label: "Select the directory above",
+        },
+        {
+            eventKey: "ArrowDown",
+            keys: "Down",
+            label: "Select the directory below",
+        },
+        {
+            eventKey: "Enter",
+            keys: "Enter",
+            label: "Open the selected repo or go into the selected directory",
+        },
+        {
+            eventKey: "Backspace",
+            keys: "Backspace",
+            label: "Go up a directory",
+        },
+        {
+            eventKey: "e",
+            keys: "E",
+            label: "Open or close the selected directory",
+        },
+        {
+            eventKey: " ",
+            keys: "Space",
+            label: "Open or close the selected directory",
+        },
+        {
+            eventKey: "f",
+            keys: "F",
+            label: "Focus the tree on the selected directory",
+        },
+        {
+            eventKey: "u",
+            keys: "U",
+            label: "Select the directory above the selected one",
+        },
+        {
+            eventKey: "a",
+            keys: "A",
+            label: "Expand or collapse every directory",
+        },
+        {
+            eventKey: "ArrowRight",
+            keys: "Right",
+            label: "Make the repo details pane active",
+        },
+    ],
     "repo-details-pane": [
         {
             eventKey: "ArrowUp",
@@ -87,6 +139,11 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         },
         ...listJumpKeys("Select the first link", "Select the last link", "Select the first link", "Select the last link"),
         {
+            eventKey: "ArrowLeft",
+            keys: "Left",
+            label: "Make the directory browser pane active",
+        },
+        {
             eventKey: "ArrowRight",
             keys: "Right",
             label: "Make the pane to the right active",
@@ -99,7 +156,7 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         {
             eventKey: "Escape",
             keys: "Escape",
-            label: "Close the rightmost pane",
+            label: "Close the rightmost pane, or the repo when no other pane is open",
         },
         ...PANE_SIZE_KEYS,
     ],

@@ -12,10 +12,9 @@
 // explorer page sets, and that the Command Palette action shows the command palette with the
 // commands of the page shown, or of the active pane the repo explorer page sets, first. It checks
 // the right sidebar shows the Git commands of the active pane, or of the page shown while the page
-// has no active pane. It also
-// checks that with no repo open the trail has no repo
-// step and the Repo explorer link is hidden. The actions of the feature hooks the layout calls are
-// tested beside each hook.
+// has no active pane. It also checks that with no repo open the trail has no repo step and the
+// Repo explorer link shows. The actions of the feature hooks the layout calls are tested beside
+// each hook.
 //
 
 import { act, cleanup, screen, waitFor } from "@testing-library/react";
@@ -283,17 +282,17 @@ describe("AppLayout", () => {
 });
 
 describe("AppLayout's pane steps", () => {
-    test("the trail ends with the pane steps the repo explorer page sets, after its own step", async () => {
+    test("the trail ends with the pane steps the repo explorer page sets, after its own step and the repo details pane's", async () => {
         const container = await renderAppLayout("/repos/graft");
         act(() => {
             elementWithDataId(container, "left-sidebar-repo-explorer-link")?.click();
         });
         await screen.findByText("The repo explorer page");
-        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("graftRepo explorer");
+        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo details");
         act(() => {
             elementWithDataId(container, "mock-open-pane")?.click();
         });
-        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("graftRepo explorerCommits");
+        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo detailsCommits");
         expect(elementWithDataId(container, "breadcrumb-pane-commits")?.textContent).toBe("Commits");
     });
 });
@@ -356,9 +355,9 @@ describe("AppLayout's command palette", () => {
 });
 
 describe("AppLayout with no repo open", () => {
-    test("hides the left sidebar's Repo explorer link and starts the trail with the page", async () => {
+    test("shows the left sidebar's Repo explorer link and starts the trail with the page", async () => {
         const container = await renderAppLayout(undefined);
-        expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")).toBeUndefined();
+        expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")).not.toBeUndefined();
         expect(elementWithDataId(container, "left-sidebar-about-link")).not.toBeUndefined();
         expect(elementWithDataId(container, "breadcrumb-repo")).toBeUndefined();
         expect(elementWithDataId(container, "breadcrumb-page")?.textContent).toBe("About");

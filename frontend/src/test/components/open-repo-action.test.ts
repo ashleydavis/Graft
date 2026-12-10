@@ -38,7 +38,6 @@ describe("useOpenRepoAction", () => {
         });
         expect(screen.getByText("The page").getAttribute("data-id")).toBe("mock-page");
         expect(elementWithDataId(container, "breadcrumb-repo")).toBeUndefined();
-        expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")).toBeUndefined();
     });
 
     test("removes the action's handler when the layout goes", async () => {

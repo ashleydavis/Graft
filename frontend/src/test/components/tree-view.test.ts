@@ -1,11 +1,13 @@
 //
 // Tests the tree view: renders it with the sample tree and checks the rows it shows, that a click
 // on a row selects it, that a toggle opens and closes its directory and leaves the selection as it
-// was, that Expand all and Collapse all open and close every directory and that Up, Down, E, Space,
+// was, that Expand all and Collapse all open and close every directory, that Up, Down, E, Space,
 // F, U and A each do what the tree keys do, while a tree key held with Ctrl, Alt, Cmd or Shift
-// leaves the tree as it was.
+// leaves the tree as it was, that a click on a row and Enter on the selected row reach the page and
+// that the page picks each row's icon and actions.
 //
 
+import { faGitAlt } from "@fortawesome/free-brands-svg-icons";
 import { fireEvent, render } from "@testing-library/react";
 import { createElement } from "react";
 import { TreeView } from "../../components/tree-view";
@@ -18,16 +20,28 @@ import { sampleTree } from "../sample-tree";
 const TREE_ID = "files";
 
 //
+// The mocks the tree calls when a row is clicked and when Enter is pressed on the selected row.
+//
+const onClickRow = jest.fn();
+const onEnterRow = jest.fn();
+
+//
 // Renders the tree view of `items` and returns the mock it calls with each directory it opens.
 //
 function renderTree(items: ITreeItem[], isOpenAtStart: boolean): jest.Mock {
     const onOpenDirectory = jest.fn();
+    onClickRow.mockClear();
+    onEnterRow.mockClear();
     render(createElement(TreeView, {
         dataId: TREE_ID,
         label: "Files",
         items,
         isOpenAtStart,
         onOpenDirectory,
+        rowIcon: () => undefined,
+        rowActions: () => undefined,
+        onClickRow,
+        onEnterRow,
     }));
     return onOpenDirectory;
 }
@@ -124,6 +138,45 @@ describe("TreeView", () => {
         expect(selectedPath()).toBe("docs/README.md");
         fireEvent.click(elementWithDataId(`${TREE_ID}-row-docs`));
         expect(selectedPath()).toBe("docs");
+        expect(onClickRow.mock.calls).toEqual([["docs/README.md"], ["docs"]]);
+    });
+
+    test("Enter passes the selected row to onEnterRow, and does nothing with no row selected", () => {
+        renderTree(sampleTree(), false);
+        pressKey("Enter", undefined);
+        expect(onEnterRow).not.toHaveBeenCalled();
+        pressKey("ArrowDown", undefined);
+        pressKey("Enter", undefined);
+        expect(onEnterRow.mock.calls).toEqual([["docs"]]);
+    });
+
+    test("shows the icon and the actions the page picks for each row", () => {
+        render(createElement(TreeView, {
+            dataId: TREE_ID,
+            label: "Files",
+            items: sampleTree(),
+            isOpenAtStart: false,
+            onOpenDirectory: jest.fn(),
+            rowIcon: path => {
+                if (path === "docs") {
+                    return faGitAlt;
+                }
+                return undefined;
+            },
+            rowActions: path => {
+                if (path === "docs") {
+                    return createElement("span", {
+                        "data-id": "docs-actions",
+                    });
+                }
+                return undefined;
+            },
+            onClickRow: jest.fn(),
+            onEnterRow: jest.fn(),
+        }));
+        expect(elementWithDataId(`${TREE_ID}-row-docs`).querySelector("svg[data-icon=\"git-alt\"]")).not.toBeNull();
+        expect(elementWithDataId(`${TREE_ID}-row-goals.md`).querySelector("svg[data-icon=\"file\"]")).not.toBeNull();
+        expect(elementWithDataId(`${TREE_ID}-row-docs`).querySelector("[data-id=\"docs-actions\"]")).not.toBeNull();
     });
 
     test("a toggle closes and opens its directory, calls onOpenDirectory on the opening and leaves the selection as it was", () => {

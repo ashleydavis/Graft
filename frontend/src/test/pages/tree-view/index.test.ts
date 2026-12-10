@@ -1,7 +1,8 @@
 //
 // Tests the Tree view page: renders it and checks it shows its heading, the line about what it is
 // for and the tree view on the sample project with every directory open, which opens and closes
-// directories and takes the tree keys as every tree does.
+// directories and takes the tree keys as every tree does. A click on a row and Enter only select,
+// because the sample tree has nothing to open.
 //
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -57,5 +58,17 @@ describe("TreeViewPage", () => {
             key: "a",
         });
         expect(isShown("sample-tree-row-backend/src/lib/git.zig")).toBe(false);
+    });
+
+    test("a click on a row selects it and Enter leaves the tree as it was, because the sample tree has nothing to open", () => {
+        render(createElement(TreeViewPage));
+        const row = elementWithDataId("sample-tree-row-docs");
+        fireEvent.click(row);
+        expect(row.classList.contains("Mui-selected")).toBe(true);
+        fireEvent.keyDown(elementWithDataId("sample-tree"), {
+            key: "Enter",
+        });
+        expect(row.classList.contains("Mui-selected")).toBe(true);
+        expect(isShown("sample-tree-row-backend/src/lib/git.zig")).toBe(true);
     });
 });

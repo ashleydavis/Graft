@@ -11,7 +11,7 @@ The Help page shows a user how to find their way around Graft: what each of its 
 - The page shows the heading "Help" and under it: "Graft shows one page at a time in the middle of its window. These are its pages and the ways to move between them."
 - Under that it shows the section heading "Pages" and a list of Graft's pages, each with what it is for:
   - "Welcome": "The page Graft starts on. Its Open repo button opens a local Git repo."
-  - "Repo explorer": "Shows the open repo. Its Commits link lists the repo's commits."
+  - "Repo explorer": "Browses the directories on the computer and shows the repo opened from them. Its Commits link lists the repo's commits."
   - "Help": "This page."
   - "About": "What Graft is, its version and where to find out more."
   - "Tree view": "Shows how Graft's trees look and work on a sample project, so you can try them out."

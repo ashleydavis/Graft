@@ -11,15 +11,11 @@ import { JSX } from "react";
 import { LabelTooltip } from "./tooltip";
 
 //
-// Whether the left sidebar is minimised and whether a repo is open. The layout owns both: the top
-// bar's button changes the first and the open repo's context holds the second.
+// Whether the left sidebar is minimised, which the layout owns and the top bar's button changes.
 //
 export interface ILeftSidebarProps {
     // Whether the sidebar shows only its icons.
     isMinimised: boolean;
-
-    // Whether a repo is open, which shows the link to the repo explorer page.
-    isRepoOpen: boolean;
 }
 
 //
@@ -78,12 +74,12 @@ export function SidebarLink({ to, icon, label, dataId, isMinimised }: ISidebarLi
 // Shows the links to Graft's pages: Welcome at the top, so the page Graft opens on is one click
 // away from every page, then Repo explorer with the pages about the repo. Help, About and Tree view
 // sit at the bottom, apart from them, because they are about the app itself: Tree view shows how
-// Graft's trees look and work. The Repo explorer link shows only while a repo is open, so the repo
-// explorer is reached by opening a repo.
+// Graft's trees look and work. The Repo explorer link shows whether or not a repo is open, because
+// the repo explorer's directory browser pane opens repos.
 // Expanded, each link shows its icon and name. Minimised, the sidebar narrows to a strip of icons,
 // which leaves more of the window to the page while every link stays one click away.
 //
-export function LeftSidebar({ isMinimised, isRepoOpen }: ILeftSidebarProps): JSX.Element {
+export function LeftSidebar({ isMinimised }: ILeftSidebarProps): JSX.Element {
     return (
         <aside
             data-id="left-sidebar"
@@ -91,9 +87,7 @@ export function LeftSidebar({ isMinimised, isRepoOpen }: ILeftSidebarProps): JSX
         >
             <nav className="flex flex-col">
                 <SidebarLink to="/" icon={faHouse} label="Welcome" dataId="left-sidebar-welcome-link" isMinimised={isMinimised} />
-                {isRepoOpen && (
-                    <SidebarLink to="/repo-explorer" icon={faCodeCommit} label="Repo explorer" dataId="left-sidebar-repo-explorer-link" isMinimised={isMinimised} />
-                )}
+                <SidebarLink to="/repo-explorer" icon={faCodeCommit} label="Repo explorer" dataId="left-sidebar-repo-explorer-link" isMinimised={isMinimised} />
             </nav>
             <nav className="flex flex-col">
                 <SidebarLink to="/help" icon={faCircleQuestion} label="Help" dataId="left-sidebar-help-link" isMinimised={isMinimised} />

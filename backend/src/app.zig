@@ -8,6 +8,7 @@
 const ziggy = @import("ziggy");
 const repo_explorer = @import("features/repo-explorer.zig");
 const changes = @import("features/changes.zig");
+const directory_browser = @import("features/directory-browser.zig");
 const open_repo = @import("features/open-repo.zig");
 const open_file = @import("features/open-file.zig");
 const zoom = @import("features/zoom.zig");
@@ -20,18 +21,22 @@ const ui = @import("ui-files");
 //
 // Graft, registered with Ziggy's core: each message name with its handler and each task type with
 // its task, gathered from the features that declare them, one feature per line. Every task runs
-// the real Git interface function.
+// the real Git interface function, the real program starter or the real directory reader. The
+// directory browser keeps the repo a window's command line names when the backend is created and
+// frees it when the backend is destroyed.
 //
 pub const app = ziggy.core.App(.{
     .messages = merge_fields.merge_fields(.{
         open_repo.messages,
         zoom.messages,
+        directory_browser.messages,
     }),
     .tasks = merge_fields.merge_fields(.{
         repo_explorer.tasks,
         changes.tasks,
         open_repo.tasks,
         open_file.tasks,
+        directory_browser.tasks,
     }),
     .menu = menu.menu,
     .actions = actions.actions,
@@ -43,4 +48,6 @@ pub const app = ziggy.core.App(.{
     },
     .ui_files = &ui.files,
     .ui_query = test_mode_query.test_mode_query,
+    .on_create = directory_browser.on_create,
+    .on_destroy = directory_browser.on_destroy,
 });

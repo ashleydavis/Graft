@@ -15,6 +15,7 @@ export type PaneOrPage =
     | "help-page"
     | "tree-view-page"
     | "repo-explorer-page"
+    | "directory-browser-pane"
     | "repo-details-pane"
     | "commit-pane"
     | "commit-details-pane"
@@ -34,6 +35,7 @@ export const PANE_OR_PAGE_NAMES: Record<PaneOrPage, string> = {
     "help-page": "Help page",
     "tree-view-page": "Tree view page",
     "repo-explorer-page": "Repo explorer page",
+    "directory-browser-pane": "Directory browser pane",
     "repo-details-pane": "Repo details pane",
     "commit-pane": "Commit pane",
     "commit-details-pane": "Commit details pane",

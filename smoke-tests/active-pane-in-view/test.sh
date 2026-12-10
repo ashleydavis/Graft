@@ -39,7 +39,7 @@ wait_for_out_of_view() {
 #
 open_file_pane() {
     click "commit-$head_hash"
-    wait_for_commit_title "Change the note"
+    wait_for_commit_heading "${head_hash:0:7}"
     wait_for_text changed-file-notes.txt "notes.txt" 30
     click changed-file-notes.txt
     wait_for_element file-pane 30

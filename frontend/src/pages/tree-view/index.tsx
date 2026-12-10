@@ -36,6 +36,14 @@ export function TreeViewPage(): JSX.Element {
                         // The sample tree already holds every directory's items, so opening one
                         // needs none read for it.
                     }}
+                    rowIcon={() => undefined}
+                    rowActions={() => undefined}
+                    onClickRow={() => {
+                        // A click on the sample tree's rows only selects them.
+                    }}
+                    onEnterRow={() => {
+                        // Enter on the sample tree leaves it as it is.
+                    }}
                 />
             </div>
         </main>

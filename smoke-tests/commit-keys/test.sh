@@ -7,9 +7,9 @@
 # Ctrl+1 opens the repo explorer, the arrow keys and Enter open the commit pane from the repo
 # details pane's Commits link, then a commit, Up and Down in the commit pane show another commit's
 # details at once, Up and Down in the commit details pane after Enter, a click in it or Right open
-# no other commit, Enter opens one of its files, Escape closes the panes one at a time, Ctrl+1
-# returns to the repo explorer from the Help page and Escape then Enter at once closes the commit
-# pane and opens it again while it animates. See test.md.
+# no other commit, Enter opens one of its files, Escape closes the panes one at a time and then the
+# repo, which is opened again, Ctrl+1 returns to the repo explorer from the Help page and Escape
+# then Enter at once closes the commit pane and opens it again while it animates. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -115,8 +115,8 @@ wait_for_element file-pane 30
 wait_for_text file-pane-path "notes.txt" 30
 wait_for_text file-diff "+The second note." 30
 
-# Escape closes the file pane, then the commit details pane, then the commit pane, then leaves the
-# repo details pane open.
+# Escape closes the file pane, then the commit details pane, then the commit pane, then the repo,
+# which leaves the directory browser pane alone. The repo is then opened again.
 press_key Escape
 wait_for_missing_element file-pane 30
 wait_for_element commit-details-pane 5
@@ -126,7 +126,10 @@ wait_for_element commit-pane 5
 press_key Escape
 wait_for_missing_element commit-pane 30
 press_key Escape
-wait_for_element repo-details-pane 5
+wait_for_missing_element repo-details-pane 30
+wait_for_element directory-browser-pane 5
+open_sidebar_page welcome
+open_repo_with_button "$repo"
 
 # Ctrl+1 returns to the repo explorer from the Help page.
 open_sidebar_page help

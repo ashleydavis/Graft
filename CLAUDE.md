@@ -61,8 +61,8 @@ Never run `scripts/test-everything.sh` with `--force`. Always run it without the
 - `mise.toml`: the exact versions of Zig, Bun, Node, jq and what-changed.
 - `what-changed.yaml`: which files each check watches, for `scripts/test-everything.sh`.
 - `--remote-control <host:port>`: starts the app connected to a Ziggy remote control server, which puts it in test mode. The smoke tests pass it. A normal run does not.
-- Graft always starts with no repo open. A smoke test that needs one opens its own test repo with the welcome page's Open repo button, through `open_repo_with_button` in `smoke-tests/lib/common.sh`.
-- Graft's config file and state file are Ziggy's (`~/.config/graft/config.toml` on Linux). The config file holds the `theme` setting and the `editor` setting, the command the file path menu's "Open in editor" runs with the file's full path (the operating system's default app for the file when it is absent). The state file holds whether the left sidebar is minimised, whether the right sidebar is open, the zoom level and the widths of the repo explorer's panes. `GRAFT_CONFIG_DIR` and `GRAFT_STATE_DIR` move them, which the smoke tests and the Zig tests do.
+- Graft starts with no repo open, unless a window was opened with `--open-repo <path>`, which the directory browser's "Open in new window" passes. A smoke test that needs one opens its own test repo with the welcome page's Open repo button, through `open_repo_with_button` in `smoke-tests/lib/common.sh`.
+- Graft's config file and state file are Ziggy's (`~/.config/graft/config.toml` on Linux). The config file holds the `theme` setting and the `editor` setting, the command the file path menu's "Open in editor" runs with the file's full path (the operating system's default app for the file when it is absent). The state file holds whether the left sidebar is minimised, whether the right sidebar is open, the zoom level, the widths of the repo explorer's panes and the directory the directory browser showed last (`directoryBrowser.directory`). `GRAFT_CONFIG_DIR` and `GRAFT_STATE_DIR` move them, which the smoke tests and the Zig tests do.
 
 ## Docs
 

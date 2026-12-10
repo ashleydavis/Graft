@@ -56,7 +56,7 @@ describe("HelpPage", () => {
         expect(section?.contains(heading)).toBe(true);
         expect(section?.querySelectorAll("dt")).toHaveLength(5);
         expectEntry(container, "help-welcome", "Welcome", "The page Graft starts on. Its Open repo button opens a local Git repo.");
-        expectEntry(container, "help-repo-explorer", "Repo explorer", "Shows the open repo. Its Commits link lists the repo's commits.");
+        expectEntry(container, "help-repo-explorer", "Repo explorer", "Browses the directories on the computer and shows the repo opened from them. Its Commits link lists the repo's commits.");
         expectEntry(container, "help-help", "Help", "This page.");
         expectEntry(container, "help-about", "About", "What Graft is, its version and where to find out more.");
         expectEntry(container, "help-tree-view", "Tree view", "Shows how Graft's trees look and work on a sample project, so you can try them out.");

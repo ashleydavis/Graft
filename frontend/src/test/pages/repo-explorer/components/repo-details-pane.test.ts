@@ -8,7 +8,8 @@
 // text and a repo with no branches.
 // It checks the maximise button reports a click, the card fills the repo explorer while maximised
 // and the pane is hidden, still drawn, while another pane is maximised.
-// It checks the collapse button and the strip drawn while the pane is collapsed.
+// It checks the collapse button and the strip drawn while the pane is collapsed, and that the close
+// button reports a click.
 // It checks the Tags heading lists a row for each tag, the same kind of row as the links, that
 // clicking a tag reports its link, that a repo with no tags shows the heading alone and that tags
 // that could not be read show why.
@@ -84,6 +85,7 @@ function renderPaneWithBranches(options: { link: string | undefined; isActive: b
         tagsError: options.tagsError,
         onSelectLink: options.onSelectLink,
         width: undefined,
+        onClose: jest.fn(),
     }));
     return container;
 }
@@ -244,6 +246,7 @@ describe("RepoDetailsPane maximise button", () => {
             tagsError: undefined,
             onSelectLink: jest.fn(),
             width: undefined,
+            onClose: jest.fn(),
         }));
         return container;
     }
@@ -298,6 +301,7 @@ describe("RepoDetailsPane collapse", () => {
             tagsError: undefined,
             onSelectLink: jest.fn(),
             width: undefined,
+            onClose: jest.fn(),
         }));
         fireEvent.click(elementIn(container, "repo-details-pane-collapse"));
         expect(onToggleCollapse).toHaveBeenCalledTimes(1);
@@ -321,6 +325,7 @@ describe("RepoDetailsPane collapse", () => {
             tagsError: undefined,
             onSelectLink: jest.fn(),
             width: undefined,
+            onClose: jest.fn(),
         }));
         expect(container.querySelector("[data-id=\"repo-details-pane\"]")).toBeNull();
         expect(elementIn(container, "repo-details-pane-strip").getAttribute("aria-label")).toBe("Repo details");
@@ -515,5 +520,33 @@ describe("RepoDetailsPane performance marks", () => {
             "repo-details:commits-clicked",
         ]);
         expect(onSelectLink).toHaveBeenCalledWith(COMMITS_LINK);
+    });
+});
+
+describe("RepoDetailsPane close button", () => {
+    test("reports a click, which closes the repo", () => {
+        const onClose = jest.fn();
+        render(createElement(RepoDetailsPane, {
+            repoPath: "/repos/graft",
+            branches: undefined,
+            branchesError: undefined,
+            selectedLink: undefined,
+            openLink: undefined,
+            isActive: true,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isHidden: false,
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            tagNames: undefined,
+            tagsError: undefined,
+            onSelectLink: jest.fn(),
+            width: undefined,
+            onClose,
+        }));
+        const button = screen.getByLabelText("Close repo");
+        expect(button.getAttribute("data-id")).toBe("repo-details-close");
+        fireEvent.click(button);
+        expect(onClose).toHaveBeenCalledTimes(1);
     });
 });

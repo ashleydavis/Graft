@@ -17,6 +17,7 @@
 
 import { PaneOrPage, repoExplorerActivePane } from "../../lib/active-pane";
 import { PANE_KEYS } from "../../lib/pane-keys";
+import { explorerKeyAction } from "../../lib/browser-pane";
 import {
     activatePane,
     BRANCH_LINK_PREFIX,
@@ -236,12 +237,16 @@ const paneItems: IRepoExplorerItems = {
 };
 
 describe("PANE_KEYS", () => {
-    test("every key listed for a pane changes the state in that pane, and every other key leaves it", () => {
+    test("every key listed for a pane changes the state in that pane, or moves to the directory browser pane, while every other key leaves it", () => {
         const explorerKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown", "Home", "End", "Enter", "Escape", "m", "c"];
         for (const [pane, state] of Object.entries(paneStates)) {
             expect(repoExplorerActivePane(state)).toBe(pane);
             const listed = (PANE_KEYS[repoExplorerActivePane(state)] ?? []).map(paneKey => paneKey.eventKey);
             for (const key of explorerKeys) {
+                if (explorerKeyAction(state, key) !== "explorer") {
+                    expect([pane, key, listed.includes(key)]).toEqual([pane, key, true]);
+                    continue;
+                }
                 const next = explorerStateAfterKey(state, key, paneItems);
                 if (listed.includes(key)) {
                     expect([pane, key, next]).not.toEqual([pane, key, state]);

@@ -12,9 +12,12 @@
 // page and with Ctrl held. Ctrl+C copies the active pane's selected item, a commit's full hash or a
 // file's path, copies nothing with no item selected and leaves the key to a text box and to text
 // the user selected. Dates are checked against the browser's own locale and time zone, which
-// the page passes on. The page reads the open repo from a RepoProvider: it shows when no repo is
-// open and reads another repo afresh when one is opened in its place. It checks the page starts
-// with its panes, or with the message that no repo is open, because the breadcrumb trail names it.
+// the page passes on. The page reads the open repo from a RepoProvider: it shows the directory
+// browser pane alone when no repo is open and reads another repo afresh when one is opened in its
+// place. It checks the page starts with its panes, the directory browser pane first, because the
+// breadcrumb trail names it. It checks a repo opened from the directory browser pane opens with its
+// commits, that Left, Right and Escape move between the directory browser pane and the repo's panes
+// and that Escape with only the repo details pane open closes the repo.
 // Its Changes link opens the changes pane, which reads the working tree's changes, opens a changed
 // file's pane on a click or on Enter, and stages or unstages a file and reads the changes again,
 // with the file's pane following the file to the other list. Its close button closes it and its
@@ -72,11 +75,14 @@ import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime } from "../../../lib/date-format";
 import { REDUCED_MOTION_QUERY } from "../../../lib/pane-animation";
 import { IHorizontalEdges } from "../../../lib/pane-scroll";
-import { pageWidthClass, paneEdgesWithMargin, RepoExplorerPage, scrollPaneIntoView, scrollPaneIntoViewAtOnce } from "../../../pages/repo-explorer";
+import { browserColumnClass, pageWidthClass, paneEdgesWithMargin, RepoExplorerPage, scrollPaneIntoView, scrollPaneIntoViewAtOnce, startingExplorerState } from "../../../pages/repo-explorer";
+import { COMMITS_LINK, initialRepoExplorerState, selectLink } from "../../../lib/repo-explorer";
 import { openColumnClass } from "../../../pages/repo-explorer/components/animated-pane";
 import { maximisedPaneClasses } from "../../../pages/repo-explorer/components/pane-width";
 import { ok, err } from "../../../lib/result";
 import { readTagDetails, readTags } from "../../../lib/tags";
+import { IDirectoryListing, IListDirectoryError, listDirectory } from "../../../lib/directories";
+import { Result } from "../../../lib/result";
 import { activeFlatPaneClasses, activePaneClasses } from "../../../pages/repo-explorer/components/active-pane-style";
 import { openRowClasses } from "../../../pages/repo-explorer/components/commit-list";
 import { IFakeListLayout, installFakeListLayout } from "../../fake-list-layout";
@@ -91,6 +97,13 @@ import { RepoOpener } from "../../repo-opener";
 // mocks read.
 //
 jest.mock("../../../lib/tags");
+
+//
+// lib/directories queues the list directory task for the directory browser pane when the page
+// opens. Jest mocks every function of it, so the tests see only the tasks the repo's panes queue,
+// and the tests of the directory browser pane set what the mocks read.
+//
+jest.mock("../../../lib/directories");
 
 //
 // The router scrolls the window to the top when it shows a page. jsdom reports window.scrollTo as
@@ -575,17 +588,21 @@ function activePaneIds(): (string | null)[] {
 }
 
 describe("RepoExplorerPage", () => {
-    test("shows that no repo is open and queues no task while no repo is open", async () => {
+    test("shows only the directory browser pane, as the active pane, and queues no task for a repo while no repo is open", async () => {
         const ziggy = installFakeTaskZiggy();
         renderRepoExplorerPage(undefined);
-        expect((await screen.findByText(/No repo is open/)).getAttribute("data-id")).toBe("repo-explorer-no-repo");
+        const browserPane = await screen.findByLabelText("Directory browser");
+        expect(browserPane.getAttribute("data-id")).toBe("directory-browser-pane");
+        expect(browserPane.className).toContain(activePaneClasses);
+        expect(document.querySelector("[data-id=\"repo-explorer-columns\"]")).toBeNull();
         expect(ziggy.addTask).not.toHaveBeenCalled();
+        expect(setActivePane).toHaveBeenLastCalledWith("directory-browser-pane");
     });
 
     test("shows no page heading and no About link while no repo is open, because the breadcrumb trail names the page", async () => {
         installFakeTaskZiggy();
         renderRepoExplorerPage(undefined);
-        await screen.findByText(/No repo is open/);
+        await screen.findByLabelText("Directory browser");
         expect(elementWithDataId("repo-explorer-page").querySelector("h1")).toBeNull();
         expect(elementWithDataId("repo-explorer-page").querySelector("a")).toBeNull();
         expect(screen.queryByText("Repo explorer")).toBeNull();
@@ -600,7 +617,9 @@ describe("RepoExplorerPage", () => {
         expect(elementWithDataId("repo-explorer-page").querySelector("a[href=\"/about\"]")).toBeNull();
         expect(screen.queryByText("Repo explorer")).toBeNull();
         expect(screen.queryByText("About")).toBeNull();
-        expect(elementWithDataId("repo-explorer-page").firstElementChild).toBe(elementWithDataId("repo-explorer-columns"));
+        const row = elementWithDataId("repo-explorer-page").firstElementChild;
+        expect(row?.firstElementChild?.firstElementChild).toBe(elementWithDataId("directory-browser-pane"));
+        expect(row?.lastElementChild).toBe(elementWithDataId("repo-explorer-columns"));
     });
 
     test("opens on the repo details pane alone, with the repo's name and path and the Commits link, and queues no task for the panes to its right", async () => {
@@ -1147,6 +1166,9 @@ describe("RepoExplorerPage keys", () => {
         pressKey("ArrowLeft");
         expect(activePaneIds()).toEqual(["repo-details-pane"]);
         pressKey("ArrowLeft");
+        expect(activePaneIds()).toEqual([]);
+        expect(elementWithDataId("directory-browser-pane").className).toContain(activePaneClasses);
+        pressKey("ArrowRight");
         expect(activePaneIds()).toEqual(["repo-details-pane"]);
         pressKey("ArrowRight");
         expect(activePaneIds()).toEqual(["commit-pane"]);
@@ -1164,7 +1186,7 @@ describe("RepoExplorerPage keys", () => {
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
     });
 
-    test("Escape closes the rightmost pane and makes the pane to its left active, until only the repo details pane is left", async () => {
+    test("Escape closes the rightmost pane and makes the pane to its left active, then closes the repo and makes the directory browser pane active", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
@@ -1183,7 +1205,8 @@ describe("RepoExplorerPage keys", () => {
         expect(activePaneIds()).toEqual(["repo-details-pane"]);
         expect(isSelected("repo-details-commits")).toBe(true);
         pressKey("Escape");
-        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        expect(document.querySelector("[data-id=\"repo-explorer-columns\"]")).toBeNull();
+        expect(elementWithDataId("directory-browser-pane").className).toContain(activePaneClasses);
     });
 
     test("Enter on the Commits link after Escape closed the commit pane opens it again and reads the commits afresh", async () => {
@@ -3924,5 +3947,245 @@ describe("RepoExplorerPage commit list options", () => {
             refNames: ["refs/heads/main"],
         });
         expect(paneTaskCount(ziggy)).toBe(4);
+    });
+});
+
+//
+// The listing of /repos, the directory the directory browser tests browse: a repo and a directory
+// that is not one.
+//
+const reposListing: IDirectoryListing = {
+    path: "/repos",
+    parentPath: "/",
+    directories: [
+        {
+            name: "graft",
+            path: "/repos/graft",
+            isRepo: true,
+        },
+        {
+            name: "notes",
+            path: "/repos/notes",
+            isRepo: false,
+        },
+    ],
+};
+
+//
+// The mock of listDirectory, which Jest makes of lib/directories.
+//
+const listDirectoryMock = listDirectory as jest.MockedFunction<typeof listDirectory>;
+
+//
+// Ends the directory browser's latest read with the result.
+//
+function endDirectoryRead(result: Result<IDirectoryListing, IListDirectoryError>): void {
+    const calls = listDirectoryMock.mock.calls;
+    act(() => {
+        calls[calls.length - 1][1](result);
+    });
+}
+
+//
+// Shows the page with no repo open, waits for the directory browser to start reading and ends the
+// read with /repos.
+//
+async function browseRepos(): Promise<FakeTaskZiggy> {
+    listDirectoryMock.mockClear();
+    const ziggy = installFakeTaskZiggy();
+    renderRepoExplorerPage(undefined);
+    await waitFor(() => expect(listDirectoryMock).toHaveBeenCalled());
+    endDirectoryRead({
+        ok: true,
+        value: reposListing,
+    });
+    await screen.findByText("graft");
+    return ziggy;
+}
+
+//
+// Returns true when the directory browser pane shows the active pane's border.
+//
+function isBrowserActive(): boolean {
+    return elementWithDataId("directory-browser-pane").className.includes(activePaneClasses);
+}
+
+describe("RepoExplorerPage directory browser", () => {
+    test("a click on a repo opens it with the Commits link selected, the commit pane open and active and its commits read", async () => {
+        const ziggy = await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        expect(await screen.findByText("/repos/graft")).not.toBeNull();
+        expect(isSelected("repo-details-commits")).toBe(true);
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+        expect(isBrowserActive()).toBe(false);
+        expect(paneTask(ziggy, 0).taskType).toBe("commits");
+        expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-commits"]);
+        expect(setActivePane).toHaveBeenLastCalledWith("commit-pane");
+        expect(listDirectoryMock).toHaveBeenCalledTimes(1);
+    });
+
+    test("a click on a directory that is not a repo opens no repo", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-notes"));
+        expect(document.querySelector("[data-id=\"repo-explorer-columns\"]")).toBeNull();
+        expect(isBrowserActive()).toBe(true);
+    });
+
+    test("a click on the repo open opens it afresh with its commits", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        pressKey("Escape");
+        expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+    });
+
+    test("Open in new window starts a new window on the repo and leaves this one as it was", async () => {
+        const ziggy = await browseRepos();
+        const newWindow = jest.fn().mockResolvedValue(undefined);
+        Object.assign(ziggy, {
+            newWindow,
+        });
+        fireEvent.click(elementWithDataId("directory-tree-menu-graft"));
+        fireEvent.click(screen.getByText("Open in new window"));
+        expect(newWindow).toHaveBeenCalledWith(["--open-repo", "/repos/graft"]);
+        expect(document.querySelector("[data-id=\"repo-explorer-columns\"]")).toBeNull();
+    });
+
+    test("shows why a new window could not be started in an error toast", async () => {
+        const ziggy = await browseRepos();
+        Object.assign(ziggy, {
+            newWindow: jest.fn().mockRejectedValue(new Error("NewWindowUnavailable")),
+        });
+        fireEvent.click(elementWithDataId("directory-tree-menu-graft"));
+        fireEvent.click(screen.getByText("Open in new window"));
+        expect((await screen.findByText(/could not open a new window/)).textContent).toBe("Graft could not open a new window on the repo /repos/graft: Error: NewWindowUnavailable. Try again, or open the repo in this window.");
+    });
+
+    test("Left moves from the repo details pane to the directory browser pane, which keeps every key but Right, and Right moves back", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        pressKey("ArrowLeft");
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        pressKey("ArrowLeft");
+        expect(activePaneIds()).toEqual([]);
+        expect(isBrowserActive()).toBe(true);
+        expect(setActivePane).toHaveBeenLastCalledWith("directory-browser-pane");
+        expect(document.activeElement).toBe(elementWithDataId("directory-tree"));
+        pressKey("ArrowDown");
+        pressKey("m");
+        expect(isSelected("repo-details-commits")).toBe(true);
+        expect(isSelected("directory-tree-row-notes")).toBe(true);
+        expect(isPaneHidden("repo-details-pane")).toBe(false);
+        act(() => {
+            fireEvent.keyDown(document.activeElement ?? document.body, {
+                key: "ArrowRight",
+                ctrlKey: true,
+            });
+        });
+        expect(isBrowserActive()).toBe(true);
+        pressKey("ArrowRight");
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        expect(document.activeElement).toBe(elementWithDataId("repo-explorer-page"));
+    });
+
+    test("Right is left to a button in the directory browser pane", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        pressKey("ArrowLeft");
+        pressKey("ArrowLeft");
+        act(() => {
+            //
+            // elementWithDataId returns an Element, which has no focus, and the Home directory
+            // button is an HTMLElement, so the cast gives the test its focus.
+            //
+            (elementWithDataId("directory-browser-home") as HTMLElement).focus();
+        });
+        pressKey("ArrowRight");
+        expect(isBrowserActive()).toBe(true);
+    });
+
+    test("Escape in the commit pane closes it, and Escape in the repo details pane closes the repo and makes the directory browser pane active", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        pressKey("Escape");
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        pressKey("Escape");
+        expect(document.querySelector("[data-id=\"repo-explorer-columns\"]")).toBeNull();
+        expect(isBrowserActive()).toBe(true);
+        expect(setActivePane).toHaveBeenLastCalledWith("directory-browser-pane");
+        expect(screen.getByText("notes")).not.toBeNull();
+    });
+
+    test("the repo details pane's close button closes the repo", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        fireEvent.click(elementWithDataId("repo-details-close"));
+        expect(document.querySelector("[data-id=\"repo-explorer-columns\"]")).toBeNull();
+        expect(isBrowserActive()).toBe(true);
+    });
+
+    test("a click in the directory browser pane makes it active, and a click in a pane of the repo makes that pane active", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        fireEvent.mouseDown(elementWithDataId("directory-browser-heading"));
+        expect(isBrowserActive()).toBe(true);
+        expect(activePaneIds()).toEqual([]);
+        fireEvent.click(elementWithDataId("repo-details-name"));
+        expect(isBrowserActive()).toBe(false);
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+    });
+
+    test("hides the directory browser pane while a pane of the repo is maximised, and shows it again when the repo closes", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        pressKey("m");
+        const browserColumn = elementWithDataId("directory-browser-pane").parentElement;
+        expect(browserColumn?.className.split(" ")).toContain("hidden");
+        expect(elementWithDataId("repo-explorer-page").className).toContain(pageWidthClass(true));
+        pressKey("m");
+        expect(browserColumn?.className.split(" ")).not.toContain("hidden");
+        pressKey("m");
+        fireEvent.click(elementWithDataId("repo-details-close"));
+        expect(elementWithDataId("directory-browser-pane").parentElement?.className.split(" ")).not.toContain("hidden");
+    });
+
+    test("opening another repo with File, then Open repo, opens it with the repo details pane alone and keeps the directory browser as it was", async () => {
+        await browseRepos();
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        fireEvent.click(screen.getByText("Open the other repo"));
+        expect(await screen.findByText("/other-repo")).not.toBeNull();
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
+        expect(screen.getByText("notes")).not.toBeNull();
+        expect(listDirectoryMock).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("startingExplorerState", () => {
+    test("opens the repo details pane alone for a repo opened with File, then Open repo", () => {
+        expect(startingExplorerState(false)).toBe(initialRepoExplorerState);
+    });
+
+    test("opens the commit pane, active, with the Commits link selected for a repo opened with its commits", () => {
+        expect(startingExplorerState(true)).toEqual({
+            ...selectLink(COMMITS_LINK),
+            activePaneIndex: 1,
+        });
+    });
+});
+
+describe("browserColumnClass", () => {
+    test("hides the directory browser pane's column while a pane is maximised and shows it otherwise", () => {
+        expect(browserColumnClass(true)).toBe("hidden");
+        expect(browserColumnClass(false)).toBe("flex");
     });
 });

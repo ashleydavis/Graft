@@ -1,13 +1,14 @@
 //
-// The keys of a tree view and what each does to the tree: Up and Down move the selection, E or
-// Space opens or closes the selected directory, F focuses the tree on it, U goes to the directory
-// above and A expands or collapses every directory, as the style guide's trees use them.
+// The keys of a tree view and what each does to the tree: Up and Down move the selection, Enter
+// opens the selected row as the page that shows the tree decides, E or Space opens or closes the
+// selected directory, F focuses the tree on it, U goes to the directory above and A expands or
+// collapses every directory, as the style guide's trees use them.
 //
 
 //
 // What a key does to the tree.
 //
-export type TreeKeyAction = "up" | "down" | "toggle" | "focus" | "parent" | "all";
+export type TreeKeyAction = "up" | "down" | "enter" | "toggle" | "focus" | "parent" | "all";
 
 //
 // The letter keys of the tree, the ones the style guide's trees use. The tooltips name them from
@@ -63,6 +64,9 @@ export function treeKeyAction(event: ITreeKeyEvent): TreeKeyAction | undefined {
     }
     if (event.key === "ArrowDown") {
         return "down";
+    }
+    if (event.key === "Enter") {
+        return "enter";
     }
     if (event.key === " ") {
         return "toggle";

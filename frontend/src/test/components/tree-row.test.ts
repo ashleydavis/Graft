@@ -1,9 +1,11 @@
 //
 // Tests one row of a tree view: that a file's row shows its name and icon with no toggle, that a
 // directory's row shows an open or a closed folder and its toggle in the muted colour, that a
-// selected row shows selected and that the row and its toggle call their callbacks.
+// selected row shows selected, that the row and its toggle call their callbacks and that an icon
+// given takes the folder's place and actions given show at the row's end.
 //
 
+import { faGitAlt } from "@fortawesome/free-brands-svg-icons";
 import { fireEvent, render } from "@testing-library/react";
 import { createElement } from "react";
 import { TreeRow } from "../../components/tree-row";
@@ -34,6 +36,8 @@ function renderRow(row: ITreeRow, isOpen: boolean, isSelected: boolean): IRowMoc
         guides: ["corner"],
         isOpen,
         isSelected,
+        icon: undefined,
+        actions: undefined,
         ...mocks,
     }));
     return mocks;
@@ -60,7 +64,7 @@ describe("TreeRow", () => {
         const row = elementWithDataId("files-row-docs/README.md");
         expect(row.textContent).toBe("README.md");
         expect(row.getAttribute("aria-label")).toBe("docs/README.md");
-        expect(row.querySelector("svg[data-icon=\"file\"]")).not.toBeNull();
+        expect(row.querySelector("svg[data-icon=\"file\"]")?.getAttribute("data-id")).toBe("files-icon-file-docs/README.md");
         expect(row.querySelector("button")).toBeNull();
         expect(row.classList.contains("text-[var(--color-text-muted)]")).toBe(false);
         fireEvent.click(row);
@@ -104,5 +108,30 @@ describe("TreeRow", () => {
             depth: 0,
         }, false, true);
         expect(elementWithDataId("files-row-goals.md").classList.contains("Mui-selected")).toBe(true);
+    });
+
+    test("shows the icon given in place of the folder and the actions given at its end", () => {
+        render(createElement(TreeRow, {
+            dataId: "files",
+            row: {
+                isDirectory: true,
+                path: "graft",
+                name: "graft",
+                depth: 0,
+            },
+            guides: [],
+            isOpen: false,
+            isSelected: false,
+            icon: faGitAlt,
+            actions: createElement("span", {
+                "data-id": "row-actions",
+            }, "Actions"),
+            onSelect: jest.fn(),
+            onToggle: jest.fn(),
+        }));
+        const row = elementWithDataId("files-row-graft");
+        expect(row.querySelector("svg[data-icon=\"git-alt\"]")?.getAttribute("data-id")).toBe("files-icon-git-alt-graft");
+        expect(row.querySelector("svg[data-icon=\"folder\"]")).toBeNull();
+        expect(row.lastElementChild?.getAttribute("data-id")).toBe("row-actions");
     });
 });

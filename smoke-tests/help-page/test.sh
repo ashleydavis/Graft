@@ -23,7 +23,7 @@ wait_for_text help-pages-heading "Pages" 30
 wait_for_text help-welcome-term "Welcome" 30
 wait_for_text help-welcome-text "The page Graft starts on. Its Open repo button opens a local Git repo." 30
 wait_for_text help-repo-explorer-term "Repo explorer" 30
-wait_for_text help-repo-explorer-text "Shows the open repo. Its Commits link lists the repo's commits." 30
+wait_for_text help-repo-explorer-text "Browses the directories on the computer and shows the repo opened from them. Its Commits link lists the repo's commits." 30
 wait_for_text help-help-term "Help" 30
 wait_for_text help-help-text "This page." 30
 wait_for_text help-about-term "About" 30

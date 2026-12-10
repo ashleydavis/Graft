@@ -19,7 +19,7 @@ import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { Fact } from "./commit-info-pane";
 import { openRowClass } from "./commit-list";
-import { collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
+import { CloseButton, collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
 import { paneWidthClass } from "./pane-width";
 
 //
@@ -75,6 +75,9 @@ export interface IRepoDetailsPaneProps {
 
     // The width its resize handle set, in pixels, or undefined for its usual width.
     width: number | undefined;
+
+    // Called when the user clicks the close button, which closes the repo.
+    onClose(): void;
 }
 
 //
@@ -87,12 +90,12 @@ export interface IRepoDetailsPaneProps {
 // heading alone, and tags that could not be read show why under it. The card never shrinks, so the
 // panes that open to its right never hide it, and fills the repo explorer while it is maximised. It
 // is 360 pixels wide, or the width its resize handle set. The card's border is in the style
-// guide's active pane colour while the pane is active. The header's button maximises the pane and
-// restores it. While it is collapsed it draws the strip with "Repo" and the repo's name down it in
-// its place. In test mode it records the performance mark repo-details:shown once it is on the
-// page, which the performance tests time.
+// guide's active pane colour while the pane is active. The header's buttons maximise the pane and
+// restore it, and close the pane, which closes the repo. While it is collapsed it draws the strip
+// with "Repo" and the repo's name down it in its place. In test mode it records the performance
+// mark repo-details:shown once it is on the page, which the performance tests time.
 //
-export function RepoDetailsPane({ repoPath, branches, branchesError, selectedLink, openLink, isActive, isMaximised, onToggleMaximise, isHidden, isCollapsed, onToggleCollapse, tagNames, tagsError, onSelectLink, width }: IRepoDetailsPaneProps): JSX.Element {
+export function RepoDetailsPane({ repoPath, branches, branchesError, selectedLink, openLink, isActive, isMaximised, onToggleMaximise, isHidden, isCollapsed, onToggleCollapse, tagNames, tagsError, onSelectLink, width, onClose }: IRepoDetailsPaneProps): JSX.Element {
     useEffect(() => {
         recordPerfMark("repo-details:shown");
     }, []);
@@ -112,7 +115,12 @@ export function RepoDetailsPane({ repoPath, branches, branchesError, selectedLin
     }
     return (
         <section data-id="repo-details-pane" aria-label="Repo details" style={paneWidthStyle(width)} className={`${hiddenClass} ${paneWidthClass("w-[360px]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
-            <PaneHeader title={title} titleDataId="repo-details-heading" collapseDataId="repo-details-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={<MaximiseButton isMaximised={isMaximised} dataId="repo-details-maximise" onToggleMaximise={onToggleMaximise} />} />
+            <PaneHeader title={title} titleDataId="repo-details-heading" collapseDataId="repo-details-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
+                <>
+                    <MaximiseButton isMaximised={isMaximised} dataId="repo-details-maximise" onToggleMaximise={onToggleMaximise} />
+                    <CloseButton paneLabel="Repo" dataId="repo-details-close" onClose={onClose} />
+                </>
+            )} />
             <div className="min-h-0 flex-1 overflow-auto">
                 <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-b border-[var(--color-border)] p-4">
                     <Fact label="Name" dataId="repo-details-name">

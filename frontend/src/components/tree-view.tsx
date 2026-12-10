@@ -5,8 +5,9 @@
 // focus.
 //
 
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { List } from "@mui/material";
-import { JSX, KeyboardEvent, useState } from "react";
+import { JSX, KeyboardEvent, ReactNode, useState } from "react";
 import { isAllKeyCollapsing, rowAfterMove, treeKeyAction } from "../lib/tree-keys";
 import { directoryItems, directoryPaths, ITreeItem, initialOpenDirectories, parentDirectory, rowHolding, shownRows, treeGuides, treeRows } from "../lib/tree-rows";
 import { TreeBar } from "./tree-bar";
@@ -33,6 +34,22 @@ export interface ITreeViewProps {
     // Called with a directory's path each time the user opens it, so a page that reads a
     // directory's items only as it is opened, such as the directory browser, can read them.
     onOpenDirectory(path: string): void;
+
+    // Picks the icon the row of the item at the path shows in place of its folder or file icon,
+    // as the directory browser shows the Git icon on a repo, or undefined for the usual icon.
+    rowIcon(path: string): IconDefinition | undefined;
+
+    // Picks what the row of the item at the path shows after its name, such as a repo's menu in
+    // the directory browser, or undefined for nothing.
+    rowActions(path: string): ReactNode | undefined;
+
+    // Called with the path of a row the user clicks, after the row is selected, so a page can act
+    // on the click, as the directory browser opens a repo.
+    onClickRow(path: string): void;
+
+    // Called with the path of the selected row when the user presses Enter in the tree, so a page
+    // can open it, as the directory browser opens a repo or goes into a directory.
+    onEnterRow(path: string): void;
 }
 
 //
@@ -40,9 +57,10 @@ export interface ITreeViewProps {
 // the tree is focused on. A click on a row selects it and a click on a toggle opens or closes its
 // directory. With the keyboard focus in the tree, Up and Down move the selection, E or Space opens
 // or closes the selected directory, F focuses the tree on it, U goes to the directory above and A
-// expands or collapses every directory.
+// expands or collapses every directory. A click on a row and Enter on the selected row are passed
+// on to the page, which decides what they open.
 //
-export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory }: ITreeViewProps): JSX.Element {
+export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory, rowIcon, rowActions, onClickRow, onEnterRow }: ITreeViewProps): JSX.Element {
     const [openDirectories, setOpenDirectories] = useState(() => initialOpenDirectories(items, isOpenAtStart));
     const [selectedPath, setSelectedPath] = useState<string | undefined>(undefined);
     const [focusedPath, setFocusedPath] = useState("");
@@ -131,6 +149,12 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory 
             focusParent();
             return;
         }
+        if (action === "enter") {
+            if (selectedPath !== undefined) {
+                onEnterRow(selectedPath);
+            }
+            return;
+        }
         if (action === "all") {
             if (isAllKeyCollapsing(allDirectories, openDirectories)) {
                 collapseAll();
@@ -164,7 +188,12 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory 
                         guides={guides[index]}
                         isOpen={openDirectories.has(row.path)}
                         isSelected={row.path === selectedPath}
-                        onSelect={() => setSelectedPath(row.path)}
+                        icon={rowIcon(row.path)}
+                        actions={rowActions(row.path)}
+                        onSelect={() => {
+                            setSelectedPath(row.path);
+                            onClickRow(row.path);
+                        }}
                         onToggle={() => setDirectoryOpen(row.path, !openDirectories.has(row.path))}
                     />
                 ))}

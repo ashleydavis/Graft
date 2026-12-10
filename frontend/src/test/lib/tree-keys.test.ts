@@ -34,6 +34,7 @@ describe("treeKeyAction", () => {
     test.each([
         ["ArrowUp", "up"],
         ["ArrowDown", "down"],
+        ["Enter", "enter"],
         [" ", "toggle"],
         ["e", "toggle"],
         ["E", "toggle"],
@@ -49,11 +50,10 @@ describe("treeKeyAction", () => {
 
     test("names no action for any other key", () => {
         expect(treeKeyAction(keyPress("x"))).toBeUndefined();
-        expect(treeKeyAction(keyPress("Enter"))).toBeUndefined();
     });
 
     test.each(["ctrlKey", "altKey", "metaKey", "shiftKey"])("names no action for a tree key held with %s", modifier => {
-        for (const key of ["ArrowUp", "ArrowDown", " ", "e", "f", "u", "a"]) {
+        for (const key of ["ArrowUp", "ArrowDown", "Enter", " ", "e", "f", "u", "a"]) {
             expect(treeKeyAction({
                 ...keyPress(key),
                 [modifier]: true,

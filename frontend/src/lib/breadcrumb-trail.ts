@@ -185,9 +185,10 @@ export function collapsedStepCount(widths: ITrailWidths, trailWidthPx: number): 
 // repo is open the trail starts with the page. The welcome page is Graft's start page, the same
 // whichever repo is open, so its trail is its own step alone and reads as a page of the app. The
 // welcome page and the repo explorer page each have no sibling to switch to, so their step is
-// plain text too. The repo explorer page's step stands for its repo details pane, and the pane
-// steps the page gives, one for each pane open to the right of it, follow it, so the trail ends
-// with the rightmost pane. The Help, About and Tree view pages share the app's group, so their
+// plain text too. The repo explorer page's step stands for its first pane, the directory browser
+// pane. While a repo is open the repo details pane's step follows it, then the pane steps the page
+// gives, one for each pane open to the right of the repo details pane, so the trail ends with the
+// rightmost pane. The Help, About and Tree view pages share the app's group, so their
 // step is a drop-down of all three. Any other path gets the repo step only.
 //
 export function pageTrail(pathname: string, repoPath: string | undefined, paneSteps: ITrailStep[]): ITrailStep[] {
@@ -226,9 +227,20 @@ export function pageTrail(pathname: string, repoPath: string | undefined, paneSt
             options: [],
         };
         if (singlePage.isRepoPage) {
+            if (!repoPath) {
+                return [
+                    pageStep,
+                ];
+            }
             return [
                 ...repoSteps,
                 pageStep,
+                {
+                    label: "Repo details",
+                    tooltip: "Repo details",
+                    dataId: "breadcrumb-pane-repo-details",
+                    options: [],
+                },
                 ...paneSteps,
             ];
         }

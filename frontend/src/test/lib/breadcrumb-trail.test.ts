@@ -88,7 +88,7 @@ describe("pageTrail", () => {
         expect(trail[1].options.map(option => option.isSelected)).toEqual([false, false, true]);
     });
 
-    test("the repo explorer page's trail is the repo, then Repo explorer as plain text, because it has no sibling", () => {
+    test("the repo explorer page's trail is the repo, then Repo explorer as plain text, because it has no sibling, then the repo details pane", () => {
         expect(pageTrail("/repo-explorer", "/repos/graft", [])).toEqual([
             {
                 label: "graft",
@@ -102,20 +102,28 @@ describe("pageTrail", () => {
                 dataId: "breadcrumb-page",
                 options: [],
             },
+            {
+                label: "Repo details",
+                tooltip: "Repo details",
+                dataId: "breadcrumb-pane-repo-details",
+                options: [],
+            },
         ]);
     });
 
-    test("the repo explorer page's trail ends with the pane steps the page gives, after its own step", () => {
+    test("the repo explorer page's trail ends with the pane steps the page gives, after the repo details pane's step", () => {
         expect(pageTrail("/repo-explorer", "/repos/graft", commitPaneSteps).map(step => step.dataId)).toEqual([
             "breadcrumb-repo",
             "breadcrumb-page",
+            "breadcrumb-pane-repo-details",
             "breadcrumb-pane-commits",
             "breadcrumb-pane-commit",
         ]);
+    });
+
+    test("with no repo open the repo explorer page's trail is its own step alone, which stands for the directory browser pane", () => {
         expect(pageTrail("/repo-explorer", undefined, commitPaneSteps).map(step => step.dataId)).toEqual([
             "breadcrumb-page",
-            "breadcrumb-pane-commits",
-            "breadcrumb-pane-commit",
         ]);
     });
 

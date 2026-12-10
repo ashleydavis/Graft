@@ -1,7 +1,8 @@
 //
 // Tests the open repo's context: RepoProvider starts with no repo open, openRepo opens a repo, or
-// another in place of the one open, for every component that reads it, and useRepo refuses to run
-// outside a RepoProvider.
+// another in place of the one open, for every component that reads it, openRepoWithCommits opens
+// one with its commits showing, each open counts, closeRepo closes the repo and useRepo refuses to
+// run outside a RepoProvider.
 //
 
 import { act, render, screen } from "@testing-library/react";
@@ -106,6 +107,52 @@ describe("RepoProvider", () => {
         window.removeEventListener("error", recordError);
         consoleError.mockRestore();
         expect(String(errors[0])).toBe("Error: openRepo was given an empty path, so there is no directory to open. Pass the path of the directory the user chose.");
+    });
+});
+
+//
+// Shows how the open repo was opened, with buttons that open a repo with its commits, open one
+// without and close it.
+//
+function OpenedRepoReader(): JSX.Element {
+    const { repoPath, openCount, showsCommitsAtStart, openRepo, openRepoWithCommits, closeRepo } = useRepo();
+    return createElement("div", null,
+        createElement("p", {
+            "data-id": "opened-repo",
+        }, `${repoPath ?? "No repo"} ${openCount} ${String(showsCommitsAtStart)}`),
+        createElement("button", {
+            onClick: () => openRepoWithCommits("/repos/graft"),
+        }, "Open with commits"),
+        createElement("button", {
+            onClick: () => openRepo("/repos/graft"),
+        }, "Open"),
+        createElement("button", {
+            onClick: closeRepo,
+        }, "Close"),
+    );
+}
+
+describe("RepoProvider's opening and closing", () => {
+    test("counts each repo opened, whether it opened with its commits showing, and closes the repo", () => {
+        render(createElement(RepoProvider, {
+            children: createElement(OpenedRepoReader),
+        }));
+        const shown = (): string => screen.getByText(/repo/i, {
+            selector: "[data-id=\"opened-repo\"]",
+        }).textContent ?? "";
+        expect(shown()).toBe("No repo 0 false");
+        act(() => {
+            screen.getByText("Open with commits").click();
+        });
+        expect(shown()).toBe("/repos/graft 1 true");
+        act(() => {
+            screen.getByText("Open").click();
+        });
+        expect(shown()).toBe("/repos/graft 2 false");
+        act(() => {
+            screen.getByText("Close").click();
+        });
+        expect(shown()).toBe("No repo 2 false");
     });
 });
 
