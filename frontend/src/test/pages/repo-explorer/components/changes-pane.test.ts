@@ -23,8 +23,9 @@ import { changeKey } from "../../../../lib/repo-explorer";
 import { IWorkingChanges } from "../../../../lib/working-changes";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
-import { ChangesPane, changesSummary, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
+import { changeRowCount, ChangesPane, changesSummary, matchingChanges, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
+import { fakeSearchMode } from "../../../fake-search-mode";
 
 //
 // A working tree with a modified file and an untracked file unstaged, a deleted file staged, and
@@ -105,6 +106,7 @@ function renderPane(options: IRenderOptions): void {
         onClose: options.onClose ?? jest.fn(),
         onCancelCommit: options.onCancelCommit ?? jest.fn(),
         width: undefined,
+        search: fakeSearchMode(undefined),
     }));
 }
 
@@ -607,5 +609,90 @@ describe("ChangeRow's tooltip", () => {
         expect(lines?.[0].textContent).toBe("Stage this file");
         expect(lines?.[0].className).toContain("font-[var(--weight-bold)]");
         expect(lines?.[1].textContent).toBe("Adds the file's changes to the next commit.");
+    });
+});
+
+describe("matchingChanges", () => {
+    test("keeps the files of each list whose path holds the search, and none while the changes are read", () => {
+        const changes: IWorkingChanges = {
+            unstaged: [{
+                status: "M",
+                path: "docs/notes.txt",
+            }, {
+                status: "M",
+                path: "src/main.ts",
+            }],
+            staged: [{
+                status: "A",
+                path: "docs/new.md",
+            }],
+        };
+        expect(matchingChanges(changes, "DOCS")).toEqual({
+            unstaged: [changes.unstaged[0]],
+            staged: [changes.staged[0]],
+        });
+        expect(matchingChanges(changes, "")).toEqual(changes);
+        expect(matchingChanges(undefined, "docs")).toEqual({
+            unstaged: [],
+            staged: [],
+        });
+    });
+});
+
+describe("changeRowCount", () => {
+    test("counts a file with staged and unstaged changes once in each list", () => {
+        expect(changeRowCount({
+            unstaged: [{
+                status: "M",
+                path: "notes.txt",
+            }],
+            staged: [{
+                status: "M",
+                path: "notes.txt",
+            }],
+        })).toBe(2);
+    });
+});
+
+describe("ChangesPane search", () => {
+    test("shows the search button and, while a search is applied, only the matching files with a message for a list with none", () => {
+        render(createElement(ChangesPane, {
+            repoPath: "/repo",
+            changes: {
+                unstaged: [{
+                    status: "M",
+                    path: "notes.txt",
+                }],
+                staged: [{
+                    status: "D",
+                    path: "old.txt",
+                }],
+            },
+            error: undefined,
+            selectedKey: undefined,
+            openKey: undefined,
+            isActive: true,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            onSelectChange: jest.fn(),
+            onToggleStaged: jest.fn(),
+            commitSummary: "",
+            commitDescription: "",
+            isCommitting: false,
+            onCommitSummaryChange: jest.fn(),
+            onCommitDescriptionChange: jest.fn(),
+            onCommit: jest.fn(),
+            onClose: jest.fn(),
+            onCancelCommit: jest.fn(),
+            width: undefined,
+            search: fakeSearchMode("notes"),
+        }));
+        expect(elementWithDataId("changes-search").getAttribute("aria-pressed")).toBe("true");
+        expect(screen.getByText("notes.txt")).toBeTruthy();
+        expect(screen.queryByText("old.txt")).toBeNull();
+        expect(screen.getByText("No staged file matches the search.")).toBeTruthy();
+        expect(elementWithDataId("changes-search-box-result").textContent).toBe("1 of 2");
     });
 });

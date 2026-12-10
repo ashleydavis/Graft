@@ -1,16 +1,18 @@
 //
 // The commit pane: the repo explorer's column to the right of the repo details pane, a card headed
 // "Commits" and, when a branch opened it, "Commits <branch name>", that holds the commit list, with
-// the options button that shows or hides branches and a button that closes it. The branch pane is
-// the same pane with the same header and controls. It never shrinks, so the panes that open to its
-// right never hide or cut it off.
+// the search button, the options button that shows or hides branches and a button that closes it.
+// The branch pane is the same pane with the same header and controls. It never shrinks, so the
+// panes that open to its right never hide or cut it off.
 //
 
 import { JSX } from "react";
+import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { IBranchVisibility } from "../../../lib/branch-visibility";
 import { ICommit } from "../../../lib/commits";
 import { IDateFormatOptions } from "../../../lib/date-format";
 import { paneWidthStyle } from "../../../lib/pane-widths";
+import { isSearchApplied } from "../../../lib/search";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { CommitList } from "./commit-list";
@@ -26,8 +28,14 @@ export interface ICommitPaneProps {
     // Commits link did, which titles the pane "Commits" and, for a branch, "Commits <branch>".
     branch: string | undefined;
 
-    // The commits read so far, newest first.
+    // The commits read so far, newest first, and while a search is applied only those it matches.
     commits: ICommit[];
+
+    // The search mode of the commits, which the search button and Ctrl+F start.
+    search: ISearchMode;
+
+    // How many commits have been read so far, which the search box counts the matches out of.
+    readCount: number;
 
     // Whether a page of commits is being read.
     isLoading: boolean;
@@ -124,12 +132,12 @@ export function commitPaneTitle(branch: string | undefined): JSX.Element {
 // style guide's commit explorer shows it. Once its resize handle sets a width, the card takes that
 // width. The list scrolls inside the card below its header when it is taller than the card. While
 // the pane is maximised the card fills the repo explorer instead. The card's border is in the style
-// guide's active pane colour while the pane is active. The header's buttons open the options, which
-// show or hide branches, maximise the pane and restore it, and close it, in the commit pane and
-// the branch pane alike. While it is collapsed it draws the strip with its title down it in its
-// place.
+// guide's active pane colour while the pane is active. The header's buttons start search mode, open
+// the options, which show or hide branches, maximise the pane and restore it, and close it, in the
+// commit pane and the branch pane alike. While search mode is on the search box shows under the
+// header. While it is collapsed it draws the strip with its title down it in its place.
 //
-export function CommitPane({ branch, commits, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility }: ICommitPaneProps): JSX.Element {
+export function CommitPane({ branch, commits, search, readCount, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility }: ICommitPaneProps): JSX.Element {
     const label = commitPaneLabel(branch);
     if (isCollapsed) {
         return <CollapsedStrip paneLabel={label} title={label} paneDataId="commit-pane" isActive={isActive} onRestore={onToggleCollapse} />;
@@ -138,12 +146,14 @@ export function CommitPane({ branch, commits, isLoading, error, hasReadLastPage,
         <section data-id="commit-pane" aria-label={label} style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[min(850px,calc(100cqw-var(--space-6)*2))]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
             <PaneHeader title={commitPaneTitle(branch)} titleDataId="commit-pane-heading" collapseDataId="commit-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
+                    <SearchButton search={search} what="the commits" dataId="commit-pane-search" />
                     <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} onOpen={onOpenOptions} onChangeVisibility={onChangeBranchVisibility} />
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-pane-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel={label} dataId="commit-pane-close" onClose={onClose} />
                 </>
             )} />
-            <CommitList commits={commits} isLoading={isLoading} error={error} hasReadLastPage={hasReadLastPage} selectedHash={selectedHash} openHash={openHash} dateFormat={dateFormat} onSelectCommit={onSelectCommit} onNearEnd={onNearEnd} />
+            <SearchBox search={search} what="the commits" dataId="commit-search" matchCount={commits.length} totalCount={readCount} />
+            <CommitList commits={commits} isSearching={isSearchApplied(search.query)} isLoading={isLoading} error={error} hasReadLastPage={hasReadLastPage} selectedHash={selectedHash} openHash={openHash} dateFormat={dateFormat} onSelectCommit={onSelectCommit} onNearEnd={onNearEnd} />
         </section>
     );
 }

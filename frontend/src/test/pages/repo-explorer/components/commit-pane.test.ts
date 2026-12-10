@@ -20,6 +20,7 @@ import { activePaneClasses } from "../../../../pages/repo-explorer/components/ac
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { CommitPane } from "../../../../pages/repo-explorer/components/commit-pane";
 import { IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
+import { fakeSearchMode } from "../../../fake-search-mode";
 
 //
 // The fake layout each test runs with, so the commit list has a height to draw its rows in.
@@ -77,6 +78,8 @@ function renderPane(isActive: boolean, onSelectCommit: jest.Mock, onClose: jest.
         onNearEnd: jest.fn(),
         onClose,
         width: undefined,
+        search: fakeSearchMode(undefined),
+        readCount: 1,
         branchRefNames: undefined,
         branchRefsError: undefined,
         branchVisibility: allBranchesVisible,
@@ -114,6 +117,8 @@ describe("CommitPane", () => {
             isCollapsed: false,
             onToggleCollapse: jest.fn(),
             width: undefined,
+            search: fakeSearchMode(undefined),
+            readCount: 1,
             branchRefNames: undefined,
             branchRefsError: undefined,
             branchVisibility: allBranchesVisible,
@@ -157,6 +162,8 @@ describe("CommitPane", () => {
                 isCollapsed: false,
                 onToggleCollapse: jest.fn(),
                 width: undefined,
+                search: fakeSearchMode(undefined),
+                readCount: 1,
                 branchRefNames: ["refs/heads/feature/x", "refs/heads/main"],
                 branchRefsError: undefined,
                 branchVisibility: initialBranchVisibility("feature/x"),
@@ -249,6 +256,8 @@ describe("CommitPane maximise button", () => {
             onNearEnd: jest.fn(),
             onClose: jest.fn(),
             width: undefined,
+            search: fakeSearchMode(undefined),
+            readCount: 1,
             branchRefNames: undefined,
             branchRefsError: undefined,
             branchVisibility: allBranchesVisible,
@@ -288,6 +297,8 @@ describe("CommitPane collapse", () => {
             onNearEnd: jest.fn(),
             onClose: jest.fn(),
             width: undefined,
+            search: fakeSearchMode(undefined),
+            readCount: 1,
             branchRefNames: undefined,
             branchRefsError: undefined,
             branchVisibility: allBranchesVisible,
@@ -328,6 +339,8 @@ describe("CommitPane collapse", () => {
             onNearEnd: jest.fn(),
             onClose: jest.fn(),
             width: undefined,
+            search: fakeSearchMode(undefined),
+            readCount: 1,
             branchRefNames: undefined,
             branchRefsError: undefined,
             branchVisibility: allBranchesVisible,

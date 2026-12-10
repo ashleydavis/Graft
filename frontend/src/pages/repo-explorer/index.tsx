@@ -23,6 +23,7 @@ import { useActivePane } from "../../components/active-pane";
 import { copyText } from "../../lib/clipboard";
 import { usePaneTrail } from "../../components/pane-trail";
 import { useRepo } from "../../components/repo-context";
+import { ISearchMode, useSearchMode } from "../../components/search-box";
 import { useToasts } from "../../components/toasts";
 import { repoExplorerActivePane } from "../../lib/active-pane";
 import { explorerPaneSteps } from "../../lib/breadcrumb-trail";
@@ -39,13 +40,15 @@ import { PANE_LIMITS } from "../../lib/pane-widths";
 import { browserKeyAction, explorerKeyAction } from "../../lib/browser-pane";
 import { openNewWindowOnRepo } from "../../lib/new-window";
 import { activatePane, branchLink, changeKey, changeKeysOf, closeChangeFilePane, closeCommitDetailsPane, closeFilePane, closeLinkPane, COMMIT_DETAILS_PATH, CHANGES_LINK, COMMITS_LINK, explorerStateAfterKey, findChange, followMovedChange, hasKeyModifier, hasSelectedText, initialRepoExplorerState, IRepoExplorerState, isCopyKey, isExplorerKey, isExplorerKeyTarget, isPaneCollapsed, isResizeHandleKey, keepListedChanges, keepMaximisedPaneShown, linkBranch, measurePageRowCount, selectChange, selectedItemText, selectFirstFile, selectCommit, selectFile, selectLink, tagLink, tagNameOfLink, targetPaneIndex, toggleCollapsedPane, toggleMaximise } from "../../lib/repo-explorer";
+import { isSearchApplied, isSearchKey, matchingFiles, selectionInMatches } from "../../lib/search";
 import { toggleFileStaged } from "../../lib/stage-file";
 import { readTags } from "../../lib/tags";
 import { IWorkingChanges, IWorkingFile, readWorkingChanges } from "../../lib/working-changes";
 import { AnimatedPane, openColumnClass } from "./components/animated-pane";
-import { ChangesPane } from "./components/changes-pane";
+import { ChangesPane, matchingChanges } from "./components/changes-pane";
 import { CommitDetailsPane } from "./components/commit-details-pane";
 import { CommitInfoPane } from "./components/commit-info-pane";
+import { matchingCommits } from "./components/commit-list";
 import { CommitPane } from "./components/commit-pane";
 import { DirectoryBrowserPane } from "./components/directory-browser-pane";
 import { useDirectoryBrowser } from "./components/directory-browser-state";
@@ -238,19 +241,33 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 // titled "Commits" and the branch's name, with its options showing only that branch: every page is
 // read from the visible branches, and it reads afresh each time another branch opens. It reads the
 // repo's tag names once, when it opens, for the repo details pane's Tags list, and the tag pane
-// reads the open tag's details.
+// reads the open tag's details. The commit pane, the commit details pane and the changes pane each
+// have a search mode, which the pane's search button or Ctrl+F (Cmd+F on macOS) while the pane is
+// active starts. Once a search is applied the pane lists only its matching rows, and Up, Down, Page
+// Up, Page Down, Home, End and Enter move through and open those rows only: a selected row the
+// search hides is unselected. While a commit search is applied no further page of commits is read,
+// so the search covers the commits read so far. Ending a search gives the keys back to the page
+// with the same pane active. Opening another link's pane ends the commit and changes searches, and
+// closing the commit details pane ends the file search.
 //
 export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowserActive, onBrowserActive, onMaximisedChange, onCloseRepo }: IRepoExplorerProps): JSX.Element {
     const [commitPages, setCommitPages] = useState<ICommitPages>(noCommitPages);
     const [explorer, setExplorerState] = useState(() => startingExplorerState(showsCommitsAtStart));
     const [openCommit, setOpenCommit] = useState<ICommit | undefined>(undefined);
     const [changedFiles, setChangedFiles] = useState<IChangedFile[]>([]);
+    const commitSearch = useSearchMode(focusPage);
+    const fileSearch = useSearchMode(focusPage);
+    const changesSearch = useSearchMode(focusPage);
     const filePaths = useMemo(() => {
         if (!openCommit) {
             return [];
         }
-        return [COMMIT_DETAILS_PATH, ...changedFiles.map(file => file.path)];
-    }, [openCommit, changedFiles]);
+        const matchingPaths = matchingFiles(changedFiles, fileSearch.query).map(file => file.path);
+        if (isSearchApplied(fileSearch.query)) {
+            return matchingPaths;
+        }
+        return [COMMIT_DETAILS_PATH, ...matchingPaths];
+    }, [openCommit, changedFiles, fileSearch.query]);
     const [changes, setChanges] = useState<IWorkingChanges | undefined>(undefined);
     const [changesError, setChangesError] = useState<string | undefined>(undefined);
     const [changesReadCount, setChangesReadCount] = useState(0);
@@ -270,6 +287,8 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     const columnsRef = useRef<HTMLDivElement>(null);
     const wasMaximisedRef = useRef(false);
     const dateFormat = Intl.DateTimeFormat().resolvedOptions();
+    const shownCommits = matchingCommits(commitPages.commits, commitSearch.query, dateFormat);
+    const shownChanges = matchingChanges(changes, changesSearch.query);
     const openBranch = linkBranch(explorer.openLink);
     const isCommitsOpen = explorer.openLink === COMMITS_LINK || openBranch !== undefined;
     const branchVisibility = branchVisibilityOfLink(chosenBranchVisibility, explorer.openLink, openBranch);
@@ -283,6 +302,38 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     const commitsWidth = usePaneWidth("commits");
     const commitDetailsWidth = usePaneWidth("commitDetails");
     const changesWidth = usePaneWidth("changes");
+
+    //
+    // Gives the keys back to the page, as ending a search does, so the keys act on the pane that
+    // was active.
+    //
+    function focusPage(): void {
+        pageRef.current?.focus({
+            preventScroll: true,
+        });
+    }
+
+    //
+    // Picks the search mode of the active pane, which Ctrl+F starts: the commit pane's, the commit
+    // details pane's or the changes pane's, or undefined for a pane with no search or a collapsed
+    // pane, which shows no search box.
+    //
+    function activeSearch(): ISearchMode | undefined {
+        if (isPaneCollapsed(explorer, explorer.activePaneIndex)) {
+            return undefined;
+        }
+        const pane = repoExplorerActivePane(explorer);
+        if (pane === "commit-pane") {
+            return commitSearch;
+        }
+        if (pane === "commit-details-pane") {
+            return fileSearch;
+        }
+        if (pane === "changes-pane") {
+            return changesSearch;
+        }
+        return undefined;
+    }
 
     //
     // Changes the explorer's state with the change, then puts the panes back when the maximised
@@ -503,9 +554,13 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
 
     //
     // Reads the next page when the commit list has scrolled near the last commit read, unless a
-    // page is being read, the last page has been read or the last read failed.
+    // page is being read, the last page has been read, the last read failed or a commit search is
+    // applied, which searches the commits read so far.
     //
     function readNextPage(): void {
+        if (isSearchApplied(commitSearch.query)) {
+            return;
+        }
         if (canReadNextPage(commitPages)) {
             readPage(nextPageStart(commitPages));
         }
@@ -529,6 +584,44 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     useEffect(() => {
         readBranchList();
     }, [repoPath]);
+
+    useEffect(() => {
+        commitSearch.reset();
+        changesSearch.reset();
+    }, [explorer.openLink]);
+
+    useEffect(() => {
+        if (explorer.openHash === undefined) {
+            fileSearch.reset();
+        }
+    }, [explorer.openHash]);
+
+    useEffect(() => {
+        if (isSearchApplied(commitSearch.query)) {
+            setExplorer(state => ({
+                ...state,
+                selectedHash: selectionInMatches(state.selectedHash, shownCommits.map(commit => commit.hash)),
+            }));
+        }
+    }, [commitSearch.query]);
+
+    useEffect(() => {
+        if (isSearchApplied(fileSearch.query)) {
+            setExplorer(state => ({
+                ...state,
+                selectedPath: selectionInMatches(state.selectedPath, filePaths),
+            }));
+        }
+    }, [fileSearch.query]);
+
+    useEffect(() => {
+        if (isSearchApplied(changesSearch.query)) {
+            setExplorer(state => ({
+                ...state,
+                selectedChange: selectionInMatches(state.selectedChange, changeKeysOf(shownChanges)),
+            }));
+        }
+    }, [changesSearch.query]);
 
     useEffect(() => {
         readTags({
@@ -570,14 +663,18 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     useLayoutEffect(() => {
         const items = {
             links: [COMMITS_LINK, CHANGES_LINK, ...(branches ?? []).map(branch => branchLink(branch.name)), ...(tagNames ?? []).map(tagLink)],
-            commitHashes: commitPages.commits.map(commit => commit.hash),
+            commitHashes: shownCommits.map(commit => commit.hash),
             filePaths,
-            changeKeys: changeKeysOf(changes),
+            changeKeys: changeKeysOf(shownChanges),
         };
 
         function onKeyDown(event: KeyboardEvent): void {
             if (isBrowserActive) {
                 onBrowserKey(event);
+                return;
+            }
+            if (isSearchKey(event)) {
+                openActiveSearch(event);
                 return;
             }
             if (isCopyKey(event)) {
@@ -631,6 +728,24 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
         }
 
         //
+        // Starts the active pane's search mode on Ctrl+F, or Cmd+F on macOS, when the key is
+        // pressed on the page outside a text box, link, button, menu or dialog. In a pane with no
+        // search the key is left alone.
+        //
+        function openActiveSearch(event: KeyboardEvent): void {
+            if (!isExplorerKeyTarget(event.target, pageRef.current, false)) {
+                return;
+            }
+            const search = activeSearch();
+            if (!search) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            search.open();
+        }
+
+        //
         // Copies the active pane's selected item, as selectedItemText picks it, when the copy key
         // is pressed on the page, and keeps the key from Ziggy's Copy shortcut, so the clipboard
         // holds the item, or keeps what it held when no item is selected. The key is left to a text
@@ -659,7 +774,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
         return () => document.removeEventListener("keydown", onKeyDown, {
             capture: true,
         });
-    }, [commitPages.commits, filePaths, changes, explorer, branches, tagNames, isBrowserActive]);
+    }, [commitPages.commits, filePaths, changes, explorer, branches, tagNames, isBrowserActive, commitSearch.query, changesSearch.query]);
 
     const openChange = findChange(changes, explorer.openChange);
     const openChangedFile = changedFiles.find(file => file.path === explorer.openPath);
@@ -722,7 +837,9 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                     <>
                         <CommitPane
                             branch={openBranch}
-                            commits={commitPages.commits}
+                            commits={shownCommits}
+                            search={commitSearch}
+                            readCount={commitPages.commits.length}
                             isLoading={commitPages.readTaskId !== undefined}
                             error={commitPages.error}
                             hasReadLastPage={commitPages.hasReadLastPage}
@@ -767,10 +884,11 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             onReadCommit={details => {
                                 setOpenCommit(details.commit);
                                 setChangedFiles(details.changedFiles);
-                                setExplorer(state => selectFirstFile(state, details.changedFiles.map(file => file.path)));
+                                setExplorer(state => selectFirstFile(state, matchingFiles(details.changedFiles, fileSearch.query).map(file => file.path)));
                             }}
                             onClose={() => setExplorer(closeCommitDetailsPane)}
                             width={paneWidthOf(2, commitDetailsWidth.width)}
+                            search={fileSearch}
                         />
                         {explorer.openPath !== undefined && hasResizeHandle(2) && (
                             <ResizeHandle label="commit details pane" dataId="commit-details-pane-resize-handle" limits={PANE_LIMITS.commitDetails} onWidth={commitDetailsWidth.changeWidth} onReset={commitDetailsWidth.resetWidth} />
@@ -811,6 +929,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             onClose={() => setExplorer(closeLinkPane)}
                             onCancelCommit={cancelCommit}
                             width={paneWidthOf(1, changesWidth.width)}
+                            search={changesSearch}
                         />
                         {openChange !== undefined && hasResizeHandle(1) && (
                             <ResizeHandle label="changes pane" dataId="changes-pane-resize-handle" limits={PANE_LIMITS.changes} onWidth={changesWidth.changeWidth} onReset={changesWidth.resetWidth} />

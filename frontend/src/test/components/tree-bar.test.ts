@@ -7,6 +7,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { TreeBar } from "../../components/tree-bar";
+import { fakeSearchMode } from "../fake-search-mode";
 
 //
 // The mocks the bar's buttons call.
@@ -35,6 +36,8 @@ function renderBar(focusedPath: string): IBarMocks {
         dataId: "files",
         focusedPath,
         ...mocks,
+        search: fakeSearchMode(undefined),
+        searchWhat: "files",
     }));
     return mocks;
 }

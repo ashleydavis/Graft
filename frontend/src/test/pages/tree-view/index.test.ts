@@ -32,7 +32,7 @@ describe("TreeViewPage", () => {
         const heading = screen.getByText("Tree view");
         expect(heading.tagName).toBe("H1");
         expect(heading.getAttribute("data-id")).toBe("tree-view-heading");
-        expect(elementWithDataId("tree-view-description").textContent).toBe("Every tree in Graft looks and works like this one. Try it out on this sample project: click a row and use the toggles, Expand all and Collapse all, Up and Down, E or Space, F, U and A.");
+        expect(elementWithDataId("tree-view-description").textContent).toBe("Every tree in Graft looks and works like this one. Try it out on this sample project: click a row and use the toggles, Expand all and Collapse all, Up and Down, E or Space, F, U and A. Search it with the search button or Ctrl+F.");
         expect(elementWithDataId("tree-view-page").contains(heading)).toBe(true);
     });
 

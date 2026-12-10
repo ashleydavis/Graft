@@ -1,18 +1,21 @@
 //
 // The commit details pane: the column that opens to the right of the commit pane when a commit is
 // clicked, with a "Commit details" row that opens the commit's message and facts in a pane of their
-// own and the files it changed, each with its change type and line counts in its tooltip.
+// own and the files it changed, each with its change type and line counts in its tooltip, and a
+// search of the files.
 //
 
 import { faMessage } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { List, ListItemButton } from "@mui/material";
 import { JSX, ReactNode, useEffect, useRef, useState } from "react";
+import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { useToasts } from "../../../components/toasts";
 import { codeField, CopyTip, PinnableTooltip } from "../../../components/tooltip";
 import { IChangedFile, ICommitDetails, readCommitDetails } from "../../../lib/commit-details";
 import { paneWidthStyle } from "../../../lib/pane-widths";
 import { COMMIT_DETAILS_PATH } from "../../../lib/repo-explorer";
+import { isSearchApplied, matchingFiles } from "../../../lib/search";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { openRowClass } from "./commit-list";
@@ -78,13 +81,17 @@ export interface ICommitDetailsPaneProps {
 
     // The width its resize handle set, in pixels, or undefined for its usual width.
     width: number | undefined;
+
+    // The search mode of the changed files, which the search button and Ctrl+F start.
+    search: ISearchMode;
 }
 
 //
 // Reads the commit's details and changed files with the commit details task and shows them in a
 // rounded card headed "Commit" and the commit's short hash, with a button that maximises the pane
-// and restores it and a button that closes the pane. It shows that it is loading until the task
-// ends and what went wrong when the commit could not be read, with the error in a toast as well.
+// and restores it and a button that closes the pane, after the search button, which starts search
+// mode with the search box under the header. It shows that it is loading until the task ends and
+// what went wrong when the commit could not be read, with the error in a toast as well.
 // When another commit is given it stays drawn and reads that commit in the same way, and drops the
 // result of the read it started for the commit before, so only the commit it shows now lands. It
 // is 450 pixels wide, or the width its resize handle set, and fills the repo explorer while the
@@ -94,7 +101,7 @@ export interface ICommitDetailsPaneProps {
 // reads the commit, so the keys move through its files and it shows them at once when it is
 // restored.
 //
-export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectFile, onReadCommit, onClose, width }: ICommitDetailsPaneProps): JSX.Element {
+export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectFile, onReadCommit, onClose, width, search }: ICommitDetailsPaneProps): JSX.Element {
     const [details, setDetails] = useState<ICommitDetails | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
     const { showError } = useToasts();
@@ -138,12 +145,14 @@ export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isAc
         <section data-id="commit-details-pane" aria-label="Commit details" style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[450px]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
             <PaneHeader title={title} titleDataId="commit-details-heading" collapseDataId="commit-details-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
+                    <SearchButton search={search} what="the changed files" dataId="commit-details-search" />
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-details-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel="Commit details" dataId="commit-details-close" onClose={onClose} />
                 </>
             )} />
+            <SearchBox search={search} what="the changed files" dataId="changed-files-search" matchCount={matchingFiles(commitChangedFiles(details), search.query).length} totalCount={commitChangedFiles(details).length} />
             <div data-id={SCROLL_AREA_DATA_ID} className="min-h-0 flex-1 overflow-auto">
-                <CommitDetailsContent repoPath={repoPath} details={details} error={error} selectedPath={selectedPath} openPath={openPath} onSelectFile={onSelectFile} />
+                <CommitDetailsContent repoPath={repoPath} details={details} error={error} selectedPath={selectedPath} openPath={openPath} onSelectFile={onSelectFile} query={search.query} />
             </div>
         </section>
     );
@@ -173,33 +182,44 @@ export interface ICommitDetailsContentProps {
     // Called with the path of the changed file the user clicks, or COMMIT_DETAILS_PATH for the
     // "Commit details" row.
     onSelectFile(path: string): void;
+
+    // The search the changed files are filtered by, or "" for every file.
+    query: string;
 }
 
 //
 // Shows the "Commit details" row, which opens the commit's message and facts, then lists the files
 // the commit changed under a "Files changed" heading, as the style guide's commit details pane
-// does, or shows that the commit is loading or why it could not be read.
+// does, or shows that the commit is loading or why it could not be read. While a search is applied
+// it lists only the files whose path holds it and hides the "Commit details" row, because the
+// search looks through files, and it shows a message when no file matches.
 //
-export function CommitDetailsContent({ repoPath, details, error, selectedPath, openPath, onSelectFile }: ICommitDetailsContentProps): JSX.Element {
+export function CommitDetailsContent({ repoPath, details, error, selectedPath, openPath, onSelectFile, query }: ICommitDetailsContentProps): JSX.Element {
     if (error !== undefined) {
         return <p data-id="commit-details-error" className="m-3 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[var(--color-text)]">{error}</p>;
     }
     if (details === undefined) {
         return <p data-id="commit-details-loading" className="px-4 py-2 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">Loading the commit.</p>;
     }
+    const files = matchingFiles(details.changedFiles, query);
     return (
         <div data-id="commit-details">
-            <List disablePadding={true} className="px-1 pt-1">
-                <CommitDetailsRow isSelected={selectedPath === COMMIT_DETAILS_PATH} isOpen={openPath === COMMIT_DETAILS_PATH} onSelectFile={onSelectFile} />
-            </List>
+            {!isSearchApplied(query) && (
+                <List disablePadding={true} className="px-1 pt-1">
+                    <CommitDetailsRow isSelected={selectedPath === COMMIT_DETAILS_PATH} isOpen={openPath === COMMIT_DETAILS_PATH} onSelectFile={onSelectFile} />
+                </List>
+            )}
             <p data-id="changed-files-heading" className="px-4 pt-3 pb-2 text-[length:var(--text-sm)] font-[var(--weight-bold)] leading-[var(--leading-normal)] text-[var(--color-text-muted)]">
                 Files changed ({details.changedFiles.length})
             </p>
             {details.changedFiles.length === 0 && (
                 <p data-id="changed-files-none" className="px-4 py-1 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">No files changed in this commit.</p>
             )}
+            {details.changedFiles.length > 0 && files.length === 0 && (
+                <p data-id="changed-files-no-matches" className="px-4 py-1 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">No changed file matches the search.</p>
+            )}
             <List data-id="changed-files" disablePadding={true} className="px-1 pb-2">
-                {details.changedFiles.map(file => (
+                {files.map(file => (
                     <ChangedFileRow key={file.path} repoPath={repoPath} file={file} isSelected={file.path === selectedPath} isOpen={file.path === openPath} onSelectFile={onSelectFile} />
                 ))}
             </List>
@@ -457,4 +477,15 @@ export function scrollTopShowingRow(scrollTop: number, row: IVerticalEdges, area
         return scrollTop + (row.bottom - area.bottom);
     }
     return scrollTop;
+}
+
+//
+// Returns the commit's changed files, or none while the commit is read or after it could not be
+// read, so the search box counts the files the pane lists.
+//
+export function commitChangedFiles(details: ICommitDetails | undefined): IChangedFile[] {
+    if (!details) {
+        return [];
+    }
+    return details.changedFiles;
 }

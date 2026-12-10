@@ -59,6 +59,11 @@ The repo explorer page shows its panes side by side in columns. The first is the
 - The file pane queues the file diff task, a background task that runs the `diff-tree` wrapper for the file's diff with `git diff-tree -r -p --root --no-commit-id <hash> -- :(literal)<path>`. The `:(literal)` makes git read the path as it is, with `*`, `?` and `[` in it read as those characters: opening `foo[1].txt` shows its diff alone. The help panel shows the path without `:(literal)`.
 - Both wrappers start `git` through the Git interface function. They refuse a hash that is not hexadecimal and an empty file path without starting `git`.
 - The commits, commit details and file diff tasks refuse a request with an empty repo path with an error, before starting `git`. The task fails with the text "The repo path is empty. Give the path of the repo to read." and the backend keeps running and handles the next message. Graft itself always sends the path of the open repo, so the text shows only to a smoke test that sends an empty path.
+- The commit pane and the commit details pane each have a search button in their header, the style guide's magnifier icon button, before the options button in the commit pane and before the maximise button in the commit details pane. Its tooltip names what it does, "Search the commits" or "Search the changed files", and its key, Ctrl+F (Cmd+F on macOS). A click on it, or Ctrl+F while the pane is active, starts search mode: a search box shows under the pane's header, as in the style guide's commit explorer, and takes the keyboard focus. A click on the button while search mode is on ends it.
+- The search box has the magnifier at its start and a close button at its end. Typing searches once typing pauses for 250 milliseconds, the style guide's `SEARCH_DEBOUNCE_MS`, and Enter searches for what is typed at once. Once a search is applied the box shows how many rows match out of how many it searched, as in "2 of 50", or "No matches" when none match.
+- A search keeps the rows whose shown text holds what is typed, ignoring case. The commit list matches each commit's title, its ref names as its badges show them, its author's name, its date as the list shows it and its short hash. The commit details pane matches each changed file's path, its directory and its name, and hides the "Commit details" row while a search is applied. Commit descriptions, file contents and diffs are never searched.
+- The commit search covers the commits read so far, and the box counts the matches out of them. While a commit search is applied the list reads no further page of commits, and the list reads on as it scrolls once the search ends. When no commit read so far matches, the list shows "No commits read so far match the search.". When no changed file matches, the commit details pane shows "No changed file matches the search.".
+- Escape in the search box, or its close button, ends search mode: the box hides, the search clears, every row shows again and the keys go back to the repo explorer with the same pane active. Opening another link's pane ends the commit search, and closing the commit details pane ends the file search. The keys that move through and open a pane's rows while a search is applied are in [keys](../keys/detail.md).
 
 ## Acceptance criteria
 
@@ -147,6 +152,13 @@ The repo explorer page shows its panes side by side in columns. The first is the
 - [x] A pane never goes narrower or wider than its limits.
 - [x] The handle's tooltip names the pane and how to use it, and it is a vertical separator with its limits for assistive technology.
 - [x] Each pane's width is saved in Graft's state file as it changes and the next run of Graft opens the pane at it. A double-click removes the saved width.
+- [x] The commit pane and the commit details pane each have a search button, a magnifier icon button in the pane's header, with a tooltip that names the button and its key, Ctrl+F (Cmd+F on macOS).
+- [x] Clicking the search button, or pressing Ctrl+F while the pane is active, shows the search box under the pane's header with the keyboard focus in it.
+- [x] Typing searches once typing pauses for 250 milliseconds, and Enter searches at once.
+- [x] The commit list matches each commit's title, ref names, author's name, date as shown and short hash, ignoring case, and covers the commits read so far. The commit details pane matches each changed file's path. Descriptions, file contents and diffs are never searched.
+- [x] The search box shows how many rows match, or "No matches", and the list shows a message when no row matches.
+- [x] Escape or the search box's close button hides the box, clears the search and shows every row again, with the keys back on the same active pane.
+- [x] The search box looks as in the style guide in the light and dark themes.
 
 ## Open questions
 

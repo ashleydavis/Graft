@@ -25,6 +25,7 @@ The changes pane is where the user gets the working tree's changes ready for the
 - The changes pane has a close button (an X icon with a "Close" tooltip) at the right of its header, after the maximise button, as the commit pane has. A click closes the changes pane and the file pane to its right, as Escape in the changes pane does, and makes the repo details pane active with the Changes link still selected. The breadcrumb trail drops the steps of the panes that closed.
 - The keys move through the changes pane as through the other panes (see [keys](../keys/detail.md)): Down and Up move through the Unstaged rows then the Staged rows, Enter opens the selected row's file pane and makes it active and Escape closes the file pane, then the changes pane.
 - Every Git command the changes pane runs goes through the Git interface function, so the right sidebar's Git commands panel counts it in the total time and lists it while it is one of the two most recent of the pane that ran it, the changes pane or its file pane, as for the other panes. A commit with a description shows in the panel with both `--message` arguments.
+- The changes pane has a search button in its header, before the maximise button, as the commit pane has (see [columns](../columns/detail.md)). Its tooltip names it, "Search the changed files", and its key, Ctrl+F (Cmd+F on macOS). A click on it, or Ctrl+F while the changes pane is active, shows the search box under the header with the keyboard focus in it. A search keeps the rows of both lists whose path, its directory and name, holds what is typed, ignoring case. Each list's heading counts its matching rows, and a list with none shows "No unstaged file matches the search." or "No staged file matches the search.". The box counts the matching rows of both lists out of every row, so a file in both lists counts once in each. Escape in the box or its close button ends the search and shows every row again, and opening another link's pane ends it. The commit section stays as it is while a search is applied.
 
 ## Acceptance criteria
 
@@ -52,6 +53,7 @@ The changes pane is where the user gets the working tree's changes ready for the
 - [x] A row's path shows its full text in a tooltip.
 - [x] The changes pane's close button closes it and the file pane to its right, makes the repo details pane active with the Changes link still selected and drops the closed panes' steps from the breadcrumb trail.
 - [x] The file pane's title shows the pinnable file tooltip with the change type, "Untracked" for an untracked file, whether the diff is the staged or the unstaged change and the full path with a copy button.
+- [x] The changes pane has a search button in its header that searches the Unstaged and Staged files by their paths, as the commit pane's search does.
 
 ## Open questions
 

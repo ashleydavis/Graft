@@ -58,7 +58,7 @@ Every tree in Graft, such as the directory browser and the lists of files, is dr
 
 - The Tree view page shows the tree view on a sample project, so the user can try out Graft's trees in the running app.
 - The left sidebar's "Tree view" link, at its bottom under "About", opens the page, whether or not a repo is open. Its icon is a folder tree.
-- The page shows the heading "Tree view" and under it: "Every tree in Graft looks and works like this one. Try it out on this sample project: click a row and use the toggles, Expand all and Collapse all, Up and Down, E or Space, F, U and A."
+- The page shows the heading "Tree view" and under it: "Every tree in Graft looks and works like this one. Try it out on this sample project: click a row and use the toggles, Expand all and Collapse all, Up and Down, E or Space, F, U and A. Search it with the search button or Ctrl+F."
 - Under that it shows the tree view on the sample project with every directory open. The sample project has directories nested a few deep, files beside directories at the top and runs of directories that each hold only the next one ("backend/src/lib" and "frontend/src").
 - Tree view is one of the pages about the app with Help and About, so its trail is the open repo, then a drop-down of Help, About and Tree view.
 - The page is laid out as the Help and About pages are, with the style guide's page title size.
@@ -67,6 +67,13 @@ Every tree in Graft, such as the directory browser and the lists of files, is dr
 
 - The tree view uses the style guide's tokens, so it shows in Graft's light and dark themes.
 - Every element a test touches has a `data-id`, which starts with the tree's own `data-id`, so a page with several trees can tell them apart.
+### Search
+
+- The bar above the tree has a search button, the style guide's magnifier icon button, before Expand all. Its tooltip names it, "Search" and the tree's name in lower case, as in "Search directories", and its key, Ctrl+F (Cmd+F on macOS).
+- A click on it, or Ctrl+F while the tree has the keyboard focus, starts search mode: the search box shows under the bar, as in the style guide, and takes the keyboard focus. The box searches once typing pauses for 250 milliseconds and at once on Enter, as the repo explorer's search boxes do (see [columns](../repo-explorer/columns/detail.md)).
+- A search looks through every row the tree holds, from the directory it is focused on down, whether or not the row's directory is open. It keeps each row whose name, as the row shows it, holds what is typed, ignoring case, with every directory above it, so a matching file keeps its place in the tree. The box counts the matching rows out of every row the tree holds, and the tree shows "No rows match the search." when none match. The directory browser's tree holds the directories it has read so far.
+- While a search is applied, Up and Down move through the matching rows only and Enter opens only a matching row. A selected row that the search hides is unselected.
+- Every key typed in the search box stays in it, so the tree keys leave typing alone. Escape in the box, or its close button, ends search mode: the box hides, the tree shows its rows as they were and the keyboard focus goes back to the tree.
 
 ## Acceptance criteria
 
@@ -79,6 +86,8 @@ Every tree in Graft, such as the directory browser and the lists of files, is dr
 - [x] Up, Down, E, Space, F, U and A do what the Keys section above sets out, only while the tree has the keyboard focus and with no Ctrl, Alt, Cmd or Shift held.
 - [x] The tree shows in the light and dark themes.
 - [x] The left sidebar's Tree view link opens the Tree view page, which shows the tree view on the sample project with every directory open.
+- [x] The bar has a search button with a tooltip that names it and its key, Ctrl+F, and a click on it or Ctrl+F in the tree shows the search box with the keyboard focus in it.
+- [x] A search keeps each matching row with the directories above it, Up, Down and Enter move through and open the matching rows only and Escape or the close button shows every row again.
 
 ## Open questions
 

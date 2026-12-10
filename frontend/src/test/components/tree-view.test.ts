@@ -3,14 +3,17 @@
 // on a row selects it, that a toggle opens and closes its directory and leaves the selection as it
 // was, that Expand all and Collapse all open and close every directory, that Up, Down, E, Space,
 // F, U and A each do what the tree keys do, while a tree key held with Ctrl, Alt, Cmd or Shift
-// leaves the tree as it was, that a click on a row and Enter on the selected row reach the page and
-// that the page picks each row's icon and actions.
+// leaves the tree as it was, that a click on a row and Enter on the selected row reach the page,
+// that the page picks each row's icon and actions and that search mode keeps each matching row with
+// the directories above it, moves and opens only through the matching rows and shows every row
+// again when it ends.
 //
 
 import { faGitAlt } from "@fortawesome/free-brands-svg-icons";
-import { fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { TreeView } from "../../components/tree-view";
+import { SEARCH_DEBOUNCE_MS } from "../../lib/search";
 import { ITreeItem } from "../../lib/tree-rows";
 import { sampleTree } from "../sample-tree";
 
@@ -354,5 +357,133 @@ describe("TreeView", () => {
         pressKey("ArrowDown", undefined);
         pressKey("a", undefined);
         expect(shownPaths()).toEqual([]);
+    });
+});
+
+//
+// Returns the search box's input, failing the test when the box does not show.
+//
+function searchInput(): HTMLInputElement {
+    const input = document.querySelector<HTMLInputElement>(`[data-id="${TREE_ID}-search-box-input"]`);
+    expect(input).not.toBeNull();
+    // expect does not narrow the type, so the cast follows the check that the input exists.
+    return input as HTMLInputElement;
+}
+
+//
+// Types `text` into the tree's search box and waits out the debounce time, so the search applies.
+//
+function searchFor(text: string): void {
+    fireEvent.change(searchInput(), {
+        target: {
+            value: text,
+        },
+    });
+    act(() => {
+        jest.advanceTimersByTime(SEARCH_DEBOUNCE_MS);
+    });
+}
+
+describe("TreeView search", () => {
+    beforeEach(() => {
+        document.body.innerHTML = "";
+        jest.useFakeTimers();
+    });
+
+    afterEach(() => {
+        jest.useRealTimers();
+    });
+
+    test("Ctrl+F starts search mode, and the search looks through every row the tree holds, keeping each matching file with the directories above it", () => {
+        renderTree(sampleTree(), false);
+        pressKey("f", "ctrlKey");
+        expect(document.activeElement).toBe(searchInput());
+        searchFor("tip");
+        expect(shownPaths()).toEqual(["frontend/src/components", "frontend/src/components/tip.tsx"]);
+        expect(elementWithDataId(`${TREE_ID}-search-box-result`).textContent).toBe("1 of 10");
+    });
+
+    test("the search button starts search mode and names the tree", () => {
+        renderTree(sampleTree(), true);
+        fireEvent.click(screen.getByLabelText("Search files"));
+        expect(document.activeElement).toBe(searchInput());
+        searchFor(".md");
+        expect(shownPaths()).toEqual(["docs", "docs/spec", "docs/spec/index.md", "docs/README.md", "goals.md", "README.md"]);
+        expect(elementWithDataId(`${TREE_ID}-search-box-result`).textContent).toBe("4 of 10");
+    });
+
+    test("Up, Down and Enter move through and open the matching rows only", () => {
+        renderTree(sampleTree(), true);
+        pressKey("f", "ctrlKey");
+        searchFor(".md");
+        pressKey("ArrowDown", undefined);
+        expect(selectedPath()).toBe("docs/spec/index.md");
+        pressKey("ArrowDown", undefined);
+        expect(selectedPath()).toBe("docs/README.md");
+        pressKey("ArrowDown", undefined);
+        pressKey("ArrowDown", undefined);
+        pressKey("ArrowDown", undefined);
+        expect(selectedPath()).toBe("README.md");
+        pressKey("ArrowUp", undefined);
+        expect(selectedPath()).toBe("goals.md");
+        pressKey("Enter", undefined);
+        expect(onEnterRow).toHaveBeenCalledWith("goals.md");
+    });
+
+    test("Enter leaves a directory kept only as the one above a match alone", () => {
+        renderTree(sampleTree(), true);
+        pressKey("f", "ctrlKey");
+        searchFor("tip");
+        fireEvent.click(elementWithDataId(`${TREE_ID}-row-frontend/src/components`));
+        pressKey("Enter", undefined);
+        expect(onEnterRow).not.toHaveBeenCalled();
+    });
+
+    test("a search that hides the selected row unselects it", () => {
+        renderTree(sampleTree(), true);
+        fireEvent.click(elementWithDataId(`${TREE_ID}-row-LICENSE`));
+        pressKey("f", "ctrlKey");
+        searchFor("goals");
+        expect(selectedPath()).toBeUndefined();
+        pressKey("ArrowDown", undefined);
+        expect(selectedPath()).toBe("goals.md");
+    });
+
+    test("a search that keeps the selected row leaves it selected", () => {
+        renderTree(sampleTree(), true);
+        fireEvent.click(elementWithDataId(`${TREE_ID}-row-goals.md`));
+        pressKey("f", "ctrlKey");
+        searchFor("goals");
+        expect(selectedPath()).toBe("goals.md");
+    });
+
+    test("shows a message when no row matches", () => {
+        renderTree(sampleTree(), true);
+        pressKey("f", "ctrlKey");
+        searchFor("nothing here");
+        expect(shownPaths()).toEqual([]);
+        expect(elementWithDataId(`${TREE_ID}-no-matches`).textContent).toBe("No rows match the search.");
+        expect(elementWithDataId(`${TREE_ID}-search-box-result`).textContent).toBe("No matches");
+    });
+
+    test("Escape ends search mode, shows every row again and gives the keys back to the tree", () => {
+        renderTree(sampleTree(), true);
+        pressKey("f", "ctrlKey");
+        searchFor("tip");
+        fireEvent.keyDown(searchInput(), {
+            key: "Escape",
+        });
+        expect(document.querySelector(`[data-id="${TREE_ID}-search-box"]`)).toBeNull();
+        expect(shownPaths()).toEqual(ALL_ROWS);
+        expect(document.activeElement).toBe(elementWithDataId(TREE_ID));
+    });
+
+    test("keys typed in the search box stay in it", () => {
+        renderTree(sampleTree(), true);
+        pressKey("f", "ctrlKey");
+        fireEvent.keyDown(searchInput(), {
+            key: "a",
+        });
+        expect(shownPaths()).toEqual(ALL_ROWS);
     });
 });

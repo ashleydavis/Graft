@@ -3,17 +3,19 @@
 // the working tree's unstaged files and staged files in two lists, as the style guide's Commit
 // page lays them out, a button on each row that stages or unstages the whole file and the commit
 // section under the lists, with the Summary and Description boxes and the Commit button, which
-// becomes the Cancel Commit button while a commit runs.
+// becomes the Cancel Commit button while a commit runs, and a search of the files in both lists.
 //
 
 import { faAnglesLeft, faAnglesRight, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button, CircularProgress, IconButton, List, ListItemButton, TextField } from "@mui/material";
 import { JSX, useEffect, useRef } from "react";
+import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { DetailTooltip, FullTextTooltip } from "../../../components/tooltip";
 import { canCommit, commitButtonText, commitTip } from "../../../lib/commit";
 import { paneWidthStyle } from "../../../lib/pane-widths";
 import { changeKey } from "../../../lib/repo-explorer";
+import { isSearchApplied, matchingFiles } from "../../../lib/search";
 import { changedFileCount, IWorkingChanges, IWorkingFile } from "../../../lib/working-changes";
 import { activePaneClass } from "./active-pane-style";
 import { scrollRowIntoView } from "./commit-details-pane";
@@ -92,6 +94,9 @@ export interface IChangesPaneProps {
 
     // The width its resize handle set, in pixels, or undefined for its usual width.
     width: number | undefined;
+
+    // The search mode of the files in both lists, which the search button and Ctrl+F start.
+    search: ISearchMode;
 }
 
 //
@@ -99,13 +104,13 @@ export interface IChangesPaneProps {
 // are staged beside it in muted text, as the style guide's Changes pane is headed. The card is as
 // tall as the page's columns and never shrinks, as the other panes, and fills the repo explorer
 // while the pane is maximised. It is 420 pixels wide, or the width its resize handle set. The
-// header's buttons maximise the pane and restore it, and close it. Its border is in the style
-// guide's active pane colour while the pane is active. The page's AnimatedPane column animates it
-// as it opens and closes. The commit section sits at the bottom of the card, under the lists, as
+// header's buttons start search mode, with the search box under the header, maximise the pane and
+// restore it, and close it. Its border is in the style guide's active pane colour while the pane is
+// active. The page's AnimatedPane column animates it as it opens and closes. The commit section sits at the bottom of the card, under the lists, as
 // the style guide's Commit pane sits under its Changes pane. While it is collapsed it draws the
 // strip with "Changes" down it in its place.
 //
-export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onCancelCommit, onClose, width }: IChangesPaneProps): JSX.Element {
+export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onCancelCommit, onClose, width, search }: IChangesPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Changes" title="Changes" paneDataId="changes-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -123,12 +128,14 @@ export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, is
         <section data-id="changes-pane" aria-label="Changes" style={paneWidthStyle(width)} className={`flex ${paneWidthClass("w-[420px]", isMaximised)} flex-col overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-panel)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)] ${activePaneClass(isActive)}`}>
             <PaneHeader title={title} titleDataId="changes-heading" collapseDataId="changes-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
+                    <SearchButton search={search} what="the changed files" dataId="changes-search" />
                     <MaximiseButton isMaximised={isMaximised} dataId="changes-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel="Changes" dataId="changes-close" onClose={onClose} />
                 </>
             )} />
+            <SearchBox search={search} what="the changed files" dataId="changes-search-box" matchCount={changeRowCount(matchingChanges(changes, search.query))} totalCount={changeRowCount(matchingChanges(changes, ""))} />
             <div className="flex min-h-0 flex-1 flex-col">
-                <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
+                <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} query={search.query} />
             </div>
             <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} onCancel={onCancelCommit} />
         </section>
@@ -155,6 +162,32 @@ export function changesSummary(changes: IWorkingChanges | undefined): string {
 }
 
 //
+// Picks the working tree's changes a search for `query` keeps: the files of each list whose path
+// holds the query, so the page moves the selection through the files the lists show and the search
+// box counts them. With the changes still being read there are none to keep.
+//
+export function matchingChanges(changes: IWorkingChanges | undefined, query: string): IWorkingChanges {
+    if (!changes) {
+        return {
+            unstaged: [],
+            staged: [],
+        };
+    }
+    return {
+        unstaged: matchingFiles(changes.unstaged, query),
+        staged: matchingFiles(changes.staged, query),
+    };
+}
+
+//
+// Counts the rows of both lists, so the search box counts a file with staged and unstaged changes
+// once in each list, as the lists show it.
+//
+export function changeRowCount(changes: IWorkingChanges): number {
+    return changes.unstaged.length + changes.staged.length;
+}
+
+//
 // What the content of the changes pane shows and what it reports.
 //
 export interface IChangesContentProps {
@@ -178,14 +211,18 @@ export interface IChangesContentProps {
 
     // Called with the file whose button the user clicks and whether it is in the staged list.
     onToggleStaged(file: IWorkingFile, isStaged: boolean): void;
+
+    // The search the files of both lists are filtered by, or "" for every file.
+    query: string;
 }
 
 //
 // Shows the Unstaged list above the Staged list, each filling half the pane, or shows that the
 // changes are loading, why they could not be read or that the working tree has no changes, as the
-// style guide's Commit page does.
+// style guide's Commit page does. While a search is applied each list shows only the files whose
+// path holds it, and a list with none shows that no file matches.
 //
-export function ChangesContent({ repoPath, changes, error, selectedKey, openKey, onSelectChange, onToggleStaged }: IChangesContentProps): JSX.Element {
+export function ChangesContent({ repoPath, changes, error, selectedKey, openKey, onSelectChange, onToggleStaged, query }: IChangesContentProps): JSX.Element {
     if (error !== undefined) {
         return <p data-id="changes-error" className="m-3 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[var(--color-text)]">{error}</p>;
     }
@@ -200,10 +237,16 @@ export function ChangesContent({ repoPath, changes, error, selectedKey, openKey,
             </p>
         );
     }
+    let unstagedEmptyText = "Everything is staged.";
+    let stagedEmptyText = "Nothing staged yet.";
+    if (isSearchApplied(query)) {
+        unstagedEmptyText = "No unstaged file matches the search.";
+        stagedEmptyText = "No staged file matches the search.";
+    }
     return (
         <div className="flex min-h-0 flex-1 flex-col gap-2 p-2">
-            <ChangeList repoPath={repoPath} title="Unstaged" files={changes.unstaged} isStaged={false} emptyText="Everything is staged." selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
-            <ChangeList repoPath={repoPath} title="Staged" files={changes.staged} isStaged={true} emptyText="Nothing staged yet." selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
+            <ChangeList repoPath={repoPath} title="Unstaged" files={matchingFiles(changes.unstaged, query)} isStaged={false} emptyText={unstagedEmptyText} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
+            <ChangeList repoPath={repoPath} title="Staged" files={matchingFiles(changes.staged, query)} isStaged={true} emptyText={stagedEmptyText} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
         </div>
     );
 }

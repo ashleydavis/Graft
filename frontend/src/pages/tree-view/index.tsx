@@ -23,7 +23,7 @@ export function TreeViewPage(): JSX.Element {
                     Tree view
                 </h1>
                 <p data-id="tree-view-description">
-                    Every tree in Graft looks and works like this one. Try it out on this sample project: click a row and use the toggles, Expand all and Collapse all, Up and Down, E or Space, F, U and A.
+                    Every tree in Graft looks and works like this one. Try it out on this sample project: click a row and use the toggles, Expand all and Collapse all, Up and Down, E or Space, F, U and A. Search it with the search button or Ctrl+F.
                 </p>
             </div>
             <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-panel)]">

@@ -17,7 +17,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
-import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, hashColumnClasses, LATER_PAGE_PLACEHOLDER_ROW_COUNT, lastRowIndex, listEndRow, openRowClass, openRowClasses, placeholderRowCount, placeholderTitleWidth, scrollAreaHeightPx, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
+import { formatDate } from "../../../../lib/date-format";
+import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, hashColumnClasses, LATER_PAGE_PLACEHOLDER_ROW_COUNT, lastRowIndex, listEndRow, matchingCommits, openRowClass, openRowClasses, placeholderRowCount, placeholderTitleWidth, scrollAreaHeightPx, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
 import { FAKE_LIST_HEIGHT_PX, IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
 import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
@@ -55,6 +56,7 @@ const secondCommit: ICommit = {
 function renderList(selectedHash: string | undefined, openHash: string | undefined, onSelectCommit: jest.Mock): HTMLElement {
     const { container } = render(createElement(CommitList, {
         commits: [commit, secondCommit],
+        isSearching: false,
         isLoading: false,
         error: undefined,
         hasReadLastPage: false,
@@ -91,6 +93,7 @@ function makeCommits(count: number): ICommit[] {
 function listProps(commits: ICommit[], onNearEnd: jest.Mock): Parameters<typeof CommitList>[0] {
     return {
         commits,
+        isSearching: false,
         isLoading: false,
         error: undefined,
         hasReadLastPage: false,
@@ -389,21 +392,29 @@ describe("CommitList virtual list", () => {
 
 describe("listEndRow", () => {
     test("picks the end of list row for an empty repo and for every commit read", () => {
-        expect(listEndRow(0, false, undefined, true)).toEqual({
+        expect(listEndRow(0, false, false, undefined, true)).toEqual({
             dataId: "commits-none",
             text: "There are no commits.",
         });
-        expect(listEndRow(3, false, undefined, true)).toEqual({
+        expect(listEndRow(3, false, false, undefined, true)).toEqual({
             dataId: "commits-end",
             text: "That is every commit.",
         });
     });
 
+    test("picks the no matches row while a search matches no commit, and no row while it matches some", () => {
+        expect(listEndRow(0, true, true, undefined, false)).toEqual({
+            dataId: "commits-no-matches",
+            text: "No commits read so far match the search.",
+        });
+        expect(listEndRow(2, true, false, undefined, true)).toBeUndefined();
+    });
+
     test("picks no row while a page is read, after a read failed or before the last page", () => {
-        expect(listEndRow(3, true, undefined, true)).toBeUndefined();
-        expect(listEndRow(0, false, "It broke.", true)).toBeUndefined();
-        expect(listEndRow(3, false, undefined, false)).toBeUndefined();
-        expect(listEndRow(0, false, undefined, false)).toBeUndefined();
+        expect(listEndRow(3, false, true, undefined, true)).toBeUndefined();
+        expect(listEndRow(0, false, false, "It broke.", true)).toBeUndefined();
+        expect(listEndRow(3, false, false, undefined, false)).toBeUndefined();
+        expect(listEndRow(0, false, false, undefined, false)).toBeUndefined();
     });
 });
 
@@ -548,5 +559,59 @@ describe("CommitList performance marks", () => {
         expect(fake.marks.map(mark => mark.name)).toEqual([
             "commit-list:rows-shown",
         ]);
+    });
+});
+
+describe("matchingCommits", () => {
+    //
+    // The locale and time zone the dates are matched in, as the list shows them.
+    //
+    const dateFormat = {
+        locale: "en-US",
+        timeZone: "UTC",
+    };
+
+    test("matches the title, the ref names as the badges show them, the author's name, the date as shown and the short hash, ignoring case", () => {
+        const otherAuthor = {
+            ...secondCommit,
+            hash: "3333333333333333333333333333333333333333",
+            authorName: "Bo Writer",
+            authorDate: new Date("2025-06-15T12:00:00Z"),
+            title: "Another change",
+        };
+        const commits = [commit, secondCommit, otherAuthor];
+        expect(matchingCommits(commits, "SECOND COMMIT", dateFormat)).toEqual([secondCommit]);
+        expect(matchingCommits(commits, "v1.0", dateFormat)).toEqual([commit]);
+        expect(matchingCommits(commits, "HEAD ->", dateFormat)).toEqual([]);
+        expect(matchingCommits(commits, "bo writer", dateFormat)).toEqual([otherAuthor]);
+        expect(formatDate(otherAuthor.authorDate, dateFormat)).toBe("Jun 15");
+        expect(matchingCommits(commits, "Jun 15", dateFormat)).toEqual([otherAuthor]);
+        expect(matchingCommits(commits, "2222222", dateFormat)).toEqual([secondCommit]);
+    });
+
+    test("never matches the description, the author's email or the hash past its short form", () => {
+        const described = {
+            ...commit,
+            description: "Hidden words",
+        };
+        expect(matchingCommits([described], "hidden", dateFormat)).toEqual([]);
+        expect(matchingCommits([described], commit.authorEmail, dateFormat)).toEqual([]);
+        expect(matchingCommits([described], commit.hash.slice(7, 20), dateFormat)).toEqual([]);
+    });
+
+    test("keeps every commit for an empty search", () => {
+        expect(matchingCommits([commit, secondCommit], "", dateFormat)).toEqual([commit, secondCommit]);
+    });
+});
+
+describe("CommitList search", () => {
+    test("shows the no matches row in place of the end of list row while a search matches no commit", () => {
+        render(createElement(CommitList, {
+            ...listProps([], jest.fn()),
+            isSearching: true,
+            hasReadLastPage: true,
+        }));
+        expect(screen.getByText("No commits read so far match the search.").getAttribute("data-id")).toBe("commits-no-matches");
+        expect(screen.queryByText("There are no commits.")).toBeNull();
     });
 });

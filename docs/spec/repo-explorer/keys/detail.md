@@ -33,6 +33,9 @@ The repo explorer page starts with the directory browser pane (see [directory-br
 - Ctrl+C is left to the Edit menu's Copy, which copies the selected text as usual, while a text box, link, button, menu or dialog has the focus, such as the commit section's Summary box, and while the user has selected text on the page, such as part of a commit's description.
 - The keyboard shortcuts overlay lists the keys that work in the active pane first, with what each does there, from the same table of each pane's keys the page handles them from (see [shortcuts-overlay](../../shortcuts-overlay/detail.md)).
 - Returning to the repo explorer is Graft's Repo Explorer action, a Ziggy action named `open-repo-explorer` with the shortcut `CmdOrCtrl+1`. Its handler opens the repo explorer page. Ziggy runs it from any page, also while a text box has the focus, because the shortcut holds Ctrl or Cmd.
+- Ctrl+F (Cmd+F on macOS) starts the search of the active pane when it has one: the commit pane, the commit details pane and the changes pane (see [columns](../columns/detail.md) and [changes](../changes/detail.md)), and the tree of the directory browser pane (see [tree-view](../../tree-view/detail.md)). In any other pane, and in a collapsed pane, Ctrl+F shows no search box. It is left to a text box, link, button, menu or dialog with the focus.
+- Every key typed in a search box stays in it, apart from Enter, which searches at once, and Escape, which ends the search and gives the keys back to the repo explorer with the same pane active.
+- While a search is applied, Up, Down, Page Up, Page Down, Home, End and Enter in that pane move through and open its matching rows only. A selected row that the search hides is unselected, so Enter opens no row until Up or Down selects a match, and Down then selects the first match.
 
 ## Acceptance criteria
 
@@ -83,6 +86,9 @@ The repo explorer page starts with the directory browser pane (see [directory-br
 - [x] Left and Right move through a collapsed pane, and its strip has the active pane's border while it is active.
 - [x] C is left to a focused text box and is ignored when held with Shift, Ctrl, Alt or Cmd.
 - [x] The keys move through the tag rows and the tag pane as through the other panes and Escape in the tag pane closes it.
+- [x] Ctrl+F (Cmd+F on macOS) starts the active pane's search in the commit pane, the commit details pane, the changes pane and the directory browser pane, and shows no search box in a pane with no search, such as the file pane.
+- [x] While a search is applied, Up, Down and Enter move through and open the matching rows only.
+- [x] Keys typed in a search box stay in it, apart from Enter and Escape.
 
 ## Open questions
 

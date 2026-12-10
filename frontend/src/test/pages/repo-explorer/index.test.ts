@@ -4189,3 +4189,248 @@ describe("browserColumnClass", () => {
         expect(browserColumnClass(false)).toBe("flex");
     });
 });
+
+//
+// Presses Ctrl+F with the focus where it is, as a user does to start the active pane's search.
+//
+function pressSearchKey(): void {
+    act(() => {
+        fireEvent.keyDown(document.activeElement ?? document.body, {
+            key: "f",
+            ctrlKey: true,
+        });
+    });
+}
+
+//
+// Types `text` into the search box whose data-id starts with `boxDataId` and presses Enter, which
+// applies the search at once.
+//
+function searchFor(boxDataId: string, text: string): void {
+    const input = elementWithDataId(`${boxDataId}-input`);
+    fireEvent.change(input, {
+        target: {
+            value: text,
+        },
+    });
+    fireEvent.keyDown(input, {
+        key: "Enter",
+    });
+}
+
+//
+// Gives the keys back to the repo explorer page, as clicking a row of a pane does, so a test can
+// press the explorer's keys after typing a search.
+//
+function focusPage(): void {
+    act(() => {
+        //
+        // elementWithDataId returns an Element, which has no focus method. The cast is safe because
+        // the page's element is a main element, which is an HTMLElement.
+        //
+        (elementWithDataId("repo-explorer-page") as HTMLElement).focus();
+    });
+}
+
+describe("RepoExplorerPage search", () => {
+    test("Ctrl+F in the commit pane shows its search box with the keys in it, and a search lists only the matching commits", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressSearchKey();
+        expect(document.activeElement).toBe(elementWithDataId("commit-search-input"));
+        searchFor("commit-search", "second");
+        expect(document.querySelector("[data-id=\"commit-1111111111111111111111111111111111111111\"]")).toBeNull();
+        expect(elementWithDataId("commit-2222222222222222222222222222222222222222")).toBeTruthy();
+        expect(elementWithDataId("commit-search-result").textContent).toBe("1 of 2");
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+    });
+
+    test("Up, Down and Enter move through and open the matching commits only, and a hidden selection is dropped", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        expect(isSelected("commit-1111111111111111111111111111111111111111")).toBe(true);
+        pressSearchKey();
+        searchFor("commit-search", "second");
+        focusPage();
+        pressKey("Enter");
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
+        pressKey("ArrowUp");
+        expect(isSelected("commit-2222222222222222222222222222222222222222")).toBe(true);
+        pressKey("ArrowDown");
+        expect(isSelected("commit-2222222222222222222222222222222222222222")).toBe(true);
+        pressKey("Enter");
+        expect(paneTask(ziggy, 1).data).toEqual({
+            repoPath: "/repo",
+            hash: "2222222222222222222222222222222222222222",
+        });
+    });
+
+    test("a search that keeps the selected commit leaves it selected", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressSearchKey();
+        searchFor("commit-search", "first");
+        expect(isSelected("commit-1111111111111111111111111111111111111111")).toBe(true);
+    });
+
+    test("shows a message when no commit read so far matches", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressSearchKey();
+        searchFor("commit-search", "nothing here");
+        expect(elementWithDataId("commits-no-matches").textContent).toBe("No commits read so far match the search.");
+        expect(elementWithDataId("commit-search-result").textContent).toBe("No matches");
+    });
+
+    test("Escape ends the search, lists every commit again and gives the keys back to the page with the commit pane active", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressSearchKey();
+        searchFor("commit-search", "second");
+        fireEvent.keyDown(elementWithDataId("commit-search-input"), {
+            key: "Escape",
+        });
+        expect(document.querySelector("[data-id=\"commit-search\"]")).toBeNull();
+        expect(elementWithDataId("commit-1111111111111111111111111111111111111111")).toBeTruthy();
+        expect(document.activeElement).toBe(elementWithDataId("repo-explorer-page"));
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+        pressKey("ArrowDown");
+        expect(isSelected("commit-1111111111111111111111111111111111111111")).toBe(true);
+    });
+
+    test("the search button starts the search and its close button ends it", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        fireEvent.click(elementWithDataId("commit-pane-search"));
+        expect(document.activeElement).toBe(elementWithDataId("commit-search-input"));
+        searchFor("commit-search", "second");
+        fireEvent.click(elementWithDataId("commit-search-close"));
+        expect(document.querySelector("[data-id=\"commit-search\"]")).toBeNull();
+        expect(elementWithDataId("commit-1111111111111111111111111111111111111111")).toBeTruthy();
+    });
+
+    test("reads no further page of commits while a search is applied, and reads on once it ends", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listFirstPage(ziggy);
+        fireEvent.click(elementWithDataId("commit-pane-search"));
+        searchFor("commit-search", "Commit 4");
+        scrollCommitListToEnd();
+        expect(paneTaskCount(ziggy)).toBe(1);
+        fireEvent.click(elementWithDataId("commit-search-close"));
+        scrollCommitListToEnd();
+        expect(paneTaskCount(ziggy)).toBe(2);
+    });
+
+    test("opening another link's pane ends the commit search", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressSearchKey();
+        searchFor("commit-search", "second");
+        fireEvent.click(screen.getByText("Changes"));
+        fireEvent.click(screen.getByText("Commits"));
+        completeTaskAt(ziggy, 2, {
+            commits: [commitJson, secondCommitJson],
+        });
+        await screen.findByText("The first commit");
+        expect(document.querySelector("[data-id=\"commit-search\"]")).toBeNull();
+    });
+
+    test("Ctrl+F in the commit details pane searches the changed files, without the Commit details row", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("Enter");
+        completeCommitDetails(ziggy, 1);
+        await screen.findByText("notes.txt");
+        expect(isSelected("changed-file-README.md")).toBe(true);
+        pressSearchKey();
+        expect(document.activeElement).toBe(elementWithDataId("changed-files-search-input"));
+        searchFor("changed-files-search", "notes");
+        expect(document.querySelector("[data-id=\"changed-file-README.md\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-details-row\"]")).toBeNull();
+        expect(elementWithDataId("changed-files-search-result").textContent).toBe("1 of 2");
+        focusPage();
+        pressKey("ArrowDown");
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
+        pressKey("Enter");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
+    });
+
+    test("shows a message when no changed file matches, and closing the commit details pane ends the file search", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("Enter");
+        completeCommitDetails(ziggy, 1);
+        await screen.findByText("notes.txt");
+        pressSearchKey();
+        searchFor("changed-files-search", "nothing here");
+        expect(elementWithDataId("changed-files-no-matches").textContent).toBe("No changed file matches the search.");
+        fireEvent.click(elementWithDataId("commit-details-close"));
+        pressKey("Enter");
+        completeCommitDetails(ziggy, 2);
+        await screen.findByText("notes.txt");
+        expect(document.querySelector("[data-id=\"changed-files-search\"]")).toBeNull();
+        expect(elementWithDataId("commit-details-row")).toBeTruthy();
+    });
+
+    test("Ctrl+F in the changes pane searches both lists, and the keys move through and open the matching files only", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        pressKey("ArrowRight");
+        expect(activePaneIds()).toEqual(["changes-pane"]);
+        pressSearchKey();
+        expect(document.activeElement).toBe(elementWithDataId("changes-search-box-input"));
+        searchFor("changes-search-box", "old");
+        expect(elementWithDataId("changes-unstaged-empty").textContent).toBe("No unstaged file matches the search.");
+        expect(elementWithDataId("change-staged-old.txt")).toBeTruthy();
+        expect(elementWithDataId("changes-search-box-result").textContent).toBe("1 of 2");
+        focusPage();
+        pressKey("ArrowDown");
+        expect(isSelected("change-staged-old.txt")).toBe(true);
+        pressKey("Enter");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("old.txt");
+    });
+
+    test("a changes search that hides the selected file unselects it", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        pressKey("ArrowRight");
+        pressKey("ArrowDown");
+        expect(isSelected("change-unstaged-notes.txt")).toBe(true);
+        pressSearchKey();
+        searchFor("changes-search-box", "old");
+        expect(elementWithDataId("change-staged-old.txt").className).not.toContain("Mui-selected");
+        expect(elementWithDataId("changes-staged-heading").textContent).toBe("Staged (1)");
+    });
+
+    test("Ctrl+F does nothing in a pane with no search, in a collapsed pane or in a text box", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        pressSearchKey();
+        expect(document.querySelector("[data-id=\"changes-search-box\"]")).toBeNull();
+        pressKey("ArrowRight");
+        pressKey("c");
+        pressSearchKey();
+        expect(document.querySelector("[data-id=\"changes-search-box\"]")).toBeNull();
+        pressKey("c");
+        act(() => {
+            (elementWithDataId("commit-summary") as HTMLElement).focus();
+        });
+        pressSearchKey();
+        expect(document.querySelector("[data-id=\"changes-search-box\"]")).toBeNull();
+    });
+
+    test("Ctrl+F does nothing in the file pane", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openCommitDetails(ziggy);
+        fireEvent.click(elementWithDataId("changed-file-README.md"));
+        pressKey("ArrowRight");
+        expect(activePaneIds()).toEqual(["file-pane"]);
+        pressSearchKey();
+        expect(document.querySelector("[data-id=\"changed-files-search\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-search\"]")).toBeNull();
+    });
+});

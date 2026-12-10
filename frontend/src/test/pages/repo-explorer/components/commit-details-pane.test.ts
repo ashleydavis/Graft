@@ -26,10 +26,11 @@ import { ICommitJson } from "../../../../lib/commits";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { COMMIT_DETAILS_PATH } from "../../../../lib/repo-explorer";
-import { CommitDetailsPane, FileTip, ICommitDetailsPaneProps, lineCountsText, IVerticalEdges, scrollRowIntoView, scrollTopShowingRow, statusColorClass, statusTip } from "../../../../pages/repo-explorer/components/commit-details-pane";
+import { commitChangedFiles, CommitDetailsPane, FileTip, ICommitDetailsPaneProps, lineCountsText, IVerticalEdges, scrollRowIntoView, scrollTopShowingRow, statusColorClass, statusTip } from "../../../../pages/repo-explorer/components/commit-details-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
 import { ToastProvider } from "../../../../components/toasts";
+import { fakeSearchMode } from "../../../fake-search-mode";
 
 //
 // Where the tests place the pane's scrolling area and each changed file's row, by data-id, in
@@ -255,6 +256,7 @@ function paneProps(selectedPath: string | undefined, onSelectFile: jest.Mock, on
         onReadCommit,
         onClose,
         width: undefined,
+        search: fakeSearchMode(undefined),
     };
 }
 
@@ -650,6 +652,7 @@ describe("CommitDetailsPane maximise button", () => {
             onReadCommit: jest.fn(),
             onClose: jest.fn(),
             width: undefined,
+            search: fakeSearchMode(undefined),
         }));
         expect(container.querySelector("[data-id=\"commit-details-pane\"]")?.className).toContain(maximisedPaneClasses);
         expect(container.querySelector("[data-id=\"commit-details-maximise\"] + [data-id=\"commit-details-close\"]")).not.toBeNull();
@@ -679,6 +682,7 @@ describe("CommitDetailsPane collapse", () => {
             onReadCommit,
             onClose: jest.fn(),
             width: undefined,
+            search: fakeSearchMode(undefined),
         });
     }
 
@@ -686,7 +690,8 @@ describe("CommitDetailsPane collapse", () => {
         installFakeTaskZiggy();
         const onToggleCollapse = jest.fn();
         render(collapsiblePane(false, onToggleCollapse, jest.fn()));
-        expect(elementWithDataId("commit-details-pane-collapse").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-maximise");
+        expect(elementWithDataId("commit-details-pane-collapse").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-search");
+        expect(elementWithDataId("commit-details-search").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-maximise");
         fireEvent.click(elementWithDataId("commit-details-pane-collapse"));
         expect(onToggleCollapse).toHaveBeenCalledTimes(1);
     });
@@ -712,5 +717,34 @@ describe("CommitDetailsPane collapse", () => {
         rerender(collapsiblePane(false, jest.fn(), jest.fn()));
         expect(elementWithDataId("commit-details-pane")).not.toBeNull();
         expect((ziggy.addTask as jest.Mock).mock.calls.length).toBe(1);
+    });
+});
+
+describe("commitChangedFiles", () => {
+    test("returns the commit's changed files, or none before the commit is read", () => {
+        const file: IChangedFile = {
+            status: "A",
+            path: "README.md",
+            linesAdded: 1,
+            linesDeleted: 0,
+            isBinary: false,
+        };
+        expect(commitChangedFiles(undefined)).toEqual([]);
+        expect(commitChangedFiles({
+            commit: {
+                hash: "1111111111111111111111111111111111111111",
+                parentHashes: [],
+                refs: [],
+                authorName: "Ada Author",
+                authorEmail: "ada@example.com",
+                authorDate: new Date("2026-01-01T00:00:00Z"),
+                committerName: "Ada Author",
+                committerEmail: "ada@example.com",
+                committerDate: new Date("2026-01-01T00:00:00Z"),
+                title: "The first commit",
+                description: "",
+            },
+            changedFiles: [file],
+        })).toEqual([file]);
     });
 });

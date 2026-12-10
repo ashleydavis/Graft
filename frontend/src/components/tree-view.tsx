@@ -1,15 +1,17 @@
 //
 // The tree view every tree in Graft draws with, such as the directory browser and the file lists,
-// so every tree looks and behaves the same: the bar with Expand all and Collapse all, one row per
-// item shown with its tree lines and +/- toggle and the tree keys while the tree has the keyboard
-// focus.
+// so every tree looks and behaves the same: the bar with the search button, Expand all and Collapse
+// all, the search box while search mode is on, one row per item shown with its tree lines and +/-
+// toggle and the tree keys while the tree has the keyboard focus.
 //
 
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { List } from "@mui/material";
-import { JSX, KeyboardEvent, ReactNode, useState } from "react";
+import { JSX, KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
+import { isSearchApplied, isSearchKey, searchTreeRows, selectionInMatches } from "../lib/search";
 import { isAllKeyCollapsing, rowAfterMove, treeKeyAction } from "../lib/tree-keys";
 import { directoryItems, directoryPaths, ITreeItem, initialOpenDirectories, parentDirectory, rowHolding, shownRows, treeGuides, treeRows } from "../lib/tree-rows";
+import { SearchBox, useSearchMode } from "./search-box";
 import { TreeBar } from "./tree-bar";
 import { TreeRow } from "./tree-row";
 
@@ -58,15 +60,35 @@ export interface ITreeViewProps {
 // directory. With the keyboard focus in the tree, Up and Down move the selection, E or Space opens
 // or closes the selected directory, F focuses the tree on it, U goes to the directory above and A
 // expands or collapses every directory. A click on a row and Enter on the selected row are passed
-// on to the page, which decides what they open.
+// on to the page, which decides what they open. The search button or Ctrl+F starts search mode,
+// whose box shows under the bar and takes the keys. Once a search is applied the tree shows each row
+// whose name holds the search, with the directories above it, Up and Down move through the matching
+// rows only and Enter opens only a matching row. Escape or the box's close button ends search mode,
+// shows the tree as it was and gives the keys back to the tree.
 //
 export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory, rowIcon, rowActions, onClickRow, onEnterRow }: ITreeViewProps): JSX.Element {
     const [openDirectories, setOpenDirectories] = useState(() => initialOpenDirectories(items, isOpenAtStart));
     const [selectedPath, setSelectedPath] = useState<string | undefined>(undefined);
     const [focusedPath, setFocusedPath] = useState("");
+    const treeRef = useRef<HTMLDivElement>(null);
+    const search = useSearchMode(() => treeRef.current?.focus());
     const allDirectories = directoryPaths(treeRows(items));
-    const rows = shownRows(treeRows(directoryItems(items, focusedPath)), openDirectories);
+    const focusedRows = treeRows(directoryItems(items, focusedPath));
+    const treeSearch = searchTreeRows(focusedRows, search.query);
+    const isSearching = isSearchApplied(search.query);
+    let rows = shownRows(focusedRows, openDirectories);
+    let movePaths = rows.map(row => row.path);
+    if (isSearching) {
+        rows = treeSearch.rows;
+        movePaths = treeSearch.matchPaths;
+    }
     const guides = treeGuides(rows);
+
+    useEffect(() => {
+        if (isSearchApplied(search.query)) {
+            setSelectedPath(selected => selectionInMatches(selected, treeSearch.matchPaths));
+        }
+    }, [search.query]);
 
     //
     // Opens or closes the directory at `path`, calling onOpenDirectory when it opens.
@@ -132,17 +154,23 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory,
     // Does what a tree key does to the tree, and leaves every other key to the page.
     //
     function onKeyDown(event: KeyboardEvent): void {
+        if (isSearchKey(event)) {
+            event.preventDefault();
+            event.stopPropagation();
+            search.open();
+            return;
+        }
         const action = treeKeyAction(event);
         if (!action) {
             return;
         }
         event.preventDefault();
         if (action === "up") {
-            setSelectedPath(rowAfterMove(rows.map(row => row.path), selectedPath, -1));
+            setSelectedPath(rowAfterMove(movePaths, selectedPath, -1));
             return;
         }
         if (action === "down") {
-            setSelectedPath(rowAfterMove(rows.map(row => row.path), selectedPath, 1));
+            setSelectedPath(rowAfterMove(movePaths, selectedPath, 1));
             return;
         }
         if (action === "parent") {
@@ -150,8 +178,9 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory,
             return;
         }
         if (action === "enter") {
-            if (selectedPath !== undefined) {
-                onEnterRow(selectedPath);
+            const enteredPath = selectionInMatches(selectedPath, movePaths);
+            if (enteredPath !== undefined) {
+                onEnterRow(enteredPath);
             }
             return;
         }
@@ -177,8 +206,12 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory,
     }
 
     return (
-        <div data-id={dataId} tabIndex={0} onKeyDown={onKeyDown} className="outline-none focus-visible:shadow-[inset_0_0_0_var(--focus-ring-width)_var(--color-focus)]">
-            <TreeBar dataId={dataId} focusedPath={focusedPath} onBack={focusParent} onExpandAll={expandAll} onCollapseAll={collapseAll} />
+        <div ref={treeRef} data-id={dataId} tabIndex={0} onKeyDown={onKeyDown} className="outline-none focus-visible:shadow-[inset_0_0_0_var(--focus-ring-width)_var(--color-focus)]">
+            <TreeBar dataId={dataId} focusedPath={focusedPath} onBack={focusParent} onExpandAll={expandAll} onCollapseAll={collapseAll} search={search} searchWhat={label.toLowerCase()} />
+            <SearchBox search={search} what={label.toLowerCase()} dataId={`${dataId}-search-box`} matchCount={treeSearch.matchPaths.length} totalCount={focusedRows.length} />
+            {isSearching && treeSearch.matchPaths.length === 0 && (
+                <p data-id={`${dataId}-no-matches`} className="m-0 px-3 py-2 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">No rows match the search.</p>
+            )}
             <List aria-label={label} className="py-1">
                 {rows.map((row, index) => (
                     <TreeRow

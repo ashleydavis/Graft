@@ -1,7 +1,7 @@
 //
 // The bar above a tree view, as the style guide's TreeBar draws it: the way back up and the path
-// of the directory the tree is focused on, then the Expand all and Collapse all buttons at the
-// right.
+// of the directory the tree is focused on, then the search button and the Expand all and Collapse
+// all buttons at the right.
 //
 
 import { faArrowLeft, faFolderOpen, faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton, Tooltip } from "@mui/material";
 import { JSX } from "react";
 import { TREE_KEYS } from "../lib/tree-keys";
+import { ISearchMode, SearchButton } from "./search-box";
 import { Tip } from "./tip";
 
 //
@@ -29,13 +30,20 @@ export interface ITreeBarProps {
 
     // Called when the user clicks Collapse all.
     onCollapseAll(): void;
+
+    // The tree's search mode, which the search button starts and ends.
+    search: ISearchMode;
+
+    // What the tree holds, in lower case, as in "directories", which names the search button.
+    searchWhat: string;
 }
 
 //
 // Shows the bar: while the tree is focused on a directory, the back button and the directory's
-// path, then Expand all and Collapse all, whose tooltips name the A key that does either.
+// path, then the search button, whose tooltip names Ctrl+F, and Expand all and Collapse all, whose
+// tooltips name the A key that does either.
 //
-export function TreeBar({ dataId, focusedPath, onBack, onExpandAll, onCollapseAll }: ITreeBarProps): JSX.Element {
+export function TreeBar({ dataId, focusedPath, onBack, onExpandAll, onCollapseAll, search, searchWhat }: ITreeBarProps): JSX.Element {
     const allDetail = `Key: ${TREE_KEYS.all.toUpperCase()} expands every directory when all are collapsed and collapses them all otherwise.`;
     let focused = <span className="flex-1" />;
     if (focusedPath !== "") {
@@ -56,6 +64,7 @@ export function TreeBar({ dataId, focusedPath, onBack, onExpandAll, onCollapseAl
     return (
         <div data-id={`${dataId}-bar`} className="flex items-center gap-2 border-b border-[var(--color-border)] px-2 py-1 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">
             {focused}
+            <SearchButton search={search} what={searchWhat} dataId={`${dataId}-search`} />
             <Tooltip title={<Tip title="Expand all" detail={allDetail} />}>
                 <IconButton data-id={`${dataId}-expand-all`} size="small" aria-label="Expand all" onClick={onExpandAll}>
                     <FontAwesomeIcon icon={faPlus} />

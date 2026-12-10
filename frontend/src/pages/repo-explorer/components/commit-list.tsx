@@ -1,7 +1,8 @@
 //
 // The commit list: the commit pane's scrolling list of commits, one row each, under a header row
 // naming the columns, with grey placeholder rows under them while the next page loads, an error row
-// when it could not be read and a row once every commit has been read.
+// when it could not be read, a row once every commit has been read and a row when a search matches
+// no commit, and the match function the commit pane's search uses.
 //
 
 import { List, ListItemButton, Skeleton } from "@mui/material";
@@ -12,15 +13,20 @@ import { isNearEnd } from "../../../lib/commit-pages";
 import { recordPerfMark } from "../../../lib/perf-marks";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime, formatIsoDate, IDateFormatOptions } from "../../../lib/date-format";
-import { RefBadges } from "./ref-badges";
+import { matchesSearch } from "../../../lib/search";
+import { refBadge, RefBadges } from "./ref-badges";
 
 //
 // What the commit list shows: the commits read so far, whether the next page is being read and
 // why the last page could not be read, and what it reports.
 //
 export interface ICommitListProps {
-    // The commits read so far, newest first.
+    // The commits read so far, newest first, and while a search is applied only those it matches.
     commits: ICommit[];
+
+    // Whether a search is applied, so the list shows the no matches row in place of the end of list
+    // row.
+    isSearching: boolean;
 
     // Whether a page of commits is being read, which the placeholder rows under the commits show.
     isLoading: boolean;
@@ -166,8 +172,20 @@ export interface IListEndRow {
 // are no commits." for a repo with none and "That is every commit." for any other, as the style
 // guide's commit pane shows them. It is undefined while a page is being read, after a read failed
 // and before the last page has been read, so the row never shows while more commits may come.
+// While a search is applied it is "No commits read so far match the search." when no commit
+// matches, as the style guide's commit pane shows it, and undefined otherwise, because the end of
+// list row is for the whole list of commits.
 //
-export function listEndRow(commitCount: number, isLoading: boolean, error: string | undefined, hasReadLastPage: boolean): IListEndRow | undefined {
+export function listEndRow(commitCount: number, isSearching: boolean, isLoading: boolean, error: string | undefined, hasReadLastPage: boolean): IListEndRow | undefined {
+    if (isSearching) {
+        if (commitCount === 0) {
+            return {
+                dataId: "commits-no-matches",
+                text: "No commits read so far match the search.",
+            };
+        }
+        return undefined;
+    }
     if (isLoading) {
         return undefined;
     }
@@ -216,7 +234,7 @@ export function listEndRow(commitCount: number, isLoading: boolean, error: strin
 // performance mark commit-list:rows-shown when its first rows are on the page, which the
 // performance tests time.
 //
-export function CommitList({ commits, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
+export function CommitList({ commits, isSearching, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
     const scrollRef = useRef<HTMLDivElement>(null);
     const virtualizer = useVirtualizer({
         count: commits.length,
@@ -230,7 +248,7 @@ export function CommitList({ commits, isLoading, error, hasReadLastPage, selecte
     });
     const rows = virtualizer.getVirtualItems();
     const lastDrawnIndex = lastRowIndex(rows);
-    const endRow = listEndRow(commits.length, isLoading, error, hasReadLastPage);
+    const endRow = listEndRow(commits.length, isSearching, isLoading, error, hasReadLastPage);
     const hasRows = 0 < rows.length;
 
     useEffect(() => {
@@ -355,4 +373,17 @@ export function lastRowIndex(rows: VirtualItem[]): number | undefined {
         return undefined;
     }
     return rows[rows.length - 1].index;
+}
+
+//
+// Picks the commits a search for `query` keeps, in their order: those whose title, ref names as
+// their badges show them, author's name, date as the list shows it in `dateFormat` or short hash
+// holds the query, ignoring case. These are the texts each row of the list shows, so a search finds
+// what the user sees. An empty query keeps every commit.
+//
+export function matchingCommits(commits: ICommit[], query: string, dateFormat: IDateFormatOptions): ICommit[] {
+    return commits.filter(commit => {
+        const texts = [commit.title, ...commit.refs.map(gitRef => refBadge(gitRef).name), commit.authorName, formatDate(commit.authorDate, dateFormat), commit.hash.slice(0, 7)];
+        return texts.some(text => matchesSearch(text, query));
+    });
 }
