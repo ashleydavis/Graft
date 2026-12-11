@@ -1,0 +1,21 @@
+================================================================================
+Graft
+Started: 2026-12-11T21:19:44.625Z
+Working Directory: /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo
+================================================================================
+
+--- System Information ---
+Platform: linux
+Architecture: x64
+OS Release: 7.0.0-44-generic
+Zig Version: 0.16.0
+
+--- Log Start ---
+[2026-12-11T21:19:44.625Z] [INFO] The state file /tmp/ziggy-tests/graft-root-cause-project-open-tX1aOz/state/state.json does not exist yet, so the app starts with an empty state.
+[2026-12-11T21:19:47.206Z] [INFO] [Worker 1] EXPERIMENT git argv: -C /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo for-each-ref --sort=refname --format=%(HEAD) %(refname) refs/heads/
+[2026-12-11T21:19:47.217Z] [INFO] [Worker 2] EXPERIMENT git argv: -C /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo for-each-ref --sort=refname --format=%(refname:strip=2) refs/tags
+[2026-12-11T21:19:47.477Z] [INFO] [Worker 1] EXPERIMENT git argv: -C /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo status --porcelain=v1 -z --untracked-files=all --no-renames
+[2026-12-11T21:19:47.836Z] [INFO] [Worker 2] EXPERIMENT git argv: -C /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo diff -- todo.md
+[2026-12-11T21:19:50.899Z] [INFO] [Worker 1] EXPERIMENT git argv: -C /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo add -- todo.md
+[2026-12-11T21:19:50.932Z] [INFO] [Worker 2] EXPERIMENT git argv: -C /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo status --porcelain=v1 -z --untracked-files=all --no-renames
+[2026-12-11T21:19:51.044Z] [INFO] [Worker 1] EXPERIMENT git argv: -C /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo diff --cached -- todo.md
