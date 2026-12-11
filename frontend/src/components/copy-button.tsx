@@ -8,7 +8,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton } from "@mui/material";
 import { JSX, useEffect, useState } from "react";
 import { COPIED_DURATION_MS, copyText } from "../lib/clipboard";
-import { LabelTooltip } from "./tooltip";
+import { LabelTooltip, LabelTooltipPlacement } from "./tooltip";
 
 //
 // What the copy button copies, what it is called and how a smoke test finds it.
@@ -23,6 +23,9 @@ export interface ICopyButtonProps {
 
     // The button's name and tooltip, which say what it copies, such as "Copy command".
     label: string;
+
+    // Which side of the button its tooltip opens on.
+    placement: LabelTooltipPlacement;
 }
 
 //
@@ -31,7 +34,7 @@ export interface ICopyButtonProps {
 // COPIED_DURATION_MS, so the user sees the copy happened. A copy the web view refuses is reported
 // in the log with what to look at, because the button has nowhere else to show it.
 //
-export function CopyButton({ dataId, text, label }: ICopyButtonProps): JSX.Element {
+export function CopyButton({ dataId, text, label, placement }: ICopyButtonProps): JSX.Element {
     const [isCopied, setCopied] = useState(false);
 
     useEffect(() => {
@@ -48,7 +51,7 @@ export function CopyButton({ dataId, text, label }: ICopyButtonProps): JSX.Eleme
     }
 
     return (
-        <LabelTooltip label={name} placement="bottom">
+        <LabelTooltip label={name} placement={placement}>
             <IconButton
                 data-id={dataId}
                 size="small"

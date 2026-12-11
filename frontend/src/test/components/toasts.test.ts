@@ -1,12 +1,13 @@
 //
 // Tests the error toasts: renders a ToastProvider in Graft's MaterialUI theme with a button that
 // shows an error toast, and checks the toast shows the text with its line breaks and the error
-// icon, stacks each new toast under the older ones, stays on screen until Dismiss closes it, copies
-// its full text with Copy and closes the oldest toast when a new one goes past TOAST_LIMIT. It
-// checks showError outside a ToastProvider logs the error.
+// icon, stacks each new toast under the older ones, stays on screen until Dismiss closes it, has
+// its Copy button below Dismiss with its tooltip to the right, copies its full text with Copy and
+// closes the oldest toast when a new one goes past TOAST_LIMIT. It checks showError outside a
+// ToastProvider logs the error.
 //
 
-import { act, fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { createElement, JSX } from "react";
 import { graftComponents } from "../../components/graft-theme";
@@ -155,13 +156,27 @@ describe("ToastProvider", () => {
         expect(toastTexts()).toEqual(["Running git log failed."]);
     });
 
-    test("has a Copy button beside the Dismiss button", () => {
+    test("has a Copy button below the Dismiss button with a 16 pixel gap between them", () => {
         renderToasts(["Running git log failed."]);
         clickShowError(0);
+        const dismiss = document.querySelector("[data-id=\"error-toast-dismiss\"]");
         const copy = document.querySelector("[data-id=\"error-toast-copy\"]");
         expect(copy?.getAttribute("aria-label")).toBe("Copy");
         expect(copy?.querySelector("svg[data-icon=\"copy\"]")).not.toBeNull();
-        expect(copy?.nextElementSibling?.getAttribute("data-id")).toBe("error-toast-dismiss");
+        expect(dismiss?.nextElementSibling).toBe(copy);
+        const buttons = dismiss?.parentElement;
+        expect(buttons?.className).toContain("MuiStack-root");
+        expect(buttons?.className).toContain("gap-[var(--space-4)]");
+        expect(buttons && getComputedStyle(buttons).flexDirection).toBe("column");
+    });
+
+    test("opens the Copy button's tooltip to the right, so the Dismiss button stays in view", async () => {
+        renderToasts(["Running git log failed."]);
+        clickShowError(0);
+        fireEvent.mouseOver(screen.getByLabelText("Copy"));
+        const tooltip = await screen.findByRole("tooltip");
+        expect(tooltip.textContent).toBe("Copy");
+        expect(tooltip.getAttribute("data-popper-placement")).toBe("right");
     });
 
     test("copies the toast's full text with its line breaks when Copy is clicked and stays open", async () => {

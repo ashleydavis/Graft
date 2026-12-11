@@ -64,7 +64,7 @@ export function CommandBlock({ command, textDataId, copyDataId }: ICommandBlockP
                     ))}
                 </span>
             </code>
-            <CopyButton dataId={copyDataId} text={command} label="Copy command" />
+            <CopyButton dataId={copyDataId} text={command} label="Copy command" placement="bottom" />
         </div>
     );
 }

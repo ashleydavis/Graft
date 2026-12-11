@@ -1,10 +1,11 @@
 //
-// Tests the copy button: that it is named by its label, that clicking it writes its text to the
-// clipboard and shows "Copied" with a tick until COPIED_DURATION_MS has passed, and that a copy the
-// clipboard refuses is reported in the log and shows no tick.
+// Tests the copy button: that it is named by its label, that its tooltip opens on the side it is
+// given, that clicking it writes its text to the clipboard and shows "Copied" with a tick until
+// COPIED_DURATION_MS has passed, and that a copy the clipboard refuses is reported in the log and
+// shows no tick.
 //
 
-import { act, render } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { CopyButton } from "../../components/copy-button";
 import { COPIED_DURATION_MS } from "../../lib/clipboard";
@@ -29,6 +30,7 @@ function renderCopyButton(text: string): HTMLElement | undefined {
         dataId: "the-copy",
         text,
         label: "Copy command",
+        placement: "bottom",
     }));
     return container.querySelector<HTMLElement>("[data-id=\"the-copy\"]") ?? undefined;
 }
@@ -46,6 +48,19 @@ describe("CopyButton", () => {
         const button = renderCopyButton("git log");
         expect(button?.getAttribute("aria-label")).toBe("Copy command");
         expect(button?.querySelector("svg[data-icon=\"copy\"]")).not.toBeNull();
+    });
+
+    test("opens its tooltip on the side it is given", async () => {
+        render(createElement(CopyButton, {
+            dataId: "the-copy",
+            text: "git log",
+            label: "Copy command",
+            placement: "right",
+        }));
+        fireEvent.mouseOver(screen.getByLabelText("Copy command"));
+        const tooltip = await screen.findByRole("tooltip");
+        expect(tooltip.textContent).toBe("Copy command");
+        expect(tooltip.getAttribute("data-popper-placement")).toBe("right");
     });
 
     test("writes its text to the clipboard when clicked", async () => {

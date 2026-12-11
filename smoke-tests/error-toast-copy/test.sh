@@ -3,12 +3,27 @@
 #
 # Creates a test repo of the smoke test's own with a pre-commit hook that writes two lines and
 # fails, starts the real app with remote control on, opens the repo, stages notes.txt and commits.
-# It checks the error toast is still on screen 6 seconds after it opens, clicks its Copy button,
-# pastes the clipboard into the Description box and checks the box holds the toast's full text with
-# its line breaks, then clicks Dismiss and checks the toast has gone. See test.md.
+# It checks the error toast is still on screen 6 seconds after it opens and its Copy button is below
+# its Dismiss button with a gap between them, clicks Copy, pastes the clipboard into the
+# Description box and checks the box holds the toast's full text with its line breaks, then clicks
+# Dismiss and checks the toast has gone. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
+
+#
+# Prints where the element with the data-id is in the window from top to bottom, as <top> <bottom>,
+# in whole pixels, so the test can check the gap between the toast's buttons. It fails with the
+# remote control server's answer when the bounds cannot be read. Usage: vertical_bounds_of <data-id>
+#
+vertical_bounds_of() {
+    local answer
+    answer="$(control "{\"command\":\"bounds\",\"dataId\":\"$1\"}")"
+    if [ "$(printf '%s' "$answer" | jq -r '.ok')" != "true" ]; then
+        fail "reading where $1 is failed: $answer"
+    fi
+    printf '%s' "$answer" | jq -r '.value | fromjson | "\(.top) \(.bottom)"'
+}
 
 #
 # The app runs git with this test's environment. The user's own git config and hooks would change
@@ -58,6 +73,16 @@ esac
 # A toast stays until it is dismissed, so it is still there 6 seconds after it opens.
 sleep 6
 wait_for_element error-toast 1
+
+# The Copy button is below the Dismiss button, with at least 15 pixels between them once each edge
+# is rounded to a whole pixel, so a click meant for Copy lands on Copy.
+dismiss_bounds="$(vertical_bounds_of error-toast-dismiss)"
+copy_bounds="$(vertical_bounds_of error-toast-copy)"
+read -r _dismiss_top dismiss_bottom <<< "$dismiss_bounds"
+read -r copy_top _copy_bottom <<< "$copy_bounds"
+if [ "$((copy_top - dismiss_bottom))" -lt 15 ]; then
+    fail "the Copy button ($copy_bounds) is not at least 15 pixels below the Dismiss button ($dismiss_bounds)"
+fi
 
 click error-toast-copy
 wait_for_element error-toast-copy-copied 5
