@@ -36,12 +36,13 @@ fi
 start_app_on_start_page
 
 # Opening the repo runs git rev-parse to find the repo's root, so an error toast shows that Graft
-# could not find git on PATH and the folder opens as it was chosen. The toast closes itself before
+# could not find git on PATH and the folder opens as it was chosen. The toast is dismissed before
 # the panes are opened, so each toast after it is the pane's own.
 open_repo_with_button "$repo"
 wait_for_text error-toast-text "$GIT_NOT_ON_PATH_TEXT" 30
 wait_for_text repo-details-name "repo" 30
-wait_for_missing_element error-toast 10
+click error-toast-dismiss
+wait_for_missing_element error-toast 2
 
 open_commit_pane
 wait_for_text error-toast-text "$GIT_NOT_ON_PATH_TEXT" 30
