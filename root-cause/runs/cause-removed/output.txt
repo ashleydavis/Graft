@@ -1,0 +1,333 @@
+Building the template for linux...
+$ bash ./scripts/build-linux.sh --prefix /tmp/ziggy-tests/graft-run-iZdcnO/build
+$ bash ./scripts/bundle-ui.sh
+No file watches left on this machine, so Vite checks the frontend for changes by polling.
+vite v5.4.21 building for production...
+transforming...
+node_modules/@tanstack/react-router/dist/esm/index.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/index.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/utils.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/utils.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/ClientOnly.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/ClientOnly.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/useNavigate.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useNavigate.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/useBlocker.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useBlocker.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/useRouterState.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouterState.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/useLocation.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useLocation.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/HeadContent.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/HeadContent.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/RouterProvider.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/RouterProvider.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/useMatch.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useMatch.js" was ignored.
+node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs" was ignored.
+node_modules/@tanstack/react-router/dist/esm/useRouter.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouter.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/link.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/link.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/Matches.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Matches.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/Match.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Match.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/Asset.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Asset.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/routerContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/routerContext.js" was ignored.
+node_modules/@mui/material/styles/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useThemeProps.mjs" was ignored.
+node_modules/@mui/material/styles/styled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/styled.mjs" was ignored.
+node_modules/@mui/material/styles/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProvider.mjs" was ignored.
+node_modules/@mui/material/styles/adaptV4Theme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/adaptV4Theme.mjs" was ignored.
+node_modules/@tanstack/react-router/dist/esm/matchContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/matchContext.js" was ignored.
+node_modules/@mui/material/styles/defaultTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/defaultTheme.mjs" was ignored.
+node_modules/@mui/material/styles/ThemeProviderWithVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderWithVars.mjs" was ignored.
+node_modules/@mui/material/styles/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useTheme.mjs" was ignored.
+node_modules/@mui/material/styles/ThemeProviderNoVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderNoVars.mjs" was ignored.
+node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js" was ignored.
+node_modules/@tanstack/react-router/dist/esm/Transitioner.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Transitioner.js" was ignored.
+node_modules/@mui/styled-engine/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/index.mjs" was ignored.
+node_modules/@mui/system/cssVars/createCssVarsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/createCssVarsProvider.mjs" was ignored.
+node_modules/@mui/system/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/Stack.mjs" was ignored.
+node_modules/@mui/system/Container/createContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/createContainer.mjs" was ignored.
+node_modules/@mui/system/RtlProvider/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/RtlProvider/index.mjs" was ignored.
+node_modules/@mui/material/utils/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/index.mjs" was ignored.
+node_modules/@mui/system/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/Grid.mjs" was ignored.
+node_modules/@mui/system/createBox/createBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/createBox/createBox.mjs" was ignored.
+node_modules/@mui/system/useThemeProps/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeProps/useThemeProps.mjs" was ignored.
+node_modules/@mui/system/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useTheme/useTheme.mjs" was ignored.
+node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs" was ignored.
+node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs" was ignored.
+node_modules/@mui/material/FormControl/useFormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/useFormControl.mjs" was ignored.
+node_modules/@mui/material/RadioGroup/useRadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/useRadioGroup.mjs" was ignored.
+node_modules/@mui/material/usePagination/usePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/usePagination/usePagination.mjs" was ignored.
+node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs" was ignored.
+node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs" was ignored.
+node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs" was ignored.
+node_modules/@mui/system/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/Container.mjs" was ignored.
+node_modules/@mui/system/Grid/createGrid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/createGrid.mjs" was ignored.
+node_modules/@mui/system/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Box/Box.mjs" was ignored.
+node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs" was ignored.
+node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs" was ignored.
+node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs" was ignored.
+node_modules/@mui/material/Accordion/Accordion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/Accordion.mjs" was ignored.
+node_modules/@mui/system/Stack/createStack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/createStack.mjs" was ignored.
+node_modules/@mui/material/AccordionActions/AccordionActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionActions/AccordionActions.mjs" was ignored.
+node_modules/@mui/material/AppBar/AppBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AppBar/AppBar.mjs" was ignored.
+node_modules/@mui/material/AlertTitle/AlertTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AlertTitle/AlertTitle.mjs" was ignored.
+node_modules/@mui/material/Avatar/Avatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Avatar/Avatar.mjs" was ignored.
+node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs" was ignored.
+node_modules/@mui/material/Alert/Alert.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Alert/Alert.mjs" was ignored.
+node_modules/@mui/material/Autocomplete/Autocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Autocomplete/Autocomplete.mjs" was ignored.
+node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs" was ignored.
+node_modules/@mui/material/utils/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEnhancedEffect.mjs" was ignored.
+node_modules/@mui/material/utils/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useId.mjs" was ignored.
+node_modules/@mui/material/utils/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useControlled.mjs" was ignored.
+node_modules/@mui/material/utils/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEventCallback.mjs" was ignored.
+node_modules/@mui/material/utils/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useForkRef.mjs" was ignored.
+node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs" was ignored.
+node_modules/@mui/material/Badge/Badge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/Badge.mjs" was ignored.
+node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs" was ignored.
+node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs" was ignored.
+node_modules/@mui/material/Button/Button.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Button/Button.mjs" was ignored.
+node_modules/@mui/material/Card/Card.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Card/Card.mjs" was ignored.
+node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs" was ignored.
+node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs" was ignored.
+node_modules/@mui/material/CardContent/CardContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardContent/CardContent.mjs" was ignored.
+node_modules/@mui/material/CardHeader/CardHeader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardHeader/CardHeader.mjs" was ignored.
+node_modules/@mui/material/Chip/Chip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Chip/Chip.mjs" was ignored.
+node_modules/@mui/material/ButtonBase/ButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/ButtonBase.mjs" was ignored.
+node_modules/@mui/material/CardActions/CardActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActions/CardActions.mjs" was ignored.
+node_modules/@mui/material/Checkbox/Checkbox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Checkbox/Checkbox.mjs" was ignored.
+node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs" was ignored.
+node_modules/@mui/material/CardActionArea/CardActionArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActionArea/CardActionArea.mjs" was ignored.
+node_modules/@mui/material/CssBaseline/CssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CssBaseline/CssBaseline.mjs" was ignored.
+node_modules/@mui/material/Collapse/Collapse.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Collapse/Collapse.mjs" was ignored.
+node_modules/@mui/material/Fade/Fade.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fade/Fade.mjs" was ignored.
+node_modules/@mui/material/Divider/Divider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Divider/Divider.mjs" was ignored.
+node_modules/@mui/material/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Container/Container.mjs" was ignored.
+node_modules/@mui/material/FilledInput/FilledInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FilledInput/FilledInput.mjs" was ignored.
+node_modules/@mui/material/DialogContentText/DialogContentText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContentText/DialogContentText.mjs" was ignored.
+node_modules/@mui/material/CircularProgress/CircularProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CircularProgress/CircularProgress.mjs" was ignored.
+node_modules/@mui/material/FormGroup/FormGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormGroup/FormGroup.mjs" was ignored.
+node_modules/@mui/material/DialogActions/DialogActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogActions/DialogActions.mjs" was ignored.
+node_modules/@mui/material/DialogContent/DialogContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContent/DialogContent.mjs" was ignored.
+node_modules/@mui/material/Drawer/Drawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Drawer/Drawer.mjs" was ignored.
+node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs" was ignored.
+node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs" was ignored.
+node_modules/@mui/material/Fab/Fab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fab/Fab.mjs" was ignored.
+node_modules/@mui/material/DialogTitle/DialogTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogTitle/DialogTitle.mjs" was ignored.
+node_modules/@mui/material/utils/useSlot.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useSlot.mjs" was ignored.
+node_modules/@mui/material/CardMedia/CardMedia.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardMedia/CardMedia.mjs" was ignored.
+node_modules/@mui/material/Dialog/Dialog.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/Dialog.mjs" was ignored.
+node_modules/@mui/material/FormControl/FormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControl.mjs" was ignored.
+node_modules/@mui/material/ImageList/ImageList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageList.mjs" was ignored.
+node_modules/@mui/material/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grid/Grid.mjs" was ignored.
+node_modules/@mui/material/IconButton/IconButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/IconButton/IconButton.mjs" was ignored.
+node_modules/@mui/material/FormHelperText/FormHelperText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormHelperText/FormHelperText.mjs" was ignored.
+node_modules/@mui/material/Icon/Icon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Icon/Icon.mjs" was ignored.
+node_modules/@mui/material/FormLabel/FormLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormLabel/FormLabel.mjs" was ignored.
+node_modules/@mui/material/Grow/Grow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grow/Grow.mjs" was ignored.
+node_modules/@mui/material/ImageListItem/ImageListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItem/ImageListItem.mjs" was ignored.
+node_modules/@mui/material/InputBase/InputBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputBase/InputBase.mjs" was ignored.
+node_modules/@mui/material/Input/Input.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Input/Input.mjs" was ignored.
+node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/Person.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Person.mjs" was ignored.
+node_modules/@mui/material/InputLabel/InputLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputLabel/InputLabel.mjs" was ignored.
+node_modules/@mui/material/Link/Link.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Link/Link.mjs" was ignored.
+node_modules/@mui/material/LinearProgress/LinearProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/LinearProgress/LinearProgress.mjs" was ignored.
+node_modules/@mui/material/MobileStepper/MobileStepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MobileStepper/MobileStepper.mjs" was ignored.
+node_modules/@mui/material/NoSsr/NoSsr.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NoSsr/NoSsr.mjs" was ignored.
+node_modules/@mui/material/NativeSelect/NativeSelect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelect.mjs" was ignored.
+node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs" was ignored.
+node_modules/@mui/material/ListItemButton/ListItemButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemButton/ListItemButton.mjs" was ignored.
+node_modules/@mui/material/Modal/Modal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/Modal.mjs" was ignored.
+node_modules/@mui/material/MenuItem/MenuItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuItem/MenuItem.mjs" was ignored.
+node_modules/@mui/material/ListSubheader/ListSubheader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListSubheader/ListSubheader.mjs" was ignored.
+node_modules/@mui/material/MenuList/MenuList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuList.mjs" was ignored.
+node_modules/@mui/material/ListItemText/ListItemText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemText/ListItemText.mjs" was ignored.
+node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs" was ignored.
+node_modules/@mui/material/InputAdornment/InputAdornment.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputAdornment/InputAdornment.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/Close.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Close.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs" was ignored.
+node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs" was ignored.
+node_modules/@mui/material/List/List.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/List.mjs" was ignored.
+node_modules/@mui/material/Pagination/Pagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Pagination/Pagination.mjs" was ignored.
+node_modules/@mui/material/Menu/Menu.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Menu/Menu.mjs" was ignored.
+node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs" was ignored.
+node_modules/@mui/material/ListItem/ListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItem/ListItem.mjs" was ignored.
+node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs" was ignored.
+node_modules/@mui/material/Popover/Popover.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popover/Popover.mjs" was ignored.
+node_modules/@mui/material/Radio/Radio.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/Radio.mjs" was ignored.
+node_modules/@mui/material/RadioGroup/RadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroup.mjs" was ignored.
+node_modules/@mui/material/Portal/Portal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Portal/Portal.mjs" was ignored.
+node_modules/@mui/material/Select/Select.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/Select.mjs" was ignored.
+node_modules/@mui/material/Popper/Popper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/Popper.mjs" was ignored.
+node_modules/@mui/material/Paper/Paper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Paper/Paper.mjs" was ignored.
+node_modules/@mui/material/Skeleton/Skeleton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Skeleton/Skeleton.mjs" was ignored.
+node_modules/@mui/material/PaginationItem/PaginationItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/PaginationItem/PaginationItem.mjs" was ignored.
+node_modules/@mui/material/Badge/useBadge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/useBadge.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/Cancel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Cancel.mjs" was ignored.
+node_modules/@mui/material/useLazyRipple/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/index.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/CheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBox.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs" was ignored.
+node_modules/@mui/material/Slider/Slider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/Slider.mjs" was ignored.
+node_modules/@mui/material/Slide/Slide.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slide/Slide.mjs" was ignored.
+node_modules/@mui/material/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stack/Stack.mjs" was ignored.
+node_modules/@mui/material/Step/StepContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/StepContext.mjs" was ignored.
+node_modules/@mui/material/StepButton/StepButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepButton/StepButton.mjs" was ignored.
+node_modules/@mui/material/SpeedDial/SpeedDial.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDial/SpeedDial.mjs" was ignored.
+node_modules/@mui/material/SvgIcon/createSvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/createSvgIcon.mjs" was ignored.
+node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs" was ignored.
+node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs" was ignored.
+node_modules/@mui/material/Step/Step.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/Step.mjs" was ignored.
+node_modules/@mui/material/StepConnector/StepConnector.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepConnector/StepConnector.mjs" was ignored.
+node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs" was ignored.
+node_modules/@mui/material/Snackbar/Snackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/Snackbar.mjs" was ignored.
+node_modules/@mui/material/StepIcon/StepIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepIcon/StepIcon.mjs" was ignored.
+node_modules/@mui/material/transitions/useReducedMotion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/transitions/useReducedMotion.mjs" was ignored.
+node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs" was ignored.
+node_modules/@mui/material/Stepper/Stepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/Stepper.mjs" was ignored.
+node_modules/@mui/material/StepContent/StepContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepContent/StepContent.mjs" was ignored.
+node_modules/@mui/material/StepLabel/StepLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepLabel/StepLabel.mjs" was ignored.
+node_modules/@mui/material/SvgIcon/SvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/SvgIcon.mjs" was ignored.
+node_modules/@mui/material/Stepper/StepperContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/StepperContext.mjs" was ignored.
+node_modules/@mui/material/Table/Table.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Table.mjs" was ignored.
+node_modules/@mui/material/TableBody/TableBody.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableBody/TableBody.mjs" was ignored.
+node_modules/@mui/material/TableFooter/TableFooter.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableFooter/TableFooter.mjs" was ignored.
+node_modules/@mui/material/TableContainer/TableContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableContainer/TableContainer.mjs" was ignored.
+node_modules/@mui/material/Switch/Switch.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Switch/Switch.mjs" was ignored.
+node_modules/@mui/material/TableRow/TableRow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableRow/TableRow.mjs" was ignored.
+node_modules/@mui/material/TextField/TextField.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextField/TextField.mjs" was ignored.
+node_modules/@mui/material/Tabs/Tabs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/Tabs.mjs" was ignored.
+node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs" was ignored.
+node_modules/@mui/material/TablePagination/TablePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePagination/TablePagination.mjs" was ignored.
+node_modules/@mui/material/TableHead/TableHead.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableHead/TableHead.mjs" was ignored.
+node_modules/@mui/material/TableCell/TableCell.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableCell/TableCell.mjs" was ignored.
+node_modules/@mui/material/Tab/Tab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tab/Tab.mjs" was ignored.
+node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs" was ignored.
+node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs" was ignored.
+node_modules/@mui/material/Typography/Typography.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Typography/Typography.mjs" was ignored.
+node_modules/@mui/material/Toolbar/Toolbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Toolbar/Toolbar.mjs" was ignored.
+node_modules/@mui/material/Zoom/Zoom.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Zoom/Zoom.mjs" was ignored.
+node_modules/@mui/material/ToggleButton/ToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/ToggleButton.mjs" was ignored.
+node_modules/@mui/material/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Box/Box.mjs" was ignored.
+node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs" was ignored.
+node_modules/@mui/material/Modal/useModal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/useModal.mjs" was ignored.
+node_modules/@mui/material/utils/focusWithVisible.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/focusWithVisible.mjs" was ignored.
+node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs" was ignored.
+node_modules/@mui/utils/useId/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useId/useId.mjs" was ignored.
+node_modules/@mui/utils/useEventCallback/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEventCallback/useEventCallback.mjs" was ignored.
+node_modules/@mui/utils/useForkRef/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForkRef/useForkRef.mjs" was ignored.
+node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs" was ignored.
+node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs" was ignored.
+node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs" was ignored.
+node_modules/@mui/material/Tooltip/Tooltip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tooltip/Tooltip.mjs" was ignored.
+node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs" was ignored.
+node_modules/@mui/material/internal/SwitchBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/SwitchBase.mjs" was ignored.
+node_modules/@mui/material/Rating/Rating.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Rating/Rating.mjs" was ignored.
+node_modules/@mui/material/Dialog/DialogContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/DialogContext.mjs" was ignored.
+node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs" was ignored.
+node_modules/@mui/material/FormControl/FormControlContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControlContext.mjs" was ignored.
+node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+node_modules/@mui/material/ButtonBase/useButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/useButtonBase.mjs" was ignored.
+node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs" was ignored.
+node_modules/@mui/utils/useControlled/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useControlled/useControlled.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/FirstPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/FirstPage.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/LastPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/LastPage.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs" was ignored.
+node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs" was ignored.
+node_modules/@mui/utils/useSlotProps/useSlotProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useSlotProps/useSlotProps.mjs" was ignored.
+node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/Add.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Add.mjs" was ignored.
+node_modules/@mui/material/Slider/useSlider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/useSlider.mjs" was ignored.
+node_modules/@mui/material/ButtonBase/TouchRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/TouchRipple.mjs" was ignored.
+node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs" was ignored.
+node_modules/@mui/material/List/ListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/ListContext.mjs" was ignored.
+node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+node_modules/@mui/material/MenuList/MenuListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuListContext.mjs" was ignored.
+node_modules/@mui/material/Accordion/AccordionContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/AccordionContext.mjs" was ignored.
+node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs" was ignored.
+node_modules/@mui/material/Snackbar/useSnackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/useSnackbar.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/Warning.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Warning.mjs" was ignored.
+node_modules/@mui/material/Backdrop/Backdrop.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Backdrop/Backdrop.mjs" was ignored.
+node_modules/@mui/material/ImageList/ImageListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageListContext.mjs" was ignored.
+node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs" was ignored.
+node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs" was ignored.
+node_modules/@mui/private-theming/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/useTheme.mjs" was ignored.
+node_modules/@mui/material/internal/Transition.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/Transition.mjs" was ignored.
+node_modules/@mui/material/Popper/BasePopper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/BasePopper.mjs" was ignored.
+node_modules/@mui/material/Slider/SliderValueLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/SliderValueLabel.mjs" was ignored.
+node_modules/@mui/material/Radio/RadioButtonIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/RadioButtonIcon.mjs" was ignored.
+node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs" was ignored.
+node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs" was ignored.
+node_modules/@mui/material/Select/SelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/SelectInput.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs" was ignored.
+node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs" was ignored.
+node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs" was ignored.
+node_modules/@mui/material/Table/TableContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/TableContext.mjs" was ignored.
+node_modules/@mui/material/Tabs/ScrollbarSize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/ScrollbarSize.mjs" was ignored.
+node_modules/@mui/material/Table/Tablelvl2Context.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Tablelvl2Context.mjs" was ignored.
+node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs" was ignored.
+node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs" was ignored.
+node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/Star.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Star.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/StarBorder.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/StarBorder.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs" was ignored.
+node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs" was ignored.
+node_modules/@mui/utils/useTimeout/useTimeout.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useTimeout/useTimeout.mjs" was ignored.
+node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs" was ignored.
+node_modules/@mui/material/ButtonBase/Ripple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/Ripple.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs" was ignored.
+node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs" was ignored.
+node_modules/@mui/private-theming/useTheme/ThemeContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/ThemeContext.mjs" was ignored.
+node_modules/@mui/utils/useLazyRef/useLazyRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useLazyRef/useLazyRef.mjs" was ignored.
+node_modules/@mui/utils/useOnMount/useOnMount.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useOnMount/useOnMount.mjs" was ignored.
+node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs" was ignored.
+✓ 1143 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist-build.s4CzVX/index.html                                                 0.83 kB │ gzip:   0.47 kB
+../dist-build.s4CzVX/assets/mona-sans-vietnamese-500-normal-D5uyRgRh.woff2      4.40 kB
+../dist-build.s4CzVX/assets/mona-sans-vietnamese-400-normal-Bnau2CLm.woff2      4.41 kB
+../dist-build.s4CzVX/assets/mona-sans-vietnamese-600-normal-H15QO8_e.woff2      4.42 kB
+../dist-build.s4CzVX/assets/mona-sans-vietnamese-400-normal-CqhFJi2d.woff       6.10 kB
+../dist-build.s4CzVX/assets/mona-sans-vietnamese-500-normal-CEBkARC3.woff       6.11 kB
+../dist-build.s4CzVX/assets/mona-sans-vietnamese-600-normal-CSUGlkn-.woff       6.12 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-ext-400-normal-BwhSUGox.woff2       8.88 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-ext-600-normal-BQP2yqCw.woff2       8.88 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-ext-500-normal-Cxyf1Dy_.woff2       8.90 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-ext-400-normal-CDNMqcO0.woff       11.72 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-ext-500-normal-C8wyNoyf.woff       11.73 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-ext-600-normal-zG757KrV.woff       11.74 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-600-normal-D3kMOEdx.woff2          20.82 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-400-normal-CwTt76Nb.woff2          20.94 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-500-normal-D4gjcAEH.woff2          20.96 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-600-normal-DrhsX45A.woff           26.16 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-400-normal-DbL9V62D.woff           26.16 kB
+../dist-build.s4CzVX/assets/mona-sans-latin-500-normal-B6hf8f-Q.woff           26.20 kB
+../dist-build.s4CzVX/assets/monaspace-neon-latin-400-normal-BZtV1wRa.woff2     44.48 kB
+../dist-build.s4CzVX/assets/monaspace-neon-latin-600-normal-BVZIHbcX.woff2     44.63 kB
+../dist-build.s4CzVX/assets/monaspace-neon-latin-600-normal-De8kyBBo.woff      49.12 kB
+../dist-build.s4CzVX/assets/monaspace-neon-latin-400-normal-DVFelWsN.woff      49.36 kB
+../dist-build.s4CzVX/assets/main.js                                         2,275.81 kB │ gzip: 442.50 kB
+✓ built in 4.89s
+Built /tmp/ziggy-tests/graft-run-iZdcnO/build/bin/graft
+--- root-cause-stage-subdirectory
+Created the test repo at /tmp/ziggy-tests/graft-root-cause-stage-subdirectory-9gklBG/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+EXPERIMENT: opening /tmp/ziggy-tests/graft-root-cause-stage-subdirectory-9gklBG/repo as the repo
+CHANGES SUMMARY: 2 files, 0 staged
+UNSTAGED HEADING: Unstaged (2)
+ROW change-unstaged-notes.txt exists: true
+DIFF PANE exists: true
+DIFF TEXT: diff --git a/notes.txt b/notes.txtindex f76ea96..418c57d 100644--- a/notes.txt+++ b/notes.txt@@ -1 +1 @@1−The second note.1+The changed note.
+AFTER STAGE: staged row = true, error toast = false
+CHANGES SUMMARY AFTER: 2 files, 1 staged
+APP LOG DIR: /tmp/ziggy-tests/graft-root-cause-stage-subdirectory-9gklBG/data/au.com.codecapers.graft/logs
+LOG graft-2026-12-11T21-12-12-2210720-errors.log:
+--- Error Log Start ---
+LOG graft-2026-12-11T21-12-12-2210720.log:
+--- Log Start ---
+[2026-12-11T21:12:12.375Z] [INFO] The state file /tmp/ziggy-tests/graft-root-cause-stage-subdirectory-9gklBG/state/state.json does not exist yet, so the app starts with an empty state.
+RESULT: staged the file, as expected
+PASSED: root-cause-stage-subdirectory
+Passed 1, failed 0.

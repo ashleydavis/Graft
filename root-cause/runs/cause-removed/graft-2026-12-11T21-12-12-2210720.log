@@ -1,0 +1,14 @@
+================================================================================
+Graft
+Started: 2026-12-11T21:12:12.375Z
+Working Directory: /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo
+================================================================================
+
+--- System Information ---
+Platform: linux
+Architecture: x64
+OS Release: 7.0.0-44-generic
+Zig Version: 0.16.0
+
+--- Log Start ---
+[2026-12-11T21:12:12.375Z] [INFO] The state file /tmp/ziggy-tests/graft-root-cause-stage-subdirectory-9gklBG/state/state.json does not exist yet, so the app starts with an empty state.

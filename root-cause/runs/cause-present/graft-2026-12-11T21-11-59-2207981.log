@@ -1,0 +1,18 @@
+================================================================================
+Graft
+Started: 2026-12-11T21:11:59.626Z
+Working Directory: /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo
+================================================================================
+
+--- System Information ---
+Platform: linux
+Architecture: x64
+OS Release: 7.0.0-44-generic
+Zig Version: 0.16.0
+
+--- Log Start ---
+[2026-12-11T21:11:59.626Z] [INFO] The state file /tmp/ziggy-tests/graft-root-cause-stage-subdirectory-N8PCQa/state/state.json does not exist yet, so the app starts with an empty state.
+[2026-12-11T21:12:04.078Z] [TOOL] == [Worker 1] git stderr ==
+fatal: pathspec 'notes.txt' did not match any files
+
+[2026-12-11T21:12:04.078Z] [ERROR] [Worker 1] git add exited with an error, so the file was not staged.

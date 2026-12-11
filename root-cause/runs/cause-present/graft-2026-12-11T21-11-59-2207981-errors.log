@@ -1,0 +1,16 @@
+================================================================================
+Graft (errors)
+Started: 2026-12-11T21:11:59.626Z
+Working Directory: /home/ash/projects/git-client/playbook/project/worktrees/tmp-root-cause-stage-todo
+================================================================================
+
+--- System Information ---
+Platform: linux
+Architecture: x64
+OS Release: 7.0.0-44-generic
+Zig Version: 0.16.0
+
+If this file contains nothing below, it means there were no errors.
+
+--- Error Log Start ---
+[2026-12-11T21:12:04.078Z] [ERROR] [Worker 1] git add exited with an error, so the file was not staged.
