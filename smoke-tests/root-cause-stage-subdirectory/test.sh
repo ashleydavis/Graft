@@ -4,8 +4,8 @@
 # then stages a file the changes pane lists. Prints what the app shows and what git said, and
 # copies the app's log to $ROOT_CAUSE_OUT when it is set. ROOT_CAUSE_EXPECT names the outcome the
 # run must have: fail (the stage fails) or pass (the stage works). It defaults to fail.
-# ROOT_CAUSE_OPEN names the directory opened as the repo. It defaults to the test repo's docs
-# directory, which is inside the repo but is not its top level.
+# ROOT_CAUSE_OPEN names the directory opened as the repo: top for the test repo itself, or a path,
+# defaulting to the test repo's docs directory, which is inside the repo but not its top level.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -19,7 +19,11 @@ printf 'The changed note.\n' > "$repo/notes.txt" || fail "could not change notes
 mkdir -p "$repo/docs" || fail "could not create the docs directory"
 printf 'A note in the subdirectory.\n' > "$repo/docs/keep.txt" || fail "could not write docs/keep.txt"
 
-open_target="${ROOT_CAUSE_OPEN:-$repo/docs}"
+if [ "${ROOT_CAUSE_OPEN:-inside}" = "top" ]; then
+    open_target="$repo"
+else
+    open_target="${ROOT_CAUSE_OPEN:-$repo/docs}"
+fi
 echo "EXPERIMENT: opening $open_target as the repo"
 
 start_app_on_start_page
