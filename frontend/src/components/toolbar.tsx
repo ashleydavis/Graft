@@ -1,11 +1,9 @@
 //
-// The toolbar: the row of Git actions along the top of the window, under the top bar, while a repo
-// is open, with the Pull and Push buttons, and the handlers of the Pull and Push actions their
-// shortcuts run.
+// The toolbar: the group of Git actions in the middle of the top bar while a repo is open, with the
+// Pull and Push buttons, and the handlers of the Pull and Push actions their shortcuts run.
 //
 
 import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
-import { Paper, Toolbar as MuiToolbar } from "@mui/material";
 import { JSX, ReactElement, useEffect, useRef, useState } from "react";
 import type { IActionInfo } from "ziggy";
 import { findShortcutKeys, PULL_ACTION, PUSH_ACTION, runToolbarTask, ToolbarTaskType } from "../lib/toolbar";
@@ -71,19 +69,19 @@ export interface IToolbarProps {
 }
 
 //
-// Shows the toolbar while a repo is open, as the style guide's toolbar is drawn: a dense
-// MaterialUI toolbar in an outlined panel across the window, with the Pull button (a down arrow)
-// and the Push button (an up arrow). Each is a progress icon button, which shows a spinner and is
-// disabled while its task runs, with a tooltip naming it and its keys, read from Ziggy's action
-// list. While no repo is open it shows nothing. It registers the handlers of the Pull and Push
-// actions for as long as the window is open, whether or not a repo is open, because Ziggy refuses
-// to run an action with no handler. A key does what its button's click does, and while no repo is
-// open or its task already runs it leaves Graft as it was. Each task runs git in the open repo and
-// is queued under the source the Git commands panel shows. When it ends, the repo explorer reads
-// the commits again, and a failure shows git's error text in an error toast. It sits inside the
-// layout's toasts, which show the error.
+// Shows the toolbar while a repo is open, for the middle of the top bar: a group with the toolbar
+// role holding the Pull button (a down arrow) and the Push button (an up arrow), the style guide's
+// toolbar buttons. Each is a progress icon button, which shows a spinner and is disabled while its
+// task runs, with a tooltip naming it and its keys, read from Ziggy's action list. While no repo
+// is open it shows nothing. It registers the handlers of the Pull and Push actions for as long as
+// the window is open, whether or not a repo is open, because Ziggy refuses to run an action with no
+// handler. A key does what its button's click does, and while no repo is open or its task already
+// runs it leaves Graft as it was. Each task runs git in the open repo and is queued under the
+// source the Git commands panel shows. When it ends, the repo explorer reads the commits again,
+// and a failure shows git's error text in an error toast. It sits inside the layout's toasts,
+// which show the error.
 //
-export function Toolbar({ gitCommandsSource }: IToolbarProps): JSX.Element | null {
+export function Toolbar({ gitCommandsSource }: IToolbarProps): JSX.Element | undefined {
     const { repoPath, countSync } = useRepo();
     const { showError } = useToasts();
     const [isPulling, setIsPulling] = useState(false);
@@ -146,8 +144,14 @@ export function Toolbar({ gitCommandsSource }: IToolbarProps): JSX.Element | nul
     // registered once, when the toolbar is first shown, so they reach the open repo, the source
     // and whether a task runs through this rather than being registered again on every change.
     //
-    const latestRef = useRef({ pull, push });
-    latestRef.current = { pull, push };
+    const latestRef = useRef({
+        pull,
+        push,
+    });
+    latestRef.current = {
+        pull,
+        push,
+    };
 
     useEffect(() => {
         window.ziggy.registerAction(PULL_ACTION, () => latestRef.current.pull());
@@ -159,18 +163,16 @@ export function Toolbar({ gitCommandsSource }: IToolbarProps): JSX.Element | nul
     }, []);
 
     if (repoPath === undefined) {
-        return null;
+        return undefined;
     }
     return (
-        <Paper data-id="toolbar" variant="outlined" square={true} className="shrink-0 border-x-0 border-t-0">
-            <MuiToolbar variant="dense" disableGutters={true} role="toolbar" aria-label="Repository actions" className="gap-[var(--space-1)] px-[var(--space-2)]">
-                <ToolbarTooltip label="Pull" keys={findShortcutKeys(actions, PULL_ACTION)} dataId="toolbar-pull-tooltip">
-                    <ProgressIconButton dataId="toolbar-pull" label="Pull" icon={faArrowDown} runningText="Pulling" isRunning={isPulling} onClick={pull} />
-                </ToolbarTooltip>
-                <ToolbarTooltip label="Push" keys={findShortcutKeys(actions, PUSH_ACTION)} dataId="toolbar-push-tooltip">
-                    <ProgressIconButton dataId="toolbar-push" label="Push" icon={faArrowUp} runningText="Pushing" isRunning={isPushing} onClick={push} />
-                </ToolbarTooltip>
-            </MuiToolbar>
-        </Paper>
+        <div data-id="toolbar" role="toolbar" aria-label="Repository actions" className="flex items-center gap-[var(--space-1)]">
+            <ToolbarTooltip label="Pull" keys={findShortcutKeys(actions, PULL_ACTION)} dataId="toolbar-pull-tooltip">
+                <ProgressIconButton dataId="toolbar-pull" label="Pull" icon={faArrowDown} runningText="Pulling" isRunning={isPulling} onClick={pull} />
+            </ToolbarTooltip>
+            <ToolbarTooltip label="Push" keys={findShortcutKeys(actions, PUSH_ACTION)} dataId="toolbar-push-tooltip">
+                <ProgressIconButton dataId="toolbar-push" label="Push" icon={faArrowUp} runningText="Pushing" isRunning={isPushing} onClick={push} />
+            </ToolbarTooltip>
+        </div>
     );
 }

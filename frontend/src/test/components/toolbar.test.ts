@@ -118,8 +118,8 @@ function buttonWithDataId(dataId: string): HTMLButtonElement {
 }
 
 //
-// Ends the queued task with the id as the result says, through the listener the toolbar added, as
-// Ziggy does when a task ends.
+// Ends the queued task with the id with the result given, through the listener the toolbar added,
+// as Ziggy does when a task ends.
 //
 function completeTask(ziggy: IToolbarZiggy, taskId: string, result: Omit<ITaskResult, "taskId" | "type" | "inputs">): void {
     act(() => {
@@ -162,13 +162,12 @@ describe("Toolbar", () => {
         expect(ziggy.addTask).not.toHaveBeenCalled();
     });
 
-    test("shows a toolbar with the Pull and Push buttons and their arrows while a repo is open", async () => {
+    test("shows a toolbar group with the Pull and Push buttons and their arrows while a repo is open", async () => {
         await renderToolbar("/repos/graft", actionList);
         const toolbar = elementWithDataId("toolbar");
-        const row = toolbar?.querySelector("[role=\"toolbar\"]");
-        expect(row?.getAttribute("aria-label")).toBe("Repository actions");
-        expect(row?.classList.contains("MuiToolbar-dense")).toBe(true);
-        expect(toolbar?.classList.contains("MuiPaper-outlined")).toBe(true);
+        expect(toolbar?.getAttribute("role")).toBe("toolbar");
+        expect(toolbar?.getAttribute("aria-label")).toBe("Repository actions");
+        expect(toolbar?.querySelectorAll("button").length).toBe(2);
         const pull = buttonWithDataId("toolbar-pull");
         const push = buttonWithDataId("toolbar-push");
         expect(pull.getAttribute("aria-label")).toBe("Pull");

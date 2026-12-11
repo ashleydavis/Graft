@@ -150,6 +150,26 @@ export interface ITrailWidths {
 }
 
 //
+// Works out the width in pixels of the trail drawn in full: every step and the chevron between
+// each two.
+//
+export function trailFullWidthPx(widths: ITrailWidths): number {
+    let widthPx = widths.separatorWidthPx * Math.max(0, widths.stepWidthsPx.length - 1);
+    for (const stepWidthPx of widths.stepWidthsPx) {
+        widthPx += stepWidthPx;
+    }
+    return widthPx;
+}
+
+//
+// Works out the least width in pixels the trail keeps in the top bar: the whole trail when it fits
+// the room it has, or all of that room when it does not, so the steps it shows have that room.
+//
+export function trailMinWidthPx(widths: ITrailWidths, roomPx: number): number {
+    return Math.min(trailFullWidthPx(widths), roomPx);
+}
+
+//
 // Works out how many of the steps after the first the trail collapses into one step, so the
 // trail fits trailWidthPx on one line. It collapses none when the trail fits. Otherwise it
 // collapses the steps after the first one at a time, so the steps nearest the page being shown
@@ -159,10 +179,7 @@ export interface ITrailWidths {
 //
 export function collapsedStepCount(widths: ITrailWidths, trailWidthPx: number): number {
     const stepCount = widths.stepWidthsPx.length;
-    let shownWidthPx = widths.separatorWidthPx * (stepCount - 1);
-    for (const stepWidthPx of widths.stepWidthsPx) {
-        shownWidthPx += stepWidthPx;
-    }
+    let shownWidthPx = trailFullWidthPx(widths);
     if (shownWidthPx <= trailWidthPx) {
         return 0;
     }

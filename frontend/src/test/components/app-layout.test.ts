@@ -1,12 +1,12 @@
 //
 // Tests the app's layout: renders it as the root of a router with a mock page and checks it
-// lays out the top bar, the toolbar while a repo is open, the left sidebar, the main content area
-// holding the page and the right sidebar, that the toolbar queues its tasks under the page shown
-// or the active pane, whose commands the Git commands panel shows, that the Keyboard Shortcuts
-// action and the top bar's keyboard shortcuts button show the keyboard shortcuts overlay over it,
-// that the overlay lists the keys of the pane the page makes active first, that the left sidebar
-// starts expanded and the right sidebar closed, that the top bar's buttons minimise and expand the left sidebar and slide the right
-// sidebar in and out, that both sidebars
+// lays out the top bar, the toolbar in its middle while a repo is open, the left sidebar, the main
+// content area holding the page and the right sidebar, that the toolbar queues its tasks under the
+// page shown or the active pane, whose commands the Git commands panel shows, that the Keyboard
+// Shortcuts action and the top bar's keyboard shortcuts button show the keyboard shortcuts overlay
+// over it, that the overlay lists the keys of the pane the page makes active first, that the left
+// sidebar starts expanded and the right sidebar closed, that the top bar's buttons minimise and
+// expand the left sidebar and slide the right sidebar in and out, that both sidebars
 // are saved in Graft's state file and restored from it, that the top bar's breadcrumb trail
 // follows the page shown and its drop-down opens another page and that the right sidebar shows the
 // Git commands the page shown has run. It checks the trail ends with the pane steps the repo
@@ -27,12 +27,12 @@ import { IFakeActionZiggy, makeFakeActionZiggy } from "../fake-action-ziggy";
 import { elementWithDataId, renderAppLayout, renderAppLayoutWithZiggy, renderFakedAppLayout, sendTaskEvent, taskEventListeners } from "../render-app-layout";
 
 describe("AppLayout", () => {
-    test("puts the top bar above the toolbar and the toolbar above the left sidebar, the main content area and the right sidebar, in that order", async () => {
+    test("puts the top bar, with the toolbar in its middle, above the left sidebar, the main content area and the right sidebar, in that order", async () => {
         const container = await renderAppLayout("/repos/graft");
         const layout = elementWithDataId(container, "app-layout");
         expect(layout?.children[0]).toBe(elementWithDataId(container, "top-bar"));
-        expect(layout?.children[1]).toBe(elementWithDataId(container, "toolbar"));
-        const row = layout?.children[2];
+        expect(elementWithDataId(container, "toolbar")?.parentElement).toBe(elementWithDataId(container, "top-bar-middle"));
+        const row = layout?.children[1];
         expect(row?.children[0]).toBe(elementWithDataId(container, "left-sidebar"));
         expect(row?.children[1]).toBe(elementWithDataId(container, "main-content"));
         expect(row?.children[2]).toBe(elementWithDataId(container, "right-sidebar"));
@@ -365,11 +365,10 @@ describe("AppLayout with no repo open", () => {
         expect(elementWithDataId(container, "breadcrumb-page")?.textContent).toBe("About");
     });
 
-    test("shows no toolbar, so the left sidebar, the main content area and the right sidebar sit under the top bar", async () => {
+    test("shows no toolbar, so the middle of the top bar is empty", async () => {
         const container = await renderAppLayout(undefined);
-        const layout = elementWithDataId(container, "app-layout");
         expect(elementWithDataId(container, "toolbar")).toBeUndefined();
-        expect(layout?.children[1]?.children[0]).toBe(elementWithDataId(container, "left-sidebar"));
+        expect(elementWithDataId(container, "top-bar-middle")?.children.length).toBe(0);
     });
 });
 

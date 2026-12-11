@@ -2,12 +2,12 @@
 
 ## Overview
 
-The toolbar is the row of Git actions along the top of Graft's window, as the style guide's toolbar draws it. It holds the Pull button and the Push button, so the user can bring the open repo's branch up to date with its remote and send their commits to it without leaving Graft.
+The toolbar is the group of Git actions in the middle of Graft's top bar. It holds the Pull button and the Push button, so the user can bring the open repo's branch up to date with its remote and send their commits to it without leaving Graft.
 
 ## Behaviour
 
-- While a repo is open, the toolbar runs across the window under the top bar, above the left sidebar, the main content area and the right sidebar (see [layout](../layout/detail.md)). While no repo is open the toolbar is hidden.
-- The toolbar is the style guide's toolbar: a dense MaterialUI toolbar in an outlined panel, with the toolbar role and the name "Repository actions". It holds the Pull button and then the Push button.
+- While a repo is open, the toolbar sits in the middle of the top bar, centred in the window while the trail fits its half of the bar, with the breadcrumb trail to its left and the keyboard shortcuts, theme and right sidebar buttons to its right (see [layout](../layout/detail.md)). When the trail needs more room, the toolbar moves right to give it room, up to the buttons on the right. While no repo is open the toolbar is hidden.
+- The toolbar is a group with the toolbar role and the name "Repository actions". It holds the Pull button and then the Push button.
 - Each button is the style guide's small square icon button: Pull shows a down arrow and Push an up arrow. Each button's name is its aria-label.
 - Each button's tooltip is the style guide's tooltip with a shortcut: "Pull" followed by its keys, Ctrl+Shift+L, and "Push" followed by its keys, Ctrl+Shift+K, in the code font and fainter. The keys are read from Ziggy's action list, so they show as the platform shows them (`⇧⌘L` and `⇧⌘K` on macOS). When the action list cannot be read, the tooltips show the names alone and the reason is logged.
 - Pull runs `git pull --rebase` in the open repo, so the branch's own commits go on top of the commits pulled. Push runs `git push` in the open repo. Each goes through its own wrapper on Graft's Git interface (`pull` and `push`) and runs in a Ziggy task on a worker thread.
@@ -20,7 +20,7 @@ The toolbar is the row of Git actions along the top of Graft's window, as the st
 
 ## Acceptance criteria
 
-- [x] While a repo is open, a toolbar runs along the top of the window, under the top bar, as in the style guide's toolbar, with a Pull button (down arrow) and a Push button (up arrow). While no repo is open the toolbar is hidden.
+- [x] While a repo is open, the toolbar sits in the middle of the top bar, centred while the trail fits its half, with the breadcrumb trail on its left and the other buttons on its right, with a Pull button (down arrow) and a Push button (up arrow). While no repo is open the toolbar is hidden.
 - [x] Each button's tooltip names the action and its key, as the style guide's tooltip with a shortcut shows it: "Pull" with Ctrl+Shift+L and "Push" with Ctrl+Shift+K.
 - [x] Pull runs `git pull --rebase` in the open repo. Push runs `git push` in the open repo.
 - [x] Each runs in a Ziggy task through its own wrapper on the Git interface, never on the backend's main thread or the UI thread.

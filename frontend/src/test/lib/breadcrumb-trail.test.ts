@@ -3,10 +3,11 @@
 // other path, with the repo explorer's pane steps after its page step. Works out the pane steps for
 // each combination of open panes. Checks which steps are drop-downs, which option is ticked, how
 // the repo's name is read from its path, how long steps are cut short, how the search narrows
-// options and how many steps collapse for the room the trail has.
+// options, how many steps collapse for the room the trail has, how wide the whole trail is and the
+// least width it keeps for its room.
 //
 
-import { BRANCH_STEP_DATA_ID, clipStepLabel, COLLAPSED_STEP_WIDTH_PX, collapsedStepCount, explorerPaneSteps, fileStep, ITrailOption, ITrailStep, ITrailWidths, pageTrail, repoName, searchMatches } from "../../lib/breadcrumb-trail";
+import { BRANCH_STEP_DATA_ID, clipStepLabel, COLLAPSED_STEP_WIDTH_PX, collapsedStepCount, explorerPaneSteps, fileStep, ITrailOption, ITrailStep, ITrailWidths, pageTrail, repoName, searchMatches, trailFullWidthPx, trailMinWidthPx } from "../../lib/breadcrumb-trail";
 import { branchLink, COMMIT_DETAILS_PATH, initialRepoExplorerState, tagLink } from "../../lib/repo-explorer";
 
 //
@@ -494,5 +495,36 @@ describe("collapsedStepCount", () => {
             stepWidthsPx: [],
             separatorWidthPx: 0,
         }, 0)).toBe(0);
+    });
+});
+
+describe("trailFullWidthPx", () => {
+    test("adds every step and the chevron between each two", () => {
+        expect(trailFullWidthPx(fiveStepWidths)).toBe(490);
+    });
+
+    test("is the step's own width for a trail of one step", () => {
+        expect(trailFullWidthPx({
+            stepWidthsPx: [50],
+            separatorWidthPx: 20,
+        })).toBe(50);
+    });
+
+    test("is zero for a trail with no steps", () => {
+        expect(trailFullWidthPx({
+            stepWidthsPx: [],
+            separatorWidthPx: 20,
+        })).toBe(0);
+    });
+});
+
+describe("trailMinWidthPx", () => {
+    test("is the whole trail when it fits the room", () => {
+        expect(trailMinWidthPx(fiveStepWidths, 1000)).toBe(490);
+        expect(trailMinWidthPx(fiveStepWidths, 490)).toBe(490);
+    });
+
+    test("is the room when the trail does not fit it", () => {
+        expect(trailMinWidthPx(fiveStepWidths, 300)).toBe(300);
     });
 });

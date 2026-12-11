@@ -4,8 +4,11 @@
 # Creates a test repo of the smoke test's own with a bare repo in the test's temporary directory as
 # its remote, and adds a commit to the remote from a second clone. Starts the real app with remote
 # control on and checks the toolbar is hidden while no repo is open. Opens the repo with the
-# welcome page's Open repo button, opens the commit pane and clicks Pull: it checks the commit pane
-# lists the commit pulled and the Git commands panel lists `git pull --rebase`. Then it commits in
+# welcome page's Open repo button and checks the toolbar sits between the breadcrumb trail and the
+# keyboard shortcuts button, moved right so the repo explorer page's whole trail shows, and centred
+# in the top bar on the About page, whose trail is short. Opens the commit pane and clicks Pull: it
+# checks the commit pane lists the commit pulled and the Git commands panel lists
+# `git pull --rebase`. Then it commits in
 # the test repo, adds a pre-push hook that waits for a file the test creates and clicks Push: it
 # checks the Push button shows its spinner while the hook waits, then that the remote has the
 # commit, the spinner has gone and the Git commands panel lists `git push`. See test.md.
@@ -38,6 +41,33 @@ git -C "$second" push --quiet origin main || fail "could not push the second clo
 pulled_hash="$(git -C "$second" rev-parse HEAD)" || fail "could not read the commit to pull"
 
 #
+# Checks the toolbar sits in the middle part of the top bar, with the breadcrumb trail to its left
+# and the keyboard shortcuts button to its right, none of them overlapping.
+#
+check_toolbar_between_trail_and_buttons() {
+    wait_for_in_view_of toolbar top-bar-middle 30
+    local toolbar_left toolbar_right trail_left trail_right shortcuts_left shortcuts_right
+    read -r toolbar_left toolbar_right <<< "$(bounds_of toolbar)"
+    read -r trail_left trail_right <<< "$(bounds_of breadcrumb-trail)"
+    read -r shortcuts_left shortcuts_right <<< "$(bounds_of shortcuts-button)"
+    [ "$trail_right" -le "$toolbar_left" ] || fail "the breadcrumb trail ($trail_left to $trail_right) is not to the left of the toolbar ($toolbar_left to $toolbar_right)"
+    [ "$toolbar_right" -le "$shortcuts_left" ] || fail "the keyboard shortcuts button ($shortcuts_left to $shortcuts_right) is not to the right of the toolbar ($toolbar_left to $toolbar_right)"
+}
+
+#
+# Checks the toolbar sits between the trail and the keyboard shortcuts button with its middle
+# within 2 pixels of the top bar's middle, so the Pull and Push buttons are centred in the window.
+#
+check_toolbar_centred_in_top_bar() {
+    check_toolbar_between_trail_and_buttons
+    local toolbar_left toolbar_right bar_left bar_right
+    read -r toolbar_left toolbar_right <<< "$(bounds_of toolbar)"
+    read -r bar_left bar_right <<< "$(bounds_of top-bar)"
+    local offset=$(( (toolbar_left + toolbar_right) - (bar_left + bar_right) ))
+    [ "${offset#-}" -le 4 ] || fail "the toolbar ($toolbar_left to $toolbar_right) is not centred in the top bar ($bar_left to $bar_right)"
+}
+
+#
 # Waits until the remote's main branch points at the commit, and fails with where it points when it
 # never does. Usage: wait_for_remote_main <hash>
 #
@@ -63,6 +93,18 @@ open_repo_with_button "$repo"
 wait_for_element toolbar 30
 wait_for_element toolbar-pull 30
 wait_for_element toolbar-push 30
+
+# The repo explorer page's trail is longer than half the window has room for, so the toolbar moves
+# right to give it room, and the trail shows every step. The About page's trail is short, so the
+# toolbar is centred.
+check_toolbar_between_trail_and_buttons
+wait_for_text breadcrumb-page "Repo explorer" 30
+wait_for_missing_element breadcrumb-collapsed 5
+open_sidebar_page about
+wait_for_text breadcrumb-page "About" 30
+check_toolbar_centred_in_top_bar
+open_sidebar_page repo-explorer
+wait_for_element repo-details-pane 30
 
 open_commit_pane
 wait_for_text commit-list "Change the note" 30

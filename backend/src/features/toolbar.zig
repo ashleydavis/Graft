@@ -31,7 +31,7 @@ pub const actions: []const ziggy.action.Action = &.{
 
 //
 // The pull and push tasks, each run with the real Git interface function on a worker thread, so
-// git's network work never holds up the backend's main thread or the UI thread.
+// the backend's main thread and the UI thread keep running while git works with the remote.
 //
 pub const tasks = .{
     .pull = pull_task.pull_task_handler(git_interface.run_git),

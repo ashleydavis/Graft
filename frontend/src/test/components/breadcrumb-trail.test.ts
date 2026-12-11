@@ -10,8 +10,9 @@
 // Last it lays the trail out at set widths, since jsdom lays nothing out, and checks the steps
 // between the first and last collapse into one step only as far as they must, that the collapsed
 // step's list shows them in order and closes on Escape, that only the trail with every middle step
-// collapsed lets its steps shrink and that the trail measures itself again when the window
-// changes size or its steps change.
+// collapsed lets its steps shrink, that it collapses to fit the room it is given and keeps the
+// width of its steps, up to that room, as its least width and that the trail measures itself again
+// when the window changes size or its steps change.
 //
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -53,6 +54,13 @@ const trail: ITrailStep[] = [
 ];
 
 //
+// Gives the trail the room its own element is laid out with, as a trail on its own has.
+//
+function navWidth(nav: HTMLElement): number {
+    return nav.getBoundingClientRect().width;
+}
+
+//
 // Renders the trail with the steps and a Jest mock for opening a page, then returns the mock.
 //
 function renderTrail(steps: ITrailStep[]): jest.Mock {
@@ -60,6 +68,7 @@ function renderTrail(steps: ITrailStep[]): jest.Mock {
     render(createElement(BreadcrumbTrail, {
         steps,
         onNavigate,
+        measureRoom: navWidth,
     }));
     return onNavigate;
 }
@@ -409,6 +418,31 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
         expect(elementWithDataId("breadcrumb-trail")?.querySelector("ol")?.classList.contains("flex-nowrap")).toBe(true);
     });
 
+    test("keeps the width of its steps as its least width when the trail fits its room", () => {
+        layOutTrail(700);
+        renderTrail(fullTrail);
+        expect(elementWithDataId("breadcrumb-trail")?.style.minWidth).toBe("630px");
+    });
+
+    test("takes its width from its room, never from its steps, so the steps drawn in full to be measured never widen the top bar", () => {
+        layOutTrail(700);
+        renderTrail(fullTrail);
+        expect(elementWithDataId("breadcrumb-trail")?.classList.contains("[contain:inline-size]")).toBe(true);
+    });
+
+    test("collapses to fit the room measureRoom gives, not its own width, and keeps that room as its least width", () => {
+        layOutTrail(100);
+        const measureRoom = jest.fn().mockReturnValue(540);
+        render(createElement(BreadcrumbTrail, {
+            steps: fullTrail,
+            onNavigate: jest.fn(),
+            measureRoom,
+        }));
+        expect(measureRoom).toHaveBeenCalledWith(elementWithDataId("breadcrumb-trail"));
+        expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-collapsed", "breadcrumb-pane-repo-details", "breadcrumb-pane-commits", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
+        expect(elementWithDataId("breadcrumb-trail")?.style.minWidth).toBe("540px");
+    });
+
     test("collapses only the step after the first when that is enough", () => {
         layOutTrail(540);
         renderTrail(fullTrail);
@@ -496,11 +530,13 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
         const { rerender } = render(createElement(BreadcrumbTrail, {
             steps: fullTrail,
             onNavigate,
+            measureRoom: navWidth,
         }));
         expect(elementWithDataId("breadcrumb-collapsed")).not.toBeUndefined();
         rerender(createElement(BreadcrumbTrail, {
             steps: fullTrail.slice(0, 2),
             onNavigate,
+            measureRoom: navWidth,
         }));
         expect(elementWithDataId("breadcrumb-collapsed")).toBeUndefined();
         expect(shownStepIds()).toEqual(["breadcrumb-repo", "breadcrumb-page"]);
@@ -511,6 +547,7 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
         const { unmount } = render(createElement(BreadcrumbTrail, {
             steps: fullTrail,
             onNavigate: jest.fn(),
+            measureRoom: navWidth,
         }));
         const removeListener = jest.spyOn(window, "removeEventListener");
         unmount();

@@ -12,10 +12,10 @@ const TaskServices = ziggy.task_runner.TaskServices;
 
 //
 // Pulls the current branch of the repo at the path by running `git pull --rebase` through
-// `run_git`, so the branch's own commits are put back on top of the commits pulled rather than
-// joined to them with a merge commit. When git fails, such as when the branch has no upstream or a
-// rebase stops on a conflict, what it wrote goes to the task's log and the text the frontend is
-// sent holds git's own error text, allocated with the allocator, so the user sees why. The
+// `run_git`, so the branch's own commits are put back on top of the commits pulled and the
+// branch's history stays a straight line. When git fails, such as when the branch has no upstream
+// or a rebase stops on a conflict, what it wrote goes to the task's log and the text the frontend
+// is sent holds git's own error text, allocated with the allocator, so the user sees why. The
 // function then returns error.GitPullFailed. When the task is cancelled, the Git interface
 // function stops git and the function returns error.Cancelled with no text, so Ziggy reports the
 // task as cancelled. Every other error it returns, such as git failing to start or an allocation

@@ -19,7 +19,7 @@ export interface IButtonSpinnerProps {
     buttonDataId: string;
 
     // The work under way, such as "Committing", which the spinner's aria-label names so a screen
-    // reader says what is under way.
+    // reader reads out what is under way.
     runningText: string;
 }
 
@@ -93,15 +93,14 @@ export interface IProgressIconButtonProps {
     // The button's data-id, which names its spinner's data-id too, for the smoke tests.
     dataId: string;
 
-    // The button's name, such as "Pull", which its aria-label gives while its action is not
-    // running.
+    // The button's name, such as "Pull", which its aria-label gives while its action is idle.
     label: string;
 
-    // The icon the button shows while its action is not running.
+    // The icon the button shows while its action is idle.
     icon: IconDefinition;
 
     // The work under way, such as "Pulling", which the button's and the spinner's aria-labels give
-    // while the action runs, so a screen reader says what is under way.
+    // while the action runs, so a screen reader reads out what is under way.
     runningText: string;
 
     // Whether the button's action is running, so the button shows the spinner and is disabled.

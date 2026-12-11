@@ -8,7 +8,7 @@ import { faChevronDown, faChevronRight, faEllipsis, faMagnifyingGlass } from "@f
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Breadcrumbs, breadcrumbsClasses, IconButton, InputAdornment, MenuItem, MenuList, Popover, TextField } from "@mui/material";
 import { JSX, useLayoutEffect, useRef, useState } from "react";
-import { clipStepLabel, collapsedStepCount, ITrailOption, ITrailStep, ITrailWidths, PAGE_STEP_DATA_ID, searchMatches } from "../lib/breadcrumb-trail";
+import { clipStepLabel, collapsedStepCount, ITrailOption, ITrailStep, ITrailWidths, PAGE_STEP_DATA_ID, searchMatches, trailMinWidthPx } from "../lib/breadcrumb-trail";
 import { LabelTooltip } from "./tooltip";
 
 //
@@ -22,6 +22,10 @@ export interface IBreadcrumbTrailProps {
 
     // Opens the page at the path.
     onNavigate(path: string): void;
+
+    // Works out the room in pixels the trail can take, given the trail's own element, which the
+    // trail collapses its steps to fit.
+    measureRoom(nav: HTMLElement): number;
 }
 
 //
@@ -50,6 +54,9 @@ export interface ITrailMeasurement {
 
     // How many steps after the first are collapsed.
     collapsedCount: number;
+
+    // The least width in pixels the trail keeps, so the top bar gives it the room its steps need.
+    minWidthPx: number;
 }
 
 //
@@ -65,18 +72,23 @@ export interface ICollapsedStepsProps {
 // page being shown, on one line in the room the top bar gives it. The trail is first drawn with
 // every step in full and none allowed to shrink, which React does before the window paints, so
 // each step can be measured. Then collapsedStepCount works out how many steps after the first to
-// collapse into one step that lists them. When every step between the first and last is collapsed
+// collapse into one step that lists them, to fit the room measureRoom gives, and the trail keeps
+// the width of its steps, up to that room, as its least width, so the top bar makes room for it.
+// Its width never comes from its steps, so the steps drawn in full to be measured never widen the
+// top bar: only its least width does. When every step between the first and last is collapsed
 // the steps left may shrink, and a step with less room than its text is cut short with an
 // ellipsis. The trail measures itself again when its steps change and when the window changes
 // size, which zooming does too, so widening the window brings collapsed steps back.
 //
-export function BreadcrumbTrail({ steps, onNavigate }: IBreadcrumbTrailProps): JSX.Element {
+export function BreadcrumbTrail({ steps, onNavigate, measureRoom }: IBreadcrumbTrailProps): JSX.Element {
     const navRef = useRef<HTMLElement>(null);
     const [measurement, setMeasurement] = useState<ITrailMeasurement | undefined>(undefined);
     const stepsKey = steps.map(step => `${step.dataId}:${step.label}`).join("\n");
     let collapsedCount: number | undefined = undefined;
+    let minWidthPx: number | undefined = undefined;
     if (measurement?.stepsKey === stepsKey) {
         collapsedCount = measurement.collapsedCount;
+        minWidthPx = measurement.minWidthPx;
     }
 
     useLayoutEffect(() => {
@@ -96,12 +108,15 @@ export function BreadcrumbTrail({ steps, onNavigate }: IBreadcrumbTrailProps): J
             // React sets the ref before it runs a layout effect, so it holds the trail here.
             //
             const nav = navRef.current!;
+            const widths = trailWidths(nav);
+            const roomPx = measureRoom(nav);
             setMeasurement({
                 stepsKey,
-                collapsedCount: collapsedStepCount(trailWidths(nav), nav.getBoundingClientRect().width),
+                collapsedCount: collapsedStepCount(widths, roomPx),
+                minWidthPx: trailMinWidthPx(widths, roomPx),
             });
         }
-    }, [collapsedCount, stepsKey]);
+    }, [collapsedCount, stepsKey, measureRoom]);
 
     const hiddenCount = collapsedCount ?? 0;
     const items: JSX.Element[] = [];
@@ -130,7 +145,10 @@ export function BreadcrumbTrail({ steps, onNavigate }: IBreadcrumbTrailProps): J
             aria-label="Breadcrumb trail"
             separator={<FontAwesomeIcon icon={faChevronRight} />}
             maxItems={steps.length + 1}
-            className="w-full min-w-0"
+            className="w-full min-w-0 [contain:inline-size]"
+            style={{
+                minWidth: minWidthPx,
+            }}
             classes={{
                 ol: "flex-nowrap",
                 li: stepClasses,
