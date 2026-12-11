@@ -26,30 +26,35 @@ const ui = @import("ui-files");
 // directory browser keeps the repo a window's command line names when the backend is created and
 // frees it when the backend is destroyed.
 //
-pub const app = ziggy.core.App(.{
-    .messages = merge_fields.merge_fields(.{
-        open_repo.messages,
-        zoom.messages,
-        directory_browser.messages,
-    }),
-    .tasks = merge_fields.merge_fields(.{
-        repo_explorer.tasks,
-        changes.tasks,
-        toolbar.tasks,
-        open_repo.tasks,
-        open_file.tasks,
-        directory_browser.tasks,
-    }),
-    .menu = menu.menu,
-    .actions = actions.actions,
-    // The window's colour before the page draws: the style guide's --color-bg in each theme (--gray-50 in light and
-    // --gray-950 in dark, in frontend/src/graft.css). main.css and index.html draw the page in the same colours.
-    .backgrounds = .{
-        .light = 0xFAFAFA,
-        .dark = 0x09090B,
-    },
-    .ui_files = &ui.files,
-    .ui_query = test_mode_query.test_mode_query,
-    .on_create = directory_browser.on_create,
-    .on_destroy = directory_browser.on_destroy,
-});
+pub const app = registered: {
+    // App checks the features, actions and menu at compile time, which takes more than Zig's
+    // default 1000 backwards branches.
+    @setEvalBranchQuota(10_000);
+    break :registered ziggy.core.App(.{
+        .messages = merge_fields.merge_fields(.{
+            open_repo.messages,
+            zoom.messages,
+            directory_browser.messages,
+        }),
+        .tasks = merge_fields.merge_fields(.{
+            repo_explorer.tasks,
+            changes.tasks,
+            toolbar.tasks,
+            open_repo.tasks,
+            open_file.tasks,
+            directory_browser.tasks,
+        }),
+        .menu = menu.menu,
+        .actions = actions.actions,
+        // The window's colour before the page draws: the style guide's --color-bg in each theme (--gray-50 in light and
+        // --gray-950 in dark, in frontend/src/graft.css). main.css and index.html draw the page in the same colours.
+        .backgrounds = .{
+            .light = 0xFAFAFA,
+            .dark = 0x09090B,
+        },
+        .ui_files = &ui.files,
+        .ui_query = test_mode_query.test_mode_query,
+        .on_create = directory_browser.on_create,
+        .on_destroy = directory_browser.on_destroy,
+    });
+};
