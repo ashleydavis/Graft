@@ -131,9 +131,10 @@ export interface IErrorToastProps {
 }
 
 //
-// Draws one toast as the style guide's error message: an error Alert with its icon, a Copy button
-// and a Dismiss button, sliding up into place. It never closes itself, so the user has time to read
-// git's error and copy it out. Copy puts the whole text on the clipboard, and the text can also be
+// Draws one toast as the style guide's error message: an error Alert with its icon, a Dismiss
+// button and a Copy button below it, sliding up into place. The buttons are 16 pixels apart, so a
+// click meant for Copy lands on Copy. It never closes itself, so the user has time to read git's
+// error and copy it out. Copy puts the whole text on the clipboard, and the text can also be
 // selected with the mouse. The text keeps its line breaks, so git's output reads as git wrote it,
 // and scrolls when it is long, so a long hook output stays inside the toast's 160 pixel height.
 //
@@ -145,13 +146,13 @@ export function ErrorToast({ toast, onClose }: IErrorToastProps): JSX.Element {
                     data-id="error-toast"
                     severity="error"
                     action={(
-                        <Stack direction="row">
-                            <CopyButton dataId="error-toast-copy" text={toast.text} label="Copy" />
+                        <Stack direction="column" className="gap-[var(--space-4)]">
                             <LabelTooltip label="Dismiss" placement="right">
                                 <IconButton data-id="error-toast-dismiss" aria-label="Dismiss" size="small" onClick={() => onClose(toast.id)}>
                                     <FontAwesomeIcon icon={faXmark} />
                                 </IconButton>
                             </LabelTooltip>
+                            <CopyButton dataId="error-toast-copy" text={toast.text} label="Copy" placement="right" />
                         </Stack>
                     )}
                 >

@@ -75,12 +75,12 @@ export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise
                     <div className="flex flex-col gap-2">
                         <div className="flex items-start gap-2">
                             <h3 data-id="commit-details-title" className="min-w-0 flex-1 text-[length:var(--text-lg)] font-[var(--weight-bold)] leading-[var(--leading-tight)] text-[var(--color-text)]">{commit.title}</h3>
-                            <CopyButton dataId="commit-details-copy-summary" text={commit.title} label="Copy summary" />
+                            <CopyButton dataId="commit-details-copy-summary" text={commit.title} label="Copy summary" placement="bottom" />
                         </div>
                         {commit.description !== "" && (
                             <div className="flex items-start gap-2">
                                 <p data-id="commit-details-description" className="min-w-0 flex-1 whitespace-pre-wrap text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.description}</p>
-                                <CopyButton dataId="commit-details-copy-description" text={commit.description} label="Copy description" />
+                                <CopyButton dataId="commit-details-copy-description" text={commit.description} label="Copy description" placement="bottom" />
                             </div>
                         )}
                     </div>
@@ -90,7 +90,7 @@ export function CommitInfoPane({ commit, isActive, isMaximised, onToggleMaximise
                         <Fact label="Hash" dataId="commit-details-hash">
                             <span className="flex items-center gap-2">
                                 <code className="min-w-0 truncate font-[family-name:var(--font-mono)]">{commit.hash}</code>
-                                <CopyButton dataId="commit-details-copy-hash" text={commit.hash} label="Copy hash" />
+                                <CopyButton dataId="commit-details-copy-hash" text={commit.hash} label="Copy hash" placement="bottom" />
                             </span>
                         </Fact>
                         <Fact label={parentsLabel(commit.parentHashes)} dataId="commit-details-parents">
