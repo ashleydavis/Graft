@@ -448,6 +448,11 @@ pub fn start_git(
 
     const environ_map = try git_environ_map(arena_state.allocator());
 
+    {
+        const joined_args = try std.mem.join(arena_state.allocator(), " ", args);
+        services.log.info(try std.fmt.allocPrint(arena_state.allocator(), "EXPERIMENT git argv: {s}", .{joined_args}));
+    }
+
     const git_path = try git_program_path(
         io,
         arena_state.allocator(),
