@@ -49,6 +49,17 @@ describe("openPickedRepo", () => {
         expect(onOpen).toHaveBeenCalledWith("/repos/graft");
     });
 
+    test("resolves only once onOpen has finished", async () => {
+        installInvokeZiggy(jest.fn().mockResolvedValue("/repos/graft"));
+        const steps: string[] = [];
+        await openPickedRepo(async () => {
+            await Promise.resolve();
+            steps.push("opened");
+        });
+        steps.push("resolved");
+        expect(steps).toEqual(["opened", "resolved"]);
+    });
+
     test("opens nothing when the user cancelled", async () => {
         installInvokeZiggy(jest.fn().mockResolvedValue(null));
         const onOpen = jest.fn();

@@ -3,7 +3,8 @@
 #
 # Creates a test repo of the smoke test's own, starts the real app with remote control on, opens the
 # repo with the welcome page's Open repo button and checks the right sidebar lists the Git commands
-# of the active pane as Right, Left, Escape and clicks change it: git for-each-ref for the tags and for the branches for the repo details pane,
+# of the active pane as Right, Left, Escape and clicks change it: git for-each-ref for the tags
+# and for the branches and git rev-parse --show-toplevel for the repo details pane,
 # git log for the commit pane, the two git diff-tree commands for the commit details pane and git
 # diff-tree for a file's diff for the file pane. It checks every command listed shows how long it
 # took and the panel shows the total time of every command the pane ran. It checks a pane's
@@ -23,9 +24,16 @@ repo="$ZIGGY_TEST_DIR/repo"
 head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test repo's newest commit"
 
 #
-# The most commands the sidebar lists for one pane, COMMANDS_SHOWN_MAX in the frontend.
+# The test repo's root, as git rev-parse --show-toplevel prints it, which the repo details pane's
+# rev-parse shown in the sidebar must print too.
 #
-MAX_COMMANDS=2
+root="$(git -C "$repo" rev-parse --show-toplevel)" || fail "could not read the root of the test repo"
+
+#
+# The most commands the sidebar lists for any pane: REPO_DETAILS_COMMANDS_SHOWN_MAX in the
+# frontend, which the repo details pane lists.
+#
+MAX_COMMANDS=3
 
 #
 # Fails unless the duration the element with the data-id shows is written as the panel writes one:
@@ -61,7 +69,8 @@ check_durations() {
 # Runs every command the sidebar shows, each after the cd it shows, in a shell of its own started
 # outside the repo, as a user pasting them into a terminal would. Fails when the sidebar shows no
 # command, when a command fails, when git log does not list the test repo's newest commit or when
-# git for-each-ref does not list main as the checked-out branch or its tag.
+# git for-each-ref does not list main as the checked-out branch or its tag or when git rev-parse
+# --show-toplevel does not print the repo's root.
 #
 run_shown_commands() {
     local directory_command
@@ -94,6 +103,9 @@ run_shown_commands() {
             "$tags_command")
                 [ "$output" = "v1.0" ] || fail "\"$command\" did not list the tag v1.0: $output"
                 ;;
+            "git rev-parse --show-toplevel")
+                [ "$output" = "$root" ] || fail "\"$command\" did not print the repo's root $root: $output"
+                ;;
         esac
         index=$((index + 1))
     done
@@ -115,11 +127,13 @@ wait_for_text git-commands-empty "This page has run no Git commands." 30
 tags_command="git for-each-ref --sort=refname '--format=%(refname:strip=2)' refs/tags"
 branches_command="git for-each-ref --sort=refname '--format=%(HEAD) %(refname)' refs/heads/"
 
-# The repo details pane, active as the repo opens, has run only the two git for-each-ref commands
-# that read the tags and the branches.
+# The repo details pane, active as the repo opens, has run the two git for-each-ref commands that
+# read the tags and the branches and, before them, the git rev-parse --show-toplevel that found the
+# repo's root as it opened.
 open_repo_with_button "$repo"
 wait_for_texts_in_any_order git-command-0-text "$tags_command" git-command-1-text "$branches_command" 30
-wait_for_missing_element git-command-2 30
+wait_for_text git-command-2-text "git rev-parse --show-toplevel" 30
+wait_for_missing_element git-command-3 30
 wait_for_text git-commands-directory "cd $repo" 30
 run_shown_commands
 
@@ -147,11 +161,12 @@ check_durations
 run_shown_commands
 
 # Left goes back to the commit pane's git log, and Left again to the repo details pane, which has
-# run only the two git for-each-ref commands.
+# run the two git for-each-ref commands and the git rev-parse --show-toplevel.
 press_key Left
 wait_for_text git-command-0-text "git log --no-show-signature --max-count=50 --branches --remotes HEAD --" 30
 press_key Left
 wait_for_texts_in_any_order git-command-0-text "$tags_command" git-command-1-text "$branches_command" 30
+wait_for_text git-command-2-text "git rev-parse --show-toplevel" 30
 
 # A click on a file leaves the commit details pane active. Right makes the file pane active, which
 # lists only the git diff-tree for the file's diff.

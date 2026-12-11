@@ -5,7 +5,7 @@
 // a duration is written.
 //
 
-import { addGitCommand, COMMANDS_SHOWN_MAX, formatDuration, IGitCommandEvent, IPageGitCommands, isGitCommandEvent, MAX_COMMANDS_PER_PAGE, selectedGitCommands, shownGitCommands, totalDurationMs } from "../../lib/git-commands";
+import { addGitCommand, commandsShownMax, COMMANDS_SHOWN_MAX, formatDuration, IGitCommandEvent, IPageGitCommands, isGitCommandEvent, MAX_COMMANDS_PER_PAGE, REPO_DETAILS_COMMANDS_SHOWN_MAX, selectedGitCommands, shownGitCommands, totalDurationMs } from "../../lib/git-commands";
 
 //
 // Makes the event for the command run in /repo that took 5 ms.
@@ -190,7 +190,7 @@ describe("shownGitCommands", () => {
         expect(pageCommands).toBeDefined();
         if (pageCommands) {
             expect(COMMANDS_SHOWN_MAX).toBe(2);
-            expect(shownGitCommands(pageCommands).map(run => run.command)).toEqual([
+            expect(shownGitCommands(pageCommands, COMMANDS_SHOWN_MAX).map(run => run.command)).toEqual([
                 "git diff-tree -r -p --root --no-commit-id abc -- notes.txt",
                 "git diff-tree -r --root --no-commit-id --numstat abc",
             ]);
@@ -203,7 +203,23 @@ describe("shownGitCommands", () => {
         const pageCommands = history.get("commits-page");
         expect(pageCommands).toBeDefined();
         if (pageCommands) {
-            expect(shownGitCommands(pageCommands).map(run => run.command)).toEqual(["git log --max-count=50"]);
+            expect(shownGitCommands(pageCommands, COMMANDS_SHOWN_MAX).map(run => run.command)).toEqual(["git log --max-count=50"]);
+        }
+    });
+
+    test("shows the repo details pane's rev-parse after its branch and tag reads", () => {
+        let history: ReadonlyMap<string, IPageGitCommands> = new Map();
+        history = addGitCommand(history, "repo-details-pane", commandEvent("git rev-parse --show-toplevel"));
+        history = addGitCommand(history, "repo-details-pane", commandEvent("git for-each-ref refs/heads/"));
+        history = addGitCommand(history, "repo-details-pane", commandEvent("git for-each-ref refs/tags"));
+        const pageCommands = history.get("repo-details-pane");
+        expect(pageCommands).toBeDefined();
+        if (pageCommands) {
+            expect(shownGitCommands(pageCommands, commandsShownMax("repo-details-pane")).map(run => run.command)).toEqual([
+                "git for-each-ref refs/tags",
+                "git for-each-ref refs/heads/",
+                "git rev-parse --show-toplevel",
+            ]);
         }
     });
 
@@ -211,7 +227,20 @@ describe("shownGitCommands", () => {
         expect(shownGitCommands({
             directoryCommand: "cd /repo",
             commands: [],
-        })).toEqual([]);
+        }, COMMANDS_SHOWN_MAX)).toEqual([]);
+    });
+});
+
+describe("commandsShownMax", () => {
+    test("gives the repo details pane three, for the rev-parse that found the root and its branch and tag reads", () => {
+        expect(REPO_DETAILS_COMMANDS_SHOWN_MAX).toBe(3);
+        expect(commandsShownMax("repo-details-pane")).toBe(3);
+    });
+
+    test("gives every other pane and a page with no active pane two", () => {
+        expect(commandsShownMax("commit-pane")).toBe(2);
+        expect(commandsShownMax("changes-pane")).toBe(2);
+        expect(commandsShownMax(undefined)).toBe(2);
     });
 });
 

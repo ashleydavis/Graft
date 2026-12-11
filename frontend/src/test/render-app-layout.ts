@@ -16,6 +16,7 @@ import { AppTheme, systemDarkQuery } from "../components/app-theme";
 import { usePaneTrail } from "../components/pane-trail";
 import { RepoProvider } from "../components/repo-context";
 import { IFakeActionZiggy, makeFakeActionZiggy } from "./fake-action-ziggy";
+import { IFakeRepoRootZiggy, makeFakeRepoRootZiggy } from "./fake-repo-root-ziggy";
 import { makeFakeMediaQuery } from "./fake-media-query";
 import { IFakeThemeZiggy, makeFakeThemeZiggy } from "./fake-theme-ziggy";
 import { installFakeZiggy } from "./fake-ziggy";
@@ -95,10 +96,11 @@ export function MockRepoExplorerPage(): JSX.Element {
 }
 
 //
-// The calls of window.ziggy a test may give the layout: AppTheme's, the action calls, the folder
-// picker's invoke and runAction, which the top bar's keyboard shortcuts button calls.
+// The calls of window.ziggy a test may give the layout: AppTheme's, the action calls, the repo-root
+// task's calls, the folder picker's invoke and runAction, which the top bar's keyboard shortcuts
+// button calls.
 //
-export type LayoutZiggy = IFakeThemeZiggy & IFakeActionZiggy & Pick<IZiggyBridge, "invoke" | "newWindow" | "runAction">;
+export type LayoutZiggy = IFakeThemeZiggy & IFakeActionZiggy & IFakeRepoRootZiggy & Pick<IZiggyBridge, "invoke" | "newWindow" | "runAction">;
 
 //
 // Renders the layout with the repo open, or none for undefined, around mocks of the About page, the
@@ -131,8 +133,9 @@ export async function renderAppLayout(repoPath: string | undefined): Promise<HTM
 
 //
 // Renders the layout as renderAppLayoutWithZiggy does, with the fake put on window.ziggy beside a
-// fake of the action calls and the task event calls, so a test chooses what Graft's config and
-// state files hold and which calls fail. A fake that has its own action calls replaces the default
+// fake of the action calls, the task event calls and the repo-root task's calls, whose task gives
+// each folder as its own repo's root, so a test chooses what Graft's config and state files hold
+// and which calls fail. A fake that has its own action calls or task calls replaces the default
 // one. The repo the test names is open, or none for undefined. It returns the render, so a test
 // can unmount the layout as Graft closing does.
 //
@@ -166,6 +169,7 @@ export async function renderFakedAppLayout(fake: Partial<LayoutZiggy>, repoPath:
     onTaskEvent.mockClear();
     removeTaskEventListener.mockClear();
     installFakeZiggy({
+        ...makeFakeRepoRootZiggy(folderPath => folderPath),
         ...makeFakeActionZiggy([]),
         ...fake,
         onTaskEvent,

@@ -19,15 +19,19 @@
 // and that without the `--` git refuses the hash as ambiguous. It runs the `branch` wrapper's
 // command against real repos, because only real git shows how it writes each branch and the
 // checked-out one, and checks the `log` wrapper's command for a branch's full ref name lists only
-// the branch's commits when a tag has the branch's name.
+// the branch's commits when a tag has the branch's name. It runs the `rev-parse --show-toplevel`
+// wrapper's command in a repo's root and in a folder inside it, because only real git shows both
+// give the same root.
 //
 
+const builtin = @import("builtin");
 const std = @import("std");
 const ziggy = @import("ziggy");
 const git_branch = @import("../lib/git-branch.zig");
 const git_interface = @import("../lib/git-interface.zig");
 const git_log = @import("../lib/git-log.zig");
 const git_mock = @import("git-mock.zig");
+const git_rev_parse = @import("../lib/git-rev-parse.zig");
 const test_environment = @import("test-environment.zig");
 
 const assert = std.debug.assert;
@@ -2472,4 +2476,54 @@ test "the branch refs command lists local and remote-tracking branches and leave
     try std.testing.expectEqualStrings("refs/heads/feature/x", ref_names[0]);
     try std.testing.expectEqualStrings("refs/heads/main", ref_names[1]);
     try std.testing.expectEqualStrings("refs/remotes/origin/main", ref_names[2]);
+}
+
+//
+// Runs the `rev-parse --show-toplevel` wrapper's command with real git in the folder and returns
+// the root `repo_root_from_output` makes of what git printed, allocated with the allocator and
+// returned owned.
+//
+fn read_test_repo_root(gpa: std.mem.Allocator, folder_path: []const u8) ![]u8 {
+    assert(folder_path.len > 0);
+
+    const args = try std.mem.concat(gpa, []const u8, &.{
+        &.{
+            "-C",
+            folder_path,
+        },
+        git_rev_parse.show_toplevel_args,
+    });
+    defer gpa.free(args);
+
+    const result = try run_test_git(gpa, args);
+    defer gpa.free(result.stdout);
+    defer gpa.free(result.stderr);
+
+    try std.testing.expectEqual(@as(?u8, 0), result.exit_code);
+    return git_rev_parse.repo_root_from_output(gpa, result.stdout, builtin.os.tag);
+}
+
+test "the repo root command gives the repo's root for the root and for a folder inside it" {
+    const gpa = std.testing.allocator;
+    var directory: TestDirectory = undefined;
+    try make_test_directory(&directory);
+    defer delete_test_directory(&directory);
+
+    try init_repo(&directory);
+
+    const folder_path = try make_child_directory(gpa, &directory, "sub folder");
+    defer gpa.free(folder_path);
+
+    const root = try read_test_repo_root(gpa, directory.path());
+    defer gpa.free(root);
+
+    const folder_root = try read_test_repo_root(gpa, folder_path);
+    defer gpa.free(folder_root);
+
+    try std.testing.expectEqualStrings(root, folder_root);
+    try std.testing.expect(std.fs.path.isAbsolute(root));
+    try std.testing.expectEqualStrings(
+        std.fs.path.basename(directory.path()),
+        std.fs.path.basename(root),
+    );
 }

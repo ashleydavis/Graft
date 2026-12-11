@@ -4,10 +4,12 @@
 // can show those of the selected pane or page.
 //
 
+import { REPO_DETAILS_PANE } from "./panes";
+
 //
 // The most commands kept for one pane or page. A pane that runs more, such as the commit details
 // pane as many commits are opened, keeps the most recent ones. The panel's total time adds up every
-// command kept, and the panel lists the most recent COMMANDS_SHOWN_MAX of them.
+// command kept, and the panel lists the most recent of them, as many as commandsShownMax gives.
 //
 export const MAX_COMMANDS_PER_PAGE = 20;
 
@@ -17,6 +19,13 @@ export const MAX_COMMANDS_PER_PAGE = 20;
 // of them show where its newest content came from without filling the sidebar.
 //
 export const COMMANDS_SHOWN_MAX = 2;
+
+//
+// The most commands the panel shows for the repo details pane. The pane shows the open repo's
+// root, which the `git rev-parse --show-toplevel` run as the repo opened found, and its branches
+// and tags, which two more commands read, so all three produced what the pane shows.
+//
+export const REPO_DETAILS_COMMANDS_SHOWN_MAX = 3;
 
 //
 // The event the backend's Git interface function sends for each `git` it ran. The backend writes
@@ -116,12 +125,26 @@ export function selectedGitCommands(history: ReadonlyMap<string, IPageGitCommand
 }
 
 //
-// Picks the commands the panel shows for the pane or page: its most recent ones, up to
-// COMMANDS_SHOWN_MAX, the most recent first. The rest stay in its commands so the total time covers
-// them too.
+// Works out the most commands the panel shows for the active pane, or for the page shown while no
+// pane is active: REPO_DETAILS_COMMANDS_SHOWN_MAX for the repo details pane, so it lists the
+// rev-parse that found the root beside its branch and tag reads, and COMMANDS_SHOWN_MAX for every
+// other pane and page.
 //
-export function shownGitCommands(pageCommands: IPageGitCommands): IGitCommandRun[] {
-    return pageCommands.commands.slice(0, COMMANDS_SHOWN_MAX);
+export function commandsShownMax(activePane: string | undefined): number {
+    if (activePane === REPO_DETAILS_PANE) {
+        return REPO_DETAILS_COMMANDS_SHOWN_MAX;
+    }
+    return COMMANDS_SHOWN_MAX;
+}
+
+//
+// Picks the commands the panel shows for the pane or page: its most recent ones, up to shownMax
+// (from commandsShownMax), the most recent first. The rest stay in its commands so the total time
+// covers them too.
+//
+export function shownGitCommands(pageCommands: IPageGitCommands, shownMax: number): IGitCommandRun[] {
+    console.assert(shownMax > 0, "the panel shows at least one command");
+    return pageCommands.commands.slice(0, shownMax);
 }
 
 //

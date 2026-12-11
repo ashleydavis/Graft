@@ -44,6 +44,7 @@ test "the app registers the repo explorer's and open-repo's tasks" {
     try std.testing.expect(has_task("tags"));
     try std.testing.expect(has_task("tag-details"));
     try std.testing.expect(has_task("pick-repo-folder"));
+    try std.testing.expect(has_task("repo-root"));
 }
 
 test "the app registers the changes pane's tasks" {

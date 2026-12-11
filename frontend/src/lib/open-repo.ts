@@ -25,13 +25,13 @@ export async function pickRepoFolder(): Promise<string | undefined> {
 
 //
 // Runs the open-repo action: shows the folder picker and calls onOpen with the folder chosen, so
-// the caller opens it in the repo explorer. A cancelled picker opens nothing. It rejects when the
-// picker could not be shown, and Ziggy writes the rejection, named for the open-repo action, to the
-// backend's log.
+// the caller opens the repo it is in, and resolves once onOpen has finished. A cancelled picker
+// opens nothing. It rejects when the picker could not be shown, and Ziggy writes the rejection,
+// named for the open-repo action, to the backend's log.
 //
-export async function openPickedRepo(onOpen: (repoPath: string) => void): Promise<void> {
+export async function openPickedRepo(onOpen: (folderPath: string) => Promise<void>): Promise<void> {
     const folder = await pickRepoFolder();
     if (folder) {
-        onOpen(folder);
+        await onOpen(folder);
     }
 }

@@ -16,6 +16,7 @@ import { act, screen, waitFor } from "@testing-library/react";
 import { installedZiggy } from "./install-app-window";
 import { ITestCommand } from "../lib/test-commands";
 import { createAppRouter, listenForTestCommands, showSplashScreen } from "../main";
+import { makeFakeRepoRootZiggy } from "./fake-repo-root-ziggy";
 import { installFakeZiggy } from "./fake-ziggy";
 import type { ITaskResult, ITestCommandEvent, IZiggyBridge } from "ziggy";
 
@@ -110,9 +111,7 @@ describe("main", () => {
         const ziggy = {
             runAction: jest.fn((name: string) => installedZiggy.runRegisteredAction(name)),
             invoke: jest.fn().mockResolvedValue("/repos/welcome"),
-            addTask: jest.fn(),
-            onTaskCompleted: jest.fn(),
-            removeTaskCompletedListener: jest.fn(),
+            ...makeFakeRepoRootZiggy(folderPath => folderPath),
             getState: jest.fn().mockResolvedValue(undefined),
             setState: jest.fn().mockResolvedValue(undefined),
         };
@@ -149,9 +148,7 @@ describe("main", () => {
         expect(installedZiggy.hasRegisteredAction("open-repo")).toBe(true);
         const ziggy = {
             invoke: jest.fn().mockResolvedValue("/repos/graft"),
-            addTask: jest.fn(),
-            onTaskCompleted: jest.fn(),
-            removeTaskCompletedListener: jest.fn(),
+            ...makeFakeRepoRootZiggy(folderPath => folderPath),
             getState: jest.fn().mockResolvedValue(undefined),
             setState: jest.fn().mockResolvedValue(undefined),
         };

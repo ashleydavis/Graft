@@ -31,6 +31,7 @@ describe("GitCommandsPanel", () => {
     test("says the pane has run no Git commands when the selected pane has none", () => {
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: true,
+            shownMax: 2,
             commands: undefined,
         }));
         expect(elementWithDataId(container, "git-commands-empty")?.textContent).toBe("This pane has run no Git commands.");
@@ -40,6 +41,7 @@ describe("GitCommandsPanel", () => {
     test("names the pane in its line on what it shows for a pane's commands", () => {
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: true,
+            shownMax: 2,
             commands: {
                 directoryCommand: "cd /repo",
                 commands: commandRuns(["git log --max-count=50"]),
@@ -52,6 +54,7 @@ describe("GitCommandsPanel", () => {
     test("says the page has run no Git commands when it has none", () => {
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: false,
+            shownMax: 2,
             commands: undefined,
         }));
         expect(elementWithDataId(container, "git-commands-heading")?.textContent).toBe("Git commands");
@@ -63,6 +66,7 @@ describe("GitCommandsPanel", () => {
     test("shows the cd into the repo above the commands, the most recent first", () => {
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: false,
+            shownMax: 2,
             commands: {
                 directoryCommand: "cd /repo",
                 commands: commandRuns(["git diff-tree abc", "git log --max-count=50"]),
@@ -84,6 +88,7 @@ describe("GitCommandsPanel", () => {
     test("shows how long each command took and the total time of them all", () => {
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: false,
+            shownMax: 2,
             commands: {
                 directoryCommand: "cd /repo",
                 commands: [
@@ -108,6 +113,7 @@ describe("GitCommandsPanel", () => {
     test("lists only the two most recent commands and totals every command the page ran", () => {
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: false,
+            shownMax: 2,
             commands: {
                 directoryCommand: "cd /repo",
                 commands: [
@@ -137,6 +143,20 @@ describe("GitCommandsPanel", () => {
         expect(elementWithDataId(container, "git-commands-total")?.textContent).toBe("100 ms");
     });
 
+    test("lists as many commands as shownMax gives, such as the repo details pane's three", () => {
+        const { container } = render(createElement(GitCommandsPanel, {
+            isPane: true,
+            shownMax: 3,
+            commands: {
+                directoryCommand: "cd /repo",
+                commands: commandRuns(["git for-each-ref refs/tags", "git for-each-ref refs/heads/", "git rev-parse --show-toplevel", "git log"]),
+            },
+        }));
+        expect(container.querySelectorAll('[data-id="git-commands-list"] > li').length).toBe(3);
+        expect(elementWithDataId(container, "git-command-2-text")?.textContent).toBe("git rev-parse --show-toplevel");
+        expect(elementWithDataId(container, "git-command-3")).toBeUndefined();
+    });
+
     test("copies the cd and each command with its own button", async () => {
         const writeText = jest.fn().mockResolvedValue(undefined);
         Object.defineProperty(navigator, "clipboard", {
@@ -147,6 +167,7 @@ describe("GitCommandsPanel", () => {
         });
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: false,
+            shownMax: 2,
             commands: {
                 directoryCommand: "cd /repo",
                 commands: commandRuns(["git diff-tree abc", "git log --max-count=50"]),
@@ -165,6 +186,7 @@ describe("GitCommandsPanel", () => {
         const shortWord = "b".repeat(COMMAND_WORD_LENGTH_UNBROKEN_MAX);
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: false,
+            shownMax: 2,
             commands: {
                 directoryCommand: "cd /repo",
                 commands: commandRuns([`git ${shortWord} ${longWord}`]),
@@ -179,6 +201,7 @@ describe("GitCommandsPanel", () => {
     test("shows the commands beside a muted prompt that the command's text leaves out", () => {
         const { container } = render(createElement(GitCommandsPanel, {
             isPane: false,
+            shownMax: 2,
             commands: {
                 directoryCommand: "cd /repo",
                 commands: commandRuns(["git log"]),

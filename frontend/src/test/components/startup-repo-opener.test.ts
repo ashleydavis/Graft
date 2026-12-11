@@ -1,12 +1,16 @@
 //
 // Tests opening the repo a new window was started on, through the layout that draws the opener: a
-// window started on a repo shows the repo explorer page with that repo open, a window started on
-// none stays on its page with no repo open and a failed startup-repo message shows why in an error
-// toast.
+// window started on a repo shows the repo explorer page with that repo open, at the root of the
+// repo the path is in, or at the path itself with an error toast when the root cannot be found, a
+// window started on none stays on its page with no repo open and a failed startup-repo message
+// shows why in an error toast.
 //
 
 import { screen, waitFor } from "@testing-library/react";
-import { elementWithDataId, renderAppLayoutWithZiggy } from "../render-app-layout";
+import { makeFakeActionZiggy } from "../fake-action-ziggy";
+import { makeFakeRepoRootZiggy, NOT_A_REPO_TEXT } from "../fake-repo-root-ziggy";
+import { makeFakeThemeZiggy } from "../fake-theme-ziggy";
+import { elementWithDataId, renderAppLayoutWithZiggy, renderFakedAppLayout } from "../render-app-layout";
 
 //
 // Makes the backend's reply to each message: the startup repo for startup-repo.
@@ -27,6 +31,33 @@ describe("StartupRepoOpener", () => {
         await screen.findByText("The repo explorer page");
         expect(invoke).toHaveBeenCalledWith("startup-repo", null);
         expect(elementWithDataId(container, "breadcrumb-repo")?.textContent).toBe("started");
+    });
+
+    test("opens the root of the repo the path it was started on is in", async () => {
+        const rendered = await renderFakedAppLayout({
+            ...makeFakeThemeZiggy({
+                systemTheme: "light",
+            }),
+            ...makeFakeActionZiggy([]),
+            ...makeFakeRepoRootZiggy(() => "/repos/graft"),
+            invoke: replies(Promise.resolve("/repos/graft/frontend")),
+        }, undefined);
+        await screen.findByText("The repo explorer page");
+        expect(elementWithDataId(rendered.container, "breadcrumb-repo")?.getAttribute("aria-label")).toBe("/repos/graft");
+    });
+
+    test("opens the path itself and shows git's error text in an error toast when the root cannot be found", async () => {
+        const rendered = await renderFakedAppLayout({
+            ...makeFakeThemeZiggy({
+                systemTheme: "light",
+            }),
+            ...makeFakeActionZiggy([]),
+            ...makeFakeRepoRootZiggy(() => undefined),
+            invoke: replies(Promise.resolve("/home/user/notes")),
+        }, undefined);
+        await screen.findByText("The repo explorer page");
+        expect(elementWithDataId(rendered.container, "breadcrumb-repo")?.getAttribute("aria-label")).toBe("/home/user/notes");
+        expect((await screen.findByText(/Git could not find the repo the folder is in/)).textContent).toBe(NOT_A_REPO_TEXT);
     });
 
     test("stays on its page with no repo open when the window was started on none", async () => {

@@ -10,7 +10,7 @@ import type { ITaskEvent } from "ziggy";
 import { PaneOrPage, selectedPaneOrPage } from "../lib/active-pane";
 import { ITrailStep, pageTrail } from "../lib/breadcrumb-trail";
 import { viewHelp } from "../lib/context-help";
-import { addGitCommand, IPageGitCommands, isGitCommandEvent, selectedGitCommands } from "../lib/git-commands";
+import { addGitCommand, commandsShownMax, IPageGitCommands, isGitCommandEvent, selectedGitCommands } from "../lib/git-commands";
 import { openPage } from "../lib/navigation";
 import { ActivePaneContext } from "./active-pane";
 import { CommandPalette } from "./command-palette";
@@ -19,7 +19,7 @@ import { GitCommandsPanel } from "./git-commands-panel";
 import { HelpPane } from "./help-pane";
 import { LeftSidebar } from "./left-sidebar";
 import { useNewWindowAction } from "./new-window-action";
-import { useOpenRepoAction } from "./open-repo-action";
+import { OpenRepoAction } from "./open-repo-action";
 import { PaneTrailContext } from "./pane-trail";
 import { usePageZoom } from "./page-zoom";
 import { useRepo } from "./repo-context";
@@ -94,7 +94,9 @@ export function useSavedSwitch(stateKey: string, description: string): [boolean,
 // sidebar's Help pane shows its help under the Git commands panel. It holds the error toasts, so
 // every page shows a failed Git operation's error at the bottom left of the window. It calls the
 // hook of each feature whose action works on every page, one line per feature, because the layout
-// is inside both the router and the open repo's context for as long as the window is open.
+// is inside both the router and the open repo's context for as long as the window is open. The
+// open-repo action's hook is called by OpenRepoAction inside the error toasts, because its handler
+// shows an error toast when the root of the repo the folder is in cannot be found.
 //
 export function AppLayout(): JSX.Element {
     const [isLeftSidebarMinimised, toggleLeftSidebar] = useSavedSwitch(leftSidebarMinimisedStateKey, "whether the left sidebar is minimised");
@@ -108,7 +110,6 @@ export function AppLayout(): JSX.Element {
     const [activePane, setActivePane] = useState<PaneOrPage | undefined>(undefined);
     const paneOrPage = selectedPaneOrPage(location.pathname, activePane);
     usePageZoom();
-    useOpenRepoAction();
     useRepoExplorerAction();
     useNewWindowAction();
 
@@ -127,6 +128,7 @@ export function AppLayout(): JSX.Element {
     return (
         <ToastProvider>
             <StartupRepoOpener />
+            <OpenRepoAction />
             <div data-id="app-layout" className="flex h-screen flex-col overflow-hidden">
                 <TopBar
                     isLeftSidebarMinimised={isLeftSidebarMinimised}
@@ -152,7 +154,7 @@ export function AppLayout(): JSX.Element {
                         </PaneTrailContext.Provider>
                     </div>
                     <RightSidebar isOpen={isRightSidebarOpen}>
-                        <GitCommandsPanel commands={selectedGitCommands(gitCommandHistory, location.pathname, activePane)} isPane={activePane !== undefined} />
+                        <GitCommandsPanel commands={selectedGitCommands(gitCommandHistory, location.pathname, activePane)} isPane={activePane !== undefined} shownMax={commandsShownMax(activePane)} />
                         <HelpPane help={viewHelp(selectedPaneOrPage(location.pathname, activePane))} />
                     </RightSidebar>
                 </div>

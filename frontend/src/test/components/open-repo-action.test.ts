@@ -1,11 +1,43 @@
 //
 // Tests the open-repo action's hook through the layout that calls it: its handler opens the folder
-// picked on the repo explorer page, in place of the repo open before, opens nothing when the picker
-// is cancelled and is removed with the layout.
+// picked on the repo explorer page, in place of the repo open before, opens the root of the repo a
+// folder inside it is in, opens the folder itself with an error toast when the root cannot be
+// found, opens nothing when the picker is cancelled and is removed with the layout.
 //
 
 import { act, cleanup, screen } from "@testing-library/react";
-import { elementWithDataId, renderAppLayoutWithZiggy } from "../render-app-layout";
+import { makeFakeActionZiggy } from "../fake-action-ziggy";
+import { IFakeRepoRootZiggy, makeFakeRepoRootZiggy, NOT_A_REPO_TEXT } from "../fake-repo-root-ziggy";
+import { makeFakeThemeZiggy } from "../fake-theme-ziggy";
+import { elementWithDataId, renderAppLayoutWithZiggy, renderFakedAppLayout } from "../render-app-layout";
+
+//
+// Renders the layout with no repo open, a window started on no repo, a folder picker that returns
+// the folder and a repo-root task that finds the root repoRootOf gives, runs the open-repo action
+// and returns the container and the repo-root fake.
+//
+async function runOpenRepo(folderPath: string, repoRootOf: (folderPath: string) => string | undefined): Promise<[HTMLElement, IFakeRepoRootZiggy]> {
+    const actions = makeFakeActionZiggy([]);
+    const repoRoot = makeFakeRepoRootZiggy(repoRootOf);
+    const invoke: jest.Mock = jest.fn((name: string) => {
+        if (name === "pick-repo-folder") {
+            return Promise.resolve(folderPath);
+        }
+        return Promise.resolve(null);
+    });
+    const rendered = await renderFakedAppLayout({
+        ...makeFakeThemeZiggy({
+            systemTheme: "light",
+        }),
+        ...actions,
+        ...repoRoot,
+        invoke,
+    }, undefined);
+    await act(async () => {
+        await actions.runRegisteredAction("open-repo");
+    });
+    return [rendered.container, repoRoot];
+}
 
 describe("useOpenRepoAction", () => {
     test("opens the folder picked on the repo explorer page, with the trail and Repo explorer link following", async () => {
@@ -29,6 +61,23 @@ describe("useOpenRepoAction", () => {
         });
         await screen.findByText("The repo explorer page");
         expect(elementWithDataId(container, "breadcrumb-repo")?.textContent).toBe("other");
+    });
+
+    test("opens the root of the repo a folder inside it is in", async () => {
+        const [container, repoRoot] = await runOpenRepo("/repos/graft/frontend", () => "/repos/graft");
+        expect(repoRoot.addTask.mock.calls[0][0].data).toEqual({
+            folderPath: "/repos/graft/frontend",
+        });
+        await screen.findByText("The repo explorer page");
+        expect(elementWithDataId(container, "breadcrumb-repo")?.textContent).toBe("graft");
+        expect(elementWithDataId(container, "breadcrumb-repo")?.getAttribute("aria-label")).toBe("/repos/graft");
+    });
+
+    test("opens the folder itself and shows git's error text in an error toast when the root cannot be found", async () => {
+        const [container] = await runOpenRepo("/home/user/notes", () => undefined);
+        await screen.findByText("The repo explorer page");
+        expect(elementWithDataId(container, "breadcrumb-repo")?.getAttribute("aria-label")).toBe("/home/user/notes");
+        expect((await screen.findByText(/Git could not find the repo the folder is in/)).textContent).toBe(NOT_A_REPO_TEXT);
     });
 
     test("opens nothing and stays on the page when the picker is cancelled", async () => {

@@ -2,9 +2,10 @@
 
 #
 # Creates a test repo of the smoke test's own, starts the real app with PATH set to a directory of
-# its own that holds no git, and opens the repo with the welcome page's Open repo button. Then it
-# opens the commit pane and the changes pane and checks each one shows an error toast with the text
-# that Graft could not find git on PATH. See test.md.
+# its own that holds no git, and opens the repo with the welcome page's Open repo button, which
+# shows an error toast with the text that Graft could not find git on PATH and opens the folder.
+# Then it opens the commit pane and the changes pane and checks each one shows that error toast
+# too. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -34,8 +35,13 @@ fi
 
 start_app_on_start_page
 
-# Opening the repo runs no git, so it opens as it does with git on PATH.
+# Opening the repo runs git rev-parse to find the repo's root, so an error toast shows that Graft
+# could not find git on PATH and the folder opens as it was chosen. The toast closes itself before
+# the panes are opened, so each toast after it is the pane's own.
 open_repo_with_button "$repo"
+wait_for_text error-toast-text "$GIT_NOT_ON_PATH_TEXT" 30
+wait_for_text repo-details-name "repo" 30
+wait_for_missing_element error-toast 10
 
 open_commit_pane
 wait_for_text error-toast-text "$GIT_NOT_ON_PATH_TEXT" 30

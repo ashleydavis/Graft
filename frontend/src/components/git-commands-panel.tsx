@@ -18,6 +18,9 @@ export interface IGitCommandsPanelProps {
 
     // Whether the commands are a pane's, so the panel's text names a pane, or the page's.
     isPane: boolean;
+
+    // The most commands the panel lists, from commandsShownMax for the selected pane or page.
+    shownMax: number;
 }
 
 //
@@ -78,7 +81,7 @@ export function CommandBlock({ command, textDataId, copyDataId }: ICommandBlockP
 // commands it shows the line "This pane has run no Git commands." or "This page has run no Git
 // commands." in a dashed box with a terminal icon.
 //
-export function GitCommandsPanel({ commands, isPane }: IGitCommandsPanelProps): JSX.Element {
+export function GitCommandsPanel({ commands, isPane, shownMax }: IGitCommandsPanelProps): JSX.Element {
     let source = "page";
     if (isPane) {
         source = "pane";
@@ -111,7 +114,7 @@ export function GitCommandsPanel({ commands, isPane }: IGitCommandsPanelProps): 
                         Total time: <span data-id="git-commands-total" className="text-[var(--color-text)]">{formatDuration(totalDurationMs(commands))}</span>
                     </p>
                     <ol data-id="git-commands-list" className="flex flex-col gap-[var(--space-2)]">
-                        {shownGitCommands(commands).map((run, index) => (
+                        {shownGitCommands(commands, shownMax).map((run, index) => (
                             <li key={run.command} data-id={`git-command-${index}`} className="flex flex-col gap-[var(--space-1)]">
                                 <CommandBlock command={run.command} textDataId={`git-command-${index}-text`} copyDataId={`git-command-${index}-copy`} />
                                 <p className="pl-[var(--space-3)] text-[length:var(--text-xs)] text-[var(--color-text-muted)]">
