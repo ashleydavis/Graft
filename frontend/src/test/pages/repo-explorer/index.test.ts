@@ -400,6 +400,21 @@ function paneTaskListener(ziggy: FakeTaskZiggy, index: number): (event: ITaskCom
 }
 
 //
+// Lists the positions among the panes' tasks of the tasks of the type, in the order they were
+// queued, so a test finds the commits tasks among the commit details tasks Up and Down queue.
+//
+function paneTaskPositionsOfType(ziggy: FakeTaskZiggy, taskType: string): number[] {
+    const positions: number[] = [];
+    paneTaskIndexes(ziggy).forEach((callIndex, position) => {
+        const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[callIndex][0];
+        if (task.taskType === taskType) {
+            positions.push(position);
+        }
+    });
+    return positions;
+}
+
+//
 // Counts the tasks the panes have queued.
 //
 function paneTaskCount(ziggy: FakeTaskZiggy): number {
@@ -1047,17 +1062,31 @@ describe("RepoExplorerPage keys", () => {
         expect(isSelected(`commit-${secondCommitJson.hash}`)).toBe(false);
     });
 
-    test("Down and Up move the selection through the commits", async () => {
+    test("Down and Up move the selection through the commits and open each commit's details with the commit pane still active", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
+        expect(taskDataAt(ziggy, paneTaskCount(ziggy) - 1)).toEqual({
+            repoPath: "/repo",
+            hash: commitJson.hash,
+        });
+        expect(activePaneIds()).toEqual(["commit-pane"]);
         pressKey("ArrowDown");
         expect(isSelected(`commit-${secondCommitJson.hash}`)).toBe(true);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(false);
+        expect(taskDataAt(ziggy, paneTaskCount(ziggy) - 1)).toEqual({
+            repoPath: "/repo",
+            hash: secondCommitJson.hash,
+        });
         pressKey("ArrowUp");
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
-        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
+        expect(taskDataAt(ziggy, paneTaskCount(ziggy) - 1)).toEqual({
+            repoPath: "/repo",
+            hash: commitJson.hash,
+        });
+        expect(elementWithDataId("commit-details-pane")).not.toBeNull();
+        expect(activePaneIds()).toEqual(["commit-pane"]);
     });
 
     test("Enter opens the selected commit's details pane and makes it active", async () => {
@@ -1065,13 +1094,15 @@ describe("RepoExplorerPage keys", () => {
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
         pressKey("ArrowDown");
+        const countBeforeEnter = paneTaskCount(ziggy);
         pressKey("Enter");
-        const task: IAddTask = paneTask(ziggy, 1);
+        const task: IAddTask = paneTask(ziggy, paneTaskCount(ziggy) - 1);
         expect(task.taskType).toBe("commit-details");
         expect(task.data).toEqual({
             repoPath: "/repo",
             hash: secondCommitJson.hash,
         });
+        expect(paneTaskCount(ziggy)).toBe(countBeforeEnter);
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
     });
 
@@ -1083,29 +1114,31 @@ describe("RepoExplorerPage keys", () => {
         expect(activePaneIds()).toEqual(["commit-pane"]);
     });
 
-    test("Down and Up in the commit details pane move through the commit's files and open no other commit, and Enter opens the selected file", async () => {
+    test("Down and Up in the commit details pane move through the commit's files, open each file's diff and keep the same commit open, then Enter makes the file pane active", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
         pressKey("Enter");
         completeCommitDetails(ziggy, 1);
         expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
         pressKey("ArrowDown");
         expect(isSelected("changed-file-notes.txt")).toBe(true);
         expect(isSelected("changed-file-README.md")).toBe(false);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
         expect(isSelected(`commit-${secondCommitJson.hash}`)).toBe(false);
-        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
+        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
         pressKey("ArrowDown");
         expect(isSelected("changed-file-notes.txt")).toBe(true);
         pressKey("ArrowUp");
         expect(isSelected("changed-file-README.md")).toBe(true);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
+        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
-        expect(paneTaskCount(ziggy)).toBe(2);
+        expect(paneTaskPositionsOfType(ziggy, "commit-details")).toHaveLength(1);
         pressKey("Enter");
-        const fileTask: IAddTask = paneTask(ziggy, 2);
+        const fileTask: IAddTask = paneTask(ziggy, paneTaskCount(ziggy) - 1);
         expect(fileTask.taskType).toBe("file-diff");
         expect(fileTask.data).toEqual({
             repoPath: "/repo",
@@ -1698,8 +1731,14 @@ describe("RepoExplorerPage commit pages", () => {
         pressKey("End");
         expect(isSelected(`commit-${commitPageJson(49, 1)[0].hash}`)).toBe(true);
         expect(layout.scrollTo).toHaveBeenCalled();
-        expect(paneTaskCount(ziggy)).toBe(2);
-        expect(taskDataAt(ziggy, 1)).toEqual({
+        expect(taskDataAt(ziggy, paneTaskPositionsOfType(ziggy, "commit-details").at(-1) ?? -1)).toEqual({
+            repoPath: "/repo",
+            hash: commitPageJson(49, 1)[0].hash,
+        });
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+        const commitsTasks = paneTaskPositionsOfType(ziggy, "commits");
+        expect(commitsTasks).toHaveLength(2);
+        expect(taskDataAt(ziggy, commitsTasks[1])).toEqual({
             repoPath: "/repo",
             pageSize: 50,
             refNames: null,
@@ -1707,7 +1746,7 @@ describe("RepoExplorerPage commit pages", () => {
                 skipCount: 50,
             },
         });
-        completeTaskAt(ziggy, 1, {
+        completeTaskAt(ziggy, commitsTasks[1], {
             commits: commitPageJson(50, 3),
         });
         pressKey("End");
@@ -1737,12 +1776,17 @@ describe("RepoExplorerPage commit pages", () => {
         pressKey("PageDown");
         expect(isSelected(`commit-${commitPageJson(10, 1)[0].hash}`)).toBe(true);
         expect(layout.scrollTo).toHaveBeenCalled();
-        expect(paneTaskCount(ziggy)).toBe(1);
+        expect(paneTaskPositionsOfType(ziggy, "commits")).toHaveLength(1);
+        expect(taskDataAt(ziggy, paneTaskPositionsOfType(ziggy, "commit-details").at(-1) ?? -1)).toEqual({
+            repoPath: "/repo",
+            hash: commitPageJson(10, 1)[0].hash,
+        });
+        expect(activePaneIds()).toEqual(["commit-pane"]);
         for (let press = 0; press < 4; press++) {
             pressKey("PageDown");
         }
         expect(isSelected(`commit-${commitPageJson(49, 1)[0].hash}`)).toBe(true);
-        expect(paneTaskCount(ziggy)).toBe(2);
+        expect(paneTaskPositionsOfType(ziggy, "commits")).toHaveLength(2);
         pressKey("PageUp");
         expect(isSelected(`commit-${commitPageJson(39, 1)[0].hash}`)).toBe(true);
         rowHeight.mockRestore();
@@ -2654,18 +2698,23 @@ describe("RepoExplorerPage changes pane", () => {
         pressKey("ArrowDown");
         pressKey("ArrowDown");
         expect(isSelected("repo-details-changes")).toBe(true);
+        expect(elementWithDataId("changes-pane")).not.toBeNull();
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
         pressKey("Enter");
         expect(activePaneIds()).toEqual(["changes-pane"]);
-        completeTaskAt(ziggy, 0, changesJson);
+        completeTaskAt(ziggy, paneTaskPositionsOfType(ziggy, "working-changes")[0], changesJson);
         await screen.findByText("Unstaged (1)");
         pressKey("ArrowDown");
+        expect(elementWithDataId("file-pane")).not.toBeNull();
+        expect(activePaneIds()).toEqual(["changes-pane"]);
         pressKey("ArrowDown");
         expect(isSelected("change-staged-old.txt")).toBe(true);
-        pressKey("Enter");
-        expect(activePaneIds()).toEqual(["file-pane"]);
-        expect(taskDataAt(ziggy, 1)).toMatchObject({
+        expect(taskDataAt(ziggy, paneTaskCount(ziggy) - 1)).toMatchObject({
             isStaged: true,
         });
+        expect(activePaneIds()).toEqual(["changes-pane"]);
+        pressKey("Enter");
+        expect(activePaneIds()).toEqual(["file-pane"]);
         pressKey("ArrowDown");
         expect(isSelected("change-staged-old.txt")).toBe(true);
         pressKey("Escape");
@@ -3659,21 +3708,27 @@ describe("RepoExplorerPage branches", () => {
         expect(isSelected("repo-details-branch-feature/x")).toBe(true);
         pressKey("ArrowDown");
         expect(isSelected("repo-details-branch-main")).toBe(true);
-        pressKey("Enter");
-        expect(taskDataAt(ziggy, 0)).toMatchObject({
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        const mainTask = paneTaskPositionsOfType(ziggy, "commits").at(-1) ?? -1;
+        expect(taskDataAt(ziggy, mainTask)).toMatchObject({
             refNames: ["refs/heads/main"],
         });
+        pressKey("Enter");
         expect(activePaneIds()).toEqual(["commit-pane"]);
-        completeTaskAt(ziggy, 0, {
+        completeTaskAt(ziggy, mainTask, {
             commits: [commitJson, secondCommitJson],
         });
         await screen.findByText("The second commit");
         pressKey("ArrowDown");
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
+        expect(elementWithDataId("commit-details-pane")).not.toBeNull();
+        expect(activePaneIds()).toEqual(["commit-pane"]);
         pressKey("ArrowLeft");
         expect(activePaneIds()).toEqual(["repo-details-pane"]);
         pressKey("ArrowRight");
         expect(activePaneIds()).toEqual(["commit-pane"]);
+        pressKey("Escape");
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
         pressKey("Escape");
         expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
         expect(activePaneIds()).toEqual(["repo-details-pane"]);
@@ -3753,7 +3808,8 @@ describe("RepoExplorerPage tags", () => {
         pressKey("ArrowDown");
         pressKey("ArrowDown");
         expect(isSelected("repo-details-tag-v1.0")).toBe(true);
-        expect(document.querySelector("[data-id=\"tag-pane\"]")).toBeNull();
+        expect(elementWithDataId("tag-pane")).not.toBeNull();
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
         pressKey("Enter");
         expect(activePaneIds()).toEqual(["tag-pane"]);
         pressKey("ArrowLeft");
@@ -4050,6 +4106,58 @@ describe("RepoExplorerPage directory browser", () => {
         expect(listDirectoryMock).toHaveBeenCalledTimes(1);
     });
 
+    test("a click on a repo gives the keys to the page, so Down moves through its commit pane", async () => {
+        await browseRepos();
+        expect(document.activeElement).toBe(elementWithDataId("directory-tree"));
+        fireEvent.mouseDown(elementWithDataId("directory-tree-row-graft"));
+        fireEvent.click(elementWithDataId("directory-tree-row-graft"));
+        await screen.findByText("/repos/graft");
+        expect(isBrowserActive()).toBe(false);
+        expect(document.activeElement).toBe(elementWithDataId("repo-explorer-page"));
+    });
+
+    test("Down onto a repo opens it with its repo details pane alone, while the directory browser pane stays active and keeps the keys", async () => {
+        const ziggy = await browseRepos();
+        expect(document.activeElement).toBe(elementWithDataId("directory-tree"));
+        pressKey("ArrowDown");
+        expect(isSelected("directory-tree-row-graft")).toBe(true);
+        expect(await screen.findByText("/repos/graft")).not.toBeNull();
+        expect(isBrowserActive()).toBe(true);
+        expect(activePaneIds()).toEqual([]);
+        expect(document.activeElement).toBe(elementWithDataId("directory-tree"));
+        expect(paneElements().map(pane => pane.getAttribute("data-id"))).toEqual(["repo-details-pane"]);
+        expect(isSelected("repo-details-commits")).toBe(false);
+        expect(paneTaskPositionsOfType(ziggy, "commits")).toEqual([]);
+        expect(setActivePane).toHaveBeenLastCalledWith("directory-browser-pane");
+    });
+
+    test("Down onto a directory that is not a repo leaves the open repo as it is and Up back onto that repo keeps it as it is", async () => {
+        const ziggy = await browseRepos();
+        pressKey("ArrowDown");
+        await screen.findByText("/repos/graft");
+        const tasksOnRepo = (ziggy.addTask as jest.Mock).mock.calls.length;
+        pressKey("ArrowDown");
+        expect(isSelected("directory-tree-row-notes")).toBe(true);
+        expect(screen.getByText("/repos/graft")).not.toBeNull();
+        expect(isBrowserActive()).toBe(true);
+        pressKey("ArrowUp");
+        expect(isSelected("directory-tree-row-graft")).toBe(true);
+        expect(screen.getByText("/repos/graft")).not.toBeNull();
+        expect((ziggy.addTask as jest.Mock).mock.calls.length).toBe(tasksOnRepo);
+        expect(document.activeElement).toBe(elementWithDataId("directory-tree"));
+    });
+
+    test("Enter on the repo Down opened opens it with its commits and makes the commit pane active", async () => {
+        const ziggy = await browseRepos();
+        pressKey("ArrowDown");
+        await screen.findByText("/repos/graft");
+        pressKey("Enter");
+        await waitFor(() => expect(activePaneIds()).toEqual(["commit-pane"]));
+        expect(isBrowserActive()).toBe(false);
+        expect(paneTaskPositionsOfType(ziggy, "commits")).toHaveLength(1);
+        expect(document.activeElement).toBe(elementWithDataId("repo-explorer-page"));
+    });
+
     test("a click on a directory that is not a repo opens no repo", async () => {
         await browseRepos();
         fireEvent.click(elementWithDataId("directory-tree-row-notes"));
@@ -4280,13 +4388,14 @@ describe("RepoExplorerPage search", () => {
         searchFor("commit-search", "second");
         focusPage();
         pressKey("Enter");
-        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
+        expect(activePaneIds()).toEqual(["commit-pane"]);
         pressKey("ArrowUp");
         expect(isSelected("commit-2222222222222222222222222222222222222222")).toBe(true);
         pressKey("ArrowDown");
         expect(isSelected("commit-2222222222222222222222222222222222222222")).toBe(true);
         pressKey("Enter");
-        expect(paneTask(ziggy, 1).data).toEqual({
+        expect(activePaneIds()).toEqual(["commit-details-pane"]);
+        expect(paneTask(ziggy, paneTaskCount(ziggy) - 1).data).toEqual({
             repoPath: "/repo",
             hash: "2222222222222222222222222222222222222222",
         });

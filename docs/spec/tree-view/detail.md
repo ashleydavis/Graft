@@ -48,7 +48,7 @@ Every tree in Graft, such as the directory browser and the lists of files, is dr
 ### Keys
 
 - The tree keys act only while the tree has the keyboard focus.
-- Up and Down move the selection to the row above or below. With no row selected, either key selects the first row.
+- Up and Down move the selection to the row above or below. With no row selected, either key selects the first row. The tree passes each row Up or Down selects to the page that shows it, so the page can show what the row holds, as the directory browser opens a repo.
 - E or Space opens the selected directory when it is collapsed and closes it when it is open.
 - F focuses the tree on the selected directory and U goes to the directory above, as above.
 - A expands every directory when all are collapsed and collapses them all otherwise.

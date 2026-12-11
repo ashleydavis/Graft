@@ -49,6 +49,10 @@ export interface ITreeViewProps {
     // on the click, as the directory browser opens a repo.
     onClickRow(path: string): void;
 
+    // Called with the path of the row Up or Down selects, after the row is selected, so a page can
+    // show what the row holds as the selection moves, as the directory browser opens a repo.
+    onMoveToRow(path: string): void;
+
     // Called with the path of the selected row when the user presses Enter in the tree, so a page
     // can open it, as the directory browser opens a repo or goes into a directory.
     onEnterRow(path: string): void;
@@ -57,16 +61,17 @@ export interface ITreeViewProps {
 //
 // Shows the tree and keeps which directories are open, which row is selected and which directory
 // the tree is focused on. A click on a row selects it and a click on a toggle opens or closes its
-// directory. With the keyboard focus in the tree, Up and Down move the selection, E or Space opens
-// or closes the selected directory, F focuses the tree on it, U goes to the directory above and A
-// expands or collapses every directory. A click on a row and Enter on the selected row are passed
-// on to the page, which decides what they open. The search button or Ctrl+F starts search mode,
-// whose box shows under the bar and takes the keys. Once a search is applied the tree shows each row
+// directory. With the keyboard focus in the tree, Up and Down move the selection, which is passed
+// on to the page, E or Space opens or closes the selected directory, F focuses the tree on it, U
+// goes to the directory above and A expands or collapses every directory. A click on a row and
+// Enter on the selected row are passed on to the page, which decides what they open. The search
+// button or Ctrl+F starts search mode, whose box shows under the bar and takes the keys. Once a
+// search is applied the tree shows each row
 // whose name holds the search, with the directories above it, Up and Down move through the matching
 // rows only and Enter opens only a matching row. Escape or the box's close button ends search mode,
 // shows the tree as it was and gives the keys back to the tree.
 //
-export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory, rowIcon, rowActions, onClickRow, onEnterRow }: ITreeViewProps): JSX.Element {
+export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory, rowIcon, rowActions, onClickRow, onMoveToRow, onEnterRow }: ITreeViewProps): JSX.Element {
     const [openDirectories, setOpenDirectories] = useState(() => initialOpenDirectories(items, isOpenAtStart));
     const [selectedPath, setSelectedPath] = useState<string | undefined>(undefined);
     const [focusedPath, setFocusedPath] = useState("");
@@ -151,6 +156,20 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory,
     }
 
     //
+    // Moves the selection one row up for step -1 or down for step 1 and passes the newly selected
+    // row on to the page. With no rows the selection stays empty and the page is left as it is.
+    //
+    function moveSelection(step: number): void {
+        console.assert(Math.abs(step) === 1, `The tree moves one row at a time, so step ${step} is a bug.`);
+        const movedPath = rowAfterMove(movePaths, selectedPath, step);
+        setSelectedPath(movedPath);
+        if (movedPath !== undefined) {
+            console.assert(movePaths.includes(movedPath), `The row ${movedPath} the selection moved to is not one of the tree's rows.`);
+            onMoveToRow(movedPath);
+        }
+    }
+
+    //
     // Does what a tree key does to the tree, and leaves every other key to the page.
     //
     function onKeyDown(event: KeyboardEvent): void {
@@ -166,11 +185,11 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory,
         }
         event.preventDefault();
         if (action === "up") {
-            setSelectedPath(rowAfterMove(movePaths, selectedPath, -1));
+            moveSelection(-1);
             return;
         }
         if (action === "down") {
-            setSelectedPath(rowAfterMove(movePaths, selectedPath, 1));
+            moveSelection(1);
             return;
         }
         if (action === "parent") {

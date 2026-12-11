@@ -3,10 +3,9 @@
 #
 # Creates a test repo of the smoke test's own with a newest commit that changes two files, starts
 # the real app with remote control on, opens that repo with the welcome page's Open repo button and
-# presses keys as a user does: with no file's diff open, Up and Down in the commit's file list move
-# the selection between its files and open no other commit, and with a file's diff open they show
-# the other file's diff at once, without Enter, and Enter then makes the file pane active. See
-# test.md.
+# presses keys as a user does: Up and Down in the commit's file list move the selection between its
+# files, show the selected file's diff at once without Enter and open no other commit. Enter then
+# makes the file pane active. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -50,26 +49,24 @@ wait_for_text commit-details-heading "${head_hash:0:7}" 30
 wait_for_text changed-file-README.md "README.md" 30
 wait_for_text changed-file-notes.txt "notes.txt" 30
 
-# README.md is selected as the file list opens. With no file pane open, Down selects notes.txt and
-# opens no other commit, so the commit details pane still shows "Change two files" and Enter opens
-# the diff of notes.txt. Escape closes the file pane and makes the file list active again.
-press_key Down
-check_commit_stays "Down"
+# README.md is selected as the file list opens, with no file pane open. Down selects notes.txt,
+# opens its diff at once and opens no other commit, so the commit details pane still shows "Change
+# two files". Escape closes the file pane and leaves the file list active.
 wait_for_missing_element file-pane 5
-press_key Enter
+press_key Down
 wait_for_element file-pane 30
 wait_for_text file-pane-path "notes.txt" 30
+check_commit_stays "Down"
 press_key Escape
 wait_for_missing_element file-pane 30
 
-# Up selects README.md and opens no other commit, so Enter opens its diff, then Left makes the file
-# list active again.
+# Up selects README.md, opens its diff at once and opens no other commit, Enter makes the file pane
+# active and Left makes the file list active again.
 press_key Up
-check_commit_stays "Up"
-press_key Enter
-wait_for_element file-pane 30
 wait_for_text file-pane-path "README.md" 30
 wait_for_text file-diff "+# The test repo" 30
+check_commit_stays "Up"
+press_key Enter
 press_key Left
 
 # Down shows the diff of notes.txt at once, without Enter, and Up shows README.md's again.

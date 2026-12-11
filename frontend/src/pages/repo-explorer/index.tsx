@@ -99,22 +99,30 @@ export interface IRepoExplorerProps {
 // The page owns the directory browser's state, so the browser stays as it was while repos open and
 // close. Opening another repo, or the same one again, shows its explorer afresh, because the
 // explorer is keyed by the repo's path and the number of repos opened. A repo the directory browser
-// opens shows its commits, and a click on the browser makes it the active pane, while a click on
-// one of the repo's panes makes that pane active. "Open in new window" starts a new window of
-// Graft on the repo and leaves this one as it was. While no repo is open the page sets the layout's
-// active pane to the directory browser pane. It takes the focus as it opens, before the browser
-// paints, so the keys work at once: React sets the page's ref only after a repo explorer drawn
-// with it has run its own layout effects, so the explorer cannot take the focus on the page's
-// first draw.
+// opens with a click or Enter shows its commits and a repo that Up or Down selects in the browser
+// shows its repo details pane alone with the browser still active. A click on the browser makes
+// it the active pane, while a click on one of the repo's panes makes that pane active.
+// "Open in new window" starts a new window of Graft on the repo and leaves this one as it was.
+// While no repo is open the page sets the layout's active pane to the directory browser pane. It
+// takes the focus as it opens, before the browser paints, so the keys work at once: React sets the
+// page's ref only after a repo explorer drawn with it has run its own layout effects, so the
+// explorer cannot take the focus on the page's first draw.
 //
 export function RepoExplorerPage(): JSX.Element {
-    const { repoPath, openCount, showsCommitsAtStart, openRepoWithCommits, closeRepo, syncCount } = useRepo();
+    const { repoPath, openCount, showsCommitsAtStart, openRepo, openRepoWithCommits, closeRepo, syncCount } = useRepo();
     const { setActivePane } = useActivePane();
     const { showError } = useToasts();
     const browser = useDirectoryBrowser();
     const pageRef = useRef<HTMLElement>(null);
     const [isBrowserActive, setBrowserActive] = useState(repoPath === undefined);
     const [isMaximised, setMaximised] = useState(false);
+
+    //
+    // Whether the repo being opened was selected by Up or Down in the directory browser pane, so
+    // the browser stays the active pane as the repo opens and the next Up or Down moves on through
+    // it.
+    //
+    const keepsBrowserActiveRef = useRef(false);
 
     useLayoutEffect(() => {
         pageRef.current?.focus({
@@ -123,7 +131,8 @@ export function RepoExplorerPage(): JSX.Element {
     }, []);
 
     useEffect(() => {
-        setBrowserActive(repoPath === undefined);
+        setBrowserActive(repoPath === undefined || keepsBrowserActiveRef.current);
+        keepsBrowserActiveRef.current = false;
         if (repoPath !== undefined) {
             return undefined;
         }
@@ -131,6 +140,31 @@ export function RepoExplorerPage(): JSX.Element {
         setActivePane("directory-browser-pane");
         return () => setActivePane(undefined);
     }, [repoPath, openCount]);
+
+    //
+    // Opens the repo Up or Down selected in the directory browser pane, showing its repo details
+    // pane alone with the browser still active, so the user sees each repo as the selection passes
+    // over it without the commits being read for each. The repo already open stays as it is.
+    //
+    function showSelectedRepo(path: string): void {
+        console.assert(path !== "", "The directory browser passed an empty path as the repo Up or Down selected.");
+        if (path === repoPath) {
+            return;
+        }
+        keepsBrowserActiveRef.current = true;
+        openRepo(path);
+    }
+
+    //
+    // Opens the repo a click, Enter or "Open in this window" chose in the directory browser pane,
+    // with its commits showing. The browser stops being active as the repo opens, so the repo's
+    // explorer takes the focus as it is drawn and its commit pane gets the keys.
+    //
+    function openChosenRepo(path: string): void {
+        console.assert(path !== "", "The directory browser passed an empty path as the repo to open.");
+        setBrowserActive(false);
+        openRepoWithCommits(path);
+    }
 
     //
     // Starts a new window of Graft on the repo, or shows why it could not be started.
@@ -145,7 +179,7 @@ export function RepoExplorerPage(): JSX.Element {
         <main ref={pageRef} tabIndex={-1} data-id="repo-explorer-page" className={`graft-page-in outline-none flex h-full ${pageWidthClass(isMaximised)} flex-col gap-4 bg-[var(--color-bg)] p-6`}>
             <div className="flex min-h-0 flex-1 items-stretch gap-3">
                 <div className={`${browserColumnClass(isMaximised)} flex-none scroll-mx-6`} onMouseDownCapture={() => setBrowserActive(true)}>
-                    <DirectoryBrowserPane browser={browser} isActive={isBrowserActive} onOpenRepo={openRepoWithCommits} onOpenRepoInNewWindow={openInNewWindow} />
+                    <DirectoryBrowserPane browser={browser} isActive={isBrowserActive} onOpenRepo={openChosenRepo} onSelectRepo={showSelectedRepo} onOpenRepoInNewWindow={openInNewWindow} />
                 </div>
                 {repoPath !== undefined && (
                     <RepoExplorer
@@ -211,9 +245,11 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 // or dialog that has the focus. Ctrl+C (Cmd+C on macOS) copies the active pane's selected item in
 // the same listener. It takes the focus when it opens, so the keys work at once after
 // the left sidebar's link or Ctrl+1 opened it, while the focus would otherwise stay on the link
-// outside the page. It takes the focus and sets up the key listener with the items just drawn as
-// React draws them (in layout effects), before the browser paints, so a key pressed as soon as the
-// page or its items show acts on them. When Left, Escape, a click or any other change makes another
+// outside the page. It leaves the focus where it is when it opens with the directory browser pane
+// active, as when Up or Down there selected the repo, so the browser's tree keeps the keys. It
+// takes the focus and sets up the key listener with the items just drawn as React draws them (in
+// layout effects), before the browser paints, so a key pressed as soon as the page or its items
+// show acts on them. When Left, Escape, a click or any other change makes another
 // pane active, the page scrolls sideways to bring the whole of that pane into view, because the
 // keys act on the active pane and a pane the user moves back to can be off the left edge of the
 // window. Each pane's column has a scroll margin as wide as the page's padding, so a pane scrolled
@@ -645,6 +681,9 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     }, [repoPath]);
 
     useLayoutEffect(() => {
+        if (isBrowserActive) {
+            return;
+        }
         pageRef.current?.focus({
             preventScroll: true,
         });

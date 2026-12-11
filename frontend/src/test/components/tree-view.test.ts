@@ -3,10 +3,10 @@
 // on a row selects it, that a toggle opens and closes its directory and leaves the selection as it
 // was, that Expand all and Collapse all open and close every directory, that Up, Down, E, Space,
 // F, U and A each do what the tree keys do, while a tree key held with Ctrl, Alt, Cmd or Shift
-// leaves the tree as it was, that a click on a row and Enter on the selected row reach the page,
-// that the page picks each row's icon and actions and that search mode keeps each matching row with
-// the directories above it, moves and opens only through the matching rows and shows every row
-// again when it ends.
+// leaves the tree as it was, that a click on a row, the row Up or Down selects and Enter on the
+// selected row reach the page, that the page picks each row's icon and actions and that search mode
+// keeps each matching row with the directories above it, moves and opens only through the matching
+// rows and shows every row again when it ends.
 //
 
 import { faGitAlt } from "@fortawesome/free-brands-svg-icons";
@@ -23,9 +23,11 @@ import { sampleTree } from "../sample-tree";
 const TREE_ID = "files";
 
 //
-// The mocks the tree calls when a row is clicked and when Enter is pressed on the selected row.
+// The mocks the tree calls when a row is clicked, when Up or Down selects a row and when Enter is
+// pressed on the selected row.
 //
 const onClickRow = jest.fn();
+const onMoveToRow = jest.fn();
 const onEnterRow = jest.fn();
 
 //
@@ -34,6 +36,7 @@ const onEnterRow = jest.fn();
 function renderTree(items: ITreeItem[], isOpenAtStart: boolean): jest.Mock {
     const onOpenDirectory = jest.fn();
     onClickRow.mockClear();
+    onMoveToRow.mockClear();
     onEnterRow.mockClear();
     render(createElement(TreeView, {
         dataId: TREE_ID,
@@ -44,6 +47,7 @@ function renderTree(items: ITreeItem[], isOpenAtStart: boolean): jest.Mock {
         rowIcon: () => undefined,
         rowActions: () => undefined,
         onClickRow,
+        onMoveToRow,
         onEnterRow,
     }));
     return onOpenDirectory;
@@ -175,6 +179,7 @@ describe("TreeView", () => {
                 return undefined;
             },
             onClickRow: jest.fn(),
+            onMoveToRow: jest.fn(),
             onEnterRow: jest.fn(),
         }));
         expect(elementWithDataId(`${TREE_ID}-row-docs`).querySelector("svg[data-icon=\"git-alt\"]")).not.toBeNull();
@@ -234,6 +239,23 @@ describe("TreeView", () => {
         expect(selectedPath()).toBe("docs");
         pressKey("ArrowUp", undefined);
         expect(selectedPath()).toBe("docs");
+    });
+
+    test("Down and Up pass each row they select to onMoveToRow, also at the first row", () => {
+        renderTree(sampleTree(), false);
+        pressKey("ArrowDown", undefined);
+        pressKey("ArrowDown", undefined);
+        pressKey("ArrowUp", undefined);
+        pressKey("ArrowUp", undefined);
+        expect(onMoveToRow.mock.calls).toEqual([["docs"], ["frontend/src/components"], ["docs"], ["docs"]]);
+        expect(onClickRow).not.toHaveBeenCalled();
+    });
+
+    test("Down in a tree with no rows selects nothing and passes nothing to onMoveToRow", () => {
+        renderTree([], false);
+        pressKey("ArrowDown", undefined);
+        expect(selectedPath()).toBeUndefined();
+        expect(onMoveToRow).not.toHaveBeenCalled();
     });
 
     test("Up selects the first row when none is selected", () => {

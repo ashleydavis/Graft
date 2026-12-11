@@ -17,7 +17,7 @@ export interface IPaneKey {
     // The key as the overlay shows it, such as "Up".
     keys: string;
 
-    // What the key does in the pane, such as "Select the commit above".
+    // What the key does in the pane, such as "Open the commit above".
     label: string;
 }
 
@@ -78,12 +78,12 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         {
             eventKey: "ArrowUp",
             keys: "Up",
-            label: "Select the directory above",
+            label: "Select the directory above, opening it when it is a repo",
         },
         {
             eventKey: "ArrowDown",
             keys: "Down",
-            label: "Select the directory below",
+            label: "Select the directory below, opening it when it is a repo",
         },
         {
             eventKey: "Enter",
@@ -130,14 +130,14 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         {
             eventKey: "ArrowUp",
             keys: "Up",
-            label: "Select the link above",
+            label: "Open the link above",
         },
         {
             eventKey: "ArrowDown",
             keys: "Down",
-            label: "Select the link below",
+            label: "Open the link below",
         },
-        ...listJumpKeys("Select the first link", "Select the last link", "Select the first link", "Select the last link"),
+        ...listJumpKeys("Open the first link", "Open the last link", "Open the first link", "Open the last link"),
         {
             eventKey: "ArrowLeft",
             keys: "Left",
@@ -164,14 +164,14 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         {
             eventKey: "ArrowUp",
             keys: "Up",
-            label: "Select the commit above",
+            label: "Open the commit above",
         },
         {
             eventKey: "ArrowDown",
             keys: "Down",
-            label: "Select the commit below",
+            label: "Open the commit below",
         },
-        ...listJumpKeys("Select the commit a page above", "Select the commit a page below", "Select the first commit", "Select the last commit read"),
+        ...listJumpKeys("Open the commit a page above", "Open the commit a page below", "Open the first commit", "Open the last commit read"),
         {
             eventKey: "ArrowLeft",
             keys: "Left",
@@ -198,14 +198,14 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         {
             eventKey: "ArrowUp",
             keys: "Up",
-            label: "Open the commit or file above",
+            label: "Open the row above",
         },
         {
             eventKey: "ArrowDown",
             keys: "Down",
-            label: "Open the commit or file below",
+            label: "Open the row below",
         },
-        ...listJumpKeys("Open the commit or file a page above", "Open the commit or file a page below", "Open the first commit or file", "Open the last commit or file"),
+        ...listJumpKeys("Open the row a page above", "Open the row a page below", "Open the first row", "Open the last row"),
         {
             eventKey: "ArrowLeft",
             keys: "Left",
@@ -245,14 +245,14 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         {
             eventKey: "ArrowUp",
             keys: "Up",
-            label: "Select the changed file above",
+            label: "Open the changed file above",
         },
         {
             eventKey: "ArrowDown",
             keys: "Down",
-            label: "Select the changed file below",
+            label: "Open the changed file below",
         },
-        ...listJumpKeys("Select the changed file a page above", "Select the changed file a page below", "Select the first changed file", "Select the last changed file"),
+        ...listJumpKeys("Open the changed file a page above", "Open the changed file a page below", "Open the first changed file", "Open the last changed file"),
         {
             eventKey: "ArrowLeft",
             keys: "Left",

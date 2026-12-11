@@ -2,9 +2,9 @@
 // Tests the directory browser pane with a browser made of Jest mocks: "Reading…" while the
 // directory is read, why it could not be read, the breadcrumbs with a button for each directory on
 // the path, the Home directory and Up one directory buttons, the tree of directories with the Git
-// icon and the menu on each repo, a click and Enter on a repo and on a directory that is not one,
-// Backspace, opening a directory in the tree, the empty directory's text, why a directory opened
-// in the tree could not be read and the active pane's border and keyboard focus.
+// icon and the menu on each repo, a click, Up, Down and Enter on a repo and on a directory that is
+// not one, Backspace, opening a directory in the tree, the empty directory's text, why a directory
+// opened in the tree could not be read and the active pane's border and keyboard focus.
 //
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
@@ -54,6 +54,9 @@ interface IPaneMocks {
     // Called with a repo opened in this window.
     onOpenRepo: jest.Mock;
 
+    // Called with a repo Up or Down selects.
+    onSelectRepo: jest.Mock;
+
     // Called with a repo opened in a new window.
     onOpenRepoInNewWindow: jest.Mock;
 }
@@ -66,6 +69,7 @@ function renderPane(state: IDirectoryBrowserState, isActive: boolean): IPaneMock
         goTo: jest.fn(),
         openDirectory: jest.fn(),
         onOpenRepo: jest.fn(),
+        onSelectRepo: jest.fn(),
         onOpenRepoInNewWindow: jest.fn(),
     };
     const browser: IDirectoryBrowser = {
@@ -77,6 +81,7 @@ function renderPane(state: IDirectoryBrowserState, isActive: boolean): IPaneMock
         browser,
         isActive,
         onOpenRepo: mocks.onOpenRepo,
+        onSelectRepo: mocks.onSelectRepo,
         onOpenRepoInNewWindow: mocks.onOpenRepoInNewWindow,
     }));
     return mocks;
@@ -168,6 +173,19 @@ describe("DirectoryBrowserPane", () => {
         expect(elementWithDataId(`${DIRECTORY_TREE_DATA_ID}-row-notes`).classList.contains("Mui-selected")).toBe(true);
         fireEvent.click(elementWithDataId(`${DIRECTORY_TREE_DATA_ID}-row-graft`));
         expect(mocks.onOpenRepo).toHaveBeenCalledWith("/home/user/graft");
+    });
+
+    test("Down and Up onto a repo pass it on to show, while a directory that is not one leaves the page as it is", () => {
+        const mocks = renderPane(homeState, true);
+        pressInTree("ArrowDown", false);
+        expect(mocks.onSelectRepo.mock.calls).toEqual([["/home/user/graft"]]);
+        pressInTree("ArrowDown", false);
+        expect(elementWithDataId(`${DIRECTORY_TREE_DATA_ID}-row-notes`).classList.contains("Mui-selected")).toBe(true);
+        expect(mocks.onSelectRepo.mock.calls).toEqual([["/home/user/graft"]]);
+        pressInTree("ArrowUp", false);
+        expect(mocks.onSelectRepo.mock.calls).toEqual([["/home/user/graft"], ["/home/user/graft"]]);
+        expect(mocks.onOpenRepo).not.toHaveBeenCalled();
+        expect(mocks.goTo).not.toHaveBeenCalled();
     });
 
     test("Enter on a repo opens it and Enter on a directory that is not one goes into it", () => {

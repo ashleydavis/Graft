@@ -37,6 +37,10 @@ export interface IDirectoryBrowserPaneProps {
     // Called with the full path of the repo the user opens in this window.
     onOpenRepo(repoPath: string): void;
 
+    // Called with the full path of the repo Up or Down selects, so the page shows it to the right
+    // while the directory browser pane stays active.
+    onSelectRepo(repoPath: string): void;
+
     // Called with the full path of the repo the user opens in a new window.
     onOpenRepoInNewWindow(repoPath: string): void;
 }
@@ -47,13 +51,14 @@ export interface IDirectoryBrowserPaneProps {
 // directory being looked at, each step a button that goes to that directory, or "Reading…" while
 // it is read, and under them its directories as a tree, closed at first, each read as it is
 // opened. Each repo shows the Git icon in place of the folder and a menu with "Open in this window"
-// and "Open in new window". A click on a repo, or Enter on it, opens it. Enter on a directory that
-// is not a repo goes into it, and Backspace goes up a directory. Why a directory could not be read
-// shows in the pane. While the pane is active its tree has the keyboard, so the tree keys work in
-// it, and it takes the keyboard back each time another directory has been read, because the tree
-// is drawn afresh for each directory.
+// and "Open in new window". A click on a repo, or Enter on it, opens it. Up or Down onto a repo
+// passes it on to the page to show, while a directory that is not a repo leaves the page as it is.
+// Enter on a directory that is not a repo goes into it and Backspace goes up a directory. Why a
+// directory could not be read shows in the pane. While the pane is active its tree has the
+// keyboard, so the tree keys work in it. It takes the keyboard back each time another
+// directory has been read, because the tree is drawn afresh for each directory.
 //
-export function DirectoryBrowserPane({ browser, isActive, onOpenRepo, onOpenRepoInNewWindow }: IDirectoryBrowserPaneProps): JSX.Element {
+export function DirectoryBrowserPane({ browser, isActive, onOpenRepo, onSelectRepo, onOpenRepoInNewWindow }: IDirectoryBrowserPaneProps): JSX.Element {
     const paneRef = useRef<HTMLElement>(null);
     const { state } = browser;
     const listing = state.listing;
@@ -80,6 +85,17 @@ export function DirectoryBrowserPane({ browser, isActive, onOpenRepo, onOpenRepo
         }
         if (isEnter) {
             browser.goTo(directory.path);
+        }
+    }
+
+    //
+    // Passes the repo at the tree path on to the page when Up or Down selects it. A directory that
+    // is not a repo leaves the page as it is, so the repo open before stays open.
+    //
+    function selectRow(treePath: string): void {
+        const directory = listedDirectoryAt(tree, treePath);
+        if (directory.isRepo) {
+            onSelectRepo(directory.path);
         }
     }
 
@@ -174,6 +190,7 @@ export function DirectoryBrowserPane({ browser, isActive, onOpenRepo, onOpenRepo
                             return <RepoRowMenu repoName={directory.name} dataId={`directory-tree-menu-${treePath}`} onOpenHere={() => onOpenRepo(directory.path)} onOpenInNewWindow={() => onOpenRepoInNewWindow(directory.path)} />;
                         }}
                         onClickRow={treePath => openRow(treePath, false)}
+                        onMoveToRow={selectRow}
                         onEnterRow={treePath => openRow(treePath, true)}
                     />
                 )}

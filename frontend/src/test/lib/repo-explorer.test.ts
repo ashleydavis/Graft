@@ -46,9 +46,11 @@ import {
     isExplorerKeyTarget,
     isPaneCollapsed,
     isResizeHandleKey,
+    isSelectionOpen,
     itemAfterMove,
     keepOpenPanesCollapsed,
     moveCommitSelection,
+    moveLinkSelection,
     moveSelection,
     moveSelectionByPage,
     openPaneCount,
@@ -592,10 +594,11 @@ describe("keepListedChanges", () => {
 });
 
 describe("moveCommitSelection", () => {
-    test("moves only the selection while no commit's details are open", () => {
+    test("opens the newly selected commit's details while none are open, keeping the commit pane active", () => {
         expect(moveCommitSelection(commitsOpen, items.commitHashes, 1)).toEqual({
             ...commitsOpen,
             selectedHash: "aaa",
+            openHash: "aaa",
         });
     });
 
@@ -651,7 +654,7 @@ describe("moveSelection", () => {
         expect(moveSelection(commitsOpen, items, 1).selectedHash).toBe("aaa");
     });
 
-    test("moves the selected file in the commit details pane with no file open, keeping the open commit and opening no file", () => {
+    test("moves the selected file in the commit details pane with no file open and opens its diff, keeping the open commit and the pane active", () => {
         const down = moveSelection({
             ...detailsOpen,
             selectedPath: "README.md",
@@ -659,32 +662,41 @@ describe("moveSelection", () => {
         expect(down).toEqual({
             ...detailsOpen,
             selectedPath: "notes.txt",
+            openPath: "notes.txt",
         });
         const up = moveSelection(down, items, -1);
         expect(up).toEqual({
             ...detailsOpen,
             selectedPath: "README.md",
+            openPath: "README.md",
         });
     });
 
-    test("selects the first file in the commit details pane with no file selected", () => {
+    test("selects and opens the first file in the commit details pane with no file selected", () => {
         expect(moveSelection(detailsOpen, items, -1)).toEqual({
             ...detailsOpen,
             selectedPath: "README.md",
+            openPath: "README.md",
         });
     });
 
-    test("keeps the first and last file selected in the commit details pane with no file open", () => {
+    test("opens the first or last file in the commit details pane when Up or Down stays on it", () => {
         const first: IRepoExplorerState = {
             ...detailsOpen,
             selectedPath: "README.md",
         };
-        expect(moveSelection(first, items, -1)).toEqual(first);
+        expect(moveSelection(first, items, -1)).toEqual({
+            ...first,
+            openPath: "README.md",
+        });
         const last: IRepoExplorerState = {
             ...detailsOpen,
             selectedPath: "notes.txt",
         };
-        expect(moveSelection(last, items, 1)).toEqual(last);
+        expect(moveSelection(last, items, 1)).toEqual({
+            ...last,
+            openPath: "notes.txt",
+        });
     });
 
     test("opens the newly selected file in the file pane when a file is open, keeping the commit details pane active", () => {
@@ -720,6 +732,29 @@ describe("moveSelection", () => {
         expect(moveSelection(changeFileOpen, items, 1)).toBe(changeFileOpen);
     });
 
+    test("opens the newly selected row's diff in the changes pane, keeping the changes pane active", () => {
+        const down = moveSelection(changesOpen, items, 1);
+        expect(down.selectedChange).toBe(changeKey(false, "notes.txt"));
+        expect(down.openChange).toBe(changeKey(false, "notes.txt"));
+        expect(down.activePaneIndex).toBe(1);
+        const next = moveSelection(down, items, 1);
+        expect(next.openChange).toBe(changeKey(false, "new.txt"));
+        expect(next.activePaneIndex).toBe(1);
+    });
+
+    test("changes nothing in the changes pane with no rows", () => {
+        expect(moveSelection(changesOpen, {
+            ...items,
+            changeKeys: [],
+        }, 1)).toBe(changesOpen);
+    });
+
+    test("opens the newly selected link's pane in the repo details pane, keeping the repo details pane active", () => {
+        const down = moveSelection(initialRepoExplorerState, items, 1);
+        expect(down.openLink).toBe(COMMITS_LINK);
+        expect(down.activePaneIndex).toBe(0);
+    });
+
     test("moves through the unstaged rows then the staged rows in the changes pane", () => {
         expect(moveSelection(changesOpen, items, 1).selectedChange).toBe(changeKey(false, "notes.txt"));
         expect(moveSelection({
@@ -729,7 +764,140 @@ describe("moveSelection", () => {
     });
 });
 
+describe("moveLinkSelection", () => {
+    test("selects the next link and opens its pane afresh, keeping the repo details pane active", () => {
+        expect(moveLinkSelection(initialRepoExplorerState, items.links, 1)).toEqual(selectLink(COMMITS_LINK));
+        expect(moveLinkSelection(selectLink(COMMITS_LINK), items.links, 1)).toEqual(selectLink(CHANGES_LINK));
+        expect(moveLinkSelection(selectLink(CHANGES_LINK), items.links, -1)).toEqual(selectLink(COMMITS_LINK));
+    });
+
+    test("closes the panes the link before had open to its right", () => {
+        const state: IRepoExplorerState = {
+            ...allOpen,
+            activePaneIndex: 0,
+        };
+        const down = moveLinkSelection(state, items.links, 1);
+        expect(down.openLink).toBe(CHANGES_LINK);
+        expect(down.openHash).toBeUndefined();
+        expect(down.openPath).toBeUndefined();
+        expect(down.selectedHash).toBeUndefined();
+        expect(down.activePaneIndex).toBe(0);
+    });
+
+    test("leaves the open link's panes as they are when the selection stays on it at the first or last link", () => {
+        const state: IRepoExplorerState = {
+            ...allOpen,
+            activePaneIndex: 0,
+        };
+        expect(moveLinkSelection(state, items.links, -1)).toEqual(state);
+    });
+
+    test("selects the open link again when the selection had moved away from it, without closing its panes", () => {
+        const state: IRepoExplorerState = {
+            ...allOpen,
+            activePaneIndex: 0,
+            selectedLink: undefined,
+        };
+        expect(moveLinkSelection(state, items.links, -1)).toEqual({
+            ...state,
+            selectedLink: COMMITS_LINK,
+        });
+    });
+
+    test("keeps a collapsed or maximised repo details pane as it is and opens the next pane in full", () => {
+        const state: IRepoExplorerState = {
+            ...selectLink(COMMITS_LINK),
+            maximisedPaneIndex: 0,
+            collapsedPanes: [0, 1],
+        };
+        const down = moveLinkSelection(state, items.links, 1);
+        expect(down.openLink).toBe(CHANGES_LINK);
+        expect(down.maximisedPaneIndex).toBe(0);
+        expect(down.collapsedPanes).toEqual([0]);
+    });
+
+    test("changes nothing with no links", () => {
+        expect(moveLinkSelection(initialRepoExplorerState, [], 1)).toBe(initialRepoExplorerState);
+    });
+});
+
+describe("isSelectionOpen", () => {
+    test("is true when the active pane's selected item is the one open to its right", () => {
+        expect(isSelectionOpen(selectLink(COMMITS_LINK))).toBe(true);
+        expect(isSelectionOpen({
+            ...detailsOpen,
+            activePaneIndex: 1,
+        })).toBe(true);
+        expect(isSelectionOpen({
+            ...allOpen,
+            activePaneIndex: 2,
+        })).toBe(true);
+        expect(isSelectionOpen({
+            ...changeFileOpen,
+            activePaneIndex: 1,
+        })).toBe(true);
+    });
+
+    test("is false when another item is selected or nothing is", () => {
+        expect(isSelectionOpen(initialRepoExplorerState)).toBe(false);
+        expect(isSelectionOpen({
+            ...selectLink(COMMITS_LINK),
+            selectedLink: CHANGES_LINK,
+        })).toBe(false);
+        expect(isSelectionOpen(commitsOpen)).toBe(false);
+        expect(isSelectionOpen({
+            ...detailsOpen,
+            activePaneIndex: 1,
+            selectedHash: "ccc",
+        })).toBe(false);
+        expect(isSelectionOpen(detailsOpen)).toBe(false);
+        expect(isSelectionOpen({
+            ...allOpen,
+            activePaneIndex: 2,
+            selectedPath: "README.md",
+        })).toBe(false);
+        expect(isSelectionOpen(changesOpen)).toBe(false);
+        expect(isSelectionOpen({
+            ...changeFileOpen,
+            activePaneIndex: 1,
+            selectedChange: changeKey(true, "notes.txt"),
+        })).toBe(false);
+    });
+
+    test("is false in the panes with no items, the file panes and the tag pane", () => {
+        expect(isSelectionOpen(allOpen)).toBe(false);
+        expect(isSelectionOpen(changeFileOpen)).toBe(false);
+        expect(isSelectionOpen({
+            ...selectLink(tagLink("v1.0")),
+            activePaneIndex: 1,
+        })).toBe(false);
+    });
+});
+
 describe("openSelection", () => {
+    test("only makes the pane of a commit Down already opened active, keeping the file selected in it", () => {
+        const state: IRepoExplorerState = {
+            ...detailsOpen,
+            activePaneIndex: 1,
+            selectedPath: "README.md",
+        };
+        expect(openSelection(state)).toEqual({
+            ...state,
+            activePaneIndex: 2,
+        });
+    });
+
+    test("only makes the pane of a link Down already opened active, keeping what is open in it", () => {
+        const state: IRepoExplorerState = {
+            ...allOpen,
+            activePaneIndex: 0,
+        };
+        expect(openSelection(state)).toEqual({
+            ...state,
+            activePaneIndex: 1,
+        });
+    });
+
     test("opens the selected link and makes the commit pane active", () => {
         expect(openSelection({
             ...initialRepoExplorerState,
@@ -901,7 +1069,7 @@ describe("explorerStateAfterKey", () => {
             selectedPath: "README.md",
         }, "ArrowDown", items);
         expect(afterDown.selectedPath).toBe("notes.txt");
-        expect(afterDown.openPath).toBeUndefined();
+        expect(afterDown.openPath).toBe("notes.txt");
         expect(afterDown.selectedHash).toBe("bbb");
         expect(afterDown.openHash).toBe("bbb");
         expect(afterDown.activePaneIndex).toBe(2);
@@ -967,7 +1135,9 @@ describe("explorerStateAfterKey", () => {
         };
         expect(explorerStateAfterKey(middle, "End", items).selectedHash).toBe("ccc");
         expect(explorerStateAfterKey(middle, "Home", items).selectedHash).toBe("aaa");
-        expect(explorerStateAfterKey(middle, "End", items).openHash).toBeUndefined();
+        expect(explorerStateAfterKey(middle, "End", items).openHash).toBe("ccc");
+        expect(explorerStateAfterKey(middle, "Home", items).openHash).toBe("aaa");
+        expect(explorerStateAfterKey(middle, "End", items).activePaneIndex).toBe(1);
     });
 
     test("End in the commit pane selects the last commit read so far, and after the next page is read End moves on to its last commit", () => {
@@ -995,15 +1165,15 @@ describe("explorerStateAfterKey", () => {
         expect(home.activePaneIndex).toBe(1);
     });
 
-    test("Home and End in the commit details pane with no file open select the first and last file, open no other commit and keep the pane active", () => {
+    test("Home and End in the commit details pane with no file open select and open the first and last row, open no other commit and keep the pane active", () => {
         const end = explorerStateAfterKey(detailsOpen, "End", items);
         expect(end.selectedPath).toBe("notes.txt");
-        expect(end.openPath).toBeUndefined();
+        expect(end.openPath).toBe("notes.txt");
         expect(end.openHash).toBe(detailsOpen.openHash);
         expect(end.activePaneIndex).toBe(2);
         const home = explorerStateAfterKey(end, "Home", items);
         expect(home.selectedPath).toBe("README.md");
-        expect(home.openPath).toBeUndefined();
+        expect(home.openPath).toBe("README.md");
         expect(home.openHash).toBe(detailsOpen.openHash);
         expect(home.activePaneIndex).toBe(2);
     });
@@ -1025,12 +1195,15 @@ describe("explorerStateAfterKey", () => {
         expect(home.openPath).toBe("README.md");
     });
 
-    test("Home and End in the changes pane select the first unstaged row and the last staged row", () => {
+    test("Home and End in the changes pane select and open the first unstaged row and the last staged row, keeping the changes pane active", () => {
         const end = explorerStateAfterKey(changesOpen, "End", items);
         expect(end.selectedChange).toBe(changeKey(true, "notes.txt"));
-        expect(end.openChange).toBeUndefined();
+        expect(end.openChange).toBe(changeKey(true, "notes.txt"));
+        expect(end.activePaneIndex).toBe(1);
         const home = explorerStateAfterKey(end, "Home", items);
         expect(home.selectedChange).toBe(changeKey(false, "notes.txt"));
+        expect(home.openChange).toBe(changeKey(false, "notes.txt"));
+        expect(home.activePaneIndex).toBe(1);
         expect(explorerStateAfterKey(changesOpen, "Home", items).selectedChange).toBe(changeKey(false, "notes.txt"));
     });
 
@@ -1144,7 +1317,7 @@ describe("moveSelectionByPage", () => {
         expect(down.activePaneIndex).toBe(1);
     });
 
-    test("moves the file selection a page away with the commit details pane active and no file open, and opens no other commit", () => {
+    test("moves the file selection a page away with the commit details pane active and no file open, opens its diff and opens no other commit", () => {
         const down = moveSelectionByPage({
             ...commitsOpen,
             activePaneIndex: 2,
@@ -1153,7 +1326,7 @@ describe("moveSelectionByPage", () => {
             selectedPath: "f1",
         }, longItems, 1);
         expect(down.selectedPath).toBe("f4");
-        expect(down.openPath).toBeUndefined();
+        expect(down.openPath).toBe("f4");
         expect(down.openHash).toBe("c1");
         expect(down.activePaneIndex).toBe(2);
     });
@@ -2109,13 +2282,14 @@ describe("the keys with a tag in the repo details pane", () => {
         activePaneIndex: 1,
     };
 
-    test("Down moves past the links to the tag's row", () => {
+    test("Down moves past the links to the tag's row and opens the tag pane with the repo details pane still active", () => {
         let state = initialRepoExplorerState;
         for (let press = 0; press < 3; press += 1) {
             state = explorerStateAfterKey(state, "ArrowDown", tagItems);
         }
         expect(state.selectedLink).toBe(tagLink("v1.0"));
-        expect(state.openLink).toBeUndefined();
+        expect(state.openLink).toBe(tagLink("v1.0"));
+        expect(state.activePaneIndex).toBe(0);
     });
 
     test("Enter on the tag's row opens the tag pane and makes it active", () => {

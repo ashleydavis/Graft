@@ -52,7 +52,7 @@ bun run macos
 12. Click "v1.0" under Tags. Check the row is selected with a bar on its left edge, the changes pane closes and the tag pane, headed "Tag" and "v1.0", opens to the right of the repo details pane. Check it shows "Name" with "v1.0" and "Commit" with a short hash and "Add the notes", and no "Tagged" fact or message.
 13. Click "v2.0". Check the tag pane shows v2.0 in place of v1.0: the message "Release two" with "The second release." below it, "Commit" with "Change the note" and "Tagged" with your name, email and the date the tag was made.
 14. Open the right sidebar with its button in the top bar. Check the Git commands panel lists `git for-each-ref refs/tags/v2.0` and `git for-each-ref --sort=refname '--format=%(refname:strip=2)' refs/tags`.
-15. Press Escape. Check the tag pane closes and "v2.0" stays selected. Press Up, then Enter. Check the tag pane opens for v1.0 with its border in the blue primary colour. Click its close button and check it closes.
+15. Press Escape. Check the tag pane closes and "v2.0" stays selected. Press Up. Check the tag pane shows v1.0 at once while the repo details pane keeps the blue border. Press Enter. Check the tag pane's border turns the blue primary colour. Click its close button and check it closes.
 16. Choose Dark from the theme menu in the top bar and repeat steps 2 to 5, 7 to 9, 11 and 12 to 14. Check the card and the branch pane are drawn in dark colours and their text is readable.
 17. Close the window.
 18. In a terminal make a repo with no commits, start Graft again and open it:

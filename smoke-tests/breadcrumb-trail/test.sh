@@ -131,6 +131,7 @@ click repo-details-changes
 wait_for_text breadcrumb-pane-changes "Changes" 30
 wait_for_missing_element breadcrumb-pane-commits 30
 wait_for_missing_element breadcrumb-pane-commit 30
+wait_for_element "change-unstaged-notes.txt" 30
 click "change-unstaged-notes.txt"
 wait_for_text breadcrumb-pane-file "notes.txt" 30
 wait_for_in_view breadcrumb-pane-file 30

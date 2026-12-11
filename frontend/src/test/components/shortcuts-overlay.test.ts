@@ -578,7 +578,7 @@ describe("ShortcutsOverlay", () => {
             "shortcut-toggle-shortcuts-overlay",
             "shortcut-quit",
         ]);
-        expect(overlayElement("shortcut-commit-pane-arrowup-label")?.textContent).toBe("Select the commit above");
+        expect(overlayElement("shortcut-commit-pane-arrowup-label")?.textContent).toBe("Open the commit above");
         expect(overlayElement("shortcut-commit-pane-arrowup-keys")?.textContent).toBe("Up");
         expect(overlayElement("shortcut-commit-pane-enter-keys")?.textContent).toBe("Enter");
     });

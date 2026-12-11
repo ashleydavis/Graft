@@ -41,6 +41,9 @@ export function TreeViewPage(): JSX.Element {
                     onClickRow={() => {
                         // A click on the sample tree's rows only selects them.
                     }}
+                    onMoveToRow={() => {
+                        // Up and Down on the sample tree only select its rows.
+                    }}
                     onEnterRow={() => {
                         // Enter on the sample tree leaves it as it is.
                     }}

@@ -119,7 +119,7 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
         keys: [
             {
                 keys: ["Up", "Down"],
-                text: "Selects the directory above or below.",
+                text: "Selects the directory above or below. A repo it selects opens to the right with this pane still active.",
             },
             {
                 keys: ["Enter"],
@@ -164,7 +164,7 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
         keys: [
             {
                 keys: ["Up", "Down"],
-                text: "Selects the Commits link or the Commit link.",
+                text: "Selects the link, branch or tag above or below and opens its pane to the right, with this pane still active.",
             },
             {
                 keys: ["Left"],
@@ -195,7 +195,7 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
         keys: [
             {
                 keys: ["Up", "Down"],
-                text: "Selects the commit above or below. While a commit's details are open, they show the selected commit.",
+                text: "Selects the commit above or below and opens its details to the right, with this pane still active.",
             },
             {
                 keys: ["Left"],
@@ -223,7 +223,7 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
         keys: [
             {
                 keys: ["Up", "Down"],
-                text: "With no file open, opens the commit above or below. With a file open, selects the file above or below and shows its diff.",
+                text: "Selects the row above or below and opens the file's diff, or the Commit details pane, to the right, with this pane still active.",
             },
             {
                 keys: ["Left"],
@@ -269,7 +269,7 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
         keys: [
             {
                 keys: ["Up", "Down"],
-                text: "Selects the file above or below, through the Unstaged files and then the Staged files.",
+                text: "Selects the file above or below, through the Unstaged files and then the Staged files, and opens its diff to the right, with this pane still active.",
             },
             {
                 keys: ["Left"],

@@ -5,7 +5,8 @@
 # that repo with the welcome page's Open repo button, opens the newest commit and clicks the commit
 # details pane's "Commit details" row, which opens the commit's message and facts in a pane of
 # their own. Down then opens the first file's diff in its place, Up opens the "Commit details" pane
-# again and Escape closes it with the commit details pane active. See test.md.
+# again and Escape closes it with the commit details pane active, where Down opens the diff again.
+# See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -52,14 +53,17 @@ wait_for_element commit-info-pane 30
 wait_for_text commit-details-title "Change the note" 30
 wait_for_missing_element file-pane 30
 
-# Escape closes the "Commit details" pane. The commit details pane is then active, so Down, with no
-# pane open to its right, selects notes.txt and opens no other commit, and Enter opens its diff.
+# Escape closes the "Commit details" pane. The commit details pane is then active, so Down selects
+# notes.txt, opens its diff at once and opens no other commit. Enter makes the file pane active,
+# where Left returns to the commit details pane.
 press_key Escape
 wait_for_missing_element commit-info-pane 30
 wait_for_element commit-details-pane 5
 press_key Down
+wait_for_text file-pane-path "notes.txt" 30
 sleep 1
 wait_for_commit_heading "${head_hash:0:7}"
-wait_for_missing_element file-pane 5
 press_key Enter
-wait_for_text file-pane-path "notes.txt" 30
+press_key Left
+press_key Up
+wait_for_element commit-info-pane 30

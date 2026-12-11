@@ -550,19 +550,13 @@ export function closeLinkPane(state: IRepoExplorerState): IRepoExplorerState {
 
 //
 // Moves the selected commit in the commit pane one step, up for step -1 and down for step 1, or to
-// the first commit for step -Infinity and the last commit read for step Infinity. While a commit's
-// details are open they follow the selection, so the commit details pane shows the newly selected
-// commit at once, with the commit pane still active. At the first or last commit the selection and
-// the open details stay as they are.
+// the first commit for step -Infinity and the last commit read for step Infinity, and opens it, so
+// the commit details pane shows the newly selected commit at once, with the commit pane still
+// active and any file pane closed. A commit whose details are already open stays as it is, so at
+// the first or last commit the open details and their selected file stay as they are.
 //
 export function moveCommitSelection(state: IRepoExplorerState, commitHashes: string[], step: number): IRepoExplorerState {
     const selectedHash = itemAfterMove(commitHashes, state.selectedHash, step);
-    if (state.openHash === undefined) {
-        return {
-            ...state,
-            selectedHash,
-        };
-    }
     if (selectedHash === undefined) {
         return state;
     }
@@ -611,26 +605,29 @@ export function targetPaneIndex(columns: Element, target: EventTarget): number |
 // through the active pane's own items, never through another pane's. The file pane and the tag pane
 // list no items, so the selection stays as it is there.
 //
-// In a commit's file list, while a file pane or the "Commit details" pane is open, the newly
-// selected row opens at once in its place, so the user can read one diff after another with Up and
-// Down alone, the "Commit details" row above the first file among them. The commit details
-// pane stays active, so the next Up or Down moves on through the list.
+// The newly selected item opens at once in the pane to the right, without Enter, so the user sees
+// each link's pane, commit's details, file's diff or the "Commit details" pane as the selection
+// passes over it. The pane the keys act on stays active, so the next Up or Down moves on through
+// the same list. Opening a new item closes the panes further right that belonged to the item
+// before, as a click on it does. An item that is already open stays as it is.
 //
 export function moveSelection(state: IRepoExplorerState, items: IRepoExplorerItems, step: number): IRepoExplorerState {
     if (state.activePaneIndex === 0) {
-        return {
-            ...state,
-            selectedLink: itemAfterMove(items.links, state.selectedLink, step),
-        };
+        return moveLinkSelection(state, items.links, step);
     }
     if (tagNameOfLink(state.openLink) !== undefined) {
         return state;
     }
     if (state.openLink === CHANGES_LINK) {
         if (state.activePaneIndex === 1) {
+            const selectedChange = itemAfterMove(items.changeKeys, state.selectedChange, step);
+            if (selectedChange === undefined) {
+                return state;
+            }
             return {
                 ...state,
-                selectedChange: itemAfterMove(items.changeKeys, state.selectedChange, step),
+                selectedChange,
+                openChange: selectedChange,
             };
         }
         return state;
@@ -640,12 +637,6 @@ export function moveSelection(state: IRepoExplorerState, items: IRepoExplorerIte
     }
     if (state.activePaneIndex === 2) {
         const selectedPath = itemAfterMove(items.filePaths, state.selectedPath, step);
-        if (state.openPath === undefined) {
-            return {
-                ...state,
-                selectedPath,
-            };
-        }
         if (selectedPath === undefined) {
             return state;
         }
@@ -656,6 +647,35 @@ export function moveSelection(state: IRepoExplorerState, items: IRepoExplorerIte
         };
     }
     return state;
+}
+
+//
+// Moves the selected row of the repo details pane one step, as moveSelection does, and opens its
+// pane at once, the commit pane for the Commits link, the changes pane for the Changes link, a
+// branch's branch pane or the tag pane, with the repo details pane still active. The pane opens
+// afresh, as Enter opens it, so the panes the link before had open to its right close. The link
+// whose pane is open already, as at the first or last link, stays as it is. A collapsed repo
+// details pane stays collapsed and a maximised one stays maximised, because it is still the pane
+// the keys act on.
+//
+export function moveLinkSelection(state: IRepoExplorerState, links: string[], step: number): IRepoExplorerState {
+    console.assert(state.activePaneIndex === 0, `The links are the repo details pane's, so moving through them with pane ${state.activePaneIndex} active is a bug.`);
+    const selectedLink = itemAfterMove(links, state.selectedLink, step);
+    if (selectedLink === undefined) {
+        return state;
+    }
+    console.assert(links.includes(selectedLink), `The link ${selectedLink} the selection moved to is not one of the repo details pane's links.`);
+    if (selectedLink === state.openLink) {
+        return {
+            ...state,
+            selectedLink,
+        };
+    }
+    return {
+        ...selectLink(selectedLink),
+        maximisedPaneIndex: state.maximisedPaneIndex,
+        collapsedPanes: state.collapsedPanes.filter(index => index === 0),
+    };
 }
 
 //
@@ -787,11 +807,18 @@ export function pageRowCount(areaHeightPx: number, rowHeightPx: number): number 
 //
 // Opens the selected item of the active pane, as Enter does: the selected link opens its pane, the
 // selected commit opens its details pane and the selected file, in a commit or in the changes
-// pane, opens its file pane, and the new pane becomes active. Enter on a link of the collapsed
-// repo details pane leaves it collapsed. With no item selected, or in the file pane, the state
-// stays as it is.
+// pane, opens its file pane, and the new pane becomes active. An item whose pane Up or Down has
+// opened already keeps its pane as it is, with what is selected in it, and only that pane becomes
+// active. Enter on a link of the collapsed repo details pane leaves it collapsed. With no item
+// selected, or in the file pane, the state stays as it is.
 //
 export function openSelection(state: IRepoExplorerState): IRepoExplorerState {
+    if (isSelectionOpen(state)) {
+        return {
+            ...state,
+            activePaneIndex: state.activePaneIndex + 1,
+        };
+    }
     if (state.activePaneIndex === 0) {
         if (state.selectedLink === undefined) {
             return state;
@@ -833,6 +860,43 @@ export function openSelection(state: IRepoExplorerState): IRepoExplorerState {
         };
     }
     return state;
+}
+
+//
+// Returns true when the selected item of the active pane is the one whose pane is open to its
+// right, as after Up or Down opened it, so Enter only makes that pane active. With nothing
+// selected, or in a pane with no items, it returns false.
+//
+export function isSelectionOpen(state: IRepoExplorerState): boolean {
+    console.assert(state.activePaneIndex >= 0, `The active pane index ${state.activePaneIndex} is below the first pane.`);
+    if (state.activePaneIndex === 0) {
+        if (state.selectedLink === undefined) {
+            return false;
+        }
+        return state.selectedLink === state.openLink;
+    }
+    if (state.openLink === CHANGES_LINK) {
+        if (state.activePaneIndex === 1) {
+            if (state.selectedChange === undefined) {
+                return false;
+            }
+            return state.selectedChange === state.openChange;
+        }
+        return false;
+    }
+    if (state.activePaneIndex === 1) {
+        if (state.selectedHash === undefined) {
+            return false;
+        }
+        return state.selectedHash === state.openHash;
+    }
+    if (state.activePaneIndex === 2) {
+        if (state.selectedPath === undefined) {
+            return false;
+        }
+        return state.selectedPath === state.openPath;
+    }
+    return false;
 }
 
 //
