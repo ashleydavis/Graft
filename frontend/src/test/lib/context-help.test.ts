@@ -36,12 +36,11 @@ describe("PAGE_HELP", () => {
                 name: "About",
                 description: "What Graft is, its version and where to find out more.",
             },
-            {
-                id: "tree-view",
-                name: "Tree view",
-                description: "Shows how Graft's trees look and work on a sample project, so you can try them out.",
-            },
         ]);
+    });
+
+    test("has no help for the removed Tree view page", () => {
+        expect(Object.keys(PAGE_HELP)).not.toContain("tree-view-page");
     });
 });
 
@@ -50,7 +49,6 @@ describe("isPageView", () => {
         expect(isPageView("welcome-page")).toBe(true);
         expect(isPageView("repo-explorer-page")).toBe(true);
         expect(isPageView("help-page")).toBe(true);
-        expect(isPageView("tree-view-page")).toBe(true);
         expect(isPageView("about-page")).toBe(true);
     });
 

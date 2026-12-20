@@ -6,8 +6,7 @@
 # control on and opens the repo explorer page with no repo open. It searches the directory
 # browser's tree with Ctrl+F and checks only the matching directories show and Escape shows them
 # all again, then does the same with the tree's search button and the search box's close button.
-# It then opens the Tree view page and searches the sample project's tree the same two ways,
-# checking each matching file keeps the directories above it. See test.md.
+# See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -45,30 +44,6 @@ search_for_plain() {
     wait_for_text directory-tree-search-box-result "1 of 3" 30
 }
 
-#
-# Waits until the sample tree shows its rows with every directory open.
-#
-wait_for_every_sample_row() {
-    wait_for_element sample-tree-row-docs/setup.md 30
-    wait_for_element sample-tree-row-frontend/src/main.tsx 30
-    wait_for_element sample-tree-row-backend/src/lib/git.zig 30
-}
-
-#
-# Types "zig" in the sample tree's search box and checks only the two Zig files show, with the run
-# of directories above them, and the box counting them out of the tree's rows.
-#
-search_for_zig() {
-    wait_for_element sample-tree-search-box-input 30
-    type_text sample-tree-search-box-input "zig"
-    wait_for_missing_element sample-tree-row-docs 30
-    wait_for_missing_element sample-tree-row-frontend/src 5
-    wait_for_element sample-tree-row-backend/src/lib 5
-    wait_for_element sample-tree-row-backend/src/lib/git.zig 5
-    wait_for_element sample-tree-row-backend/src/lib/actions.zig 5
-    wait_for_text sample-tree-search-box-result "2 of" 30
-}
-
 start_app_on_start_page
 open_sidebar_page repo-explorer
 wait_for_element directory-browser-pane 30
@@ -93,22 +68,3 @@ search_for_plain
 click directory-tree-search-box-close
 wait_for_missing_element directory-tree-search-box 30
 wait_for_every_directory
-
-# The Tree view page's sample tree: once the tree has the keyboard focus, Ctrl+F shows its search
-# box.
-open_sidebar_page tree-view
-wait_for_every_sample_row
-focus_element sample-tree
-press_key CmdOrCtrl+F
-wait_for_element sample-tree-search-box 30
-search_for_zig
-press_key Escape
-wait_for_missing_element sample-tree-search-box 30
-wait_for_every_sample_row
-
-click sample-tree-search
-wait_for_element sample-tree-search-box 30
-search_for_zig
-click sample-tree-search-box-close
-wait_for_missing_element sample-tree-search-box 30
-wait_for_every_sample_row

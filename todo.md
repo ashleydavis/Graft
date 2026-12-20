@@ -27,7 +27,6 @@
 - Repo/Commits: There is a flicker when chagning between Commits and different branches. What is need here is a quick but soft non-lineary cross fade between the different Commits panes with no "blank" part in between where nothing is shown. This should be the sane regardless of whether items or clicked or change with up/down keys. This should be the same for item click or selection change that causes a pane to change from one to another, so the same when changing between different commands, different files and everything else the user can change between. Mak sure you get all of them!
 - Horizontal/vertical scrollbars: Make it always be shown when there is something that can be scrolled. Hidden scrollbars are really annoying. Make sure it's 2x wider than it currently is by default and has a slight visual change on hover. Don't change the width on hover.
 - Left sidebar: This is too wide when collapsed with too much white space (border?) on left and right side.
-- Treeview page: This need to be removed now.
 - Navigating with up/down keys doesn't open the pane to the right. It should open it and not focus the pane so that up/down continue to work. This applies to the Directory browser, Repo, Commits and Files. Anything that can be navigated by up/down keys should automatically open (but not select) the next pane to the right. Clicking any item should open the pane and select it.
 
 ## Code Review

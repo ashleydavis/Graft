@@ -45,7 +45,6 @@ export const RELEVANT_ACTIONS: Record<PaneOrPage, string[]> = {
     "welcome-page": ["open-repo", "new-window"],
     "about-page": ["copy"],
     "help-page": ["toggle-shortcuts-overlay"],
-    "tree-view-page": ["select-all"],
     "repo-explorer-page": ["open-repo"],
     "directory-browser-pane": ["open-repo", "new-window"],
     "repo-details-pane": ["open-repo", "new-window"],

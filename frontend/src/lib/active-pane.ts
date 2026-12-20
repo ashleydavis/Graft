@@ -13,7 +13,6 @@ export type PaneOrPage =
     | "welcome-page"
     | "about-page"
     | "help-page"
-    | "tree-view-page"
     | "repo-explorer-page"
     | "directory-browser-pane"
     | "repo-details-pane"
@@ -33,7 +32,6 @@ export const PANE_OR_PAGE_NAMES: Record<PaneOrPage, string> = {
     "welcome-page": "Welcome page",
     "about-page": "About page",
     "help-page": "Help page",
-    "tree-view-page": "Tree view page",
     "repo-explorer-page": "Repo explorer page",
     "directory-browser-pane": "Directory browser pane",
     "repo-details-pane": "Repo details pane",
@@ -80,7 +78,6 @@ const PAGE_PATHS: Record<string, PaneOrPage> = {
     "/": "welcome-page",
     "/about": "about-page",
     "/help": "help-page",
-    "/tree-view": "tree-view-page",
     "/repo-explorer": "repo-explorer-page",
 };
 

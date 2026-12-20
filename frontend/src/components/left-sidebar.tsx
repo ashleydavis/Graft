@@ -4,7 +4,7 @@
 //
 
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-import { faCircleInfo, faCircleQuestion, faCodeCommit, faFolderTree, faHouse } from "@fortawesome/free-solid-svg-icons";
+import { faCircleInfo, faCircleQuestion, faCodeCommit, faHouse } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@tanstack/react-router";
 import { JSX } from "react";
@@ -72,10 +72,9 @@ export function SidebarLink({ to, icon, label, dataId, isMinimised }: ISidebarLi
 
 //
 // Shows the links to Graft's pages: Welcome at the top, so the page Graft opens on is one click
-// away from every page, then Repo explorer with the pages about the repo. Help, About and Tree view
-// sit at the bottom, apart from them, because they are about the app itself: Tree view shows how
-// Graft's trees look and work. The Repo explorer link shows whether or not a repo is open, because
-// the repo explorer's directory browser pane opens repos.
+// away from every page, then Repo explorer with the pages about the repo. Help and About sit at the
+// bottom, apart from them, because they are about the app itself. The Repo explorer link shows
+// whether or not a repo is open, because the repo explorer's directory browser pane opens repos.
 // Expanded, each link shows its icon and name. Minimised, the sidebar narrows to a strip of icons,
 // which leaves more of the window to the page while every link stays one click away.
 //
@@ -92,7 +91,6 @@ export function LeftSidebar({ isMinimised }: ILeftSidebarProps): JSX.Element {
             <nav className="flex flex-col">
                 <SidebarLink to="/help" icon={faCircleQuestion} label="Help" dataId="left-sidebar-help-link" isMinimised={isMinimised} />
                 <SidebarLink to="/about" icon={faCircleInfo} label="About" dataId="left-sidebar-about-link" isMinimised={isMinimised} />
-                <SidebarLink to="/tree-view" icon={faFolderTree} label="Tree view" dataId="left-sidebar-tree-view-link" isMinimised={isMinimised} />
             </nav>
         </aside>
     );

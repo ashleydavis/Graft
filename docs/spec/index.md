@@ -14,4 +14,4 @@ Every top-level feature of Graft. See [README.md](README.md) for how the spec is
 - [toasts](toasts/index.md): the error toasts at the bottom left of the window, which show why a Git operation failed and stay until they are dismissed.
 - [layout](layout/index.md): the top bar with the breadcrumb trail and the theme menu, the left and right sidebars and the main content area every page shows in.
 - [toolbar](toolbar/index.md): the toolbar in the middle of the top bar while a repo is open, with the Pull button and its key Ctrl+Shift+L and the Push button and its key Ctrl+Shift+K.
-- [tree-view](tree-view/index.md): the tree view every tree in Graft draws with, with guide lines, +/- toggles, merged single directories, Expand all and Collapse all and the tree keys, and the Tree view page that shows it on a sample project.
+- [tree-view](tree-view/index.md): the tree view every tree in Graft draws with, with guide lines, +/- toggles, merged single directories, Expand all and Collapse all and the tree keys.
