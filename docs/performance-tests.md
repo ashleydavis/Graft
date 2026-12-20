@@ -19,6 +19,16 @@ bun run test:perf
 
 `bun run test:perf` runs every scenario in `perf-tests/` and prints the results at a glance. `./perf-tests/run.sh <scenario>` runs one. They run on Linux only, because Graft's start time is read from `/proc`. They generate the performance test repos first when they are missing, build Graft and start it afresh for every run. Each scenario runs once to warm up, then `PERF_RUN_COUNT` times (set in `perf-tests/lib/perf.sh`), and reports the median and the 95th percentile (nearest rank) of each timing, with the warm-up run as the cold start. They take several minutes, so they run on their own, outside the pre-commit hook. `perf-tests/run.md` gives the details.
 
+## Benchmarks of the slow backend operations
+
+```bash
+bun run bench
+```
+
+Runs the benchmarks that time Graft's slow backend operations on their own, away from the app: parsing `git log` output on one page of the large repo's log and on its whole log, and parsing `git status` output for a copy of the large repo with `CHANGED_FILE_COUNT` files changed (set in `perf-tests/benchmarks/run.sh`). `perf-tests/benchmarks/run.sh` generates the large repo first when it is missing, captures the git output each benchmark parses into the project's `tmp/bench-captures/` before the timing starts, so the benchmarks time Graft's code and not git, builds the benchmark program in release mode with its own build step (`zig build bench`, so the unit test run does not pick the benchmarks up) and runs it. Each benchmark runs once to warm up, then `measured_run_count` times (set in `backend/src/benchmarks/bench-stats.zig`), and reports the median and the 95th percentile (nearest rank) as the performance tests do. It appends one results line per benchmark to `perf-tests/results.jsonl` in the same form as the performance tests' lines and prints the medians. The benchmarks are not part of the pre-commit hook or `bun run test:zig`.
+
+To add a benchmark, add its timing function to `backend/src/benchmarks/bench-stats.zig` with a unit test for it, run it from `backend/src/bench.zig` on captured output, and capture that output in `perf-tests/benchmarks/run.sh`.
+
 ## How Graft is timed
 
 Only in test mode, which `--remote-control` turns on, does Graft record performance marks named `<feature>:<step>` with the web view's `performance.mark`, through `frontend/src/lib/perf-marks.ts`. The `perf-marks` remote control command returns the marks recorded since the last call, each with its time in milliseconds since the Unix epoch, and clears them. A timing runs from one mark to another, or from Graft's process starting to a mark, and is named after the mark it ends at. The shell never times anything itself, because the smoke tests' `wait_for_*` helpers poll and would mostly measure the polling.

@@ -60,4 +60,26 @@ pub fn build(b: *std.Build) !void {
             .module = template_for_tests,
         },
     }, target, optimize, test_binary_step);
+
+    //
+    // The benchmarks of the slow backend operations, built as their own program, so the unit test
+    // run does not pick them up. They time Graft's parsers on the git output captured from the
+    // performance test repos. perf-tests/benchmarks/run.sh builds it in release mode and runs it.
+    //
+    const benchmarks_module = b.createModule(.{
+        .root_source_file = b.path("backend/src/bench.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+    });
+    benchmarks_module.addImport("ziggy", ziggy.module);
+    const benchmarks = b.addExecutable(.{
+        .name = "graft-benchmarks",
+        .root_module = benchmarks_module,
+    });
+    const bench_step = b.step(
+        "bench",
+        "Build the benchmarks of the slow backend operations and install them to bin",
+    );
+    bench_step.dependOn(&b.addInstallArtifact(benchmarks, .{}).step);
 }
