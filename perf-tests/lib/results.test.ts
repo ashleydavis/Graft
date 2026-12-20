@@ -1,0 +1,785 @@
+//
+// Tests the performance results module on a fake of its outside world: the timings are summed into
+// the median, the 95th percentile and the cold start, the results line is built with and without a
+// repo size, the resources and the idle memory, the budget check fails on a median over its budget
+// and gives the budget 125% of the median would set for a timing with none, the slowdown warning is
+// printed for a median more than 10% slower than the run before it and left out in CI, and the
+// command line parses its flags and reports bad files and bad flags.
+//
+
+import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, lineHeading, proposeBudget, runCheckCommand, runLineCommand, sizeKey, slownessWarnings, summariseTimings, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
+import type { IResultsLine, ITimingRecord } from "./results";
+
+//
+// The fake outside world the command line runs on: the files it can read, the lines it prints and
+// the environment it checks for CI.
+//
+interface IFakeIo {
+    readFile(path: string): Promise<string>;
+    writeLine(line: string): void;
+    env: Record<string, string | undefined>;
+    lines: string[];
+}
+
+//
+// Builds the fake outside world over the given files and environment, and returns it with the
+// lines it has printed so far.
+//
+function makeIo(files: Record<string, string>, env: Record<string, string | undefined> = {}): IFakeIo {
+    const io: IFakeIo = {
+        lines: [],
+        env: env,
+        readFile(path: string): Promise<string> {
+            if (Object.prototype.hasOwnProperty.call(files, path)) {
+                return Promise.resolve(files[path]);
+            }
+            return Promise.reject(new Error(`The file ${path} does not exist.`));
+        },
+        writeLine(line: string): void {
+            io.lines.push(line);
+        },
+    };
+    return io;
+}
+
+//
+// Builds one timing record.
+//
+function record(run: number, name: string, ms: number): ITimingRecord {
+    return {
+        run: run,
+        name: name,
+        ms: ms,
+    };
+}
+
+//
+// Returns the argument list with the --name flag's value replaced, or the flag added when the list
+// does not have it, so a test can give one flag a bad value without repeating the flag.
+//
+function withFlag(args: string[], name: string, value: string): string[] {
+    const index = args.indexOf(`--${name}`);
+    if (index === -1) {
+        return [...args, `--${name}`, value];
+    }
+    const copied = [...args];
+    copied[index + 1] = value;
+    return copied;
+}
+
+//
+// Builds one results line for the checks, with one timing's median.
+//
+function line(scenario: string, repoSize: string | undefined, medianMs: number, where: string = "machine1"): IResultsLine {
+    const built: IResultsLine = {
+        time: new Date("2026-12-19T00:00:00Z"),
+        commit: "abc123",
+        machine: where,
+        where: where,
+        scenario: scenario,
+        timings: {
+            "welcome:shown": {
+                medianMs: medianMs,
+                p95Ms: medianMs,
+                coldMs: medianMs,
+            },
+        },
+    };
+    if (repoSize !== undefined) {
+        built.repoSize = repoSize;
+    }
+    return built;
+}
+
+describe("summariseTimings", () => {
+    test("takes the warm-up run as the cold start and the median and 95th percentile (nearest rank) of the measured runs", () => {
+        const records = [
+            record(0, "welcome:shown", 900),
+            record(1, "welcome:shown", 500),
+            record(2, "welcome:shown", 100),
+            record(3, "welcome:shown", 300),
+            record(4, "welcome:shown", 200),
+            record(5, "welcome:shown", 400),
+        ];
+        expect(summariseTimings(records, 5)).toEqual({
+            medianMs: 300,
+            p95Ms: 500,
+            coldMs: 900,
+        });
+    });
+});
+
+describe("buildResultsLine", () => {
+    test("holds the commit, the machine, the scenario and the timings in the order they were first recorded", () => {
+        const built = buildResultsLine({
+            time: new Date("2026-12-19T00:00:00Z"),
+            commit: "abc123",
+            machine: "machine1",
+            scenario: "startup",
+            repoSize: "",
+            records: [
+                record(0, "splash:shown", 900),
+                record(1, "splash:shown", 300),
+                record(2, "splash:shown", 310),
+                record(3, "splash:shown", 320),
+                record(4, "splash:shown", 330),
+                record(5, "splash:shown", 340),
+                record(0, "welcome:shown", 800),
+                record(1, "welcome:shown", 600),
+                record(2, "welcome:shown", 610),
+                record(3, "welcome:shown", 620),
+                record(4, "welcome:shown", 630),
+                record(5, "welcome:shown", 640),
+            ],
+            runCount: 5,
+            resources: undefined,
+            idleMemoryKb: undefined,
+        });
+        expect(Object.keys(built.timings)).toEqual([
+            "splash:shown",
+            "welcome:shown",
+        ]);
+        expect(built.where).toBe("machine1");
+        expect(built.repoSize).toBeUndefined();
+        expect(built.timings["splash:shown"].medianMs).toBe(320);
+    });
+
+    test("holds the repo size, the resources and the idle memory when the run has them", () => {
+        const built = buildResultsLine({
+            time: new Date("2026-12-19T00:00:00Z"),
+            commit: "abc123",
+            machine: "machine1",
+            scenario: "open-repo",
+            repoSize: "large",
+            records: [
+                record(0, "repo-details:shown", 30),
+                record(1, "repo-details:shown", 25),
+                record(2, "repo-details:shown", 26),
+                record(3, "repo-details:shown", 27),
+                record(4, "repo-details:shown", 28),
+                record(5, "repo-details:shown", 29),
+            ],
+            runCount: 5,
+            resources: {
+                peakMemoryKb: 500000,
+                cpuMs: 1200,
+                fileWatchers: 12,
+            },
+            idleMemoryKb: undefined,
+        });
+        expect(built.repoSize).toBe("large");
+        expect(built.resources).toEqual({
+            peakMemoryKb: 500000,
+            cpuMs: 1200,
+            fileWatchers: 12,
+        });
+        expect(built.idleMemoryKb).toBeUndefined();
+    });
+
+    test("holds the idle memory when the run recorded it", () => {
+        const built = buildResultsLine({
+            time: new Date("2026-12-19T00:00:00Z"),
+            commit: "abc123",
+            machine: "machine1",
+            scenario: "startup",
+            repoSize: "",
+            records: [
+                record(0, "welcome:shown", 800),
+                record(1, "welcome:shown", 600),
+                record(2, "welcome:shown", 610),
+                record(3, "welcome:shown", 620),
+                record(4, "welcome:shown", 630),
+                record(5, "welcome:shown", 640),
+            ],
+            runCount: 5,
+            resources: undefined,
+            idleMemoryKb: 250000,
+        });
+        expect(built.idleMemoryKb).toBe(250000);
+    });
+});
+
+describe("proposeBudget", () => {
+    test("is 125% of the median, rounded up to a whole millisecond", () => {
+        expect(proposeBudget(400)).toBe(500);
+        expect(proposeBudget(333)).toBe(417);
+    });
+});
+
+describe("sizeKey", () => {
+    test("is none for a scenario that opens no repo and the size itself otherwise", () => {
+        expect(sizeKey(line("startup", undefined, 100))).toBe("none");
+        expect(sizeKey(line("open-repo", "large", 100))).toBe("large");
+    });
+});
+
+describe("findBudget", () => {
+    const budgets = {
+        machine1: {
+            startup: {
+                none: {
+                    "welcome:shown": 500,
+                },
+            },
+        },
+    };
+
+    test("returns the budget when the where, the scenario, the repo size and the timing all have one", () => {
+        expect(findBudget(budgets, "machine1", line("startup", undefined, 100), "welcome:shown")).toBe(500);
+    });
+
+    test("returns undefined at the first level that has no budget", () => {
+        expect(findBudget(budgets, "machine2", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget(budgets, "machine1", line("open-repo", "large", 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget(budgets, "machine1", line("startup", "large", 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget(budgets, "machine1", line("startup", undefined, 100), "splash:shown")).toBeUndefined();
+    });
+
+    test("returns undefined at the first level that holds something other than a plain object or a number", () => {
+        expect(findBudget({ machine1: "text" }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget({ machine1: { startup: "text" } }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget({ machine1: { startup: { none: "text" } } }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget({ machine1: { startup: { none: { "welcome:shown": "500" } } } }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+    });
+});
+
+describe("lineHeading", () => {
+    test("names the scenario and the repo size, or that the scenario opens no repo", () => {
+        expect(lineHeading(line("open-repo", "large", 100))).toBe("open-repo, large repo");
+        expect(lineHeading(line("startup", undefined, 100))).toBe("startup, no repo");
+    });
+});
+
+describe("budgetViolations", () => {
+    const budgets = {
+        machine1: {
+            startup: {
+                none: {
+                    "welcome:shown": 500,
+                },
+            },
+        },
+    };
+
+    test("returns one message naming the scenario, the repo size, the timing, the median and the budget for a median over its budget", () => {
+        const violations = budgetViolations([line("startup", undefined, 600)], budgets, "machine1");
+        expect(violations).toEqual([
+            "startup, no repo welcome:shown: the median 600 ms is over its budget of 500 ms.",
+        ]);
+    });
+
+    test("returns nothing for a median under its budget or a timing with no budget", () => {
+        expect(budgetViolations([line("startup", undefined, 500)], budgets, "machine1")).toEqual([]);
+        expect(budgetViolations([line("open-repo", "large", 900)], budgets, "machine1")).toEqual([]);
+    });
+});
+
+describe("budgetProposals", () => {
+    const budgets = {
+        machine1: {
+            startup: {
+                none: {
+                    "welcome:shown": 500,
+                },
+            },
+        },
+    };
+
+    test("gives the budget 125% of the median would set for a timing with no budget", () => {
+        const proposals = budgetProposals([line("open-repo", "large", 400)], budgets, "machine1");
+        expect(proposals).toEqual([
+            "open-repo, large repo welcome:shown has no budget; 125% of its median 400 ms would be 500 ms.",
+        ]);
+    });
+
+    test("returns nothing for a timing that has a budget", () => {
+        expect(budgetProposals([line("startup", undefined, 400)], budgets, "machine1")).toEqual([]);
+    });
+});
+
+describe("slownessWarnings", () => {
+    test("warns about a median more than 10% slower than the run before it", () => {
+        const warnings = slownessWarnings([
+            line("startup", undefined, 500),
+            line("startup", undefined, 600),
+        ]);
+        expect(warnings).toEqual([
+            "startup, no repo welcome:shown is 20% slower than the last run: 600 ms after 500 ms.",
+        ]);
+    });
+
+    test("stays quiet for a median within 10% of the run before it", () => {
+        expect(slownessWarnings([
+            line("startup", undefined, 500),
+            line("startup", undefined, 550),
+        ])).toEqual([]);
+    });
+
+    test("stays quiet for a single line, a different scenario and a timing with no earlier run", () => {
+        expect(slownessWarnings([line("startup", undefined, 600)])).toEqual([]);
+        expect(slownessWarnings([
+            line("startup", undefined, 500),
+            line("open-repo", "small", 600),
+        ])).toEqual([]);
+        const first = line("startup", undefined, 500);
+        const second = line("startup", undefined, 600);
+        second.timings = {
+            "splash:shown": {
+                medianMs: 600,
+                p95Ms: 600,
+                coldMs: 600,
+            },
+        };
+        expect(slownessWarnings([first, second])).toEqual([]);
+    });
+
+    test("stays quiet when the run before it had a median of 0", () => {
+        expect(slownessWarnings([
+            line("startup", undefined, 0),
+            line("startup", undefined, 10),
+        ])).toEqual([]);
+    });
+});
+
+describe("flagValue", () => {
+    test("returns the value of the flag and undefined when the flag is absent", () => {
+        expect(flagValue(["--scenario", "startup", "--run-count", "5"], "scenario")).toBe("startup");
+        expect(flagValue(["--scenario", "startup"], "run-count")).toBeUndefined();
+    });
+});
+
+describe("isObject", () => {
+    test("is true for plain objects and false for null and other values", () => {
+        expect(isObject({})).toBe(true);
+        expect(isObject(null)).toBe(false);
+        expect(isObject([])).toBe(false);
+        expect(isObject("text")).toBe(false);
+    });
+});
+
+describe("toTimingRecord", () => {
+    test("returns the record when it holds the run, the name and the milliseconds the scenarios record", () => {
+        expect(toTimingRecord({
+            run: 1,
+            name: "welcome:shown",
+            ms: 12.5,
+        })).toEqual({
+            run: 1,
+            name: "welcome:shown",
+            ms: 12.5,
+        });
+    });
+
+    test("returns undefined for values that are not timing records", () => {
+        expect(toTimingRecord(null)).toBeUndefined();
+        expect(toTimingRecord({
+            run: 1.5,
+            name: "welcome:shown",
+            ms: 10,
+        })).toBeUndefined();
+        expect(toTimingRecord({
+            run: -1,
+            name: "welcome:shown",
+            ms: 10,
+        })).toBeUndefined();
+        expect(toTimingRecord({
+            run: 1,
+            name: "",
+            ms: 10,
+        })).toBeUndefined();
+        expect(toTimingRecord({
+            run: 1,
+            name: "welcome:shown",
+            ms: -1,
+        })).toBeUndefined();
+    });
+});
+
+describe("toResultsLine", () => {
+    const valid = {
+        time: "2026-12-19T00:00:00.000Z",
+        commit: "abc123",
+        machine: "machine1",
+        where: "machine1",
+        scenario: "startup",
+        timings: {
+            "welcome:shown": {
+                medianMs: 100,
+                p95Ms: 110,
+                coldMs: 120,
+            },
+        },
+    };
+
+    test("returns the line with its time as a Date, and the repo size, the resources and the idle memory when the line has them", () => {
+        const built = toResultsLine({
+            ...valid,
+            repoSize: "large",
+            resources: {
+                peakMemoryKb: 1000,
+                cpuMs: 200,
+                fileWatchers: 3,
+            },
+            idleMemoryKb: 4000,
+        });
+        expect(built?.time).toEqual(new Date("2026-12-19T00:00:00.000Z"));
+        expect(built?.repoSize).toBe("large");
+        expect(built?.resources).toEqual({
+            peakMemoryKb: 1000,
+            cpuMs: 200,
+            fileWatchers: 3,
+        });
+        expect(built?.idleMemoryKb).toBe(4000);
+    });
+
+    test("returns undefined for values that are not results lines", () => {
+        expect(toResultsLine(null)).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            time: "not a time",
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            commit: 7,
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            repoSize: 7,
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            timings: "not timings",
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            timings: {
+                "welcome:shown": {
+                    medianMs: "100",
+                    p95Ms: 110,
+                    coldMs: 120,
+                },
+            },
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            resources: {
+                peakMemoryKb: 1000,
+            },
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            idleMemoryKb: "4000",
+        })).toBeUndefined();
+    });
+});
+
+describe("toTimingRecords", () => {
+    const io = makeIo({});
+
+    test("returns the records in the file's order", () => {
+        expect(toTimingRecords("{\"run\":0,\"name\":\"a:b\",\"ms\":1}\n{\"run\":1,\"name\":\"a:b\",\"ms\":2}\n", "timings.jsonl", io)).toEqual([
+            {
+                run: 0,
+                name: "a:b",
+                ms: 1,
+            },
+            {
+                run: 1,
+                name: "a:b",
+                ms: 2,
+            },
+        ]);
+        expect(io.lines).toEqual([]);
+    });
+
+    test("returns undefined and writes why for a file with bad JSON, a bad record or no records", () => {
+        expect(toTimingRecords("not JSON\n", "timings.jsonl", io)).toBeUndefined();
+        expect(toTimingRecords("{\"run\":1}\n", "timings.jsonl", io)).toBeUndefined();
+        expect(toTimingRecords("\n\n", "timings.jsonl", io)).toBeUndefined();
+        expect(io.lines).toEqual([
+            "Line 1 of timings.jsonl is not valid JSON.",
+            "Line 1 of timings.jsonl is not a timing record.",
+            "timings.jsonl holds no timing records.",
+        ]);
+    });
+});
+
+describe("runLineCommand", () => {
+    const timings = [
+        record(0, "splash:shown", 900),
+        record(1, "splash:shown", 300),
+        record(2, "splash:shown", 310),
+        record(3, "splash:shown", 320),
+        record(4, "splash:shown", 330),
+        record(5, "splash:shown", 340),
+    ].map(timingRecord => JSON.stringify(timingRecord)).join("\n");
+
+    const baseArgs = [
+        "line",
+        "--scenario", "startup",
+        "--commit", "abc123",
+        "--machine", "machine1",
+        "--run-count", "5",
+        "--timings-file", "timings.jsonl",
+    ];
+
+    test("prints the results line as JSON, with the repo size, the resources and the idle memory when given", async () => {
+        const io = makeIo({
+            "timings.jsonl": timings,
+        });
+        const exitCode = await runLineCommand([
+            ...baseArgs.slice(1),
+            "--repo-size", "small",
+            "--resources", "{\"peakMemoryKb\":1000,\"cpuMs\":200,\"fileWatchers\":3}",
+            "--idle-memory-kb", "4000",
+        ], io);
+        expect(exitCode).toBe(0);
+        const printed = JSON.parse(io.lines[0]) as IResultsLine;
+        expect(printed.scenario).toBe("startup");
+        expect(printed.repoSize).toBe("small");
+        expect(printed.resources).toEqual({
+            peakMemoryKb: 1000,
+            cpuMs: 200,
+            fileWatchers: 3,
+        });
+        expect(printed.idleMemoryKb).toBe(4000);
+        expect(printed.timings["splash:shown"].medianMs).toBe(320);
+    });
+
+    test("prints the results line without the optional fields when they are not given", async () => {
+        const io = makeIo({
+            "timings.jsonl": timings,
+        });
+        const exitCode = await runLineCommand(baseArgs.slice(1), io);
+        expect(exitCode).toBe(0);
+        const printed = JSON.parse(io.lines[0]) as IResultsLine;
+        expect(printed.repoSize).toBeUndefined();
+        expect(printed.resources).toBeUndefined();
+        expect(printed.idleMemoryKb).toBeUndefined();
+    });
+
+    test("exits with 2 for missing flags, a bad run count, bad resources and a bad idle memory", async () => {
+        const missing = makeIo({});
+        expect(await runLineCommand(["line", "--scenario", "startup"], missing)).toBe(2);
+        expect(missing.lines[0]).toContain("missing the flags");
+
+        const badCount = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand(withFlag(baseArgs.slice(1), "run-count", "many"), badCount)).toBe(2);
+
+        const badResources = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand([
+            ...baseArgs.slice(1),
+            "--resources", "not JSON",
+        ], badResources)).toBe(2);
+
+        const wrongResources = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand([
+            ...baseArgs.slice(1),
+            "--resources", "{\"peakMemoryKb\":1}",
+        ], wrongResources)).toBe(2);
+
+        const badIdle = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand([
+            ...baseArgs.slice(1),
+            "--idle-memory-kb", "lots",
+        ], badIdle)).toBe(2);
+    });
+
+    test("exits with 1 for an unreadable timings file and for a file with bad or no records", async () => {
+        const unreadable = makeIo({});
+        expect(await runLineCommand(baseArgs.slice(1), unreadable)).toBe(1);
+        expect(unreadable.lines[0]).toContain("could not be read");
+
+        const badJson = makeIo({
+            "timings.jsonl": "not JSON\n",
+        });
+        expect(await runLineCommand(baseArgs.slice(1), badJson)).toBe(1);
+
+        const noRecords = makeIo({
+            "timings.jsonl": "\n",
+        });
+        expect(await runLineCommand(baseArgs.slice(1), noRecords)).toBe(1);
+    });
+});
+
+describe("runCheckCommand", () => {
+    const results = [
+        JSON.stringify(line("startup", undefined, 400)),
+        JSON.stringify(line("open-repo", "large", 30)),
+    ].join("\n");
+    const baseArgs = [
+        "check",
+        "--where", "machine1",
+        "--results-file", "results.jsonl",
+        "--budgets-file", "budgets.json",
+        "--scenarios", "startup,open-repo",
+    ];
+
+    test("passes and prints the proposed budgets for the timings with no budget", async () => {
+        const io = makeIo({
+            "results.jsonl": results,
+            "budgets.json": "{}",
+        });
+        const exitCode = await runCheckCommand(baseArgs.slice(1), io);
+        expect(exitCode).toBe(0);
+        expect(io.lines).toContain("startup, no repo welcome:shown has no budget; 125% of its median 400 ms would be 500 ms.");
+        expect(io.lines).toContain("open-repo, large repo welcome:shown has no budget; 125% of its median 30 ms would be 38 ms.");
+    });
+
+    test("fails with a non-zero exit naming the scenario, the repo size, the timing, the median and the budget", async () => {
+        const io = makeIo({
+            "results.jsonl": results,
+            "budgets.json": JSON.stringify({
+                machine1: {
+                    startup: {
+                        none: {
+                            "welcome:shown": 300,
+                        },
+                    },
+                },
+            }),
+        });
+        const exitCode = await runCheckCommand(baseArgs.slice(1), io);
+        expect(exitCode).toBe(1);
+        expect(io.lines).toContain("startup, no repo welcome:shown: the median 400 ms is over its budget of 300 ms.");
+    });
+
+    test("warns about a median more than 10% slower than the last run, and only when the run is not in CI", async () => {
+        const slowerResults = [
+            JSON.stringify(line("startup", undefined, 400)),
+            JSON.stringify(line("startup", undefined, 500)),
+        ].join("\n");
+        const budgets = JSON.stringify({
+            machine1: {
+                startup: {
+                    none: {
+                        "welcome:shown": 600,
+                    },
+                },
+            },
+        });
+        const local = makeIo({
+            "results.jsonl": slowerResults,
+            "budgets.json": budgets,
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), local)).toBe(0);
+        expect(local.lines).toEqual([
+            "startup, no repo welcome:shown is 25% slower than the last run: 500 ms after 400 ms.",
+        ]);
+
+        const inCi = makeIo({
+            "results.jsonl": slowerResults,
+            "budgets.json": budgets,
+        }, {
+            GITHUB_ACTIONS: "true",
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), inCi)).toBe(0);
+        expect(inCi.lines).toEqual([]);
+    });
+
+    test("exits with 2 for missing flags and for no scenario names", async () => {
+        const missing = makeIo({});
+        expect(await runCheckCommand(["check"], missing)).toBe(2);
+        expect(missing.lines[0]).toContain("missing the flags");
+
+        const noScenarios = makeIo({});
+        expect(await runCheckCommand(withFlag(baseArgs.slice(1), "scenarios", ""), noScenarios)).toBe(2);
+    });
+
+    test("exits with 1 for unreadable or broken files and for no line where the run was made", async () => {
+        const unreadable = makeIo({});
+        expect(await runCheckCommand(baseArgs.slice(1), unreadable)).toBe(1);
+
+        const unreadableBudgets = makeIo({
+            "results.jsonl": results,
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), unreadableBudgets)).toBe(1);
+        expect(unreadableBudgets.lines[0]).toContain("The budgets file budgets.json could not be read.");
+
+        const badBudgetsJson = makeIo({
+            "results.jsonl": results,
+            "budgets.json": "not JSON",
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), badBudgetsJson)).toBe(1);
+
+        const budgetsNotObject = makeIo({
+            "results.jsonl": results,
+            "budgets.json": "[]",
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), budgetsNotObject)).toBe(1);
+
+        const badResultLine = makeIo({
+            "results.jsonl": "not JSON\n",
+            "budgets.json": "{}",
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), badResultLine)).toBe(1);
+
+        const brokenResultLine = makeIo({
+            "results.jsonl": "{\"time\":\"2026-12-19T00:00:00Z\"}\n",
+            "budgets.json": "{}",
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), brokenResultLine)).toBe(1);
+
+        const otherWhere = makeIo({
+            "results.jsonl": JSON.stringify(line("startup", undefined, 400, "machine2")),
+            "budgets.json": "{}",
+        });
+        expect(await runCheckCommand(baseArgs.slice(1), otherWhere)).toBe(1);
+        expect(otherWhere.lines[0]).toContain("holds no line for machine1");
+    });
+});
+
+describe("cliMain", () => {
+    test("prints the usage and exits with 2 for no command, and with 2 for an unknown command", async () => {
+        const none = makeIo({});
+        expect(await cliMain([], none)).toBe(2);
+        expect(none.lines[0]).toContain("Usage:");
+
+        const unknown = makeIo({});
+        expect(await cliMain(["summarise"], unknown)).toBe(2);
+        expect(unknown.lines[0]).toContain("The command summarise is not line or check.");
+    });
+
+    test("runs the line command and the check command", async () => {
+        const timings = [
+            record(0, "a:b", 10),
+            record(1, "a:b", 11),
+            record(2, "a:b", 12),
+            record(3, "a:b", 13),
+            record(4, "a:b", 14),
+            record(5, "a:b", 15),
+        ].map(timingRecord => JSON.stringify(timingRecord)).join("\n");
+        const io = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await cliMain([
+            "line",
+            "--scenario", "startup",
+            "--commit", "abc123",
+            "--machine", "machine1",
+            "--run-count", "5",
+            "--timings-file", "timings.jsonl",
+        ], io)).toBe(0);
+
+        io.lines = [];
+        const files: Record<string, string> = {
+            "timings.jsonl": timings,
+        };
+        const checkIo = makeIo(files);
+        expect(await cliMain([
+            "check",
+            "--where", "machine1",
+            "--results-file", "results.jsonl",
+            "--budgets-file", "budgets.json",
+            "--scenarios", "startup",
+        ], checkIo)).toBe(1);
+    });
+});

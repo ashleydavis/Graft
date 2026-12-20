@@ -1,6 +1,12 @@
 # startup/test.sh
 
-Performance test of Graft's startup. For each run it starts Graft fresh and measures the time from Graft's process starting until the welcome page, the page Graft starts on, is on the page (the `welcome:shown` mark). It runs once to warm up, then `PERF_RUN_COUNT` times, and appends one results line with no repo size, because it opens no repo.
+Performance test of Graft's startup. For each run it starts Graft fresh and measures, from Graft's process starting, the time until:
+
+- `splash:shown`: the splash overlay is in the page.
+- `welcome:shown`: the welcome page, the page Graft starts on, is on the page.
+- `welcome:usable`: the welcome page's Open repo button is drawn and the splash is gone.
+
+After the last run it waits the idle period (`PERF_IDLE_SECONDS` in `../lib/perf.sh`), reads the memory the run's Graft processes hold once idle, and reads the run's resources, before the app stops. It runs once to warm up, then `PERF_RUN_COUNT` times, and appends one results line with no repo size, because it opens no repo.
 
 ## How it is invoked
 

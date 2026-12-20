@@ -21,12 +21,15 @@ export default {
 
     //
     // Every frontend source file must be unit tested to 100%, including any file no test loads,
-    // so a run fails when one is not.
+    // so a run fails when one is not. The performance results module is held to the same mark:
+    // its entry point, check-results.ts, wires node:fs and the process to cliMain and holds no
+    // logic, so it sits outside the pattern.
     //
     collectCoverage: true,
     collectCoverageFrom: [
         "frontend/src/**/*.{ts,tsx}",
         "!frontend/src/test/**",
+        "perf-tests/lib/results.ts",
     ],
     coverageThreshold: {
         global: {

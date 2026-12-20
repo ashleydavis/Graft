@@ -169,12 +169,13 @@ if ! ziggy_platform_prepare "$RUN_DIR"; then
 fi
 
 #
-# The count of scenarios that passed and failed, and the names of those that failed, for the
-# summary at the end.
+# The count of scenarios that passed and failed, the names of those that failed, and the comma-joined
+# names of the scenarios that ran, for the summary at the end and the budget check.
 #
 passed=0
 failed=0
 failed_names=""
+ran_names=""
 for scenario_dir in "$PERF_DIR"/*/; do
     scenario_name="$(basename "$scenario_dir")"
     if [ ! -f "$scenario_dir/test.sh" ]; then
@@ -184,6 +185,11 @@ for scenario_dir in "$PERF_DIR"/*/; do
         if [ "$SCENARIO_FILTER" != "$scenario_name" ]; then
             continue
         fi
+    fi
+    if [ -n "$ran_names" ]; then
+        ran_names="$ran_names,$scenario_name"
+    else
+        ran_names="$scenario_name"
     fi
     test_dir="$(ziggy_test_temp_dir "graft-perf-$scenario_name")"
     echo "--- $scenario_name"
@@ -207,6 +213,20 @@ if [ -n "$leaked" ]; then
     echo "FAILED: processes this run started are still running:" >&2
     echo "$leaked" >&2
     failed=$((failed + 1))
+fi
+
+#
+# Checks the results against the budgets, for the scenarios that ran: a median over its budget fails
+# the run, a timing with no budget prints the budget 125% of its median would set, and locally a
+# median more than 10% slower than the last run's prints a warning. The check runs only when every
+# scenario passed, because a failed scenario has no fresh results to check.
+#
+if [ "$failed" -eq 0 ]; then
+    echo "--- budgets"
+    if ! bun "$PERF_DIR/lib/check-results.ts" check --where "$PERF_MACHINE" --results-file "$PERF_RESULTS_FILE" --budgets-file "$PERF_DIR/budgets.json" --scenarios "$ran_names"; then
+        echo "FAILED: a median is over its budget, or the results could not be checked. See the messages above." >&2
+        failed=$((failed + 1))
+    fi
 fi
 
 echo "Passed $passed, failed $failed."

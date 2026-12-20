@@ -30,6 +30,7 @@ targets:
       - frontend
       - tsconfig.json
       - jest.config.js
+      - perf-tests/lib
 
   # bun run test:zig: bundles the frontend, which the backend embeds, then runs the backend's Zig unit tests.
   - name: test-zig

@@ -3,6 +3,12 @@
 //
 
 //
+// The data-id of the splash overlay. The welcome page looks for it to know whether the splash is still
+// up, so the page can record that it is usable once the splash is gone.
+//
+export const SPLASH_DATA_ID = "ziggy-splash";
+
+//
 // The options of a splash screen: the background colour, how long it stays at least, and how long its fade takes.
 //
 export interface ISplashOptions {
@@ -129,7 +135,7 @@ export function installSplashScreen(documentLike: IDocumentLike | Document, opti
     // against the other and no type guard can narrow it. At runtime the members the splash uses are the same.
     const documentInterface = documentLike as IDocumentLike;
     const overlay = documentInterface.createElement("div");
-    overlay.setAttribute("data-id", "ziggy-splash");
+    overlay.setAttribute("data-id", SPLASH_DATA_ID);
     overlay.style.position = "fixed";
     overlay.style.inset = "0";
     overlay.style.background = options.background;

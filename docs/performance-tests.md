@@ -30,7 +30,7 @@ To add a scenario, record the marks it needs with `recordPerfMark`, then add a d
 Each run of the performance tests appends one JSON line to `perf-tests/results.jsonl` for each scenario and repo size:
 
 ```json
-{"time":"2026-11-25T09:00:00Z","commit":"<commit hash>","machine":"<machine id>","where":"<machine id or workflow name>","scenario":"<scenario>","repoSize":"large","timings":{"<feature>:<step>":{"medianMs":480,"p95Ms":520,"coldMs":950}}}
+{"time":"2026-11-25T09:00:00.000Z","commit":"<commit hash>","machine":"<machine id>","where":"<machine id or workflow name>","scenario":"<scenario>","repoSize":"large","timings":{"<feature>:<step>":{"medianMs":480,"p95Ms":520,"coldMs":950}},"resources":{"peakMemoryKb":500000,"cpuMs":1200,"fileWatchers":12},"idleMemoryKb":250000}
 ```
 
 - `time`: when the run finished, in UTC.
@@ -38,13 +38,31 @@ Each run of the performance tests appends one JSON line to `perf-tests/results.j
 - `machine`: the id of the machine the run was made on, printed by `scripts/test/perf-machine-id.sh`. It is a hash of the machine's systemd machine id rather than its host name, because this file is committed and a host name can hold a person's name.
 - `where`: the name the run's budgets are kept under: the machine id locally and the workflow's name in CI.
 - `repoSize`: `small`, `medium` or `large`. A scenario that opens no repo leaves it out.
-- `timings`: one entry per timing, named after the mark it ends at, holding the median, the 95th percentile and the cold start in milliseconds.
+- `timings`: one entry per timing, named after the mark it ends at, holding the median, the 95th percentile (nearest rank: the value at rank ceil(n * 0.95) of the sorted measured runs) and the cold start in milliseconds.
+- `resources`: the resources the last run's Graft processes used, on Linux only (see "Resources" below).
+- `idleMemoryKb`: the memory in use once Graft was idle after the last run, which only the startup scenario records (see "Startup" below).
+
+## Resources
+
+On Linux, each scenario records the resources its last run's Graft and web view processes used, summed over the processes: the peak memory (`VmHWM` in `/proc/<pid>/status`), the CPU time (`utime` plus `stime` in `/proc/<pid>/stat`, turned into milliseconds with the clock tick rate) and the file watchers (the inotify watch entries under `/proc/<pid>/fdinfo`). Other platforms leave them out of the results line, because only Linux has `/proc`.
+
+## Startup
+
+The startup scenario measures the time from Graft's process starting until the splash shows (`splash:shown`), until the welcome page is on the page (`welcome:shown`) and until the welcome page is usable, its Open repo button drawn and the splash gone (`welcome:usable`). After the last run it waits the idle period, 5 seconds (`PERF_IDLE_SECONDS` in `perf-tests/lib/perf.sh`), long enough for the work that follows the start to settle, then reads the memory the run's Graft processes hold once idle (`VmRSS` in `/proc/<pid>/status`) for the results line's `idleMemoryKb`.
+
+## Scroll smoothness
+
+Scroll smoothness is measured from the gaps between `requestAnimationFrame` callbacks: `frontend/src/lib/scroll-frames.ts` records the gaps over a period and returns them with the number of dropped frames, a dropped frame being a gap longer than 1.5 frames at the display's refresh rate. The web view has no API for the display's refresh rate, so the helper estimates the frame period as the middle gap of the measured ones: with frames mostly on time the middle gap is the refresh period.
+
+## Budgets
 
 `perf-tests/budgets.json` holds one object keyed by `where`, then by scenario, then by repo size (`none` for a scenario that opens no repo), then by timing, each a budget in milliseconds:
 
 ```json
 {"<machine id or workflow name>":{"startup":{"none":{"welcome:shown":500}}}}
 ```
+
+A median over its budget fails the run with a non-zero exit, naming the scenario, the repo size, the timing, the median and the budget. A timing with no budget for where it runs records its result, passes and prints the budget it would get: 125% of its median, for the developer to approve. A new budget is set at that 125% of the first measured median and changes only with the developer's approval. Run locally, a median more than 10% slower than the last line in `results.jsonl` from the same machine prints a warning and does not fail; in CI the check is skipped, because CI has no earlier result of its own to compare with.
 
 ## Seeing the results at a glance
 

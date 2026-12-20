@@ -1,0 +1,629 @@
+//
+// The performance results: how a scenario's recorded timings are summed into the line appended to
+// perf-tests/results.jsonl, and how the results are checked against the budgets, the last run's
+// medians and the run's exit code. The performance tests run it through the entry point beside it,
+// perf-tests/lib/check-results.ts.
+//
+
+//
+// A new budget is 125% of a timing's first measured median, so the first run under a budget leaves
+// the developer a budget with room for the machine's normal variation.
+//
+const PROPOSED_BUDGET_FACTOR = 1.25;
+
+//
+// A median more than this ratio above the run before it is slower than that run: the 10% warning
+// margin, the same one the at-a-glance report marks a timing with.
+//
+const SLOWDOWN_RATIO = 1.1;
+
+//
+// One timing recorded for one run: run 0 is the warm-up run, whose time is the cold start.
+//
+export interface ITimingRecord {
+    run: number;
+    name: string;
+    ms: number;
+}
+
+//
+// One timing's summary over the measured runs.
+//
+export interface ITimingSummary {
+    medianMs: number;
+    p95Ms: number;
+    coldMs: number;
+}
+
+//
+// The resources one run's Graft processes used, read from /proc on Linux.
+//
+export interface IResources {
+    peakMemoryKb: number;
+    cpuMs: number;
+    fileWatchers: number;
+}
+
+//
+// One line of results.jsonl. A scenario that opens no repo leaves repoSize out, and a platform
+// without /proc leaves resources out, as the results format the performance tests keep requires.
+//
+export interface IResultsLine {
+    time: Date;
+    commit: string;
+    machine: string;
+    where: string;
+    scenario: string;
+    repoSize?: string;
+    timings: Record<string, ITimingSummary>;
+    resources?: IResources;
+    idleMemoryKb?: number;
+}
+
+//
+// The outside world the command line runs on: the files it reads, the lines it prints and the
+// environment it checks for CI.
+//
+export interface ICliIo {
+    readFile(path: string): Promise<string>;
+    writeLine(line: string): void;
+    env: Record<string, string | undefined>;
+}
+
+//
+// What one results line holds, from the scenario's timings and the run's resources.
+//
+export interface IResultsLineInput {
+    time: Date;
+    commit: string;
+    machine: string;
+    scenario: string;
+    repoSize: string;
+    records: ITimingRecord[];
+    runCount: number;
+    resources: IResources | undefined;
+    idleMemoryKb: number | undefined;
+}
+
+//
+// Sums one timing's records into its summary: the warm-up run (run 0) as the cold start, and the
+// median and the 95th percentile (nearest rank) of the measured runs, sorted from the least.
+//
+export function summariseTimings(records: ITimingRecord[], runCount: number): ITimingSummary {
+    console.assert(records.length > 0, "A timing was summarised with no records.");
+    console.assert(runCount > 0, `The run count ${runCount} is not positive.`);
+    const cold = records.filter(record => record.run === 0);
+    console.assert(cold.length === 1, `The timing has ${cold.length} warm-up runs instead of 1.`);
+    const measured = records
+        .filter(record => record.run > 0)
+        .map(record => record.ms)
+        .sort((first, second) => first - second);
+    console.assert(measured.length === runCount, `The timing has ${measured.length} measured runs instead of ${runCount}.`);
+    return {
+        medianMs: measured[Math.floor((runCount - 1) / 2)],
+        p95Ms: measured[Math.ceil(runCount * 0.95) - 1],
+        coldMs: cold[0].ms,
+    };
+}
+
+//
+// Builds the results line for one scenario and repo size from its timing records, with the timings
+// in the order they were first recorded, so the report lists them in the order a user meets them.
+//
+export function buildResultsLine(input: IResultsLineInput): IResultsLine {
+    console.assert(input.records.length > 0, "A results line was built with no timing records.");
+    const names: string[] = [];
+    for (const record of input.records) {
+        if (!names.includes(record.name)) {
+            names.push(record.name);
+        }
+    }
+    const timings: Record<string, ITimingSummary> = {};
+    for (const name of names) {
+        timings[name] = summariseTimings(input.records.filter(record => record.name === name), input.runCount);
+    }
+    const line: IResultsLine = {
+        time: input.time,
+        commit: input.commit,
+        machine: input.machine,
+        where: input.machine,
+        scenario: input.scenario,
+        timings: timings,
+    };
+    if (input.repoSize !== "") {
+        line.repoSize = input.repoSize;
+    }
+    if (input.resources !== undefined) {
+        line.resources = input.resources;
+    }
+    if (input.idleMemoryKb !== undefined) {
+        line.idleMemoryKb = input.idleMemoryKb;
+    }
+    return line;
+}
+
+//
+// Returns the budget a timing with no budget yet would get: 125% of its median, rounded up to a
+// whole millisecond, for the developer to approve.
+//
+export function proposeBudget(medianMs: number): number {
+    console.assert(medianMs >= 0, `A budget was proposed for the median ${medianMs}, which is negative.`);
+    return Math.ceil(medianMs * PROPOSED_BUDGET_FACTOR);
+}
+
+//
+// Returns the repo size key a results line's budget is kept under: "none" for a scenario that opens
+// no repo, the size itself otherwise.
+//
+export function sizeKey(line: IResultsLine): string {
+    console.assert(line.scenario !== "", "A results line with no scenario reached sizeKey.");
+    if (line.repoSize === undefined) {
+        return "none";
+    }
+    return line.repoSize;
+}
+
+//
+// Returns the budget a timing has for where the run was made, or undefined when it has none. The
+// budgets are keyed by where (the machine's id locally, a workflow's name in CI), then by scenario,
+// then by repo size ("none" for a scenario that opens no repo), then by timing, each a budget in
+// milliseconds. Every level is read as a plain object and the budget as a number, so a budgets file
+// holding something else at any level reads as no budget.
+//
+export function findBudget(budgets: Record<string, unknown>, where: string, line: IResultsLine, timing: string): number | undefined {
+    console.assert(timing !== "", "A timing with no name reached findBudget.");
+    const whereBudgets = budgets[where];
+    if (!isObject(whereBudgets)) {
+        return undefined;
+    }
+    const scenarioBudgets = whereBudgets[line.scenario];
+    if (!isObject(scenarioBudgets)) {
+        return undefined;
+    }
+    const sizeBudgets = scenarioBudgets[sizeKey(line)];
+    if (!isObject(sizeBudgets)) {
+        return undefined;
+    }
+    const budget = sizeBudgets[timing];
+    if (typeof budget !== "number") {
+        return undefined;
+    }
+    return budget;
+}
+
+//
+// Heads a results line for a message, such as "open-repo, large repo" or "startup, no repo".
+//
+export function lineHeading(line: IResultsLine): string {
+    console.assert(line.scenario !== "", "A results line with no scenario reached lineHeading.");
+    if (line.repoSize === undefined) {
+        return `${line.scenario}, no repo`;
+    }
+    return `${line.scenario}, ${line.repoSize} repo`;
+}
+
+//
+// Returns one message for every timing whose median is over its budget for where the run was made,
+// naming the scenario, the repo size, the timing, the median and the budget.
+//
+export function budgetViolations(lines: IResultsLine[], budgets: Record<string, unknown>, where: string): string[] {
+    const violations: string[] = [];
+    for (const line of lines) {
+        for (const [timing, summary] of Object.entries(line.timings)) {
+            const budget = findBudget(budgets, where, line, timing);
+            if (budget !== undefined) {
+                if (summary.medianMs > budget) {
+                    violations.push(`${lineHeading(line)} ${timing}: the median ${summary.medianMs} ms is over its budget of ${budget} ms.`);
+                }
+            }
+        }
+    }
+    return violations;
+}
+
+//
+// Returns one message for every timing with no budget for where the run was made, giving the
+// budget 125% of its median would set, for the developer to approve.
+//
+export function budgetProposals(lines: IResultsLine[], budgets: Record<string, unknown>, where: string): string[] {
+    const proposals: string[] = [];
+    for (const line of lines) {
+        for (const [timing, summary] of Object.entries(line.timings)) {
+            const budget = findBudget(budgets, where, line, timing);
+            if (budget === undefined) {
+                const proposed = proposeBudget(summary.medianMs);
+                proposals.push(`${lineHeading(line)} ${timing} has no budget; 125% of its median ${summary.medianMs} ms would be ${proposed} ms.`);
+            }
+        }
+    }
+    return proposals;
+}
+
+//
+// Returns one message for every timing whose latest median is more than 10% above the run before
+// it, for the same scenario and repo size: the slowdown warning. A timing with no earlier run to
+// compare with is left out.
+//
+export function slownessWarnings(lines: IResultsLine[]): string[] {
+    const warnings: string[] = [];
+    const byGroup = new Map<string, IResultsLine[]>();
+    for (const line of lines) {
+        const key = `${line.scenario} ${sizeKey(line)}`;
+        const group = byGroup.get(key);
+        if (group === undefined) {
+            byGroup.set(key, [line]);
+        }
+        else {
+            group.push(line);
+        }
+    }
+    for (const group of byGroup.values()) {
+        if (group.length < 2) {
+            continue;
+        }
+        const latest = group[group.length - 1];
+        const previous = group[group.length - 2];
+        for (const [timing, summary] of Object.entries(latest.timings)) {
+            const before = previous.timings[timing];
+            if (before === undefined) {
+                continue;
+            }
+            if (before.medianMs > 0 && summary.medianMs > before.medianMs * SLOWDOWN_RATIO) {
+                const percent = Math.round((summary.medianMs - before.medianMs) / before.medianMs * 100);
+                warnings.push(`${lineHeading(latest)} ${timing} is ${percent}% slower than the last run: ${summary.medianMs} ms after ${before.medianMs} ms.`);
+            }
+        }
+    }
+    return warnings;
+}
+
+//
+// Returns the value of a --name flag from the argument list, or undefined when the flag is absent.
+//
+export function flagValue(args: string[], name: string): string | undefined {
+    console.assert(name !== "", "A flag with no name reached flagValue.");
+    for (let index = 0; index < args.length - 1; index += 1) {
+        if (args[index] === `--${name}`) {
+            return args[index + 1];
+        }
+    }
+    return undefined;
+}
+
+//
+// Returns whether a parsed value is a plain object, the kind every JSON record in the files is.
+// Arrays are left out, because only a plain object is a record.
+//
+export function isObject(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+//
+// Returns the value as a timing record when it holds the run, the name and the milliseconds the
+// scenarios record, and undefined otherwise.
+//
+export function toTimingRecord(value: unknown): ITimingRecord | undefined {
+    if (!isObject(value)) {
+        return undefined;
+    }
+    if (typeof value.run !== "number" || !Number.isInteger(value.run) || value.run < 0) {
+        return undefined;
+    }
+    if (typeof value.name !== "string" || value.name === "") {
+        return undefined;
+    }
+    if (typeof value.ms !== "number" || value.ms < 0) {
+        return undefined;
+    }
+    return {
+        run: value.run,
+        name: value.name,
+        ms: value.ms,
+    };
+}
+
+//
+// Returns the value as a results line when it holds the fields results.jsonl holds, and undefined
+// otherwise. The time is read back as a Date, because the line writes its time from one.
+//
+export function toResultsLine(value: unknown): IResultsLine | undefined {
+    if (!isObject(value)) {
+        return undefined;
+    }
+    if (typeof value.time !== "string" || Number.isNaN(Date.parse(value.time))) {
+        return undefined;
+    }
+    if (typeof value.commit !== "string" || typeof value.machine !== "string" || typeof value.where !== "string" || typeof value.scenario !== "string") {
+        return undefined;
+    }
+    if (value.repoSize !== undefined && typeof value.repoSize !== "string") {
+        return undefined;
+    }
+    if (!isObject(value.timings)) {
+        return undefined;
+    }
+    const timings: Record<string, ITimingSummary> = {};
+    for (const [timing, summary] of Object.entries(value.timings)) {
+        if (!isObject(summary) || typeof summary.medianMs !== "number" || typeof summary.p95Ms !== "number" || typeof summary.coldMs !== "number") {
+            return undefined;
+        }
+        timings[timing] = {
+            medianMs: summary.medianMs,
+            p95Ms: summary.p95Ms,
+            coldMs: summary.coldMs,
+        };
+    }
+    const line: IResultsLine = {
+        time: new Date(value.time),
+        commit: value.commit,
+        machine: value.machine,
+        where: value.where,
+        scenario: value.scenario,
+        timings: timings,
+    };
+    if (value.repoSize !== undefined) {
+        line.repoSize = value.repoSize;
+    }
+    if (value.resources !== undefined) {
+        if (!isObject(value.resources) || typeof value.resources.peakMemoryKb !== "number" || typeof value.resources.cpuMs !== "number" || typeof value.resources.fileWatchers !== "number") {
+            return undefined;
+        }
+        line.resources = {
+            peakMemoryKb: value.resources.peakMemoryKb,
+            cpuMs: value.resources.cpuMs,
+            fileWatchers: value.resources.fileWatchers,
+        };
+    }
+    if (value.idleMemoryKb !== undefined) {
+        if (typeof value.idleMemoryKb !== "number") {
+            return undefined;
+        }
+        line.idleMemoryKb = value.idleMemoryKb;
+    }
+    return line;
+}
+
+//
+// Runs the line command: sums the timings recorded in the timings file and prints the scenario's
+// results line as JSON, for the scenario to append to the results file.
+//
+export async function runLineCommand(args: string[], io: ICliIo): Promise<number> {
+    const names = ["scenario", "commit", "machine", "run-count", "timings-file"];
+    const flags: Record<string, string> = {};
+    const missing: string[] = [];
+    for (const name of names) {
+        const value = flagValue(args, name);
+        if (value === undefined) {
+            missing.push(`--${name}`);
+        }
+        else {
+            flags[name] = value;
+        }
+    }
+    if (missing.length > 0) {
+        io.writeLine(`The line command is missing the flags ${missing.join(", ")}.`);
+        return 2;
+    }
+    const runCountText = flags["run-count"];
+    const runCount = Number.parseInt(runCountText, 10);
+    if (!Number.isInteger(runCount) || runCount <= 0) {
+        io.writeLine(`The line command's --run-count ${runCountText} is not a positive whole number.`);
+        return 2;
+    }
+    let resources: IResources | undefined;
+    const resourcesText = flagValue(args, "resources");
+    if (resourcesText !== undefined) {
+        let parsed: unknown;
+        try {
+            parsed = JSON.parse(resourcesText);
+        }
+        catch {
+            io.writeLine(`The line command's --resources ${resourcesText} is not valid JSON.`);
+            return 2;
+        }
+        if (!isObject(parsed) || typeof parsed.peakMemoryKb !== "number" || typeof parsed.cpuMs !== "number" || typeof parsed.fileWatchers !== "number") {
+            io.writeLine(`The line command's --resources ${resourcesText} is not a resources object.`);
+            return 2;
+        }
+        resources = {
+            peakMemoryKb: parsed.peakMemoryKb,
+            cpuMs: parsed.cpuMs,
+            fileWatchers: parsed.fileWatchers,
+        };
+    }
+    let idleMemoryKb: number | undefined;
+    const idleMemoryText = flagValue(args, "idle-memory-kb");
+    if (idleMemoryText !== undefined) {
+        const parsed = Number.parseInt(idleMemoryText, 10);
+        if (!Number.isInteger(parsed) || parsed < 0) {
+            io.writeLine(`The line command's --idle-memory-kb ${idleMemoryText} is not a whole number of kilobytes.`);
+            return 2;
+        }
+        idleMemoryKb = parsed;
+    }
+    const timingsFile = flags["timings-file"];
+    let timingsText: string;
+    try {
+        timingsText = await io.readFile(timingsFile);
+    }
+    catch {
+        io.writeLine(`The timings file ${timingsFile} could not be read.`);
+        return 1;
+    }
+    const records = toTimingRecords(timingsText, timingsFile, io);
+    if (records === undefined) {
+        return 1;
+    }
+    const line = buildResultsLine({
+        time: new Date(),
+        commit: flags["commit"],
+        machine: flags["machine"],
+        scenario: flags["scenario"],
+        repoSize: flagValue(args, "repo-size") ?? "",
+        records: records,
+        runCount: runCount,
+        resources: resources,
+        idleMemoryKb: idleMemoryKb,
+    });
+    io.writeLine(JSON.stringify(line));
+    return 0;
+}
+
+//
+// Returns the timing records in a timings file's text, or undefined after writing why the file is
+// not usable: every line must be one timing record.
+//
+export function toTimingRecords(text: string, path: string, io: ICliIo): ITimingRecord[] | undefined {
+    const records: ITimingRecord[] = [];
+    const lines = text.split("\n").filter(line => line !== "");
+    for (const [index, lineText] of lines.entries()) {
+        let parsed: unknown;
+        try {
+            parsed = JSON.parse(lineText);
+        }
+        catch {
+            io.writeLine(`Line ${index + 1} of ${path} is not valid JSON.`);
+            return undefined;
+        }
+        const record = toTimingRecord(parsed);
+        if (record === undefined) {
+            io.writeLine(`Line ${index + 1} of ${path} is not a timing record.`);
+            return undefined;
+        }
+        records.push(record);
+    }
+    if (records.length === 0) {
+        io.writeLine(`${path} holds no timing records.`);
+        return undefined;
+    }
+    return records;
+}
+
+//
+// Runs the check command: reads the results and budgets files, and for the latest line of each
+// scenario and repo size made where the run was made, fails on every median over its budget, gives
+// the budget 125% of the median would set for every timing with none, and warns about every median
+// more than 10% slower than the run before it. The slowdown warning is left out in CI, which has
+// no earlier result of its own to compare with.
+//
+export async function runCheckCommand(args: string[], io: ICliIo): Promise<number> {
+    const names = ["where", "results-file", "budgets-file", "scenarios"];
+    const flags: Record<string, string> = {};
+    const missing: string[] = [];
+    for (const name of names) {
+        const value = flagValue(args, name);
+        if (value === undefined) {
+            missing.push(`--${name}`);
+        }
+        else {
+            flags[name] = value;
+        }
+    }
+    if (missing.length > 0) {
+        io.writeLine(`The check command is missing the flags ${missing.join(", ")}.`);
+        return 2;
+    }
+    const where = flags["where"];
+    const resultsFile = flags["results-file"];
+    const budgetsFile = flags["budgets-file"];
+    const scenarios = flags["scenarios"].split(",").filter(scenario => scenario !== "");
+    if (scenarios.length === 0) {
+        io.writeLine("The check command's --scenarios holds no scenario names.");
+        return 2;
+    }
+    let resultsText: string;
+    try {
+        resultsText = await io.readFile(resultsFile);
+    }
+    catch {
+        io.writeLine(`The results file ${resultsFile} could not be read.`);
+        return 1;
+    }
+    let budgetsText: string;
+    try {
+        budgetsText = await io.readFile(budgetsFile);
+    }
+    catch {
+        io.writeLine(`The budgets file ${budgetsFile} could not be read.`);
+        return 1;
+    }
+    let parsedBudgets: unknown;
+    try {
+        parsedBudgets = JSON.parse(budgetsText);
+    }
+    catch {
+        io.writeLine(`The budgets file ${budgetsFile} is not valid JSON.`);
+        return 1;
+    }
+    if (!isObject(parsedBudgets)) {
+        io.writeLine(`The budgets file ${budgetsFile} holds no JSON object.`);
+        return 1;
+    }
+    const lines: IResultsLine[] = [];
+    const resultLines = resultsText.split("\n").filter(line => line !== "");
+    for (const [index, lineText] of resultLines.entries()) {
+        let parsed: unknown;
+        try {
+            parsed = JSON.parse(lineText);
+        }
+        catch {
+            io.writeLine(`Line ${index + 1} of the results file ${resultsFile} is not valid JSON.`);
+            return 1;
+        }
+        const line = toResultsLine(parsed);
+        if (line === undefined) {
+            io.writeLine(`Line ${index + 1} of the results file ${resultsFile} is not a results line.`);
+            return 1;
+        }
+        if (line.where === where && scenarios.includes(line.scenario)) {
+            lines.push(line);
+        }
+    }
+    if (lines.length === 0) {
+        io.writeLine(`The results file ${resultsFile} holds no line for ${where} and the scenarios ${scenarios.join(", ")}.`);
+        return 1;
+    }
+    const latestByGroup = new Map<string, IResultsLine>();
+    for (const line of lines) {
+        latestByGroup.set(`${line.scenario} ${sizeKey(line)}`, line);
+    }
+    const latest = [...latestByGroup.values()];
+    const violations = budgetViolations(latest, parsedBudgets, where);
+    for (const violation of violations) {
+        io.writeLine(violation);
+    }
+    for (const proposal of budgetProposals(latest, parsedBudgets, where)) {
+        io.writeLine(proposal);
+    }
+    if (io.env["GITHUB_ACTIONS"] !== "true") {
+        for (const warning of slownessWarnings(lines)) {
+            io.writeLine(warning);
+        }
+    }
+    if (violations.length > 0) {
+        return 1;
+    }
+    return 0;
+}
+
+//
+// Runs the command line: the line command prints a results line, the check command checks the
+// results against the budgets. Returns the exit code: 0 when all is well, 1 for a failed check or
+// an unreadable file, 2 for a bad command line.
+//
+export async function cliMain(argv: string[], io: ICliIo): Promise<number> {
+    if (argv.length === 0) {
+        io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--resources <json>] [--idle-memory-kb <kb>]");
+        io.writeLine("       check-results.ts check --where <id> --results-file <path> --budgets-file <path> --scenarios <names>");
+        return 2;
+    }
+    const command = argv[0];
+    if (command === "line") {
+        return runLineCommand(argv.slice(1), io);
+    }
+    if (command === "check") {
+        return runCheckCommand(argv.slice(1), io);
+    }
+    io.writeLine(`The command ${command} is not line or check.`);
+    return 2;
+}

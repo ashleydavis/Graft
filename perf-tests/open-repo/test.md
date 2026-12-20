@@ -5,7 +5,7 @@ Performance test of opening a repo, on the small, medium and large performance t
 - `repo-details:shown`: from clicking Open repo (the `open-repo:clicked` mark) until the repo details pane is on the page.
 - `commit-list:rows-shown`: from clicking Commits (the `repo-details:commits-clicked` mark) until the commit list shows its first rows.
 
-For each repo size it runs once to warm up, then `PERF_RUN_COUNT` times, and appends one results line with that repo size. It only reads the repos, so it opens the generated repos themselves.
+For each repo size it runs once to warm up, then `PERF_RUN_COUNT` times, and appends one results line with that repo size. After the last run of each size it reads the run's resources before the app stops. It only reads the repos, so it opens the generated repos themselves.
 
 ## How it is invoked
 

@@ -9,6 +9,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import { reportOpenRepoFailure, WelcomePage } from "../../../pages/welcome";
+import { SPLASH_DATA_ID } from "../../../lib/splash";
 import { installFakeZiggy } from "../../fake-ziggy";
 import { installFakePerformance, leaveTestMode } from "../../fake-performance";
 
@@ -101,7 +102,7 @@ describe("WelcomePage performance marks", () => {
         leaveTestMode();
     });
 
-    test("records welcome:shown once it is on the page, and open-repo:clicked when the button is clicked, in test mode", async () => {
+    test("records welcome:shown once it is on the page, welcome:usable when the splash is gone, and open-repo:clicked when the button is clicked, in test mode", async () => {
         const fake = installFakePerformance(true);
         installFakeZiggy({
             runAction: jest.fn().mockResolvedValue(undefined),
@@ -109,6 +110,7 @@ describe("WelcomePage performance marks", () => {
         render(createElement(WelcomePage));
         expect(fake.marks.map(mark => mark.name)).toEqual([
             "welcome:shown",
+            "welcome:usable",
         ]);
         await act(async () => {
             screen.getByRole("button", {
@@ -117,7 +119,23 @@ describe("WelcomePage performance marks", () => {
         });
         expect(fake.marks.map(mark => mark.name)).toEqual([
             "welcome:shown",
+            "welcome:usable",
             "open-repo:clicked",
         ]);
+    });
+
+    test("holds welcome:usable back while the splash is still up", () => {
+        const fake = installFakePerformance(true);
+        installFakeZiggy({
+            runAction: jest.fn().mockResolvedValue(undefined),
+        });
+        const splash = document.createElement("div");
+        splash.setAttribute("data-id", SPLASH_DATA_ID);
+        document.body.appendChild(splash);
+        render(createElement(WelcomePage));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "welcome:shown",
+        ]);
+        splash.remove();
     });
 });

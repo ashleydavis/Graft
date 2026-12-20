@@ -2,9 +2,9 @@
 
 Runs Graft's performance tests on Linux and prints the results at a glance. `bun run test:perf` runs it for every scenario.
 
-It generates the performance test repos into the project's `tmp/perf-test-repos/` with `scripts/test/generate-perf-test-repos.sh` when they are missing or were made by another version of the generator (it keeps the generator's sha256 beside them in `generator.sha256`). It builds Graft for Linux once, then runs each directory here that holds a `test.sh`, one after another, each with a temporary directory of its own and a timeout of `PERF_SCENARIO_TIMEOUT_SECONDS`. Each scenario appends its results lines to `perf-tests/results.jsonl`. At the end it prints the results for this machine with `scripts/test/show-perf-results.sh` and checks no process it started is still running.
+It generates the performance test repos into the project's `tmp/perf-test-repos/` with `scripts/test/generate-perf-test-repos.sh` when they are missing or were made by another version of the generator (it keeps the generator's sha256 beside them in `generator.sha256`). It builds Graft for Linux once, then runs each directory here that holds a `test.sh`, one after another, each with a temporary directory of its own and a timeout of `PERF_SCENARIO_TIMEOUT_SECONDS`. Each scenario appends its results lines to `perf-tests/results.jsonl`. When every scenario passed, it checks the results against the budgets with `lib/check-results.ts`: a median over its budget fails the run, a timing with no budget prints the budget 125% of its median would set, and a median more than 10% slower than the last run's prints a warning (left out in CI, which has no earlier result of its own). At the end it prints the results for this machine with `scripts/test/show-perf-results.sh` and checks no process it started is still running.
 
-Graft's start time is read from `/proc`, so it runs on Linux only and exits with 2 elsewhere.
+Graft's start time is read from `/proc`, so it runs on Linux only and exits with 2 elsewhere. It runs its commands, including the results module, with `bun`, which mise puts on the PATH (see `docs/setup.md`).
 
 ## How it is invoked
 

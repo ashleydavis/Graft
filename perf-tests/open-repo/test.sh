@@ -21,6 +21,13 @@ for size in small medium large; do
         record_timing "$run" "repo-details:shown" "$(wait_for_mark open-repo:clicked)" "$(wait_for_mark repo-details:shown)"
         click repo-details-commits
         record_timing "$run" "commit-list:rows-shown" "$(wait_for_mark repo-details:commits-clicked)" "$(wait_for_mark commit-list:rows-shown)"
+        if [ "$run" -eq "$PERF_RUN_COUNT" ]; then
+            #
+            # The last run's processes are the ones the results line describes: read the resources
+            # before the app stops.
+            #
+            record_run_resources
+        fi
         stop_measured_app
     done
     write_results_line "$size"

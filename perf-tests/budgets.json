@@ -1,1 +1,11 @@
-{}
+{
+    "ce4a31dd7838": {
+        "startup": {
+            "none": {
+                "splash:shown": 654,
+                "welcome:shown": 897,
+                "welcome:usable": 3179
+            }
+        }
+    }
+}

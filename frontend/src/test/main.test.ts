@@ -8,14 +8,17 @@
 // welcome page from the Help page before its About link opens the About page again, and its Tree
 // view link opens the Tree view page. The smoke tests' commands are performed only in test mode,
 // and the run-task command sends its result once its task ends. The splash screen covers the page
-// until the native app reports the page is in sight. Each test puts a fake made of Jest mocks on
-// window.ziggy, where the frontend reaches the backend.
+// until the native app reports the page is in sight, and in test mode the splash's marks are
+// recorded for the performance tests. Each test puts a fake made of Jest mocks on window.ziggy,
+// where the frontend reaches the backend.
 //
 
 import { act, screen, waitFor } from "@testing-library/react";
 import { installedZiggy } from "./install-app-window";
 import { ITestCommand } from "../lib/test-commands";
 import { createAppRouter, listenForTestCommands, showSplashScreen } from "../main";
+import { WELCOME_OPEN_REPO_BUTTON_DATA_ID } from "../pages/welcome";
+import { installFakePerformance, leaveTestMode } from "./fake-performance";
 import { makeFakeRepoRootZiggy } from "./fake-repo-root-ziggy";
 import { installFakeZiggy } from "./fake-ziggy";
 import type { ITaskResult, ITestCommandEvent, IZiggyBridge } from "ziggy";
@@ -375,6 +378,7 @@ describe("showSplashScreen", () => {
 
     afterEach(() => {
         jest.useRealTimers();
+        leaveTestMode();
     });
 
     test("main.tsx covers the page with the splash screen and says the frontend is ready", () => {
@@ -415,6 +419,65 @@ describe("showSplashScreen", () => {
         expect(overlay.isConnected).toBe(true);
         jest.advanceTimersByTime(200);
         expect(overlay.isConnected).toBe(false);
+    });
+
+    test("records the splash:shown mark in test mode when the splash goes up", () => {
+        const fake = installFakePerformance(true);
+        installSplashZiggy();
+        showSplashScreen(document);
+        expect(fake.marks.map(mark => mark.name)).toContain("splash:shown");
+        leaveTestMode();
+    });
+
+    test("records the welcome:usable mark in test mode once the splash is gone and the Open repo button is drawn", async () => {
+        jest.useFakeTimers();
+        const fake = installFakePerformance(true);
+        installSplashZiggy();
+        //
+        // A mock of the drawn button the mark waits for: which page the router shows at this point
+        // depends on the tests before, so the test places the element itself.
+        //
+        const button = document.createElement("button");
+        button.setAttribute("data-id", WELCOME_OPEN_REPO_BUTTON_DATA_ID);
+        document.body.appendChild(button);
+        showSplashScreen(document);
+        const overlays = splashOverlays();
+        const overlay = overlays[overlays.length - 1];
+        const onEvent = ((window.ziggy as unknown as SplashZiggy).onEvent as jest.Mock).mock.calls[0][0];
+        onEvent({
+            type: "frontend-visible",
+        });
+        jest.advanceTimersByTime(2200);
+        expect(overlay.isConnected).toBe(false);
+        await act(async () => {
+            await Promise.resolve();
+        });
+        expect(fake.marks.map(mark => mark.name)).toContain("welcome:usable");
+        button.remove();
+        leaveTestMode();
+    });
+
+    test("holds the welcome:usable mark back when the Open repo button is not drawn", async () => {
+        jest.useFakeTimers();
+        const fake = installFakePerformance(true);
+        installSplashZiggy();
+        for (const element of document.querySelectorAll(`[data-id="${WELCOME_OPEN_REPO_BUTTON_DATA_ID}"]`)) {
+            element.remove();
+        }
+        showSplashScreen(document);
+        const overlays = splashOverlays();
+        const overlay = overlays[overlays.length - 1];
+        const onEvent = ((window.ziggy as unknown as SplashZiggy).onEvent as jest.Mock).mock.calls[0][0];
+        onEvent({
+            type: "frontend-visible",
+        });
+        jest.advanceTimersByTime(2200);
+        expect(overlay.isConnected).toBe(false);
+        await act(async () => {
+            await Promise.resolve();
+        });
+        expect(fake.marks.map(mark => mark.name)).not.toContain("welcome:usable");
+        leaveTestMode();
     });
 
     test("holds the splash for one second after it goes up, then fades it out over one second", () => {

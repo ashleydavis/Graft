@@ -9,6 +9,13 @@ import { Avatar, Button } from "@mui/material";
 import { JSX, useEffect } from "react";
 import { openRepoActionName } from "../../lib/open-repo";
 import { recordPerfMark } from "../../lib/perf-marks";
+import { SPLASH_DATA_ID } from "../../lib/splash";
+
+//
+// The data-id of the welcome page's Open repo button. main.tsx looks for it to know the button is
+// drawn, so the page can record that it is usable once the splash is gone.
+//
+export const WELCOME_OPEN_REPO_BUTTON_DATA_ID = "welcome-open-repo-button";
 
 //
 // Logs that the welcome page's Open repo button could not run the open-repo action, with what to
@@ -26,11 +33,20 @@ export function reportOpenRepoFailure(error: unknown): void {
 // one the File menu's "Open repo" item runs, so both open a repo the same way: the action's
 // handler, which the layout registers, shows the directory picker and opens the directory chosen on
 // the repo explorer page. In test mode it records the performance marks welcome:shown once it is
-// on the page and open-repo:clicked when the button is clicked, which the performance tests time.
+// on the page, welcome:usable when its Open repo button is drawn and the splash is gone, and
+// open-repo:clicked when the button is clicked, which the performance tests time.
 //
 export function WelcomePage(): JSX.Element {
     useEffect(() => {
         recordPerfMark("welcome:shown");
+        //
+        // The page is usable once its Open repo button is drawn and the splash is gone. The splash is
+        // usually still up when the page mounts, and showSplashScreen then records the mark once the
+        // splash goes; this covers a page mounted after the splash has gone.
+        //
+        if (document.querySelector(`[data-id="${SPLASH_DATA_ID}"]`) === null) {
+            recordPerfMark("welcome:usable");
+        }
     }, []);
     return (
         <main data-id="welcome-page" className="graft-page-in flex min-h-full flex-col items-center justify-center gap-[var(--space-6)] p-[var(--space-8)] text-center">
@@ -46,7 +62,7 @@ export function WelcomePage(): JSX.Element {
                 </p>
             </div>
             <Button
-                data-id="welcome-open-repo-button"
+                data-id={WELCOME_OPEN_REPO_BUTTON_DATA_ID}
                 variant="contained"
                 size="large"
                 startIcon={<FontAwesomeIcon icon={faFolderOpen} />}

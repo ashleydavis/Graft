@@ -11,13 +11,14 @@ import { createRoot } from "react-dom/client";
 import { AppLayout } from "./components/app-layout";
 import { AppTheme, systemDarkQuery } from "./components/app-theme";
 import { RepoProvider } from "./components/repo-context";
+import { recordPerfMark } from "./lib/perf-marks";
 import { IDocumentLike, installSplashScreen } from "./lib/splash";
 import { ITestCommand, ITestResult, performTestCommand, runTaskCommand, testResultToJson } from "./lib/test-commands";
 import { AboutPage } from "./pages/about";
 import { RepoExplorerPage } from "./pages/repo-explorer";
 import { HelpPage } from "./pages/help";
 import { TreeViewPage } from "./pages/tree-view";
-import { WelcomePage } from "./pages/welcome";
+import { WelcomePage, WELCOME_OPEN_REPO_BUTTON_DATA_ID } from "./pages/welcome";
 
 //
 // The colour behind the splash art, the same as .splash's background in app.zon.
@@ -115,10 +116,23 @@ export function showSplashScreen(page: IDocumentLike | Document): void {
         // The native app fades the splash colour over its menu bar with the overlay.
         onFadeStart: durationMilliseconds => window.ziggy.splashFading(durationMilliseconds),
     });
-    window.ziggy.onEvent((event: { type?: string } | null) => {
+
+    //
+    // The overlay is in the page now, so in test mode the splash's time is recorded for the
+    // performance tests.
+    //
+    recordPerfMark("splash:shown");
+    window.ziggy.onEvent(async (event: { type?: string } | null) => {
         if (event !== null && event.type === "frontend-visible") {
-            // remove never rejects: it resolves once the overlay has faded out and gone.
-            void splash.remove();
+            //
+            // The splash's remove never rejects: it resolves once the overlay has faded out and
+            // gone. The welcome page is usable once the splash is gone and its Open repo button is
+            // drawn, so the mark is recorded there for the performance tests.
+            //
+            await splash.remove();
+            if (document.querySelector(`[data-id="${WELCOME_OPEN_REPO_BUTTON_DATA_ID}"]`) !== null) {
+                recordPerfMark("welcome:usable");
+            }
         }
     });
     window.ziggy.frontendReady();
