@@ -3,7 +3,8 @@
 #
 # Creates a test repo of the smoke test's own with one more commit, which adds src/graph/lanes.ts,
 # starts the real app with remote control on and opens that repo with the welcome page's Open repo
-# button. It checks a commit's short hash shows its full hash in a tooltip. It checks a changed
+# button. It turns the Short sha column on in the commit pane's options drop-down, because the
+# column starts hidden, and checks a commit's short hash shows its full hash in a tooltip. It checks a changed
 # file's tooltip stays open when pinned with P after the pointer leaves, and that Escape goes to
 # the page and closes the commit details pane while the tooltip shows. It
 # checks the file pane's title shows the file's change type and full path in a tooltip. It then
@@ -46,6 +47,14 @@ start_app_on_start_page
 open_repo_with_button "$repo"
 open_commit_pane
 wait_for_element "commit-$head_hash" 30
+
+# The short hash column starts hidden, so the test turns it on in the options drop-down before it
+# hovers the commit's short hash.
+click commit-pane-options
+wait_for_element commit-pane-options-toggle-column-hash 30
+click commit-pane-options-toggle-column-hash
+press_key Escape
+wait_for_missing_element commit-pane-options-menu 30
 
 hover "commit-hash-$head_hash"
 wait_for_element "commit-hash-$head_hash-tip" 30

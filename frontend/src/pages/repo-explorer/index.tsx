@@ -50,6 +50,7 @@ import { CommitDetailsPane } from "./components/commit-details-pane";
 import { CommitInfoPane } from "./components/commit-info-pane";
 import { matchingCommits } from "./components/commit-list";
 import { CommitPane } from "./components/commit-pane";
+import { useSavedCommitColumns } from "./components/commit-columns-state";
 import { DirectoryBrowserPane } from "./components/directory-browser-pane";
 import { useDirectoryBrowser } from "./components/directory-browser-state";
 import { FilePane } from "./components/file-pane";
@@ -345,6 +346,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     const commitsWidth = usePaneWidth("commits");
     const commitDetailsWidth = usePaneWidth("commitDetails");
     const changesWidth = usePaneWidth("changes");
+    const savedColumns = useSavedCommitColumns();
 
     //
     // Gives the keys back to the page, as ending a search does, so the keys act on the pane that
@@ -906,6 +908,8 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             branchVisibility={branchVisibility}
                             onOpenOptions={readBranchRefList}
                             onChangeBranchVisibility={setBranchVisibility}
+                            columns={savedColumns.columns}
+                            onChangeColumn={savedColumns.changeColumn}
                         />
                         {explorer.openHash !== undefined && hasResizeHandle(1) && (
                             <ResizeHandle label="commit pane" dataId="commit-pane-resize-handle" limits={PANE_LIMITS.commits} onWidth={commitsWidth.changeWidth} onReset={commitsWidth.resetWidth} />

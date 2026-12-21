@@ -5,9 +5,10 @@
 # that repo with the welcome page's Open repo button and checks what each of the repo explorer
 # page's columns shows: the commit pane's rows, the commit details pane a click on a commit opens
 # and the file pane a click on a changed file opens, and that each pane that opens is scrolled into
-# view. Then it opens a second test repo with more commits than the commit list shows at once,
-# scrolls the list to its end and checks the header row naming the columns is still in view. See
-# test.md.
+# view. It turns the Author, Date and Short sha columns on in the commit pane's options drop-down
+# first, because they start hidden. Then it opens a second test repo with more commits than the
+# commit list shows at once, scrolls the list to its end and checks the header row naming the
+# columns is still in view. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -26,6 +27,15 @@ open_repo_with_button "$repo"
 open_sidebar_page repo-explorer
 open_commit_pane
 wait_for_element "commit-$head_hash" 30
+# The author, date and short hash columns start hidden, so the test turns them on in the options
+# drop-down before it checks the header row and the rows.
+click commit-pane-options
+wait_for_element commit-pane-options-toggle-column-author 30
+click commit-pane-options-toggle-column-author
+click commit-pane-options-toggle-column-date
+click commit-pane-options-toggle-column-hash
+press_key Escape
+wait_for_missing_element commit-pane-options-menu 30
 wait_for_text commit-list-header-message "Message" 30
 wait_for_text commit-list-header-author "Author" 30
 wait_for_text commit-list-header-date "Date" 30

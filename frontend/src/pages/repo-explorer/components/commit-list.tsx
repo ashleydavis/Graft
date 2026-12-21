@@ -10,6 +10,7 @@ import { Rect, useVirtualizer, VirtualItem } from "@tanstack/react-virtual";
 import { JSX, useEffect, useRef } from "react";
 import { codeField, CopyTip, ICopyField, multilineField, PinnableTooltip, textField } from "../../../components/tooltip";
 import { isNearEnd } from "../../../lib/commit-pages";
+import { ICommitColumns } from "../../../lib/commit-columns";
 import { recordPerfMark } from "../../../lib/perf-marks";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime, formatIsoDate, IDateFormatOptions } from "../../../lib/date-format";
@@ -49,6 +50,10 @@ export interface ICommitListProps {
 
     // The locale and time zone each commit's date is shown in.
     dateFormat: IDateFormatOptions;
+
+    // Which columns of the commit list show, as the options drop-down's column switches set them.
+    // The title always shows and takes the room a hidden column leaves.
+    columns: ICommitColumns;
 
     // Called with the hash of the commit the user clicks.
     onSelectCommit(hash: string): void;
@@ -210,7 +215,9 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 //
 // Lists the commits in a virtual list built with TanStack Virtual, which draws only the rows in
 // view and a few either side, so a repo with any number of commits scrolls smoothly. Each row shows
-// the commit's title, refs, author, date and short hash. Each row is a MaterialUI ListItemButton,
+// the commit's title and, as the columns prop shows them, its refs, author, date and short hash.
+// The title always shows and takes the room a hidden column leaves. Each row is a MaterialUI
+// ListItemButton,
 // so the selected commit shows the selected background, and the open commit's row has a bar at its
 // left edge and a bold title, as in the style guide's commit list. The refs keep a narrow column of
 // their own after the title, which shows only the badges that fit, so the title always keeps its
@@ -220,7 +227,8 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 // the long date and the ISO 8601 date. The short hash's holds the full and short hash. Clicking a
 // commit calls onSelectCommit with its hash. While a page is read it shows grey placeholder rows
 // under the commits, built from MaterialUI's Skeleton as the style guide's loading placeholder is,
-// each the height of a commit row with grey blocks where the title, author, date and hash go.
+// each the height of a commit row with grey blocks where the title and the columns that show,
+// author, date and hash, go.
 // Before the first page they fill the visible part of the list. The list is marked busy for
 // assistive technology while a page is read, and the placeholder rows are hidden from it. It shows
 // an error row when a page could not be read, and once the last page has been read it shows the end
@@ -228,13 +236,15 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 // comes near the last commit read it calls onNearEnd, so the next page is read as the user scrolls.
 // When the selected commit changes, it scrolls the least amount that brings the commit's row into
 // view, so the selected row stays in sight as the arrow keys move it. Above the scrolling area a
-// header row names the columns, Message, Author, Date and Hash, each lined up with its column in
+// header row names the columns that show, Message always and Author, Date and Hash while their
+// columns do, each lined up with its column in
 // the rows and styled as the style guide's table header, so it stays in view as the list scrolls.
-// Over the badges' column it leaves a blank space of the same width. In test mode it records the
+// Over the badges' column, while it shows, it leaves a blank space of the same width. In test mode
+// it records the
 // performance mark commit-list:rows-shown when its first rows are on the page, which the
 // performance tests time.
 //
-export function CommitList({ commits, isSearching, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
+export function CommitList({ commits, isSearching, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, columns, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
     const scrollRef = useRef<HTMLDivElement>(null);
     const virtualizer = useVirtualizer({
         count: commits.length,
@@ -281,12 +291,12 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
         <>
             <div data-id="commit-list-header" className="flex flex-none items-center gap-3 border-b border-[var(--color-border)] px-3 py-[var(--space-1)] text-[length:var(--text-sm)] leading-[var(--leading-normal)] font-[var(--weight-medium)] text-[var(--color-text-muted)] [scrollbar-gutter:stable] overflow-y-hidden">
                 <span data-id="commit-list-header-message" className="min-w-0 flex-1 truncate">Message</span>
-                <span className="w-[calc(var(--space-8)*5)] flex-none" />
-                <span data-id="commit-list-header-author" className="w-[80px] flex-none truncate">Author</span>
-                <span data-id="commit-list-header-date" className="w-[52px] flex-none text-right">Date</span>
-                <span data-id="commit-list-header-hash" className={hashColumnClasses}>
+                {columns.badges && <span className="w-[calc(var(--space-8)*5)] flex-none" />}
+                {columns.author && <span data-id="commit-list-header-author" className="w-[80px] flex-none truncate">Author</span>}
+                {columns.date && <span data-id="commit-list-header-date" className="w-[52px] flex-none text-right">Date</span>}
+                {columns.hash && <span data-id="commit-list-header-hash" className={hashColumnClasses}>
                     <span className="font-[family-name:var(--font-sans)]">Hash</span>
-                </span>
+                </span>}
             </div>
             <div ref={scrollRef} data-id="commit-list-scroll" className="min-h-0 flex-1 overflow-auto [scrollbar-gutter:stable]">
                 <List data-id="commit-list" aria-busy={isLoading} disablePadding={true} className="relative w-full" style={{
@@ -311,16 +321,16 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
                                 <PinnableTooltip dataId={`commit-title-${commit.hash}-tip`} enterDelayMs={500} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={titleFields(commit)} action={pinButton} />}>
                                     <span data-id={`commit-title-${commit.hash}`} className={`min-w-0 flex-1 truncate text-[var(--color-text)] ${titleWeightClass(isOpen)}`}>{commit.title}</span>
                                 </PinnableTooltip>
-                                <RefBadges hash={commit.hash} refs={commit.refs} />
-                                <PinnableTooltip dataId={`commit-author-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Author", commit.authorName), codeField("Email", commit.authorEmail)]} action={pinButton} />}>
+                                {columns.badges && <RefBadges hash={commit.hash} refs={commit.refs} />}
+                                {columns.author && <PinnableTooltip dataId={`commit-author-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Author", commit.authorName), codeField("Email", commit.authorEmail)]} action={pinButton} />}>
                                     <span className="w-[80px] flex-none truncate text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.authorName}</span>
-                                </PinnableTooltip>
-                                <PinnableTooltip dataId={`commit-date-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Written", formatDateTime(commit.authorDate, dateFormat)), codeField("ISO 8601", formatIsoDate(commit.authorDate, dateFormat))]} action={pinButton} />}>
+                                </PinnableTooltip>}
+                                {columns.date && <PinnableTooltip dataId={`commit-date-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Written", formatDateTime(commit.authorDate, dateFormat)), codeField("ISO 8601", formatIsoDate(commit.authorDate, dateFormat))]} action={pinButton} />}>
                                     <span className="w-[52px] flex-none text-right text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{formatDate(commit.authorDate, dateFormat)}</span>
-                                </PinnableTooltip>
-                                <PinnableTooltip dataId={`commit-hash-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={[codeField("Commit hash", commit.hash), codeField("Short hash", commit.hash.slice(0, 7))]} action={pinButton} />}>
+                                </PinnableTooltip>}
+                                {columns.hash && <PinnableTooltip dataId={`commit-hash-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={[codeField("Commit hash", commit.hash), codeField("Short hash", commit.hash.slice(0, 7))]} action={pinButton} />}>
                                     <code data-id={`commit-hash-${commit.hash}`} className={`${hashColumnClasses} text-[var(--color-text-muted)]`}>{commit.hash.slice(0, 7)}</code>
-                                </PinnableTooltip>
+                                </PinnableTooltip>}
                             </ListItemButton>
                         );
                     })}
@@ -334,10 +344,10 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
                                 <span className="min-w-0 flex-1">
                                     <Skeleton variant="text" width={placeholderTitleWidth(rowIndex)} />
                                 </span>
-                                <span className="w-[calc(var(--space-8)*5)] flex-none" />
-                                <Skeleton variant="text" className="w-[80px] flex-none text-[length:var(--text-sm)]" />
-                                <Skeleton variant="text" className="w-[52px] flex-none text-[length:var(--text-sm)]" />
-                                <Skeleton variant="text" className="w-[7ch] flex-none font-[family-name:var(--font-mono)] text-[length:var(--text-sm)]" />
+                                {columns.badges && <span className="w-[calc(var(--space-8)*5)] flex-none" />}
+                                {columns.author && <Skeleton variant="text" className="w-[80px] flex-none text-[length:var(--text-sm)]" />}
+                                {columns.date && <Skeleton variant="text" className="w-[52px] flex-none text-[length:var(--text-sm)]" />}
+                                {columns.hash && <Skeleton variant="text" className="w-[7ch] flex-none font-[family-name:var(--font-mono)] text-[length:var(--text-sm)]" />}
                             </div>
                         ))}
                     </div>

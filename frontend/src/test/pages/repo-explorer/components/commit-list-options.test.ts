@@ -4,12 +4,15 @@
 // toggle showing whether it is visible, that a toggle and a row report the visibility they change
 // it to, that "Show only this branch" is disabled with no row selected and hides the others with
 // one, that "Show all branches" shows them all, that it shows the loading text and the error, and
-// that Escape and a click outside close it.
+// that Escape and a click outside close it. It checks the Columns group lists each column's switch
+// with its name and what the column shows, that a switch reports the column and whether it shows,
+// and that each switch has a data-id.
 //
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import { allBranchesVisible, IBranchVisibility } from "../../../../lib/branch-visibility";
+import { commitColumnLabels, defaultCommitColumns, ICommitColumns } from "../../../../lib/commit-columns";
 import { CommitListOptions } from "../../../../pages/repo-explorer/components/commit-list-options";
 
 //
@@ -72,8 +75,10 @@ function renderOpenOptions(names: string[] | undefined, error: string | undefine
         refNames: names,
         error,
         visibility,
+        columns: defaultCommitColumns,
         onOpen,
         onChangeVisibility,
+        onChangeColumn: jest.fn(),
     }));
     fireEvent.click(elementWithDataId("commit-pane-options"));
     return {
@@ -89,8 +94,10 @@ describe("CommitListOptions", () => {
             refNames,
             error: undefined,
             visibility: allBranchesVisible,
+            columns: defaultCommitColumns,
             onOpen,
             onChangeVisibility: jest.fn(),
+            onChangeColumn: jest.fn(),
         }));
         const button = elementWithDataId("commit-pane-options");
         expect(button.getAttribute("aria-label")).toBe("Commit list options");
@@ -230,5 +237,63 @@ describe("CommitListOptions", () => {
         renderOpenOptions(refNames, undefined, allBranchesVisible);
         fireEvent.click(elementWithDataId("commit-pane-options-backdrop"));
         await waitFor(() => expect(hasElementWithDataId("commit-pane-options-menu")).toBe(false));
+    });
+});
+
+describe("CommitListOptions columns", () => {
+    //
+    // Reads a column's switch, the MUI Switch's input, by its data-id.
+    //
+    function columnToggleOf(column: string): HTMLInputElement {
+        const toggle = document.querySelector<HTMLElement>(`[data-id="commit-pane-options-toggle-column-${column}"]`);
+        expect(toggle).toBeInstanceOf(HTMLElement);
+        expect(toggle).toBeInstanceOf(HTMLInputElement);
+        //
+        // The checks above have already failed the test when the toggle is missing or not an input.
+        //
+        return toggle as HTMLInputElement;
+    }
+
+    test("lists each column under a Columns heading with its name, what it shows and its switch", () => {
+        renderOpenOptions(refNames, undefined, allBranchesVisible);
+        expect(elementWithDataId("commit-pane-options-columns-heading").textContent).toBe("Columns");
+        for (const { column, label, detail } of commitColumnLabels) {
+            const toggle = columnToggleOf(column);
+            expect(toggle.getAttribute("aria-label")).toBe(`Show the ${label.toLowerCase()} column`);
+            const row = toggle.closest("div.grid");
+            expect(row?.textContent).toBe(`${label}${detail}`);
+        }
+    });
+
+    test("shows each switch as its column shows, with no saved choice the badges on and the rest off", () => {
+        renderOpenOptions(refNames, undefined, allBranchesVisible);
+        expect(columnToggleOf("badges").checked).toBe(true);
+        expect(columnToggleOf("author").checked).toBe(false);
+        expect(columnToggleOf("date").checked).toBe(false);
+        expect(columnToggleOf("hash").checked).toBe(false);
+    });
+
+    test("a switch reports the column and whether it shows", () => {
+        const onChangeColumn = jest.fn();
+        const columns: ICommitColumns = {
+            badges: true,
+            author: false,
+            date: false,
+            hash: false,
+        };
+        render(createElement(CommitListOptions, {
+            refNames,
+            error: undefined,
+            visibility: allBranchesVisible,
+            columns,
+            onOpen: jest.fn(),
+            onChangeVisibility: jest.fn(),
+            onChangeColumn,
+        }));
+        fireEvent.click(elementWithDataId("commit-pane-options"));
+        fireEvent.click(columnToggleOf("author"));
+        expect(onChangeColumn).toHaveBeenLastCalledWith("author", true);
+        fireEvent.click(columnToggleOf("badges"));
+        expect(onChangeColumn).toHaveBeenLastCalledWith("badges", false);
     });
 });

@@ -9,6 +9,7 @@ import { Button, IconButton, ListItemButton, Popover, Switch } from "@mui/materi
 import { JSX, useState } from "react";
 import { DetailTooltip } from "../../../components/tooltip";
 import { branchName, canHideBranch, IBranchVisibility, isBranchVisible, selectBranch, showAllBranches, showOnlySelectedBranch, toggleBranchVisible } from "../../../lib/branch-visibility";
+import { commitColumnLabels, CommitColumn, ICommitColumns } from "../../../lib/commit-columns";
 
 //
 // What the options drop-down lists and what it reports.
@@ -24,11 +25,17 @@ export interface ICommitListOptionsProps {
     // Which branches are visible and which row is selected.
     visibility: IBranchVisibility;
 
+    // Which columns of the commit list show.
+    columns: ICommitColumns;
+
     // Called when the drop-down opens, so the branches are read afresh.
     onOpen(): void;
 
     // Called with the visibility a toggle, a row or a button changed it to.
     onChangeVisibility(visibility: IBranchVisibility): void;
+
+    // Called when a column's switch is flipped, with the column and whether it shows.
+    onChangeColumn(column: CommitColumn, shown: boolean): void;
 }
 
 //
@@ -37,11 +44,13 @@ export interface ICommitListOptionsProps {
 // options are. Under a "Branches" heading the drop-down lists each branch by name with a toggle
 // that shows or hides it. Clicking a row selects the branch for "Show only this branch", which is
 // disabled while no row is selected. "Show all branches" shows every branch. The toggle of the
-// only visible branch is disabled, so the list always reads at least one branch. The groups sit
+// only visible branch is disabled, so the list always reads at least one branch. Under a "Columns"
+// heading it lists the columns of the commit list that can be shown or hidden, each with its name,
+// a line saying what the column shows and a switch. The groups sit
 // in a column, so another group of options can go under the branches. Escape or a click outside
 // closes it.
 //
-export function CommitListOptions({ refNames, error, visibility, onOpen, onChangeVisibility }: ICommitListOptionsProps): JSX.Element {
+export function CommitListOptions({ refNames, error, visibility, columns, onOpen, onChangeVisibility, onChangeColumn }: ICommitListOptionsProps): JSX.Element {
     const [anchor, setAnchor] = useState<HTMLElement | undefined>(undefined);
 
     //
@@ -55,7 +64,7 @@ export function CommitListOptions({ refNames, error, visibility, onOpen, onChang
 
     return (
         <>
-            <DetailTooltip title="Commit list options" detail="Which branches show.">
+            <DetailTooltip title="Commit list options" detail="Which branches and columns show.">
                 <IconButton
                     data-id="commit-pane-options"
                     size="small"
@@ -117,6 +126,33 @@ export function CommitListOptions({ refNames, error, visibility, onOpen, onChang
                                 Show all branches
                             </Button>
                         </div>
+                    </section>
+                    <section aria-label="Columns" className="flex flex-col gap-[var(--space-2)]">
+                        <div data-id="commit-pane-options-columns-heading" className="text-[length:var(--text-sm)] font-[var(--weight-bold)] text-[var(--color-text-muted)]">
+                            Columns
+                        </div>
+                        {commitColumnLabels.map(({ column, label, detail }) => {
+                            const inputProps = {
+                                "aria-label": `Show the ${label.toLowerCase()} column`,
+                                "data-id": `commit-pane-options-toggle-column-${column}`,
+                            };
+                            return (
+                                <div key={column} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[var(--space-3)]">
+                                    <div className="flex min-w-0 flex-col">
+                                        <span className="text-[length:var(--text-sm)] font-[var(--weight-medium)]">{label}</span>
+                                        <span className="text-[length:var(--text-xs)] text-[var(--color-text-muted)]">{detail}</span>
+                                    </div>
+                                    <Switch
+                                        size="small"
+                                        checked={columns[column]}
+                                        onChange={event => onChangeColumn(column, event.target.checked)}
+                                        slotProps={{
+                                            input: inputProps,
+                                        }}
+                                    />
+                                </div>
+                            );
+                        })}
                     </section>
                 </div>
             </Popover>

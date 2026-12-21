@@ -15,6 +15,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { allBranchesVisible, initialBranchVisibility } from "../../../../lib/branch-visibility";
 import { ICommit } from "../../../../lib/commits";
+import { ICommitColumns } from "../../../../lib/commit-columns";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
@@ -34,6 +35,16 @@ beforeEach(() => {
 afterEach(() => {
     layout.uninstall();
 });
+
+//
+// Every column showing, so the rows show every part of a commit as the pane always could.
+//
+const allColumns: ICommitColumns = {
+    badges: true,
+    author: true,
+    date: true,
+    hash: true,
+};
 
 //
 // A commit to list.
@@ -85,6 +96,8 @@ function renderPane(isActive: boolean, onSelectCommit: jest.Mock, onClose: jest.
         branchVisibility: allBranchesVisible,
         onOpenOptions: jest.fn(),
         onChangeBranchVisibility: jest.fn(),
+        columns: allColumns,
+        onChangeColumn: jest.fn(),
     }));
     return container;
 }
@@ -124,6 +137,8 @@ describe("CommitPane", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
+            columns: allColumns,
+            onChangeColumn: jest.fn(),
             dateFormat: {
                 locale: "en-US",
                 timeZone: "UTC",
@@ -169,6 +184,8 @@ describe("CommitPane", () => {
                 branchVisibility: initialBranchVisibility("feature/x"),
                 onOpenOptions,
                 onChangeBranchVisibility: jest.fn(),
+                columns: allColumns,
+                onChangeColumn: jest.fn(),
                 dateFormat: {
                     locale: "en-US",
                     timeZone: "UTC",
@@ -263,6 +280,8 @@ describe("CommitPane maximise button", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
+            columns: allColumns,
+            onChangeColumn: jest.fn(),
         }));
         expect(container.querySelector("[data-id=\"commit-pane\"]")?.className).toContain(maximisedPaneClasses);
         expect(container.querySelector("[data-id=\"commit-pane-collapse\"]")).toBeNull();
@@ -304,6 +323,8 @@ describe("CommitPane collapse", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
+            columns: allColumns,
+            onChangeColumn: jest.fn(),
         }));
         const collapse = container.querySelector<HTMLElement>("[data-id=\"commit-pane-collapse\"]");
         expect(collapse).not.toBeNull();
@@ -346,6 +367,8 @@ describe("CommitPane collapse", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
+            columns: allColumns,
+            onChangeColumn: jest.fn(),
         }));
         expect(container.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
         expect(container.querySelector("[data-id=\"commit-list\"]")).toBeNull();
@@ -353,5 +376,102 @@ describe("CommitPane collapse", () => {
         expect(container.querySelector("[data-id=\"commit-pane-strip-title\"]")?.textContent).toBe("Commits");
         fireEvent.click(screen.getByLabelText("Restore commits"));
         expect(onToggleCollapse).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("CommitPane columns", () => {
+    test("shows or hides each column's parts in every row as the columns prop says", () => {
+        const columns: ICommitColumns = {
+            badges: false,
+            author: false,
+            date: true,
+            hash: false,
+        };
+        const { container } = render(createElement(CommitPane, {
+            branch: undefined,
+            commits: [commit],
+            isLoading: false,
+            error: undefined,
+            hasReadLastPage: true,
+            selectedHash: undefined,
+            openHash: undefined,
+            isActive: false,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            width: undefined,
+            search: fakeSearchMode(undefined),
+            readCount: 1,
+            branchRefNames: undefined,
+            branchRefsError: undefined,
+            branchVisibility: allBranchesVisible,
+            onOpenOptions: jest.fn(),
+            onChangeBranchVisibility: jest.fn(),
+            columns,
+            onChangeColumn: jest.fn(),
+            dateFormat: {
+                locale: "en-US",
+                timeZone: "UTC",
+            },
+            onSelectCommit: jest.fn(),
+            onNearEnd: jest.fn(),
+            onClose: jest.fn(),
+        }));
+        const row = container.querySelector(`[data-id="commit-${commit.hash}"]`);
+        expect(row?.textContent).toBe(`The first commitJan 1`);
+        expect(container.querySelector(`[data-id="commit-refs-${commit.hash}"]`)).toBeNull();
+        expect(container.querySelector("[data-id=\"commit-list-header-author\"]")).toBeNull();
+        expect(container.querySelector("[data-id=\"commit-list-header-date\"]")).not.toBeNull();
+        expect(container.querySelector("[data-id=\"commit-list-header-hash\"]")).toBeNull();
+    });
+
+    test("the options drop-down's column switches report the column and whether it shows", () => {
+        const onChangeColumn = jest.fn();
+        render(createElement(CommitPane, {
+            branch: undefined,
+            commits: [commit],
+            isLoading: false,
+            error: undefined,
+            hasReadLastPage: true,
+            selectedHash: undefined,
+            openHash: undefined,
+            isActive: false,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            width: undefined,
+            search: fakeSearchMode(undefined),
+            readCount: 1,
+            branchRefNames: undefined,
+            branchRefsError: undefined,
+            branchVisibility: allBranchesVisible,
+            onOpenOptions: jest.fn(),
+            onChangeBranchVisibility: jest.fn(),
+            columns: {
+                badges: true,
+                author: false,
+                date: false,
+                hash: false,
+            },
+            onChangeColumn,
+            dateFormat: {
+                locale: "en-US",
+                timeZone: "UTC",
+            },
+            onSelectCommit: jest.fn(),
+            onNearEnd: jest.fn(),
+            onClose: jest.fn(),
+        }));
+        fireEvent.click(screen.getByLabelText("Commit list options"));
+        const authorToggle = document.querySelector<HTMLInputElement>("[data-id=\"commit-pane-options-toggle-column-author\"]");
+        expect(authorToggle?.checked).toBe(false);
+        //
+        // The cast is safe because the expect above fails the test on null, and a type guard cannot
+        // narrow it because Jest's expect does not narrow the type.
+        //
+        fireEvent.click(authorToggle as HTMLInputElement);
+        expect(onChangeColumn).toHaveBeenCalledWith("author", true);
     });
 });

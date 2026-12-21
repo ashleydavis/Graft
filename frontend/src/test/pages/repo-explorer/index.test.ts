@@ -73,7 +73,7 @@ import { RepoProvider, useRepo } from "../../../components/repo-context";
 import { ToastProvider } from "../../../components/toasts";
 import { ITrailStep } from "../../../lib/breadcrumb-trail";
 import { ICommit } from "../../../lib/commits";
-import { formatDate, formatDateTime } from "../../../lib/date-format";
+import { formatDateTime } from "../../../lib/date-format";
 import { REDUCED_MOTION_QUERY } from "../../../lib/pane-animation";
 import { IHorizontalEdges } from "../../../lib/pane-scroll";
 import { browserColumnClass, pageWidthClass, paneEdgesWithMargin, RepoExplorerPage, scrollPaneIntoView, scrollPaneIntoViewAtOnce, startingExplorerState } from "../../../pages/repo-explorer";
@@ -737,9 +737,49 @@ describe("RepoExplorerPage", () => {
         });
         expect((await screen.findByText("The first commit")).closest("li")?.getAttribute("data-id")).toBe(`commit-${commit.hash}`);
         //
-        // The badge column holds a hidden copy of the badges it measures, so "main" is in it twice.
+        // With no saved choice the badges show and the author, date and short hash do not, and the
+        // badge column holds a hidden copy of the badges it measures, so "main" is in it twice.
         //
-        expect(elementWithDataId(`commit-${commit.hash}`).textContent).toBe(`The first commitmainmainAda Author${formatDate(commit.authorDate, Intl.DateTimeFormat().resolvedOptions())}1111111`);
+        expect(elementWithDataId(`commit-${commit.hash}`).textContent).toBe("The first commitmainmain");
+    });
+
+    test("turning a column's switch on in the options drop-down shows the column in every row and saves the choice", async () => {
+        const ziggy = installFakeTaskZiggy();
+        renderRepoExplorerPage("/repo");
+        await clickCommitsLink();
+        await findCommitsPlaceholder();
+        completeTask(ziggy, {
+            taskId: "",
+            status: "succeeded",
+            outputs: {
+                commits: [{
+                    hash: commit.hash,
+                    parentHashes: [],
+                    refs: ["HEAD -> main"],
+                    authorName: "Ada Author",
+                    authorEmail: "ada@example.com",
+                    authorDate: "2026-01-01T00:00:00Z",
+                    committerName: "Ada Author",
+                    committerEmail: "ada@example.com",
+                    committerDate: "2026-01-01T00:00:00Z",
+                    title: "The first commit",
+                    description: "",
+                }],
+            },
+            type: "commits",
+            inputs: null,
+        });
+        expect(elementWithDataId(`commit-${commit.hash}`).textContent).toBe("The first commitmainmain");
+        fireEvent.click(elementWithDataId("commit-pane-options"));
+        const authorToggle = document.querySelector<HTMLInputElement>("[data-id=\"commit-pane-options-toggle-column-author\"]");
+        expect(authorToggle?.checked).toBe(false);
+        //
+        // The cast is safe because the expect above fails the test on null, and a type guard cannot
+        // narrow it because Jest's expect does not narrow the type.
+        //
+        fireEvent.click(authorToggle as HTMLInputElement);
+        expect(elementWithDataId(`commit-${commit.hash}`).textContent).toBe("The first commitmainmainAda Author");
+        expect(ziggy.setState).toHaveBeenCalledWith("commits.columns.author", true);
     });
 
     test("says why the commits could not be read when the task failed", async () => {

@@ -1,7 +1,8 @@
 //
 // The commit pane: the repo explorer's column to the right of the repo details pane, a card headed
 // "Commits" and, when a branch opened it, "Commits <branch name>", that holds the commit list, with
-// the search button, the options button that shows or hides branches and a button that closes it.
+// the search button, the options button that shows or hides branches and columns and a button that
+// closes it.
 // The branch pane is the same pane with the same header and controls. It never shrinks, so the
 // panes that open to its right never hide or cut it off.
 //
@@ -10,6 +11,7 @@ import { JSX } from "react";
 import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { IBranchVisibility } from "../../../lib/branch-visibility";
 import { ICommit } from "../../../lib/commits";
+import { CommitColumn, ICommitColumns } from "../../../lib/commit-columns";
 import { IDateFormatOptions } from "../../../lib/date-format";
 import { paneWidthStyle } from "../../../lib/pane-widths";
 import { isSearchApplied } from "../../../lib/search";
@@ -97,6 +99,13 @@ export interface ICommitPaneProps {
 
     // Called with the visibility the options drop-down changed it to.
     onChangeBranchVisibility(visibility: IBranchVisibility): void;
+
+    // Which columns of the commit list show, as the options drop-down's column switches set them.
+    columns: ICommitColumns;
+
+    // Called when a column's switch in the options drop-down is flipped, with the column and
+    // whether it shows.
+    onChangeColumn(column: CommitColumn, shown: boolean): void;
 }
 
 //
@@ -137,7 +146,7 @@ export function commitPaneTitle(branch: string | undefined): JSX.Element {
 // commit pane and the branch pane alike. While search mode is on the search box shows under the
 // header. While it is collapsed it draws the strip with its title down it in its place.
 //
-export function CommitPane({ branch, commits, search, readCount, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility }: ICommitPaneProps): JSX.Element {
+export function CommitPane({ branch, commits, search, readCount, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility, columns, onChangeColumn }: ICommitPaneProps): JSX.Element {
     const label = commitPaneLabel(branch);
     if (isCollapsed) {
         return <CollapsedStrip paneLabel={label} title={label} paneDataId="commit-pane" isActive={isActive} onRestore={onToggleCollapse} />;
@@ -147,13 +156,13 @@ export function CommitPane({ branch, commits, search, readCount, isLoading, erro
             <PaneHeader title={commitPaneTitle(branch)} titleDataId="commit-pane-heading" collapseDataId="commit-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
                     <SearchButton search={search} what="the commits" dataId="commit-pane-search" />
-                    <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} onOpen={onOpenOptions} onChangeVisibility={onChangeBranchVisibility} />
+                    <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} columns={columns} onOpen={onOpenOptions} onChangeVisibility={onChangeBranchVisibility} onChangeColumn={onChangeColumn} />
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-pane-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel={label} dataId="commit-pane-close" onClose={onClose} />
                 </>
             )} />
             <SearchBox search={search} what="the commits" dataId="commit-search" matchCount={commits.length} totalCount={readCount} />
-            <CommitList commits={commits} isSearching={isSearchApplied(search.query)} isLoading={isLoading} error={error} hasReadLastPage={hasReadLastPage} selectedHash={selectedHash} openHash={openHash} dateFormat={dateFormat} onSelectCommit={onSelectCommit} onNearEnd={onNearEnd} />
+            <CommitList commits={commits} isSearching={isSearchApplied(search.query)} isLoading={isLoading} error={error} hasReadLastPage={hasReadLastPage} selectedHash={selectedHash} openHash={openHash} dateFormat={dateFormat} columns={columns} onSelectCommit={onSelectCommit} onNearEnd={onNearEnd} />
         </section>
     );
 }

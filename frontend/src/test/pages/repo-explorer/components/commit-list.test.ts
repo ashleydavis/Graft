@@ -17,6 +17,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
+import { defaultCommitColumns, ICommitColumns } from "../../../../lib/commit-columns";
 import { formatDate } from "../../../../lib/date-format";
 import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, hashColumnClasses, LATER_PAGE_PLACEHOLDER_ROW_COUNT, lastRowIndex, listEndRow, matchingCommits, openRowClass, openRowClasses, placeholderRowCount, placeholderTitleWidth, scrollAreaHeightPx, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
 import { FAKE_LIST_HEIGHT_PX, IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
@@ -50,8 +51,18 @@ const secondCommit: ICommit = {
 };
 
 //
+// Every column showing, so the rows show every part of a commit as the list always could.
+//
+const allColumns: ICommitColumns = {
+    badges: true,
+    author: true,
+    date: true,
+    hash: true,
+};
+
+//
 // Renders the list of both commits with the selected commit, the open commit and the callback, in
-// en-US and UTC.
+// en-US and UTC, with every column showing.
 //
 function renderList(selectedHash: string | undefined, openHash: string | undefined, onSelectCommit: jest.Mock): HTMLElement {
     const { container } = render(createElement(CommitList, {
@@ -66,6 +77,7 @@ function renderList(selectedHash: string | undefined, openHash: string | undefin
             locale: "en-US",
             timeZone: "UTC",
         },
+        columns: allColumns,
         onSelectCommit,
         onNearEnd: jest.fn(),
     }));
@@ -103,6 +115,7 @@ function listProps(commits: ICommit[], onNearEnd: jest.Mock): Parameters<typeof 
             locale: "en-US",
             timeZone: "UTC",
         },
+        columns: allColumns,
         onSelectCommit: jest.fn(),
         onNearEnd,
     };
@@ -613,5 +626,64 @@ describe("CommitList search", () => {
         }));
         expect(screen.getByText("No commits read so far match the search.").getAttribute("data-id")).toBe("commits-no-matches");
         expect(screen.queryByText("There are no commits.")).toBeNull();
+    });
+});
+
+describe("CommitList columns", () => {
+    test("with no saved choice shows the badges and hides the author, date and short hash in every row and the header", () => {
+        const { container } = render(createElement(CommitList, {
+            ...listProps([commit, secondCommit], jest.fn()),
+            columns: defaultCommitColumns,
+        }));
+        const row = container.querySelector(`[data-id="commit-${commit.hash}"]`);
+        expect(row?.children[0].textContent).toBe("The first commit");
+        expect(row?.children[0].className).toContain("flex-1");
+        expect(row?.children[1].getAttribute("data-id")).toBe(`commit-refs-${commit.hash}`);
+        expect(row?.children.length).toBe(2);
+        expect(container.querySelector(`[data-id="commit-author-${commit.hash}-tip"]`)).toBeNull();
+        expect(container.querySelector(`[data-id="commit-date-${commit.hash}-tip"]`)).toBeNull();
+        expect(container.querySelector(`[data-id="commit-hash-${commit.hash}"]`)).toBeNull();
+        const header = container.querySelector("[data-id=\"commit-list-header\"]");
+        expect(header?.children.length).toBe(2);
+        expect(container.querySelector("[data-id=\"commit-list-header-author\"]")).toBeNull();
+        expect(container.querySelector("[data-id=\"commit-list-header-date\"]")).toBeNull();
+        expect(container.querySelector("[data-id=\"commit-list-header-hash\"]")).toBeNull();
+    });
+
+    test("hides the badges' column and shows a column the switch turns on", () => {
+        const { container } = render(createElement(CommitList, {
+            ...listProps([commit], jest.fn()),
+            columns: {
+                badges: false,
+                author: true,
+                date: false,
+                hash: false,
+            },
+        }));
+        const row = container.querySelector(`[data-id="commit-${commit.hash}"]`);
+        expect(row?.children.length).toBe(2);
+        expect(container.querySelector(`[data-id="commit-refs-${commit.hash}"]`)).toBeNull();
+        expect(row?.children[1].textContent).toBe("Ada Author");
+        expect(row?.children[1].className).toContain("w-[80px]");
+        const header = container.querySelector("[data-id=\"commit-list-header\"]");
+        expect(header?.children.length).toBe(2);
+        expect(header?.children[1].getAttribute("data-id")).toBe("commit-list-header-author");
+    });
+
+    test("draws the placeholder row's blocks only for the columns that show", () => {
+        const { container } = render(createElement(CommitList, {
+            ...listProps([commit], jest.fn()),
+            isLoading: true,
+            columns: {
+                badges: false,
+                author: false,
+                date: true,
+                hash: false,
+            },
+        }));
+        const row = container.querySelector("[data-id=\"commits-placeholder-row\"]");
+        expect(row?.querySelectorAll(".MuiSkeleton-root").length).toBe(2);
+        expect(row?.children.length).toBe(2);
+        expect(row?.children[1].className).toContain("w-[52px]");
     });
 });
