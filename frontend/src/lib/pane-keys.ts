@@ -222,6 +222,11 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
             label: "Open the selected file's diff",
         },
         {
+            eventKey: "t",
+            keys: "T",
+            label: "Show the files as full paths, file name and directory, or a tree",
+        },
+        {
             eventKey: "Escape",
             keys: "Escape",
             label: "Close the rightmost pane",
@@ -267,6 +272,11 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
             eventKey: "Enter",
             keys: "Enter",
             label: "Open the selected file's diff",
+        },
+        {
+            eventKey: "t",
+            keys: "T",
+            label: "Show the files as full paths, file name and directory, or a tree",
         },
         {
             eventKey: "Escape",

@@ -65,26 +65,27 @@ press_key Up
 wait_for_commit_heading "$notes"
 check_not_scrolled "$edge" "Up opened \"Add the notes\""
 
-# Back to the newest commit. Right makes the commit details pane active, with README.md selected as
-# the file list opens, and Enter opens its diff. Left makes the file list active again.
+# Back to the newest commit. Right makes the commit details pane active, with notes.txt selected as
+# the file list opens, in the tree's order, and Enter opens its diff. Left makes the file list
+# active again.
 press_key Up
 press_key Up
 wait_for_commit_heading "$newest"
 press_key Right
 wait_for_text changed-file-README.md "README.md" 30
 press_key Enter
-wait_for_text file-pane-path "README.md" 30
+wait_for_text file-pane-path "notes.txt" 30
 wait_for_in_view file-pane 30
 press_key Left
 edge="$(wait_for_left_edge_to_settle repo-details-pane)"
 
-# Down opens notes.txt's diff and Up README.md's again, and the page stays where it is.
+# Down opens README.md's diff and Up notes.txt's again, and the page stays where it is.
 press_key Down
-wait_for_text file-pane-path "notes.txt" 30
-check_not_scrolled "$edge" "Down opened notes.txt"
-press_key Up
 wait_for_text file-pane-path "README.md" 30
-check_not_scrolled "$edge" "Up opened README.md"
-press_key Down
+check_not_scrolled "$edge" "Down opened README.md"
+press_key Up
 wait_for_text file-pane-path "notes.txt" 30
-check_not_scrolled "$edge" "Down opened notes.txt again"
+check_not_scrolled "$edge" "Up opened notes.txt"
+press_key Down
+wait_for_text file-pane-path "README.md" 30
+check_not_scrolled "$edge" "Down opened README.md again"

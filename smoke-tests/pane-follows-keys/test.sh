@@ -101,13 +101,13 @@ wait_for_missing_element commit-details 30
 wait_for_missing_element file-pane 30
 
 # Right makes the changes pane active. Down opens the first unstaged file's diff and Down again the
-# next one's, so the changes pane kept the keys.
+# next one's, in the tree's order, so the changes pane kept the keys.
 press_key Right
 wait_for_element change-unstaged-README.md 30
 press_key Down
-wait_for_text file-pane-path "README.md" 30
-press_key Down
 wait_for_text file-pane-path "notes.txt" 30
+press_key Down
+wait_for_text file-pane-path "README.md" 30
 
 # Left makes the repo details pane active, with Changes selected. Down opens the main branch's
 # branch pane in place of the changes pane, Down again the tag pane for v1.0 and Up the branch pane

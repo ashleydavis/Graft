@@ -4,7 +4,7 @@ Smoke test that the commit details pane and the file pane stay open, and the pag
 
 It presses Down and Enter on the repo details pane's Commits link, then Down and Enter on "Change two files", waits for the commit details pane to be in view and presses Left to make the commit pane active. Once the page has stopped scrolling it reads the left edge of the repo details pane. It presses Down three times and Up once, and after each key waits for the commit details pane's heading to show that commit's short hash, then checks the left edge is where it was, straight away and a second later.
 
-It then goes back to "Change two files", presses Right and Enter to open README.md's diff, waits for the file pane to be in view and presses Left to make the file list active. Once the page has stopped scrolling it reads the left edge again. It presses Down, Up and Down, and after each key waits for the file pane to show that file, then checks the left edge is where it was, straight away and a second later.
+It then goes back to "Change two files", presses Right and Enter to open notes.txt's diff, the file the tree selects first, waits for the file pane to be in view and presses Left to make the file list active. Once the page has stopped scrolling it reads the left edge again. It presses Down, Up and Down, and after each key waits for the file pane to show that file, then checks the left edge is where it was, straight away and a second later.
 
 ## How it is invoked
 

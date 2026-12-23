@@ -19,10 +19,12 @@ import { PaneOrPage, repoExplorerActivePane } from "../../lib/active-pane";
 import { PANE_KEYS } from "../../lib/pane-keys";
 import { explorerKeyAction } from "../../lib/browser-pane";
 import {
+    activePaneHasFileList,
     activatePane,
     BRANCH_LINK_PREFIX,
     branchLink,
     changeKey,
+    changeKeyPath,
     changeKeysOf,
     closeChangeFilePane,
     closeCommitDetailsPane,
@@ -44,6 +46,7 @@ import {
     isCollapseKey,
     isExplorerKey,
     isExplorerKeyTarget,
+    isFileViewKey,
     isPaneCollapsed,
     isResizeHandleKey,
     isSelectionOpen,
@@ -1556,9 +1559,108 @@ const changesJson = {
 };
 
 describe("changeKeysOf", () => {
-    test("lists the unstaged rows then the staged rows, or none before the changes are read", () => {
-        expect(changeKeysOf(changesJson)).toEqual(["unstaged:notes.txt", "staged:old.txt"]);
-        expect(changeKeysOf(undefined)).toEqual([]);
+    test("lists the unstaged rows then the staged rows in git's order for the full paths and columns views, or none before the changes are read", () => {
+        expect(changeKeysOf(changesJson, "paths")).toEqual(["unstaged:notes.txt", "staged:old.txt"]);
+        expect(changeKeysOf(changesJson, "columns")).toEqual(["unstaged:notes.txt", "staged:old.txt"]);
+        expect(changeKeysOf(undefined, "paths")).toEqual([]);
+    });
+
+    test("lists the rows in the tree's order for the tree view, each directory's files before the files at the top of the tree", () => {
+        const nested = {
+            unstaged: [
+                {
+                    status: "M",
+                    path: "docs/guide.md",
+                },
+                {
+                    status: "M",
+                    path: "README.md",
+                },
+            ],
+            staged: [
+                {
+                    status: "A",
+                    path: "src/lib/tree.ts",
+                },
+            ],
+        };
+        expect(changeKeysOf(nested, "tree")).toEqual(["unstaged:docs/guide.md", "unstaged:README.md", "staged:src/lib/tree.ts"]);
+    });
+});
+
+describe("changeKeyPath", () => {
+    test("returns the file's path from the key of a row of the list it is in, and nothing for the other list or no key", () => {
+        expect(changeKeyPath("unstaged:docs/guide.md", false)).toBe("docs/guide.md");
+        expect(changeKeyPath("staged:src/lib/tree.ts", true)).toBe("src/lib/tree.ts");
+        expect(changeKeyPath("staged:src/lib/tree.ts", false)).toBeUndefined();
+        expect(changeKeyPath("unstaged:notes.txt", true)).toBeUndefined();
+        expect(changeKeyPath(undefined, false)).toBeUndefined();
+    });
+});
+
+describe("activePaneHasFileList", () => {
+    test("is true for the commit details pane while a commit's details are open and for the changes pane while the Changes link is open", () => {
+        expect(activePaneHasFileList({
+            ...initialRepoExplorerState,
+            openHash: "abc1234",
+            activePaneIndex: 2,
+        })).toBe(true);
+        expect(activePaneHasFileList({
+            ...initialRepoExplorerState,
+            openLink: CHANGES_LINK,
+            activePaneIndex: 1,
+        })).toBe(true);
+        expect(activePaneHasFileList({
+            ...initialRepoExplorerState,
+            openLink: CHANGES_LINK,
+            activePaneIndex: 2,
+        })).toBe(false);
+        expect(activePaneHasFileList({
+            ...initialRepoExplorerState,
+            openHash: "abc1234",
+            activePaneIndex: 1,
+        })).toBe(false);
+        expect(activePaneHasFileList({
+            ...initialRepoExplorerState,
+            activePaneIndex: 2,
+        })).toBe(false);
+    });
+});
+
+describe("isFileViewKey", () => {
+    test("is true for T with no modifier held, in either case, and false for any modifier held and for any other key", () => {
+        const press: IKeyPress = {
+            key: "t",
+            shiftKey: false,
+            ctrlKey: false,
+            altKey: false,
+            metaKey: false,
+        };
+        expect(isFileViewKey(press)).toBe(true);
+        expect(isFileViewKey({
+            ...press,
+            key: "T",
+        })).toBe(true);
+        expect(isFileViewKey({
+            ...press,
+            shiftKey: true,
+        })).toBe(false);
+        expect(isFileViewKey({
+            ...press,
+            ctrlKey: true,
+        })).toBe(false);
+        expect(isFileViewKey({
+            ...press,
+            altKey: true,
+        })).toBe(false);
+        expect(isFileViewKey({
+            ...press,
+            metaKey: true,
+        })).toBe(false);
+        expect(isFileViewKey({
+            ...press,
+            key: "c",
+        })).toBe(false);
     });
 });
 

@@ -257,6 +257,8 @@ function paneProps(selectedPath: string | undefined, onSelectFile: jest.Mock, on
         onClose,
         width: undefined,
         search: fakeSearchMode(undefined),
+        view: "paths",
+        onChangeView: jest.fn(),
     };
 }
 
@@ -653,6 +655,8 @@ describe("CommitDetailsPane maximise button", () => {
             onClose: jest.fn(),
             width: undefined,
             search: fakeSearchMode(undefined),
+            view: "paths",
+            onChangeView: jest.fn(),
         }));
         expect(container.querySelector("[data-id=\"commit-details-pane\"]")?.className).toContain(maximisedPaneClasses);
         expect(container.querySelector("[data-id=\"commit-details-maximise\"] + [data-id=\"commit-details-close\"]")).not.toBeNull();
@@ -683,6 +687,8 @@ describe("CommitDetailsPane collapse", () => {
             onClose: jest.fn(),
             width: undefined,
             search: fakeSearchMode(undefined),
+            view: "paths",
+            onChangeView: jest.fn(),
         });
     }
 
@@ -691,7 +697,8 @@ describe("CommitDetailsPane collapse", () => {
         const onToggleCollapse = jest.fn();
         render(collapsiblePane(false, onToggleCollapse, jest.fn()));
         expect(elementWithDataId("commit-details-pane-collapse").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-search");
-        expect(elementWithDataId("commit-details-search").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-maximise");
+        expect(elementWithDataId("commit-details-search").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-file-view");
+        expect(elementWithDataId("commit-details-file-view").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-maximise");
         fireEvent.click(elementWithDataId("commit-details-pane-collapse"));
         expect(onToggleCollapse).toHaveBeenCalledTimes(1);
     });
@@ -746,5 +753,46 @@ describe("commitChangedFiles", () => {
             },
             changedFiles: [file],
         })).toEqual([file]);
+    });
+});
+
+describe("CommitDetailsPane file views", () => {
+    test("shows the changed files as a tree in the tree view, each directory's row before the rows of its files and each file by its name", () => {
+        const ziggy = installFakeTaskZiggy();
+        render(createElement(CommitDetailsPane, {
+            ...paneProps(undefined, jest.fn(), jest.fn(), false, jest.fn()),
+            view: "tree",
+            onChangeView: jest.fn(),
+        }));
+        completeTask(ziggy, succeededResult([], ""));
+        const list = elementWithDataId("changed-files");
+        const rows = Array.from(list.querySelectorAll("li")).map(row => row.getAttribute("data-id"));
+        expect(rows).toEqual(["commit-details-files-row-docs", "changed-file-docs/new.md", "changed-file-logo.png", "changed-file-notes.txt"]);
+        expect(elementWithDataId("changed-file-docs/new.md").textContent).toContain("new.md");
+        expect(elementWithDataId("changed-file-notes.txt").textContent).toContain("notes.txt");
+    });
+
+    test("shows the changed files as columns of file name and directory in the columns view", () => {
+        const ziggy = installFakeTaskZiggy();
+        render(createElement(CommitDetailsPane, {
+            ...paneProps(undefined, jest.fn(), jest.fn(), false, jest.fn()),
+            view: "columns",
+            onChangeView: jest.fn(),
+        }));
+        completeTask(ziggy, succeededResult([], ""));
+        expect(elementWithDataId("changed-file-docs/new.md-path").firstElementChild?.className).toContain("grid-cols-");
+    });
+
+    test("shows the view control in its header, which reports the view the user picks", () => {
+        const onChangeView = jest.fn();
+        render(createElement(CommitDetailsPane, {
+            ...paneProps(undefined, jest.fn(), jest.fn(), false, jest.fn()),
+            view: "tree",
+            onChangeView,
+        }));
+        expect(elementWithDataId("commit-details-file-view")).toBeTruthy();
+        fireEvent.click(elementWithDataId("commit-details-file-view"));
+        fireEvent.click(screen.getByLabelText("Full paths"));
+        expect(onChangeView).toHaveBeenCalledWith("paths");
     });
 });

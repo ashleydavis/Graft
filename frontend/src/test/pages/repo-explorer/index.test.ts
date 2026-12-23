@@ -1160,21 +1160,21 @@ describe("RepoExplorerPage keys", () => {
         pressKey("ArrowDown");
         pressKey("Enter");
         completeCommitDetails(ziggy, 1);
-        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
         expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
         pressKey("ArrowDown");
-        expect(isSelected("changed-file-notes.txt")).toBe(true);
-        expect(isSelected("changed-file-README.md")).toBe(false);
+        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(isSelected("changed-file-notes.txt")).toBe(false);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
         expect(isSelected(`commit-${secondCommitJson.hash}`)).toBe(false);
-        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
         pressKey("ArrowDown");
-        expect(isSelected("changed-file-notes.txt")).toBe(true);
-        pressKey("ArrowUp");
         expect(isSelected("changed-file-README.md")).toBe(true);
+        pressKey("ArrowUp");
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
-        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
         expect(paneTaskPositionsOfType(ziggy, "commit-details")).toHaveLength(1);
         pressKey("Enter");
@@ -1183,7 +1183,7 @@ describe("RepoExplorerPage keys", () => {
         expect(fileTask.data).toEqual({
             repoPath: "/repo",
             hash: commitJson.hash,
-            path: "README.md",
+            path: "notes.txt",
         });
         expect(activePaneIds()).toEqual(["file-pane"]);
     });
@@ -1205,7 +1205,7 @@ describe("RepoExplorerPage keys", () => {
         pressKey("ArrowUp");
         expect(isSelected("commit-details-row")).toBe(true);
         pressKey("ArrowDown");
-        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
         const fileTask: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[3][0];
         expect(fileTask.taskType).toBe("file-diff");
         expect(paneElements().map(pane => pane.getAttribute("data-id"))).toEqual(["repo-details-pane", "commit-pane", "commit-details-pane", "file-pane"]);
@@ -1268,7 +1268,7 @@ describe("RepoExplorerPage keys", () => {
         completeCommitDetails(ziggy, 1);
         pressKey("Enter");
         pressKey("ArrowDown");
-        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
         expect(isSelected(`commit-${commitJson.hash}`)).toBe(true);
     });
 
@@ -2011,10 +2011,10 @@ describe("RepoExplorerPage pane animation", () => {
         scrollIntoView.mockClear();
         pressKey("ArrowLeft");
         pressKey("ArrowDown");
-        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
         expect(columnOf("file-pane")).toBe(column);
         pressKey("ArrowUp");
-        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
+        expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
         expect(columnOf("file-pane")).toBe(column);
         fireEvent.click(elementWithDataId("changed-file-notes.txt"));
         expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
@@ -4519,7 +4519,7 @@ describe("RepoExplorerPage search", () => {
         pressKey("Enter");
         completeCommitDetails(ziggy, 1);
         await screen.findByText("notes.txt");
-        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(isSelected("changed-file-notes.txt")).toBe(true);
         pressSearchKey();
         expect(document.activeElement).toBe(elementWithDataId("changed-files-search-input"));
         searchFor("changed-files-search", "notes");
@@ -4607,5 +4607,199 @@ describe("RepoExplorerPage search", () => {
         pressSearchKey();
         expect(document.querySelector("[data-id=\"changed-files-search\"]")).toBeNull();
         expect(document.querySelector("[data-id=\"commit-search\"]")).toBeNull();
+    });
+});
+
+describe("RepoExplorerPage file list views", () => {
+    //
+    // Ends the commit details task the page queued at the index among the panes' tasks, with
+    // docs/guide.md and README.md as the commit's changed files, so the tree view draws a
+    // directory row.
+    //
+    function completeCommitDetailsNested(ziggy: FakeTaskZiggy, index: number): void {
+        completeTaskAt(ziggy, index, {
+            commit: commitJson,
+            changedFiles: [
+                {
+                    status: "A",
+                    path: "docs/guide.md",
+                    linesAdded: 1,
+                    linesDeleted: 0,
+                    isBinary: false,
+                },
+                {
+                    status: "A",
+                    path: "README.md",
+                    linesAdded: 1,
+                    linesDeleted: 0,
+                    isBinary: false,
+                },
+            ],
+        });
+    }
+
+    //
+    // Shows the repo explorer page, clicks its Changes link and ends the working changes task with
+    // docs/guide.md unstaged and old.txt staged, so the tree view draws a directory row.
+    //
+    async function openChangesNested(ziggy: FakeTaskZiggy): Promise<void> {
+        renderRepoExplorerPage("/repo");
+        fireEvent.click(await screen.findByText("Changes"));
+        await screen.findByText("Loading the changes.");
+        completeTaskAt(ziggy, 0, {
+            unstaged: [
+                {
+                    status: "M",
+                    path: "docs/guide.md",
+                },
+            ],
+            staged: [
+                {
+                    status: "D",
+                    path: "old.txt",
+                },
+            ],
+        });
+        await screen.findByText("Unstaged (1)");
+    }
+
+    test("moves the changed files through the views in order with T in the commit details pane and saves each view", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("Enter");
+        completeCommitDetailsNested(ziggy, 1);
+        expect(elementWithDataId("commit-details-files-row-docs")).toBeTruthy();
+        pressKey("t");
+        expect(document.querySelector("[data-id=\"commit-details-files-row-docs\"]")).toBeNull();
+        expect(elementWithDataId("changed-file-docs/guide.md-path")?.firstElementChild?.className).toContain("whitespace-nowrap");
+        pressKey("t");
+        expect(elementWithDataId("changed-file-docs/guide.md-path")?.firstElementChild?.className).toContain("grid-cols-");
+        pressKey("t");
+        expect(elementWithDataId("commit-details-files-row-docs")).toBeTruthy();
+        expect((ziggy.setState as jest.Mock).mock.calls).toEqual([
+            ["fileList.view", "paths"],
+            ["fileList.view", "columns"],
+            ["fileList.view", "tree"],
+        ]);
+    });
+
+    test("moves both lists through the views in order with T in the changes pane and saves each view", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChangesNested(ziggy);
+        pressKey("ArrowRight");
+        expect(elementWithDataId("changes-unstaged-files-row-docs")).toBeTruthy();
+        pressKey("t");
+        expect(document.querySelector("[data-id=\"changes-unstaged-files-row-docs\"]")).toBeNull();
+        expect(elementWithDataId("change-unstaged-docs/guide.md-path")?.firstElementChild?.className).toContain("whitespace-nowrap");
+        pressKey("t");
+        expect(elementWithDataId("change-unstaged-docs/guide.md-path")?.firstElementChild?.className).toContain("grid-cols-");
+        pressKey("t");
+        expect(elementWithDataId("changes-unstaged-files-row-docs")).toBeTruthy();
+        expect((ziggy.setState as jest.Mock).mock.calls).toEqual([
+            ["fileList.view", "paths"],
+            ["fileList.view", "columns"],
+            ["fileList.view", "tree"],
+        ]);
+    });
+
+    test("keeps the selected file and the open file's pane when the view changes in the commit details pane", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("Enter");
+        completeCommitDetails(ziggy, 1);
+        pressKey("ArrowDown");
+        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
+        pressKey("t");
+        pressKey("t");
+        expect(isSelected("changed-file-README.md")).toBe(true);
+        expect(elementWithDataId("file-pane-path").textContent).toBe("README.md");
+    });
+
+    test("keeps the selected file and the open file's pane when the view changes in the changes pane", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChangesNested(ziggy);
+        pressKey("ArrowRight");
+        pressKey("ArrowDown");
+        expect(isSelected("change-unstaged-docs/guide.md")).toBe(true);
+        expect(elementWithDataId("file-pane-path").textContent).toBe("guide.md");
+        pressKey("t");
+        expect(isSelected("change-unstaged-docs/guide.md")).toBe(true);
+        expect(elementWithDataId("file-pane-path").textContent).toBe("guide.md");
+    });
+
+    test("starts with the view saved in the state file", async () => {
+        const ziggy = installFakeTaskZiggy();
+        (ziggy.getState as jest.Mock).mockResolvedValue("columns");
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("Enter");
+        completeCommitDetails(ziggy, 1);
+        expect(elementWithDataId("changed-file-notes.txt-path")?.firstElementChild?.children.length).toBe(2);
+    });
+
+    test("leaves the views as they are when T is pressed in a pane with no file list", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("t");
+        expect((ziggy.setState as jest.Mock).mock.calls).toEqual([]);
+    });
+
+    test("leaves T to a text box and changes no view", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openCommitDetails(ziggy);
+        const textBox = document.createElement("input");
+        elementWithDataId("repo-explorer-page").appendChild(textBox);
+        const event = new KeyboardEvent("keydown", {
+            key: "t",
+            bubbles: true,
+            cancelable: true,
+        });
+        act(() => {
+            textBox.dispatchEvent(event);
+        });
+        expect(event.defaultPrevented).toBe(false);
+        expect((ziggy.setState as jest.Mock).mock.calls).toEqual([]);
+        textBox.remove();
+    });
+
+    test("changes no view when T is held with Shift, Ctrl, Alt or Cmd", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoCommits(ziggy);
+        pressKey("ArrowDown");
+        pressKey("Enter");
+        completeCommitDetails(ziggy, 1);
+        const presses: KeyboardEventInit[] = [
+            {
+                key: "T",
+                shiftKey: true,
+            },
+            {
+                key: "t",
+                ctrlKey: true,
+            },
+            {
+                key: "t",
+                altKey: true,
+            },
+            {
+                key: "t",
+                metaKey: true,
+            },
+        ];
+        for (const init of presses) {
+            const event = new KeyboardEvent("keydown", {
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            act(() => {
+                document.body.dispatchEvent(event);
+            });
+        }
+        expect((ziggy.setState as jest.Mock).mock.calls).toEqual([]);
     });
 });

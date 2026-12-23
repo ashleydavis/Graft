@@ -4,6 +4,7 @@
 // of macOS Finder. The repo explorer page keeps the state and draws it.
 //
 
+import { FileListView, filesInViewOrder } from "./file-list-view";
 import { PANE_KEYS } from "./pane-keys";
 import { DIRECTORY_BROWSER_PANE } from "./panes";
 import { IWorkingChanges, IWorkingFile } from "./working-changes";
@@ -173,9 +174,36 @@ export function tagNameOfLink(link: string | undefined): string | undefined {
 //
 export function changeKey(isStaged: boolean, path: string): string {
     if (isStaged) {
-        return `staged:${path}`;
+        return `${STAGED_CHANGE_PREFIX}${path}`;
     }
-    return `unstaged:${path}`;
+    return `${UNSTAGED_CHANGE_PREFIX}${path}`;
+}
+
+//
+// The text in front of a staged file's path in the key of its row in the changes pane, and of an
+// unstaged file's, so the path can be read back from the key.
+//
+export const STAGED_CHANGE_PREFIX = "staged:";
+
+//
+// The text in front of an unstaged file's path in the key of its row in the changes pane.
+//
+export const UNSTAGED_CHANGE_PREFIX = "unstaged:";
+
+//
+// Returns the file's path from the key of a row in the changes pane, when the key names a row of
+// the list `isStaged` is in, or undefined for no key and for a key of the other list, so the
+// changes pane's tree can mark the selected and open files, which it names by their paths.
+//
+export function changeKeyPath(key: string | undefined, isStaged: boolean): string | undefined {
+    if (key === undefined) {
+        return undefined;
+    }
+    const prefix = isStaged ? STAGED_CHANGE_PREFIX : UNSTAGED_CHANGE_PREFIX;
+    if (!key.startsWith(prefix)) {
+        return undefined;
+    }
+    return key.slice(prefix.length);
 }
 
 //
@@ -345,6 +373,18 @@ export function openPaneCount(state: IRepoExplorerState): number {
         return 3;
     }
     return 4;
+}
+
+//
+// Returns true when the active pane lists files whose view T changes: the commit details pane while
+// a commit's details are open, and the changes pane while the Changes link is open. Any other pane
+// leaves T to the page.
+//
+export function activePaneHasFileList(state: IRepoExplorerState): boolean {
+    if (state.openLink === CHANGES_LINK) {
+        return state.activePaneIndex === 1;
+    }
+    return state.openHash !== undefined && state.activePaneIndex === 2;
 }
 
 //
@@ -1143,6 +1183,28 @@ export function isCopyKey(press: IKeyPress): boolean {
 }
 
 //
+// Returns true when the key press is T with no modifier held, so the repo explorer changes the view
+// its file lists show. The key is matched in either case, so it works with Caps Lock on, as the
+// maximise and collapse keys do. A press that also holds Shift, Ctrl, Alt or Cmd is another
+// shortcut, which Ziggy runs or the page leaves alone.
+//
+export function isFileViewKey(press: IKeyPress): boolean {
+    if (press.key !== "t" && press.key !== "T") {
+        return false;
+    }
+    if (press.shiftKey) {
+        return false;
+    }
+    if (press.altKey) {
+        return false;
+    }
+    if (press.ctrlKey) {
+        return false;
+    }
+    return !press.metaKey;
+}
+
+//
 // Picks the text the copy key copies from the active pane: the full hash of the selected commit in
 // the commit pane, and the path from the root of the repo of the selected file in the commit
 // details pane or the changes pane, because those are what a user pastes into a terminal or a
@@ -1197,17 +1259,17 @@ export function isResizeHandleKey(target: EventTarget | null, key: string): bool
 }
 
 //
-// Makes the keys of the changes pane's rows, the unstaged files then the staged files, as the pane
-// lists them, or none before the changes are read, for the keys to move through and to drop a row
-// that has gone.
+// Makes the keys of the changes pane's rows, the unstaged files then the staged files, in the order
+// `view` lists them, as the pane lists them, or none before the changes are read, for the keys to
+// move through and to drop a row that has gone.
 //
-export function changeKeysOf(changes: IWorkingChanges | undefined): string[] {
+export function changeKeysOf(changes: IWorkingChanges | undefined, view: FileListView): string[] {
     if (!changes) {
         return [];
     }
     return [
-        ...changes.unstaged.map(file => changeKey(false, file.path)),
-        ...changes.staged.map(file => changeKey(true, file.path)),
+        ...filesInViewOrder(changes.unstaged, view).map(file => changeKey(false, file.path)),
+        ...filesInViewOrder(changes.staged, view).map(file => changeKey(true, file.path)),
     ];
 }
 

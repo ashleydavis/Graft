@@ -1,6 +1,6 @@
 # search-trees/test.sh
 
-Smoke test of the search of the directory browser pane's tree, drawn with the tree view. It makes a directory of its own in its temporary directory holding `plain-dir`, `other-dir` and a test repo made with `scripts/test/create-test-repo.sh`, and keeps it in Graft's state file as the directory browsed to last, so the directory browser starts there. It starts the real app with remote control on and opens the repo explorer page from the left sidebar with no repo open, so the directory browser pane is active.
+Smoke test of the search of the tree drawn with the tree view: the directory browser pane's tree. It makes a directory of its own in its temporary directory holding `plain-dir`, `other-dir` and a test repo made with `scripts/test/create-test-repo.sh`, and keeps it in Graft's state file as the directory browsed to last, so the directory browser starts there. It starts the real app with remote control on and opens the repo explorer page from the left sidebar with no repo open, so the directory browser pane is active.
 
 It presses Ctrl+F (Cmd+F on macOS) to show the tree's search box, types "plain" and checks the tree shows `plain-dir` but not `other-dir` or the repo, and the box shows "1 of 3". It presses Escape and checks the box hides and every directory shows again. It then clicks the tree's search button, searches for "plain" again with the same checks and clicks the box's close button, which hides the box and shows every directory again.
 

@@ -49,42 +49,42 @@ wait_for_text commit-details-heading "${head_hash:0:7}" 30
 wait_for_text changed-file-README.md "README.md" 30
 wait_for_text changed-file-notes.txt "notes.txt" 30
 
-# README.md is selected as the file list opens, with no file pane open. Down selects notes.txt,
-# opens its diff at once and opens no other commit, so the commit details pane still shows "Change
-# two files". Escape closes the file pane and leaves the file list active.
+# notes.txt is selected as the file list opens, in the tree's order, with no file pane open. Down
+# selects README.md, opens its diff at once and opens no other commit, so the commit details pane
+# still shows "Change two files". Escape closes the file pane and leaves the file list active.
 wait_for_missing_element file-pane 5
 press_key Down
 wait_for_element file-pane 30
-wait_for_text file-pane-path "notes.txt" 30
+wait_for_text file-pane-path "README.md" 30
 check_commit_stays "Down"
 press_key Escape
 wait_for_missing_element file-pane 30
 
-# Up selects README.md, opens its diff at once and opens no other commit, Enter makes the file pane
+# Up selects notes.txt, opens its diff at once and opens no other commit, Enter makes the file pane
 # active and Left makes the file list active again.
 press_key Up
-wait_for_text file-pane-path "README.md" 30
-wait_for_text file-diff "+# The test repo" 30
+wait_for_text file-pane-path "notes.txt" 30
+wait_for_text file-diff "+The third note." 30
 check_commit_stays "Up"
 press_key Enter
 press_key Left
 
-# Down shows the diff of notes.txt at once, without Enter, and Up shows README.md's again.
+# Down shows the diff of README.md at once, without Enter, and Up shows notes.txt's again.
 press_key Down
-wait_for_text file-pane-path "notes.txt" 30
-wait_for_text file-diff "+The third note." 30
-press_key Up
 wait_for_text file-pane-path "README.md" 30
 wait_for_text file-diff "+# The test repo" 30
-press_key Down
+press_key Up
 wait_for_text file-pane-path "notes.txt" 30
+wait_for_text file-diff "+The third note." 30
+press_key Down
+wait_for_text file-pane-path "README.md" 30
 
-# Enter makes the file pane active, so Up there leaves the diff of notes.txt showing.
+# Enter makes the file pane active, so Up there leaves the diff of README.md showing.
 press_key Enter
 press_key Up
 sleep 2
 shown="$(text_of file-pane-path)"
-[ "$shown" = "notes.txt" ] || fail "Up in the file pane changed the diff to $shown"
+[ "$shown" = "README.md" ] || fail "Up in the file pane changed the diff to $shown"
 
 # Escape closes the file pane and leaves the commit details pane open.
 press_key Escape

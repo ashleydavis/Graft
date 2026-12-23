@@ -1,0 +1,104 @@
+//
+// Tests the file list view control: that the header's button opens the drop-down with the three
+// views as toggle buttons in the order T moves through them, with the view the pane's files show
+// now picked, that its tooltip names the key, T, that picking a view reports it and closes the
+// drop-down, and that Escape closes the drop-down.
+//
+
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { createElement } from "react";
+import { FileViewControl, FILE_VIEW_CONTROLS, fileViewControlOf } from "../../../../pages/repo-explorer/components/file-view-control";
+import { FileListView } from "../../../../lib/file-list-view";
+
+//
+// Finds the element with the data-id, so a test clicks an element by its data-id and not by its
+// label: the drop-down's paper carries the same label as the header's button while it is still
+// fading out of the page, so a label query can match both.
+//
+function elementWithDataId(dataId: string): HTMLElement {
+    const element = document.querySelector<HTMLElement>(`[data-id="${dataId}"]`);
+    expect(element).toBeInstanceOf(HTMLElement);
+    //
+    // Jest's expect does not narrow the type, and the check above has already failed the test when
+    // the element is missing.
+    //
+    return element as HTMLElement;
+}
+
+//
+// Renders the control for the pane with the data-id "pane" at the view, and returns the call the
+// control reports picks with.
+//
+function renderControl(view: FileListView): { onChangeView: jest.Mock } {
+    const onChangeView = jest.fn();
+    render(createElement(FileViewControl, {
+        dataId: "pane",
+        view,
+        onChangeView,
+    }));
+    return {
+        onChangeView,
+    };
+}
+
+afterEach(cleanup);
+
+describe("fileViewControlOf", () => {
+    test("returns the control of each view with the name and icon the toggle and the button show", () => {
+        expect(fileViewControlOf("paths").view).toBe("paths");
+        expect(fileViewControlOf("paths").label).toBe("Full paths");
+        expect(fileViewControlOf("columns").view).toBe("columns");
+        expect(fileViewControlOf("columns").label).toBe("File name and directory");
+        expect(fileViewControlOf("tree").view).toBe("tree");
+        expect(fileViewControlOf("tree").label).toBe("Tree");
+        expect(FILE_VIEW_CONTROLS.tree.icon.iconName).toBe("folder-tree");
+    });
+});
+
+describe("FileViewControl", () => {
+    test("shows its button before the drop-down opens and names the key, T, in its tooltip", async () => {
+        renderControl("tree");
+        const button = screen.getByLabelText("List files as");
+        expect(button.getAttribute("data-id")).toBe("pane-file-view");
+        expect(button.getAttribute("aria-haspopup")).toBe("dialog");
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        fireEvent.mouseEnter(button);
+        await waitFor(() => expect(screen.getByText("Full paths, file name and directory, or a tree of directories. Key: T.")).toBeTruthy());
+    });
+
+    test("opens the drop-down with the three views as toggle buttons in the order T moves through them, the view the pane shows now picked", () => {
+        renderControl("columns");
+        fireEvent.click(screen.getByLabelText("List files as"));
+        const dialog = screen.getByRole("dialog");
+        expect(dialog.getAttribute("aria-label")).toBe("List files as");
+        const group = dialog.querySelector("[data-id=\"pane-file-view-paths\"]")?.parentElement;
+        expect(group).not.toBeNull();
+        const toggles = Array.from(group?.children ?? []).map(child => child.getAttribute("data-id"));
+        expect(toggles).toEqual(["pane-file-view-paths", "pane-file-view-columns", "pane-file-view-tree"]);
+        expect(screen.getByLabelText("File name and directory").className).toContain("Mui-selected");
+        expect(screen.getByLabelText("Full paths").className).not.toContain("Mui-selected");
+        expect(screen.getByLabelText("Tree").className).not.toContain("Mui-selected");
+    });
+
+    test("reports the view the user picks and closes the drop-down", () => {
+        const { onChangeView } = renderControl("paths");
+        fireEvent.click(elementWithDataId("pane-file-view"));
+        fireEvent.click(screen.getByLabelText("Tree"));
+        expect(onChangeView).toHaveBeenCalledWith("tree");
+        expect(screen.queryByRole("dialog")).toBeNull();
+        fireEvent.click(elementWithDataId("pane-file-view"));
+        fireEvent.click(screen.getByLabelText("File name and directory"));
+        expect(onChangeView).toHaveBeenCalledWith("columns");
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("closes the drop-down on Escape", () => {
+        renderControl("tree");
+        fireEvent.click(screen.getByLabelText("List files as"));
+        expect(screen.getByRole("dialog")).toBeTruthy();
+        fireEvent.keyDown(screen.getByRole("dialog"), {
+            key: "Escape",
+        });
+        expect(screen.queryByRole("dialog")).toBeNull();
+    });
+});

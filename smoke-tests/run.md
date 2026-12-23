@@ -18,6 +18,7 @@ Puts the built app in place once for the platform, then runs each `test.sh`, one
 - `welcome-page`: the app opens on the welcome page, whose Open repo button opens a repo on the repo explorer page. The left sidebar's Welcome link opens it again from the Help and About pages.
 - `about-page`: the About page, opened from the left sidebar, shows its heading, what Graft is and its icon.
 - `help-page`: the Help page, opened from the left sidebar with a repo open, shows its heading, Graft's pages and the ways to move between them.
+- `file-list-views`: the commit details pane's changed files and the changes pane's lists show as the tree first, T moves them through full paths, columns and the tree, the view control picks any view and the next run of Graft starts at the saved view.
 - `new-window`: the File menu's New window item and Ctrl+N each open another window of Graft as a process of its own, on the welcome page. Closing one leaves the others running.
 - `theme-menu`: the top bar's theme menu changes the theme to Dark, System and Light, showing each theme's icon and saving each choice in the config file.
 

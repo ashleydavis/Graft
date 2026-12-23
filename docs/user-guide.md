@@ -72,6 +72,10 @@ Click **About** at the bottom of the left sidebar to open the About page, which 
 
 Click **Help** at the bottom of the left sidebar to open the Help page. Under "Pages" it lists what each of Graft's pages is for: the welcome page, the repo explorer, Help and About. Under "Moving between pages" it explains the left sidebar, the breadcrumb trail, the **File** menu's **Open repo** and **New window** items and the Ctrl+/ key, which lists Graft's keyboard shortcuts and works in a text box too.
 
+### File list views
+
+The changed files in a commit's details column and the Unstaged and Staged lists in the changes column show in one of three views: full paths one per row, columns of file name and directory, or a tree of directories. The tree is the first view. Every tree in Graft looks and works the same way: each directory shows its subdirectories before its files, both in name order, with guide lines joining each row to its directory, and a run of directories that each hold only the next one shows as one row, such as "frontend/src". Click the +/- toggle on a directory's tree line to close or open it. Press T while the commit's details column or the changes column is active to move through the views, full paths, then columns, then the tree and back. The button in the column's header, showing the icon of the view in use, opens a drop-down under "List files as" where you pick any of the three. T is left to a text box that has the focus and does nothing held with Shift, Ctrl, Alt or Cmd. Up and Down move through the files in the order the current view shows them, and the selected file and the open diff stay as they are when the view changes. One view choice applies to every file list, and Graft remembers it and starts with it the next time it opens.
+
 ### Repo explorer page
 
 Click **Repo explorer** at the top of the left sidebar to open the repo explorer page. The link shows whether or not a repo is open. Opening a repo opens the page.

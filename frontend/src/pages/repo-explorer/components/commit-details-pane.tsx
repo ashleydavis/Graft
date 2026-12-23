@@ -10,18 +10,23 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { List, ListItemButton } from "@mui/material";
 import { JSX, ReactNode, useEffect, useRef, useState } from "react";
 import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
+import { TreeGuides } from "../../../components/tree-guides";
 import { useToasts } from "../../../components/toasts";
 import { codeField, CopyTip, PinnableTooltip } from "../../../components/tooltip";
 import { IChangedFile, ICommitDetails, readCommitDetails } from "../../../lib/commit-details";
+import { FileListView } from "../../../lib/file-list-view";
 import { paneWidthStyle } from "../../../lib/pane-widths";
 import { COMMIT_DETAILS_PATH } from "../../../lib/repo-explorer";
 import { isSearchApplied, matchingFiles } from "../../../lib/search";
+import { TreeGuide } from "../../../lib/tree-rows";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { openRowClass } from "./commit-list";
 import { FileIcon } from "./file-icon";
-import { FilePath } from "./file-path";
+import { FileName, FilePath, FilePathColumns } from "./file-path";
 import { FilePathMenu, filePathMenuRowStyle } from "./file-path-menu";
+import { FileTree } from "./file-tree";
+import { FileViewControl } from "./file-view-control";
 import { CloseButton, collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
 import { paneWidthClass } from "./pane-width";
 
@@ -84,6 +89,13 @@ export interface ICommitDetailsPaneProps {
 
     // The search mode of the changed files, which the search button and Ctrl+F start.
     search: ISearchMode;
+
+    // The view the pane's changed files show: full paths, columns of file name and directory, or
+    // a tree.
+    view: FileListView;
+
+    // Called with the view the user picks in the pane's view control.
+    onChangeView(view: FileListView): void;
 }
 
 //
@@ -101,7 +113,7 @@ export interface ICommitDetailsPaneProps {
 // reads the commit, so the keys move through its files and it shows them at once when it is
 // restored.
 //
-export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectFile, onReadCommit, onClose, width, search }: ICommitDetailsPaneProps): JSX.Element {
+export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectFile, onReadCommit, onClose, width, search, view, onChangeView }: ICommitDetailsPaneProps): JSX.Element {
     const [details, setDetails] = useState<ICommitDetails | undefined>(undefined);
     const [error, setError] = useState<string | undefined>(undefined);
     const { showError } = useToasts();
@@ -146,13 +158,14 @@ export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isAc
             <PaneHeader title={title} titleDataId="commit-details-heading" collapseDataId="commit-details-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
                     <SearchButton search={search} what="the changed files" dataId="commit-details-search" />
+                    <FileViewControl dataId="commit-details" view={view} onChangeView={onChangeView} />
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-details-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel="Commit details" dataId="commit-details-close" onClose={onClose} />
                 </>
             )} />
             <SearchBox search={search} what="the changed files" dataId="changed-files-search" matchCount={matchingFiles(commitChangedFiles(details), search.query).length} totalCount={commitChangedFiles(details).length} />
             <div data-id={SCROLL_AREA_DATA_ID} className="min-h-0 flex-1 overflow-auto">
-                <CommitDetailsContent repoPath={repoPath} details={details} error={error} selectedPath={selectedPath} openPath={openPath} onSelectFile={onSelectFile} query={search.query} />
+                <CommitDetailsContent repoPath={repoPath} details={details} error={error} selectedPath={selectedPath} openPath={openPath} onSelectFile={onSelectFile} query={search.query} view={view} />
             </div>
         </section>
     );
@@ -185,6 +198,9 @@ export interface ICommitDetailsContentProps {
 
     // The search the changed files are filtered by, or "" for every file.
     query: string;
+
+    // The view the changed files show: full paths, columns of file name and directory, or a tree.
+    view: FileListView;
 }
 
 //
@@ -194,7 +210,7 @@ export interface ICommitDetailsContentProps {
 // it lists only the files whose path holds it and hides the "Commit details" row, because the
 // search looks through files, and it shows a message when no file matches.
 //
-export function CommitDetailsContent({ repoPath, details, error, selectedPath, openPath, onSelectFile, query }: ICommitDetailsContentProps): JSX.Element {
+export function CommitDetailsContent({ repoPath, details, error, selectedPath, openPath, onSelectFile, query, view }: ICommitDetailsContentProps): JSX.Element {
     if (error !== undefined) {
         return <p data-id="commit-details-error" className="m-3 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[var(--color-text)]">{error}</p>;
     }
@@ -219,9 +235,40 @@ export function CommitDetailsContent({ repoPath, details, error, selectedPath, o
                 <p data-id="changed-files-no-matches" className="px-4 py-1 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">No changed file matches the search.</p>
             )}
             <List data-id="changed-files" disablePadding={true} className="px-1 pb-2">
-                {files.map(file => (
-                    <ChangedFileRow key={file.path} repoPath={repoPath} file={file} isSelected={file.path === selectedPath} isOpen={file.path === openPath} onSelectFile={onSelectFile} />
-                ))}
+                {view === "tree" ? (
+                    <FileTree
+                        dataId="commit-details-files"
+                        files={files}
+                        selectedPath={selectedPath}
+                        openPath={openPath}
+                        onSelectFile={onSelectFile}
+                        renderFileRow={row => (
+                            <ChangedFileRow
+                                key={row.file.path}
+                                repoPath={repoPath}
+                                file={row.file}
+                                isSelected={row.isSelected}
+                                isOpen={row.isOpen}
+                                onSelectFile={onSelectFile}
+                                view={view}
+                                guides={row.guides}
+                            />
+                        )}
+                    />
+                ) : (
+                    files.map(file => (
+                        <ChangedFileRow
+                            key={file.path}
+                            repoPath={repoPath}
+                            file={file}
+                            isSelected={file.path === selectedPath}
+                            isOpen={file.path === openPath}
+                            onSelectFile={onSelectFile}
+                            view={view}
+                            guides={undefined}
+                        />
+                    ))
+                )}
             </List>
         </div>
     );
@@ -392,6 +439,13 @@ export interface IChangedFileRowProps {
 
     // Called with the file's path when the user clicks the row.
     onSelectFile(path: string): void;
+
+    // The view the file's row shows: full paths, columns of file name and directory, or a tree.
+    view: FileListView;
+
+    // The pieces of tree line the row's indent columns draw, for the row in a tree, or undefined
+    // for the row in the full paths and columns views.
+    guides: TreeGuide[] | undefined;
 }
 
 //
@@ -401,7 +455,7 @@ export interface IChangedFileRowProps {
 // it scrolls itself into view, so the highlighted file stays visible as Up and Down move through a
 // list longer than the pane.
 //
-export function ChangedFileRow({ repoPath, file, isSelected, isOpen, onSelectFile }: IChangedFileRowProps): JSX.Element {
+export function ChangedFileRow({ repoPath, file, isSelected, isOpen, onSelectFile, view, guides }: IChangedFileRowProps): JSX.Element {
     const rowRef = useRef<HTMLLIElement>(null);
 
     useEffect(() => {
@@ -422,10 +476,13 @@ export function ChangedFileRow({ repoPath, file, isSelected, isOpen, onSelectFil
             className={`flex items-center gap-2 px-2 text-[length:var(--text-sm)] ${openRowClass(isOpen)}`}
             sx={filePathMenuRowStyle}
         >
+            {guides && <TreeGuides guides={guides} directory={undefined} />}
             <FileIcon path={file.path} />
             <PinnableTooltip dataId={`changed-file-${file.path}-tip`} enterDelayMs={500} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <FileTip file={file} pinButton={pinButton} />}>
                 <span data-id={`changed-file-${file.path}-path`} className="min-w-0 flex-1 truncate">
-                    <FilePath path={file.path} />
+                    {view === "tree" && <FileName path={file.path} />}
+                    {view === "columns" && <FilePathColumns path={file.path} />}
+                    {view === "paths" && <FilePath path={file.path} />}
                 </span>
             </PinnableTooltip>
             <FilePathMenu repoPath={repoPath} path={file.path} dataId={`changed-file-menu-${file.path}`} />

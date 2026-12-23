@@ -103,7 +103,7 @@ press_key Down
 press_key Enter
 wait_for_element "change-unstaged-README.md" 30
 wait_for_text "change-unstaged-README.md" "README.md" 30
-wait_for_text "change-staged-docs/new.txt" "docs/new.txt" 30
+wait_for_text "change-staged-docs/new.txt" "new.txt" 30
 press_key CmdOrCtrl+C
 expect_clipboard "notes.txt"
 

@@ -54,7 +54,7 @@ wait_for_text changes-staged-heading "Staged (0)" 30
 wait_for_text changes-staged-empty "Nothing staged yet." 30
 wait_for_text "change-unstaged-notes.txt" "notes.txt" 30
 wait_for_text "change-unstaged-README.md" "README.md" 30
-wait_for_text "change-unstaged-docs/new.txt" "docs/new.txt" 30
+wait_for_text "change-unstaged-docs/new.txt" "new.txt" 30
 
 # The Commit link's click leaves the repo details pane active, so Right makes the changes pane
 # active for the right sidebar to list its commands.

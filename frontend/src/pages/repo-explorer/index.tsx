@@ -34,12 +34,13 @@ import { IBranch, readBranches } from "../../lib/branches";
 import { readBranchRefs } from "../../lib/branch-refs";
 import { allBranchesVisible, branchVisibilityOfLink, IBranchVisibility, ILinkBranchVisibility, initialBranchVisibility } from "../../lib/branch-visibility";
 import { ICommit, ICommitPageStart, readCommitPage } from "../../lib/commits";
+import { filesInViewOrder } from "../../lib/file-list-view";
 import { openPaneIds } from "../../lib/pane-animation";
 import { IHorizontalEdges, panesShown, PanesShown, paneScrollTarget } from "../../lib/pane-scroll";
 import { PANE_LIMITS } from "../../lib/pane-widths";
 import { browserKeyAction, explorerKeyAction } from "../../lib/browser-pane";
 import { openNewWindowOnRepo } from "../../lib/new-window";
-import { activatePane, branchLink, changeKey, changeKeysOf, closeChangeFilePane, closeCommitDetailsPane, closeFilePane, closeLinkPane, COMMIT_DETAILS_PATH, CHANGES_LINK, COMMITS_LINK, explorerStateAfterKey, findChange, followMovedChange, hasKeyModifier, hasSelectedText, initialRepoExplorerState, IRepoExplorerState, isCopyKey, isExplorerKey, isExplorerKeyTarget, isPaneCollapsed, isResizeHandleKey, keepListedChanges, keepMaximisedPaneShown, linkBranch, measurePageRowCount, selectChange, selectedItemText, selectFirstFile, selectCommit, selectFile, selectLink, tagLink, tagNameOfLink, targetPaneIndex, toggleCollapsedPane, toggleMaximise } from "../../lib/repo-explorer";
+import { activePaneHasFileList, activatePane, branchLink, changeKey, changeKeysOf, closeChangeFilePane, closeCommitDetailsPane, closeFilePane, closeLinkPane, COMMIT_DETAILS_PATH, CHANGES_LINK, COMMITS_LINK, explorerStateAfterKey, findChange, followMovedChange, hasKeyModifier, hasSelectedText, initialRepoExplorerState, IRepoExplorerState, isCopyKey, isExplorerKey, isExplorerKeyTarget, isFileViewKey, isPaneCollapsed, isResizeHandleKey, keepListedChanges, keepMaximisedPaneShown, linkBranch, measurePageRowCount, selectChange, selectedItemText, selectFirstFile, selectCommit, selectFile, selectLink, tagLink, tagNameOfLink, targetPaneIndex, toggleCollapsedPane, toggleMaximise } from "../../lib/repo-explorer";
 import { isSearchApplied, isSearchKey, matchingFiles, selectionInMatches } from "../../lib/search";
 import { toggleFileStaged } from "../../lib/stage-file";
 import { readTags } from "../../lib/tags";
@@ -53,6 +54,7 @@ import { CommitPane } from "./components/commit-pane";
 import { useSavedCommitColumns } from "./components/commit-columns-state";
 import { DirectoryBrowserPane } from "./components/directory-browser-pane";
 import { useDirectoryBrowser } from "./components/directory-browser-state";
+import { useFileListView } from "./components/file-list-view-state";
 import { FilePane } from "./components/file-pane";
 import { usePaneWidth } from "./components/pane-width-state";
 import { RepoDetailsPane } from "./components/repo-details-pane";
@@ -302,16 +304,17 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     const commitSearch = useSearchMode(focusPage);
     const fileSearch = useSearchMode(focusPage);
     const changesSearch = useSearchMode(focusPage);
+    const fileList = useFileListView();
     const filePaths = useMemo(() => {
         if (!openCommit) {
             return [];
         }
-        const matchingPaths = matchingFiles(changedFiles, fileSearch.query).map(file => file.path);
+        const matching = filesInViewOrder(matchingFiles(changedFiles, fileSearch.query), fileList.view);
         if (isSearchApplied(fileSearch.query)) {
-            return matchingPaths;
+            return matching.map(file => file.path);
         }
-        return [COMMIT_DETAILS_PATH, ...matchingPaths];
-    }, [openCommit, changedFiles, fileSearch.query]);
+        return [COMMIT_DETAILS_PATH, ...matching.map(file => file.path)];
+    }, [openCommit, changedFiles, fileSearch.query, fileList.view]);
     const [changes, setChanges] = useState<IWorkingChanges | undefined>(undefined);
     const [changesError, setChangesError] = useState<string | undefined>(undefined);
     const [changesReadCount, setChangesReadCount] = useState(0);
@@ -485,7 +488,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             }
             setChanges(result.value);
             setChangesReadCount(count => count + 1);
-            setExplorer(state => keepListedChanges(stateAfterRead(state), changeKeysOf(result.value)));
+            setExplorer(state => keepListedChanges(stateAfterRead(state), changeKeysOf(result.value, fileList.view)));
         });
     }
 
@@ -663,10 +666,10 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
         if (isSearchApplied(changesSearch.query)) {
             setExplorer(state => ({
                 ...state,
-                selectedChange: selectionInMatches(state.selectedChange, changeKeysOf(shownChanges)),
+                selectedChange: selectionInMatches(state.selectedChange, changeKeysOf(shownChanges, fileList.view)),
             }));
         }
-    }, [changesSearch.query]);
+    }, [changesSearch.query, fileList.view]);
 
     useEffect(() => {
         readTags({
@@ -713,7 +716,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             links: [COMMITS_LINK, CHANGES_LINK, ...(branches ?? []).map(branch => branchLink(branch.name)), ...(tagNames ?? []).map(tagLink)],
             commitHashes: shownCommits.map(commit => commit.hash),
             filePaths,
-            changeKeys: changeKeysOf(shownChanges),
+            changeKeys: changeKeysOf(shownChanges, fileList.view),
         };
 
         function onKeyDown(event: KeyboardEvent): void {
@@ -727,6 +730,10 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             }
             if (isCopyKey(event)) {
                 copySelectedItem(event);
+                return;
+            }
+            if (isFileViewKey(event)) {
+                onFileViewKey(event);
                 return;
             }
             if (!isExplorerKey(event.key)) {
@@ -816,13 +823,31 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             copyText(text, () => undefined);
         }
 
+        //
+        // Changes the view the file lists show when T is pressed on the page, outside a text box,
+        // link, button, menu or dialog, as the view controls' buttons do. It moves the view to the
+        // next one while the commit details pane or the changes pane is active, and leaves the
+        // lists as they are in any other pane.
+        //
+        function onFileViewKey(event: KeyboardEvent): void {
+            if (!isExplorerKeyTarget(event.target, pageRef.current, false)) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            if (!activePaneHasFileList(explorer)) {
+                return;
+            }
+            fileList.cycleView();
+        }
+
         document.addEventListener("keydown", onKeyDown, {
             capture: true,
         });
         return () => document.removeEventListener("keydown", onKeyDown, {
             capture: true,
         });
-    }, [commitPages.commits, filePaths, changes, explorer, branches, tagNames, isBrowserActive, commitSearch.query, changesSearch.query]);
+    }, [commitPages.commits, filePaths, changes, explorer, branches, tagNames, isBrowserActive, commitSearch.query, changesSearch.query, fileList.view]);
 
     const openChange = findChange(changes, explorer.openChange);
     const openChangedFile = changedFiles.find(file => file.path === explorer.openPath);
@@ -934,11 +959,13 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             onReadCommit={details => {
                                 setOpenCommit(details.commit);
                                 setChangedFiles(details.changedFiles);
-                                setExplorer(state => selectFirstFile(state, matchingFiles(details.changedFiles, fileSearch.query).map(file => file.path)));
+                                setExplorer(state => selectFirstFile(state, filesInViewOrder(matchingFiles(details.changedFiles, fileSearch.query), fileList.view).map(file => file.path)));
                             }}
                             onClose={() => setExplorer(closeCommitDetailsPane)}
                             width={paneWidthOf(2, commitDetailsWidth.width)}
                             search={fileSearch}
+                            view={fileList.view}
+                            onChangeView={fileList.setView}
                         />
                         {explorer.openPath !== undefined && hasResizeHandle(2) && (
                             <ResizeHandle label="commit details pane" dataId="commit-details-pane-resize-handle" limits={PANE_LIMITS.commitDetails} onWidth={commitDetailsWidth.changeWidth} onReset={commitDetailsWidth.resetWidth} />
@@ -980,6 +1007,8 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             onCancelCommit={cancelCommit}
                             width={paneWidthOf(1, changesWidth.width)}
                             search={changesSearch}
+                            view={fileList.view}
+                            onChangeView={fileList.setView}
                         />
                         {openChange !== undefined && hasResizeHandle(1) && (
                             <ResizeHandle label="changes pane" dataId="changes-pane-resize-handle" limits={PANE_LIMITS.changes} onWidth={changesWidth.changeWidth} onReset={changesWidth.resetWidth} />

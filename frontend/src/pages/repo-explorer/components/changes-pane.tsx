@@ -12,18 +12,23 @@ import { Button, CircularProgress, IconButton, List, ListItemButton, TextField }
 import { JSX, useEffect, useRef } from "react";
 import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { DetailTooltip, FullTextTooltip } from "../../../components/tooltip";
+import { TreeGuides } from "../../../components/tree-guides";
 import { canCommit, commitButtonText, commitTip } from "../../../lib/commit";
+import { FileListView } from "../../../lib/file-list-view";
 import { paneWidthStyle } from "../../../lib/pane-widths";
-import { changeKey } from "../../../lib/repo-explorer";
+import { changeKey, changeKeyPath } from "../../../lib/repo-explorer";
 import { isSearchApplied, matchingFiles } from "../../../lib/search";
+import { TreeGuide } from "../../../lib/tree-rows";
 import { changedFileCount, IWorkingChanges, IWorkingFile } from "../../../lib/working-changes";
 import { activePaneClass } from "./active-pane-style";
 import { scrollRowIntoView } from "./commit-details-pane";
 import { CollapsedStrip } from "./collapse";
 import { openRowClass } from "./commit-list";
 import { FileIcon } from "./file-icon";
-import { FilePath } from "./file-path";
+import { FileName, FilePath, FilePathColumns } from "./file-path";
 import { FilePathMenu, filePathMenuRowStyle } from "./file-path-menu";
+import { FileTree } from "./file-tree";
+import { FileViewControl } from "./file-view-control";
 import { CloseButton, collapseHandler, MaximiseButton, PaneHeader } from "./pane-header";
 import { paneWidthClass } from "./pane-width";
 
@@ -97,6 +102,13 @@ export interface IChangesPaneProps {
 
     // The search mode of the files in both lists, which the search button and Ctrl+F start.
     search: ISearchMode;
+
+    // The view the pane's file lists show: full paths, columns of file name and directory, or a
+    // tree.
+    view: FileListView;
+
+    // Called with the view the user picks in the pane's view control.
+    onChangeView(view: FileListView): void;
 }
 
 //
@@ -110,7 +122,7 @@ export interface IChangesPaneProps {
 // the style guide's Commit pane sits under its Changes pane. While it is collapsed it draws the
 // strip with "Changes" down it in its place.
 //
-export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onCancelCommit, onClose, width, search }: IChangesPaneProps): JSX.Element {
+export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onCancelCommit, onClose, width, search, view, onChangeView }: IChangesPaneProps): JSX.Element {
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Changes" title="Changes" paneDataId="changes-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -129,13 +141,14 @@ export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, is
             <PaneHeader title={title} titleDataId="changes-heading" collapseDataId="changes-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
                     <SearchButton search={search} what="the changed files" dataId="changes-search" />
+                    <FileViewControl dataId="changes" view={view} onChangeView={onChangeView} />
                     <MaximiseButton isMaximised={isMaximised} dataId="changes-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel="Changes" dataId="changes-close" onClose={onClose} />
                 </>
             )} />
             <SearchBox search={search} what="the changed files" dataId="changes-search-box" matchCount={changeRowCount(matchingChanges(changes, search.query))} totalCount={changeRowCount(matchingChanges(changes, ""))} />
             <div className="flex min-h-0 flex-1 flex-col">
-                <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} query={search.query} />
+                <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} query={search.query} view={view} />
             </div>
             <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} onCancel={onCancelCommit} />
         </section>
@@ -214,6 +227,9 @@ export interface IChangesContentProps {
 
     // The search the files of both lists are filtered by, or "" for every file.
     query: string;
+
+    // The view the file lists show: full paths, columns of file name and directory, or a tree.
+    view: FileListView;
 }
 
 //
@@ -222,7 +238,7 @@ export interface IChangesContentProps {
 // style guide's Commit page does. While a search is applied each list shows only the files whose
 // path holds it, and a list with none shows that no file matches.
 //
-export function ChangesContent({ repoPath, changes, error, selectedKey, openKey, onSelectChange, onToggleStaged, query }: IChangesContentProps): JSX.Element {
+export function ChangesContent({ repoPath, changes, error, selectedKey, openKey, onSelectChange, onToggleStaged, query, view }: IChangesContentProps): JSX.Element {
     if (error !== undefined) {
         return <p data-id="changes-error" className="m-3 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[var(--color-text)]">{error}</p>;
     }
@@ -245,8 +261,8 @@ export function ChangesContent({ repoPath, changes, error, selectedKey, openKey,
     }
     return (
         <div className="flex min-h-0 flex-1 flex-col gap-2 p-2">
-            <ChangeList repoPath={repoPath} title="Unstaged" files={matchingFiles(changes.unstaged, query)} isStaged={false} emptyText={unstagedEmptyText} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
-            <ChangeList repoPath={repoPath} title="Staged" files={matchingFiles(changes.staged, query)} isStaged={true} emptyText={stagedEmptyText} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} />
+            <ChangeList repoPath={repoPath} title="Unstaged" files={matchingFiles(changes.unstaged, query)} isStaged={false} emptyText={unstagedEmptyText} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} view={view} />
+            <ChangeList repoPath={repoPath} title="Staged" files={matchingFiles(changes.staged, query)} isStaged={true} emptyText={stagedEmptyText} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} view={view} />
         </div>
     );
 }
@@ -281,6 +297,9 @@ export interface IChangeListProps {
 
     // Called with the file whose button the user clicks and whether it is in the staged list.
     onToggleStaged(file: IWorkingFile, isStaged: boolean): void;
+
+    // The view the list's files show: full paths, columns of file name and directory, or a tree.
+    view: FileListView;
 }
 
 //
@@ -288,8 +307,10 @@ export interface IChangeListProps {
 // then its rows, scrolling on its own when they do not fit, or what it shows when it is empty, as
 // the style guide's Staged and Unstaged panels are drawn.
 //
-export function ChangeList({ repoPath, title, files, isStaged, emptyText, selectedKey, openKey, onSelectChange, onToggleStaged }: IChangeListProps): JSX.Element {
+export function ChangeList({ repoPath, title, files, isStaged, emptyText, selectedKey, openKey, onSelectChange, onToggleStaged, view }: IChangeListProps): JSX.Element {
     const listId = title.toLowerCase();
+    const selectedPath = changeKeyPath(selectedKey, isStaged);
+    const openPath = changeKeyPath(openKey, isStaged);
     return (
         <section data-id={`changes-${listId}`} aria-label={`${title} files`} className="flex min-h-[120px] flex-1 flex-col overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)]">
             <div className="flex min-h-[calc(var(--space-6)+var(--space-2))] flex-none items-center border-b border-[var(--color-border)] bg-[var(--color-raised)] px-3 py-1">
@@ -303,10 +324,34 @@ export function ChangeList({ repoPath, title, files, isStaged, emptyText, select
                 )}
                 {files.length > 0 && (
                     <List data-id={`changes-${listId}-list`} aria-label={`${title} files`} disablePadding={true} className="p-1">
-                        {files.map(file => {
-                            const key = changeKey(isStaged, file.path);
-                            return <ChangeRow key={key} repoPath={repoPath} file={file} isStaged={isStaged} isSelected={key === selectedKey} isOpen={key === openKey} onSelect={() => onSelectChange(key)} onToggleStaged={onToggleStaged} />;
-                        })}
+                        {view === "tree" ? (
+                            <FileTree
+                                dataId={`changes-${listId}-files`}
+                                files={files}
+                                selectedPath={selectedPath}
+                                openPath={openPath}
+                                onSelectFile={path => onSelectChange(changeKey(isStaged, path))}
+                                renderFileRow={row => (
+                                    <ChangeRow
+                                        key={row.file.path}
+                                        repoPath={repoPath}
+                                        file={row.file}
+                                        isStaged={isStaged}
+                                        isSelected={row.isSelected}
+                                        isOpen={row.isOpen}
+                                        onSelect={row.onSelect}
+                                        onToggleStaged={onToggleStaged}
+                                        view={view}
+                                        guides={row.guides}
+                                    />
+                                )}
+                            />
+                        ) : (
+                            files.map(file => {
+                                const key = changeKey(isStaged, file.path);
+                                return <ChangeRow key={key} repoPath={repoPath} file={file} isStaged={isStaged} isSelected={key === selectedKey} isOpen={key === openKey} onSelect={() => onSelectChange(key)} onToggleStaged={onToggleStaged} view={view} guides={undefined} />;
+                            })
+                        )}
                     </List>
                 )}
             </div>
@@ -338,6 +383,13 @@ export interface IChangeRowProps {
 
     // Called with the file and whether it is in the staged list when the user clicks its button.
     onToggleStaged(file: IWorkingFile, isStaged: boolean): void;
+
+    // The view the file's row shows: full paths, columns of file name and directory, or a tree.
+    view: FileListView;
+
+    // The pieces of tree line the row's indent columns draw, for the row in a tree, or undefined
+    // for the row in the full paths and columns views.
+    guides: TreeGuide[] | undefined;
 }
 
 //
@@ -349,7 +401,7 @@ export interface IChangeRowProps {
 // least amount that shows it, so the highlighted file stays visible as the keys move through a list
 // longer than its box.
 //
-export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSelect, onToggleStaged }: IChangeRowProps): JSX.Element {
+export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSelect, onToggleStaged, view, guides }: IChangeRowProps): JSX.Element {
     const rowRef = useRef<HTMLLIElement>(null);
     let listName = "unstaged";
     if (isStaged) {
@@ -379,10 +431,13 @@ export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSele
             sx={filePathMenuRowStyle}
         >
             <StageButton path={file.path} isStaged={isStaged} onClick={() => onToggleStaged(file, isStaged)} />
+            {guides && <TreeGuides guides={guides} directory={undefined} />}
             <FileIcon path={file.path} />
             <FullTextTooltip text={file.path} dataId={`change-${listName}-${file.path}-tip`}>
-                <span className="min-w-0 flex-1 truncate">
-                    <FilePath path={file.path} />
+                <span data-id={`change-${listName}-${file.path}-path`} className="min-w-0 flex-1 truncate">
+                    {view === "tree" && <FileName path={file.path} />}
+                    {view === "columns" && <FilePathColumns path={file.path} />}
+                    {view === "paths" && <FilePath path={file.path} />}
                 </span>
             </FullTextTooltip>
             <FilePathMenu repoPath={repoPath} path={file.path} dataId={`change-${listName}-menu-${file.path}`} />

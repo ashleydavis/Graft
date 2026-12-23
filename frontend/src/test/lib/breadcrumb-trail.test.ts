@@ -71,6 +71,7 @@ describe("pageTrail", () => {
         expect(trail[1].label).toBe("Help");
         expect(trail[1].dataId).toBe("breadcrumb-page");
         expect(trail[1].options.map(option => option.isSelected)).toEqual([true, false]);
+        expect(trail[1].options.map(option => option.label)).toEqual(["Help", "About"]);
     });
 
     test("the repo explorer page's trail is the repo, then Repo explorer as plain text, because it has no sibling, then the repo details pane", () => {

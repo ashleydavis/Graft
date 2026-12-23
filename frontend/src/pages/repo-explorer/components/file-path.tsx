@@ -33,3 +33,40 @@ export function FilePath({ path }: IFilePathProps): JSX.Element {
         </span>
     );
 }
+
+//
+// A file path drawn as its file name alone, cut short with an ellipsis at its end when it is wider
+// than its space, as the style guide's commit explorer draws a file's row in a tree, where the
+// directory already shows in the tree's rows above.
+//
+export function FileName({ path }: IFilePathProps): JSX.Element {
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    return (
+        <span className="min-w-0 truncate">
+            {name}
+        </span>
+    );
+}
+
+//
+// A file path drawn as two columns, the style guide's commit explorer's columns view of the
+// changed files: the file's name first in a narrow column and its directory after it in a wider
+// column in the muted text colour, each cut short with an ellipsis, the directory read right to
+// left so the ends of the paths line up. A file at the root of the repo has no directory, so its
+// directory column is empty.
+//
+export function FilePathColumns({ path }: IFilePathProps): JSX.Element {
+    const slash = path.lastIndexOf("/");
+    const directory = slash < 0 ? "" : path.slice(0, slash);
+    const name = path.slice(slash + 1);
+    return (
+        <span className="grid min-w-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-[var(--space-3)]">
+            <span className="truncate">
+                {name}
+            </span>
+            <span className="truncate text-left text-[var(--color-text-muted)] [direction:rtl]">
+                <bdi>{directory}</bdi>
+            </span>
+        </span>
+    );
+}

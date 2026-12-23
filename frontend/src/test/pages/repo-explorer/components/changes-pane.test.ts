@@ -19,6 +19,7 @@
 
 import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
+import { FileListView } from "../../../../lib/file-list-view";
 import { changeKey } from "../../../../lib/repo-explorer";
 import { IWorkingChanges } from "../../../../lib/working-changes";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
@@ -78,6 +79,8 @@ interface IRenderOptions {
     isMaximised?: boolean;
     onToggleMaximise?: jest.Mock;
     onClose?: jest.Mock;
+    view?: FileListView;
+    onChangeView?: jest.Mock;
 }
 
 //
@@ -107,6 +110,8 @@ function renderPane(options: IRenderOptions): void {
         onCancelCommit: options.onCancelCommit ?? jest.fn(),
         width: undefined,
         search: fakeSearchMode(undefined),
+        view: options.view ?? "paths",
+        onChangeView: options.onChangeView ?? jest.fn(),
     }));
 }
 
@@ -688,11 +693,84 @@ describe("ChangesPane search", () => {
             onCancelCommit: jest.fn(),
             width: undefined,
             search: fakeSearchMode("notes"),
+            view: "paths",
+            onChangeView: jest.fn(),
         }));
         expect(elementWithDataId("changes-search").getAttribute("aria-pressed")).toBe("true");
         expect(screen.getByText("notes.txt")).toBeTruthy();
         expect(screen.queryByText("old.txt")).toBeNull();
         expect(screen.getByText("No staged file matches the search.")).toBeTruthy();
         expect(elementWithDataId("changes-search-box-result").textContent).toBe("1 of 2");
+    });
+});
+
+describe("ChangesPane file views", () => {
+    const nestedChanges: IWorkingChanges = {
+        unstaged: [
+            {
+                status: "M",
+                path: "docs/guide.md",
+            },
+            {
+                status: "M",
+                path: "README.md",
+            },
+        ],
+        staged: [],
+    };
+
+    test("shows the files as a tree in the tree view, each directory's row before the rows of its files and each file by its name", () => {
+        renderPane({
+            changes: nestedChanges,
+            view: "tree",
+        });
+        expect(elementWithDataId("changes-unstaged-files-row-docs")).toBeTruthy();
+        const list = elementWithDataId("changes-unstaged-list");
+        const rows = Array.from(list.querySelectorAll("li")).map(row => row.getAttribute("data-id"));
+        expect(rows).toEqual(["changes-unstaged-files-row-docs", "change-unstaged-docs/guide.md", "change-unstaged-README.md"]);
+        expect(elementWithDataId("change-unstaged-docs/guide.md").textContent).toContain("guide.md");
+        expect(elementWithDataId("change-unstaged-README.md").textContent).toContain("README.md");
+    });
+
+    test("reports a click on a file's row in the tree view with the row's key", () => {
+        const onSelectChange = jest.fn();
+        renderPane({
+            changes: nestedChanges,
+            view: "tree",
+            onSelectChange,
+        });
+        fireEvent.click(elementWithDataId("change-unstaged-docs/guide.md"));
+        expect(onSelectChange).toHaveBeenCalledWith("unstaged:docs/guide.md");
+    });
+
+    test("hides the rows inside a directory when its row is clicked in the tree view", () => {
+        renderPane({
+            changes: nestedChanges,
+            view: "tree",
+        });
+        fireEvent.click(elementWithDataId("changes-unstaged-files-row-docs"));
+        expect(document.querySelector("[data-id=\"change-unstaged-docs/guide.md\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"change-unstaged-README.md\"]")).not.toBeNull();
+    });
+
+    test("shows the files as columns of file name and directory in the columns view", () => {
+        renderPane({
+            changes: nestedChanges,
+            view: "columns",
+        });
+        expect(elementWithDataId("change-unstaged-docs/guide.md-path").firstElementChild?.className).toContain("grid-cols-");
+    });
+
+    test("shows the view control in its header, which reports the view the user picks", () => {
+        const onChangeView = jest.fn();
+        renderPane({
+            changes: nestedChanges,
+            view: "tree",
+            onChangeView,
+        });
+        expect(elementWithDataId("changes-file-view")).toBeTruthy();
+        fireEvent.click(elementWithDataId("changes-file-view"));
+        fireEvent.click(screen.getByLabelText("Full paths"));
+        expect(onChangeView).toHaveBeenCalledWith("paths");
     });
 });
