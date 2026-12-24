@@ -18,11 +18,12 @@ for run in $(seq 0 "$PERF_RUN_COUNT"); do
     if [ "$run" -eq "$PERF_RUN_COUNT" ]; then
         #
         # The last run's processes are the ones the results line describes: read the memory once
-        # Graft has stayed idle, and the resources, before the app stops.
+        # Graft has stayed idle, the resources and the long task count, before the app stops.
         #
         wait_until_idle
         record_idle_memory
         record_run_resources
+        record_long_tasks
     fi
     stop_measured_app
 done

@@ -1,5 +1,6 @@
 import type { IAddTask, IJsonObject, IJsonValue, ITaskCompletedEvent } from "ziggy";
-import { takePerfMarks } from "./perf-marks";
+import { recordPerfMark, takePerfMarks } from "./perf-marks";
+import { IFrameMeasurement, IFrameWindow, recordFrameTimes } from "./scroll-frames";
 
 //
 // The commands the remote control connection forwards to the frontend, performed on the
@@ -14,7 +15,7 @@ import { takePerfMarks } from "./perf-marks";
 export interface ITestCommand {
     // What to do: ready, click, double-click, focus, type, key-down, hover, unhover, get-value,
     // get-text, width, exists, in-view, in-view-of, left-edge, bounds, scroll-to-end, insert,
-    // viewport, perf-marks, drop-file or run-task.
+    // viewport, perf-marks, drop-file, run-task, long-tasks or measure-scroll.
     command: string;
 
     // The data-id of the element to act on.
@@ -44,6 +45,12 @@ export interface ITestCommand {
 
     // The data to queue the backend task with, for the run-task command.
     taskData?: IJsonValue;
+
+    // How far in pixels to scroll, for the measure-scroll command.
+    distancePx?: number;
+
+    // How long in milliseconds the scroll takes, for the measure-scroll command.
+    durationMs?: number;
 }
 
 //
@@ -474,4 +481,78 @@ export function runTaskCommand(taskId: string, command: ITestCommand, onResult: 
         priority: "interactive",
     };
     window.ziggy.addTask(task);
+}
+
+//
+// Performs the measure-scroll command: scrolls the element the command names by the distance the
+// command gives over the duration it gives, recording the gaps between the web view's
+// requestAnimationFrame callbacks the whole time, and calls onResult with the frame times, the
+// number of dropped frames and how far the element scrolled once the scroll ends, so a
+// performance scenario can time how smoothly a list scrolls. The scroll moves the element's
+// scrollTop a step each animation frame, in step with the clock, so the scroll lasts the duration
+// whatever frame rate the web view draws at. A command with no element, no distance or no duration,
+// or one that is not positive, is a failure with a reason, never a silent success.
+//
+export function measureScrollCommand(windowLike: IFrameWindow, finder: IElementFinder, command: ITestCommand, onResult: (result: ITestResult) => void): void {
+    if (command.dataId === undefined) {
+        onResult({
+            ok: false,
+            error: "The measure-scroll command needs a dataId.",
+        });
+        return;
+    }
+    const element = finder.find(command.dataId);
+    if (element === null) {
+        onResult({
+            ok: false,
+            error: `No element has the data-id ${command.dataId}.`,
+        });
+        return;
+    }
+    const distancePx = command.distancePx;
+    const durationMs = command.durationMs;
+    if (distancePx === undefined || durationMs === undefined) {
+        onResult({
+            ok: false,
+            error: "The measure-scroll command needs distancePx and durationMs.",
+        });
+        return;
+    }
+    if (distancePx <= 0 || durationMs <= 0) {
+        onResult({
+            ok: false,
+            error: `The measure-scroll command's distance ${distancePx} and duration ${durationMs} must both be positive.`,
+        });
+        return;
+    }
+    recordPerfMark("scroll:started");
+    const startScrollTop = element.scrollTop;
+    let scrollStartMs: number | undefined;
+
+    const finishScroll = (measurement: IFrameMeasurement): void => {
+        recordPerfMark("scroll:measured");
+        // The measurement goes as JSON text, because a result's value is text.
+        onResult({
+            ok: true,
+            value: JSON.stringify({
+                frameTimesMs: measurement.frameTimesMs,
+                droppedFrames: measurement.droppedFrames,
+                scrolledPx: Math.round(element.scrollTop - startScrollTop),
+            }),
+        });
+    };
+
+    const scrollStep = (timeMs: number): void => {
+        if (scrollStartMs === undefined) {
+            scrollStartMs = timeMs;
+        }
+        const progress = Math.min(1, (timeMs - scrollStartMs) / durationMs);
+        element.scrollTop = startScrollTop + distancePx * progress;
+        if (progress < 1) {
+            windowLike.requestAnimationFrame(scrollStep);
+        }
+    };
+
+    windowLike.requestAnimationFrame(scrollStep);
+    recordFrameTimes(windowLike, durationMs).then(finishScroll);
 }

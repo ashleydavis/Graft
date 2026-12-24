@@ -352,6 +352,56 @@ describe("listenForTestCommands", () => {
         });
         consoleError.mockRestore();
     });
+
+    test("in test mode, the long-tasks command returns the count and the method since the last call", () => {
+        //
+        // jsdom has no PerformanceObserver, so the count comes from the timer fallback and starts
+        // at zero.
+        //
+        const ziggy = installTestCommandZiggy(jest.fn().mockResolvedValue(undefined));
+        const setIntervalSpy = jest.spyOn(window, "setInterval");
+        listenForTestCommands("?testMode=1", document);
+        registeredCallback(ziggy)({
+            requestId: 11,
+            command: {
+                command: "long-tasks",
+            },
+        });
+        expect(ziggy.sendTestResult).toHaveBeenCalledWith(11, {
+            ok: true,
+            value: JSON.stringify({
+                count: 0,
+                method: "timer",
+            }),
+        });
+        for (const result of setIntervalSpy.mock.results) {
+            window.clearInterval(result.value);
+        }
+        setIntervalSpy.mockRestore();
+    });
+
+    test("in test mode, the measure-scroll command fails for an element the page does not have", () => {
+        const ziggy = installTestCommandZiggy(jest.fn().mockResolvedValue(undefined));
+        const setIntervalSpy = jest.spyOn(window, "setInterval");
+        listenForTestCommands("?testMode=1", document);
+        registeredCallback(ziggy)({
+            requestId: 12,
+            command: {
+                command: "measure-scroll",
+                dataId: "missing",
+                distancePx: 100,
+                durationMs: 100,
+            },
+        });
+        expect(ziggy.sendTestResult).toHaveBeenCalledWith(12, {
+            ok: false,
+            error: "No element has the data-id missing.",
+        });
+        for (const result of setIntervalSpy.mock.results) {
+            window.clearInterval(result.value);
+        }
+        setIntervalSpy.mockRestore();
+    });
 });
 
 describe("showSplashScreen", () => {

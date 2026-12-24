@@ -11,6 +11,7 @@ import { PinnableTooltip } from "../../../components/tooltip";
 import { IChangedFile } from "../../../lib/commit-details";
 import { DiffLineKind, IDiffHunk, IDiffLine, parseDiffLines, splitDiffHunks } from "../../../lib/diff-lines";
 import { readFileDiff } from "../../../lib/file-diff";
+import { recordPerfMark } from "../../../lib/perf-marks";
 import { activeFlatPaneClass } from "./active-pane-style";
 import { CollapseButton, CollapsedStrip } from "./collapse";
 import { FileTip } from "./commit-details-pane";
@@ -89,6 +90,16 @@ export function FilePane({ repoPath, hash, file, isActive, isMaximised, onToggle
             isCurrent = false;
         };
     }, [repoPath, hash, file.path]);
+
+    //
+    // Records the performance mark file-pane:diff-shown each time the file's diff is read and
+    // drawn, so the performance tests can time how long opening a file takes to show its diff.
+    //
+    useEffect(() => {
+        if (diff !== undefined) {
+            recordPerfMark("file-pane:diff-shown");
+        }
+    }, [diff]);
 
     return <FileDiffCard repoPath={repoPath} path={file.path} tip={pinButton => <FileTip file={file} pinButton={pinButton} />} diff={diff} error={error} isActive={isActive} isMaximised={isMaximised} onToggleMaximise={onToggleMaximise} isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} />;
 }

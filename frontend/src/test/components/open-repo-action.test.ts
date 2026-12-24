@@ -10,6 +10,7 @@ import { makeFakeActionZiggy } from "../fake-action-ziggy";
 import { IFakeRepoRootZiggy, makeFakeRepoRootZiggy, NOT_A_REPO_TEXT } from "../fake-repo-root-ziggy";
 import { makeFakeThemeZiggy } from "../fake-theme-ziggy";
 import { elementWithDataId, renderAppLayoutWithZiggy, renderFakedAppLayout } from "../render-app-layout";
+import { installFakePerformance, leaveTestMode } from "../fake-performance";
 
 //
 // Renders the layout with no repo open, a window started on no repo, a folder picker that returns
@@ -94,5 +95,22 @@ describe("useOpenRepoAction", () => {
         expect(ziggy.hasRegisteredAction("open-repo")).toBe(true);
         cleanup();
         expect(ziggy.hasRegisteredAction("open-repo")).toBe(false);
+    });
+});
+
+describe("open-repo action performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records open-repo:action-clicked when the action runs, in test mode", async () => {
+        const fake = installFakePerformance(true);
+        const invoke = jest.fn().mockResolvedValue("/repos/picked");
+        const [, ziggy] = await renderAppLayoutWithZiggy(undefined, invoke);
+        expect(fake.marks.map(mark => mark.name)).not.toContain("open-repo:action-clicked");
+        await act(async () => {
+            await ziggy.runRegisteredAction("open-repo");
+        });
+        expect(fake.marks.map(mark => mark.name)).toContain("open-repo:action-clicked");
     });
 });

@@ -12,6 +12,86 @@
                 "directory-browser:rows-shown": 60,
                 "directory-browser:directory-rows-shown": 1484
             }
+        },
+        "open-repo": {
+            "small": {
+                "repo-details:shown": 79,
+                "commit-list:rows-shown": 295,
+                "commit-list:all-loaded": 295
+            },
+            "medium": {
+                "repo-details:shown": 78,
+                "commit-list:rows-shown": 298,
+                "commit-list:page-loaded": 4558
+            },
+            "large": {
+                "repo-details:shown": 77,
+                "commit-list:rows-shown": 297,
+                "commit-list:page-loaded": 4444
+            }
+        },
+        "changes": {
+            "small": {
+                "changes-pane:lists-shown": 89,
+                "changes-pane:lists-updated": 74
+            },
+            "medium": {
+                "changes-pane:lists-shown": 3338,
+                "changes-pane:lists-updated": 5583
+            },
+            "large": {
+                "changes-pane:lists-shown": 3379,
+                "changes-pane:lists-updated": 7263
+            }
+        },
+        "scroll": {
+            "large": {
+                "scroll:measured": 2538
+            }
+        },
+        "select-commit": {
+            "small": {
+                "commit-details:files-shown": 92,
+                "file-pane:diff-shown": 64
+            },
+            "medium": {
+                "commit-details:files-shown": 107,
+                "file-pane:diff-shown": 85
+            },
+            "large": {
+                "commit-details:files-shown": 114,
+                "file-pane:diff-shown": 88
+            }
+        },
+        "switch-repo": {
+            "small": {
+                "commit-list:rows-shown": 267,
+                "commit-list:all-loaded": 267
+            },
+            "medium": {
+                "commit-list:rows-shown": 272,
+                "commit-list:page-loaded": 4523
+            },
+            "large": {
+                "commit-list:rows-shown": 283,
+                "commit-list:page-loaded": 4370
+            }
+        },
+        "big-diff": {
+            "large": {
+                "file-pane:diff-shown": 12424
+            }
+        },
+        "responsiveness": {
+            "small": {
+                "commit-list:selection-shown": 15
+            },
+            "medium": {
+                "commit-list:selection-shown": 14
+            },
+            "large": {
+                "commit-list:selection-shown": 15
+            }
         }
     }
 }

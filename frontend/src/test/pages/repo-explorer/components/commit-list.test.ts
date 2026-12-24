@@ -10,8 +10,11 @@
 // selected commit's row into view. It checks the title, author, date and short hash each show their
 // fields in a pinnable tooltip. It checks the fields of a title's tooltip with and without a
 // description.
-// In test mode it checks the list records its performance mark once its first rows are drawn, on
-// a fake of window.performance.
+// In test mode it checks the list records its performance marks on a fake of window.performance:
+// commit-list:rows-shown once its first rows are drawn, commit-list:page-loaded each time a page
+// of commits is added, commit-list:all-loaded once the last page has been read and drawn,
+// commit-list:selection-shown once the selected row is drawn and commit-list:commit-clicked when a
+// row is clicked.
 //
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
@@ -567,11 +570,60 @@ describe("CommitList performance marks", () => {
         rerender(createElement(CommitList, listProps(makeCommits(3), jest.fn())));
         expect(fake.marks.map(mark => mark.name)).toEqual([
             "commit-list:rows-shown",
+            "commit-list:page-loaded",
         ]);
         rerender(createElement(CommitList, listProps(makeCommits(4), jest.fn())));
         expect(fake.marks.map(mark => mark.name)).toEqual([
             "commit-list:rows-shown",
+            "commit-list:page-loaded",
+            "commit-list:page-loaded",
         ]);
+    });
+
+    test("records commit-list:page-loaded each time a page of commits is added, and not while the list is empty", () => {
+        const fake = installFakePerformance(true);
+        const { rerender } = render(createElement(CommitList, listProps([], jest.fn())));
+        expect(fake.marks.map(mark => mark.name)).not.toContain("commit-list:page-loaded");
+        rerender(createElement(CommitList, listProps(makeCommits(2), jest.fn())));
+        expect(fake.marks.map(mark => mark.name)).toContain("commit-list:page-loaded");
+        rerender(createElement(CommitList, listProps([], jest.fn())));
+        expect(fake.marks.filter(mark => mark.name === "commit-list:page-loaded")).toHaveLength(1);
+    });
+
+    test("records commit-list:all-loaded once the last page has been read and drawn, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const { rerender } = render(createElement(CommitList, listProps(makeCommits(3), jest.fn())));
+        expect(fake.marks.map(mark => mark.name)).not.toContain("commit-list:all-loaded");
+        rerender(createElement(CommitList, {
+            ...listProps(makeCommits(3), jest.fn()),
+            hasReadLastPage: true,
+        }));
+        expect(fake.marks.map(mark => mark.name)).toContain("commit-list:all-loaded");
+    });
+
+    test("records commit-list:selection-shown once the selected commit's row is drawn, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const commits = makeCommits(3);
+        const { rerender } = render(createElement(CommitList, listProps(commits, jest.fn())));
+        expect(fake.marks.map(mark => mark.name)).not.toContain("commit-list:selection-shown");
+        rerender(createElement(CommitList, {
+            ...listProps(commits, jest.fn()),
+            selectedHash: commits[1].hash,
+        }));
+        expect(fake.marks.map(mark => mark.name)).toContain("commit-list:selection-shown");
+    });
+
+    test("records commit-list:commit-clicked when a commit's row is clicked, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const commits = makeCommits(3);
+        const onSelectCommit = jest.fn();
+        render(createElement(CommitList, {
+            ...listProps(commits, jest.fn()),
+            onSelectCommit,
+        }));
+        fireEvent.click(screen.getByText(commits[0].title));
+        expect(fake.marks.map(mark => mark.name)).toContain("commit-list:commit-clicked");
+        expect(onSelectCommit).toHaveBeenCalledWith(commits[0].hash);
     });
 });
 

@@ -35,12 +35,20 @@ Only in test mode, which `--remote-control` turns on, does Graft record performa
 
 To add a scenario, record the marks it needs with `recordPerfMark`, then add a directory to `perf-tests/` with a `test.sh` that sources `../lib/perf.sh` and a `test.md`. `perf-tests/lib/perf.md` gives the functions a scenario uses.
 
+## The whole commit list has loaded
+
+Graft reads commits a page at a time as the commit list scrolls, so "the whole list has loaded" means the commit pane has read and drawn every page of the commit list, ending at the page that reaches the first commit of every branch's history, so the list shows its end of list row. A scenario measures the real whole-list load on the small repo, whose 10 commits fit one page, by scrolling the commit list to its end with `wait_for_mark_while_scrolling` until the `commit-list:all-loaded` mark arrives. The medium repo's 10,000 commits take 200 pages to read at `COMMIT_PAGE_SIZE` and the large repo's 100,000 take 2,000, and reading every page takes far longer than a user would ever wait, over two minutes for the medium repo (measured 2026-12-24), and longer than a run should take, so those two scenarios measure the loading of a fixed number of pages instead: `SCROLL_TO_LOAD_PAGE_COUNT` pages, timed from the mark that starts the opening to the `commit-list:page-loaded` mark of that many pages. The developer approves this definition and the page count, as they approve the budgets.
+
+## Long tasks
+
+Every scenario reports the number of tasks that blocked the UI thread for longer than 50 ms during its last run, in the results line's `longTasks`. Graft counts them in test mode, through the `long-tasks` remote control command, which returns the count and the method and clears the count. The count comes from a PerformanceObserver of the `longtask` entry type where the web view supports one, and from a timer that measures its own lateness where it does not: a gap between two of the timer's ticks longer than its interval plus 50 ms means a task blocked the UI thread for about that long, and counts as one. MDN reports the `longtask` entry type as having limited availability, not Baseline ([PerformanceLongTaskTiming](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming)), so the system web views do not all support it: the counter checks the web view at run time and picks the method, and every run prints the method it used, so the record shows what each platform did. The performance tests run on WebKitGTK, whose method their logs record.
+
 ## Results
 
 Each run of the performance tests appends one JSON line to `perf-tests/results.jsonl` for each scenario and repo size:
 
 ```json
-{"time":"2026-11-25T09:00:00.000Z","commit":"<commit hash>","machine":"<machine id>","where":"<machine id or workflow name>","scenario":"<scenario>","repoSize":"large","timings":{"<feature>:<step>":{"medianMs":480,"p95Ms":520,"coldMs":950}},"resources":{"peakMemoryKb":500000,"cpuMs":1200,"fileWatchers":12},"idleMemoryKb":250000}
+{"time":"2026-11-25T09:00:00.000Z","commit":"<commit hash>","machine":"<machine id>","where":"<machine id or workflow name>","scenario":"<scenario>","repoSize":"large","timings":{"<feature>:<step>":{"medianMs":480,"p95Ms":520,"coldMs":950}},"resources":{"peakMemoryKb":500000,"cpuMs":1200,"fileWatchers":12},"idleMemoryKb":250000,"longTasks":12}
 ```
 
 - `time`: when the run finished, in UTC.
@@ -51,6 +59,7 @@ Each run of the performance tests appends one JSON line to `perf-tests/results.j
 - `timings`: one entry per timing, named after the mark it ends at, holding the median, the 95th percentile (nearest rank: the value at rank ceil(n * 0.95) of the sorted measured runs) and the cold start in milliseconds.
 - `resources`: the resources the last run's Graft processes used, on Linux only (see "Resources" below).
 - `idleMemoryKb`: the memory in use once Graft was idle after the last run, which only the startup scenario records (see "Startup" below).
+- `longTasks`: how many tasks blocked the UI thread for longer than 50 ms during the last run (see "Long tasks" below). A line recorded before the field was kept has none.
 
 ## Resources
 
@@ -63,6 +72,8 @@ The startup scenario measures the time from Graft's process starting until the s
 ## Scroll smoothness
 
 Scroll smoothness is measured from the gaps between `requestAnimationFrame` callbacks: `frontend/src/lib/scroll-frames.ts` records the gaps over a period and returns them with the number of dropped frames, a dropped frame being a gap longer than 1.5 frames at the display's refresh rate. The web view has no API for the display's refresh rate, so the helper estimates the frame period as the middle gap of the measured ones: with frames mostly on time the middle gap is the refresh period.
+
+The scroll smoothness scenario drives the scroll with the `measure-scroll` remote control command: it scrolls a named element a named distance over a named duration, recording the frames the whole time, and returns the frame times, the number of dropped frames and how far the element scrolled. The scenario names the distance and the speed the scroll runs at as its constants. The command records the `scroll:started` and `scroll:measured` marks, so the run also times the scroll from its first frame to its last.
 
 ## Budgets
 

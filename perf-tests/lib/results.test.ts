@@ -134,6 +134,7 @@ describe("buildResultsLine", () => {
             runCount: 5,
             resources: undefined,
             idleMemoryKb: undefined,
+            longTasks: undefined,
         });
         expect(Object.keys(built.timings)).toEqual([
             "splash:shown",
@@ -166,6 +167,7 @@ describe("buildResultsLine", () => {
                 fileWatchers: 12,
             },
             idleMemoryKb: undefined,
+            longTasks: undefined,
         });
         expect(built.repoSize).toBe("large");
         expect(built.resources).toEqual({
@@ -194,8 +196,46 @@ describe("buildResultsLine", () => {
             runCount: 5,
             resources: undefined,
             idleMemoryKb: 250000,
+            longTasks: undefined,
         });
         expect(built.idleMemoryKb).toBe(250000);
+    });
+
+    test("holds the long task count when the scenario read it, and leaves it out when it did not", () => {
+        const records = [
+            record(0, "welcome:shown", 800),
+            record(1, "welcome:shown", 600),
+            record(2, "welcome:shown", 610),
+            record(3, "welcome:shown", 620),
+            record(4, "welcome:shown", 630),
+            record(5, "welcome:shown", 640),
+        ];
+        const withCount = buildResultsLine({
+            time: new Date("2026-12-19T00:00:00Z"),
+            commit: "abc123",
+            machine: "machine1",
+            scenario: "startup",
+            repoSize: "",
+            records,
+            runCount: 5,
+            resources: undefined,
+            idleMemoryKb: undefined,
+            longTasks: 7,
+        });
+        expect(withCount.longTasks).toBe(7);
+        const withoutCount = buildResultsLine({
+            time: new Date("2026-12-19T00:00:00Z"),
+            commit: "abc123",
+            machine: "machine1",
+            scenario: "startup",
+            repoSize: "",
+            records,
+            runCount: 5,
+            resources: undefined,
+            idleMemoryKb: undefined,
+            longTasks: undefined,
+        });
+        expect(withoutCount.longTasks).toBeUndefined();
     });
 });
 
@@ -411,7 +451,7 @@ describe("toResultsLine", () => {
         },
     };
 
-    test("returns the line with its time as a Date, and the repo size, the resources and the idle memory when the line has them", () => {
+    test("returns the line with its time as a Date, and the repo size, the resources, the idle memory and the long task count when the line has them", () => {
         const built = toResultsLine({
             ...valid,
             repoSize: "large",
@@ -421,6 +461,7 @@ describe("toResultsLine", () => {
                 fileWatchers: 3,
             },
             idleMemoryKb: 4000,
+            longTasks: 7,
         });
         expect(built?.time).toEqual(new Date("2026-12-19T00:00:00.000Z"));
         expect(built?.repoSize).toBe("large");
@@ -430,6 +471,7 @@ describe("toResultsLine", () => {
             fileWatchers: 3,
         });
         expect(built?.idleMemoryKb).toBe(4000);
+        expect(built?.longTasks).toBe(7);
     });
 
     test("returns undefined for values that are not results lines", () => {
@@ -469,6 +511,10 @@ describe("toResultsLine", () => {
         expect(toResultsLine({
             ...valid,
             idleMemoryKb: "4000",
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            longTasks: "7",
         })).toBeUndefined();
     });
 });
@@ -523,7 +569,7 @@ describe("runLineCommand", () => {
         "--timings-file", "timings.jsonl",
     ];
 
-    test("prints the results line as JSON, with the repo size, the resources and the idle memory when given", async () => {
+    test("prints the results line as JSON, with the repo size, the resources, the idle memory and the long task count when given", async () => {
         const io = makeIo({
             "timings.jsonl": timings,
         });
@@ -532,6 +578,7 @@ describe("runLineCommand", () => {
             "--repo-size", "small",
             "--resources", "{\"peakMemoryKb\":1000,\"cpuMs\":200,\"fileWatchers\":3}",
             "--idle-memory-kb", "4000",
+            "--long-tasks", "7",
         ], io);
         expect(exitCode).toBe(0);
         const printed = JSON.parse(io.lines[0]) as IResultsLine;
@@ -543,6 +590,7 @@ describe("runLineCommand", () => {
             fileWatchers: 3,
         });
         expect(printed.idleMemoryKb).toBe(4000);
+        expect(printed.longTasks).toBe(7);
         expect(printed.timings["splash:shown"].medianMs).toBe(320);
     });
 
@@ -556,9 +604,10 @@ describe("runLineCommand", () => {
         expect(printed.repoSize).toBeUndefined();
         expect(printed.resources).toBeUndefined();
         expect(printed.idleMemoryKb).toBeUndefined();
+        expect(printed.longTasks).toBeUndefined();
     });
 
-    test("exits with 2 for missing flags, a bad run count, bad resources and a bad idle memory", async () => {
+    test("exits with 2 for missing flags, a bad run count, bad resources, a bad idle memory and a bad long task count", async () => {
         const missing = makeIo({});
         expect(await runLineCommand(["line", "--scenario", "startup"], missing)).toBe(2);
         expect(missing.lines[0]).toContain("missing the flags");
@@ -591,6 +640,15 @@ describe("runLineCommand", () => {
             ...baseArgs.slice(1),
             "--idle-memory-kb", "lots",
         ], badIdle)).toBe(2);
+
+        const badLongTasks = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand([
+            ...baseArgs.slice(1),
+            "--long-tasks", "lots",
+        ], badLongTasks)).toBe(2);
+        expect(badLongTasks.lines[0]).toContain("--long-tasks lots is not a whole number of tasks");
     });
 
     test("exits with 1 for an unreadable timings file and for a file with bad or no records", async () => {

@@ -1,8 +1,8 @@
 //
 // The scroll smoothness measurement the performance tests use: records the gaps between the web
 // view's requestAnimationFrame callbacks over a period, and counts the frames the display dropped,
-// so a scenario can time how smoothly a page scrolls. No scenario uses it yet; the scroll
-// smoothness scenario, which comes with the features it scrolls, does.
+// so a scenario can time how smoothly a page scrolls. The scroll smoothness scenario uses it
+// through the measure-scroll test command.
 //
 
 //

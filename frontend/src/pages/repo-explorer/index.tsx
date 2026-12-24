@@ -38,6 +38,7 @@ import { filesInViewOrder } from "../../lib/file-list-view";
 import { openPaneIds } from "../../lib/pane-animation";
 import { IHorizontalEdges, panesShown, PanesShown, paneScrollTarget } from "../../lib/pane-scroll";
 import { PANE_LIMITS } from "../../lib/pane-widths";
+import { recordPerfMark } from "../../lib/perf-marks";
 import { browserKeyAction, explorerKeyAction } from "../../lib/browser-pane";
 import { openNewWindowOnRepo } from "../../lib/new-window";
 import { activePaneHasFileList, activatePane, branchLink, changeKey, changeKeysOf, closeChangeFilePane, closeCommitDetailsPane, closeFilePane, closeLinkPane, COMMIT_DETAILS_PATH, CHANGES_LINK, COMMITS_LINK, explorerStateAfterKey, findChange, followMovedChange, hasKeyModifier, hasSelectedText, initialRepoExplorerState, IRepoExplorerState, isCopyKey, isExplorerKey, isExplorerKeyTarget, isFileViewKey, isPaneCollapsed, isResizeHandleKey, keepListedChanges, keepMaximisedPaneShown, linkBranch, measurePageRowCount, selectChange, selectedItemText, selectFirstFile, selectCommit, selectFile, selectLink, tagLink, tagNameOfLink, targetPaneIndex, toggleCollapsedPane, toggleMaximise } from "../../lib/repo-explorer";
@@ -747,6 +748,11 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             }
             event.preventDefault();
             event.stopPropagation();
+            //
+            // The performance tests time the page's keys from here: the mark records that the page
+            // took the key, and the pane's own marks record what the key showed.
+            //
+            recordPerfMark("repo-explorer:key-pressed");
             const action = explorerKeyAction(explorer, event.key);
             if (action === "activate-browser") {
                 onBrowserActive(true);

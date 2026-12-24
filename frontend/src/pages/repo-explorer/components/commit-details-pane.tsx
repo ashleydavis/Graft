@@ -16,6 +16,7 @@ import { codeField, CopyTip, PinnableTooltip } from "../../../components/tooltip
 import { IChangedFile, ICommitDetails, readCommitDetails } from "../../../lib/commit-details";
 import { FileListView } from "../../../lib/file-list-view";
 import { paneWidthStyle } from "../../../lib/pane-widths";
+import { recordPerfMark } from "../../../lib/perf-marks";
 import { COMMIT_DETAILS_PATH } from "../../../lib/repo-explorer";
 import { isSearchApplied, matchingFiles } from "../../../lib/search";
 import { TreeGuide } from "../../../lib/tree-rows";
@@ -143,6 +144,17 @@ export function CommitDetailsPane({ repoPath, hash, selectedPath, openPath, isAc
             isCurrent = false;
         };
     }, [repoPath, hash]);
+
+    //
+    // Records the performance mark commit-details:files-shown each time the commit's details are
+    // read and drawn, so the performance tests can time how long selecting a commit takes to list
+    // its files.
+    //
+    useEffect(() => {
+        if (details !== undefined) {
+            recordPerfMark("commit-details:files-shown");
+        }
+    }, [details]);
 
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Commit details" title={`Commit ${hash.slice(0, 7)}`} paneDataId="commit-details-pane" isActive={isActive} onRestore={onToggleCollapse} />;
@@ -472,7 +484,10 @@ export function ChangedFileRow({ repoPath, file, isSelected, isOpen, onSelectFil
             aria-label={file.path}
             selected={isSelected}
             aria-current={isOpen ? "true" : undefined}
-            onClick={() => onSelectFile(file.path)}
+            onClick={() => {
+                recordPerfMark("commit-details:file-clicked");
+                onSelectFile(file.path);
+            }}
             className={`flex items-center gap-2 px-2 text-[length:var(--text-sm)] ${openRowClass(isOpen)}`}
             sx={filePathMenuRowStyle}
         >

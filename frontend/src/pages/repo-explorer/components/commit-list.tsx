@@ -240,9 +240,11 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 // columns do, each lined up with its column in
 // the rows and styled as the style guide's table header, so it stays in view as the list scrolls.
 // Over the badges' column, while it shows, it leaves a blank space of the same width. In test mode
-// it records the
-// performance mark commit-list:rows-shown when its first rows are on the page, which the
-// performance tests time.
+// it records the performance marks the performance tests time: commit-list:rows-shown when its
+// first rows are on the page, commit-list:page-loaded each time a page of commits is added,
+// commit-list:all-loaded once the last page has been read and drawn, and
+// commit-list:selection-shown once the selected commit's row is drawn. Clicking a row records
+// commit-list:commit-clicked.
 //
 export function CommitList({ commits, isSearching, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, columns, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -267,6 +269,27 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
         }
     }, [hasRows]);
 
+    //
+    // Records the performance mark commit-list:page-loaded each time a page of commits is added to
+    // the list, so the performance tests can time how long a set number of pages take to load on
+    // the large repo, whose 100,000 commits take far too many pages to load all of them.
+    //
+    useEffect(() => {
+        if (commits.length > 0) {
+            recordPerfMark("commit-list:page-loaded");
+        }
+    }, [commits.length]);
+
+    //
+    // Records the performance mark commit-list:all-loaded once the last page of commits has been
+    // read and drawn, so the performance tests can time how long the whole list takes to load.
+    //
+    useEffect(() => {
+        if (hasReadLastPage && !isLoading && error === undefined && commits.length > 0) {
+            recordPerfMark("commit-list:all-loaded");
+        }
+    }, [hasReadLastPage, isLoading, error, commits.length]);
+
     useEffect(() => {
         if (lastDrawnIndex === undefined) {
             return;
@@ -276,6 +299,11 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
         }
     }, [lastDrawnIndex, commits.length, isLoading, error]);
 
+    //
+    // Scrolls the selected commit's row into view, and records the performance mark
+    // commit-list:selection-shown once the selected row is drawn, so the performance tests can
+    // time how long a key press takes to show on the screen.
+    //
     useEffect(() => {
         const selectedIndex = commits.findIndex(commit => commit.hash === selectedHash);
         if (selectedIndex < 0) {
@@ -285,6 +313,7 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
             align: "auto",
             behavior: "auto",
         });
+        recordPerfMark("commit-list:selection-shown");
     }, [selectedHash]);
 
     return (
@@ -312,7 +341,10 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
                                 data-id={`commit-${commit.hash}`}
                                 selected={commit.hash === selectedHash}
                                 aria-current={isOpen ? "true" : undefined}
-                                onClick={() => onSelectCommit(commit.hash)}
+                                onClick={() => {
+                                    recordPerfMark("commit-list:commit-clicked");
+                                    onSelectCommit(commit.hash);
+                                }}
                                 className={`absolute left-0 top-0 flex h-[calc(var(--space-8)+var(--space-1))] w-full items-center gap-3 rounded-none px-3 py-0 ${openRowClass(isOpen)}`}
                                 style={{
                                     transform: `translateY(${row.start}px)`,

@@ -49,12 +49,13 @@ PERF_RESULTS_SCRIPT="$(dirname "${BASH_SOURCE[0]}")/check-results.ts"
 PERF_IDLE_SECONDS=5
 
 #
-# The resources and the idle memory of the last run, recorded by record_run_resources and
-# record_idle_memory and held for write_results_line to put in the results line. Empty until a
-# scenario records them.
+# The resources, the idle memory and the long task count of the last run, recorded by
+# record_run_resources, record_idle_memory and record_long_tasks and held for write_results_line
+# to put in the results line. Empty until a scenario records them.
 #
 PERF_RESOURCES_JSON=""
 PERF_IDLE_MEMORY_KB=""
+PERF_LONG_TASKS=""
 
 #
 # Fails the scenario with the message, for a broken invariant: a bug in the performance tests.
@@ -149,6 +150,8 @@ wait_for_mark() {
     local waited=0
     local answer
     local time
+    local ok
+    local error
     while [ "$waited" -lt "$PERF_MARK_WAIT_TENTHS" ]; do
         #
         # A Graft that has ended returns no result, so the scenario fails at once with its log
@@ -159,7 +162,23 @@ wait_for_mark() {
             fail "Graft ended before it recorded the performance mark $1"
         fi
         answer="$(control '{"command":"perf-marks"}')"
-        [ "$(printf '%s' "$answer" | jq -r '.ok')" = "true" ] || fail "the perf-marks command failed: $answer"
+        ok="$(printf '%s' "$answer" | jq -r '.ok')"
+        if [ "$ok" != "true" ]; then
+            error="$(printf '%s' "$answer" | jq -r '.error // ""')"
+            #
+            # UiDidNotAnswer means the UI thread is busy, so the web view has not returned a result
+            # yet: a heavy draw, such as the changes pane listing many files, keeps it from
+            # returning one. The marks are recorded once the busy period ends and the timing is
+            # from the marks' own times, so keep waiting rather than failing. Any other failure
+            # ends the scenario.
+            #
+            if [ "$error" != "UiDidNotAnswer" ]; then
+                fail "the perf-marks command failed: $answer"
+            fi
+            sleep 0.1
+            waited=$((waited + 1))
+            continue
+        fi
         printf '%s' "$answer" | jq -c '.value | fromjson | .[]' >> "$PERF_MARKS_FILE"
         time="$(jq -r --arg name "$1" 'select(.name == $name) | .epochMs' "$PERF_MARKS_FILE" | tail -n 1)"
         if [ -n "$time" ]; then
@@ -171,6 +190,122 @@ wait_for_mark() {
         waited=$((waited + 1))
     done
     fail "Graft never recorded the performance mark $1"
+}
+
+#
+# Scrolls the scrolling element with the data-id to the end of its content and polls for marks,
+# until a mark with the name has been recorded at least the count times, then prints the time of
+# the recording at that count, in milliseconds since the Unix epoch. Graft reads the commit list a
+# page at a time as the list scrolls, so a scenario that loads the whole list scrolls it to its
+# end over and over while it waits. Each poll only reads marks Graft has already recorded, so the
+# polling does not change the time.
+# Usage: wait_for_mark_while_scrolling <data-id> <mark-name> <count>
+#
+wait_for_mark_while_scrolling() {
+    [ -n "$1" ] || fail_perf_assertion "wait_for_mark_while_scrolling was given no data-id"
+    [ -n "$2" ] || fail_perf_assertion "wait_for_mark_while_scrolling was given no mark name"
+    [[ "$3" =~ ^[0-9]+$ ]] || fail_perf_assertion "wait_for_mark_while_scrolling was given the count $3, which is not a whole number"
+    [ "$3" -ge 1 ] || fail_perf_assertion "wait_for_mark_while_scrolling was given the count $3, which is not positive"
+    local waited=0
+    local answer
+    local count
+    local time
+    local ok
+    local error
+    while [ "$waited" -lt "$PERF_MARK_WAIT_TENTHS" ]; do
+        #
+        # A Graft that has ended returns no result, so the scenario fails at once with its log
+        # instead of waiting for each command to time out.
+        #
+        if ! ziggy_platform_process_alive "$ZIGGY_TEST_DIR"; then
+            cat "$ZIGGY_TEST_DIR/app.log" >&2
+            fail "Graft ended before it recorded the performance mark $2 $3 times"
+        fi
+        scroll_to_end "$1"
+        answer="$(control '{"command":"perf-marks"}')"
+        ok="$(printf '%s' "$answer" | jq -r '.ok')"
+        if [ "$ok" != "true" ]; then
+            error="$(printf '%s' "$answer" | jq -r '.error // ""')"
+            #
+            # UiDidNotAnswer means the UI thread is busy, so the web view has not returned a result
+            # yet: a heavy draw keeps it from returning one. The marks are recorded once the busy
+            # period ends and the timing is from the marks' own times, so keep waiting rather than
+            # failing. Any other failure ends the scenario.
+            #
+            if [ "$error" != "UiDidNotAnswer" ]; then
+                fail "the perf-marks command failed: $answer"
+            fi
+            sleep 0.1
+            waited=$((waited + 1))
+            continue
+        fi
+        printf '%s' "$answer" | jq -c '.value | fromjson | .[]' >> "$PERF_MARKS_FILE"
+        count="$(jq -r --arg name "$2" 'select(.name == $name) | .epochMs' "$PERF_MARKS_FILE" | wc -l)"
+        [[ "$count" =~ ^[0-9]+$ ]] || fail_perf_assertion "the mark count $count is not a number"
+        if [ "$count" -ge "$3" ]; then
+            time="$(jq -r --arg name "$2" 'select(.name == $name) | .epochMs' "$PERF_MARKS_FILE" | sed -n "${3}p")"
+            [[ "$time" =~ ^[0-9]+(\.[0-9]+)?$ ]] || fail_perf_assertion "the mark $2 has the time $time, which is not a number of milliseconds"
+            printf '%s\n' "$time"
+            return 0
+        fi
+        sleep 0.1
+        waited=$((waited + 1))
+    done
+    fail "Graft never recorded the performance mark $2 $3 times"
+}
+
+#
+# Presses a key on the element with the data-id, as the key-down test command does: dispatches a
+# keydown event for the key on the element, from where it bubbles up to the page's own key
+# handling. Prints what the page did with the key: "prevented" when a listener kept the key from
+# doing anything else, as Graft does with a key it handles, and "not prevented" when the key went
+# on to its default.
+# Usage: send_key_down <data-id> <key>
+#
+send_key_down() {
+    [ -n "$1" ] || fail_perf_assertion "send_key_down was given no data-id"
+    [ -n "$2" ] || fail_perf_assertion "send_key_down was given no key"
+    local answer
+    # The key and the data-id reach jq through the environment, not jq's command line, so any
+    # character in them is sent as it is, as press_key's key does.
+    answer="$(control "$(KEY_DATA_ID="$1" KEY_KEY="$2" jq -nc '{command: "key-down", dataId: env.KEY_DATA_ID, key: env.KEY_KEY}')")"
+    [ "$(printf '%s' "$answer" | jq -r '.ok')" = "true" ] || fail "pressing $2 on $1 failed: $answer"
+    printf '%s' "$answer" | jq -r '.value'
+}
+
+#
+# Drops every mark recorded so far in this run, from Graft and from the marks file, so the next
+# wait_for_mark waits for a mark recorded after this call. A scenario that performs the same
+# action twice in one run, such as opening a repo and then switching to another, uses it between
+# the two, because a mark of the same name recorded twice would otherwise read as the first one.
+# Usage: drop_marks
+#
+drop_marks() {
+    local answer
+    answer="$(control '{"command":"perf-marks"}')"
+    [ "$(printf '%s' "$answer" | jq -r '.ok')" = "true" ] || fail "the perf-marks command failed: $answer"
+    : > "$PERF_MARKS_FILE"
+}
+
+#
+# Reads the number of tasks that blocked the UI thread for longer than 50 ms since the last
+# reading, and the method the web view counted them with, with the long-tasks command, and prints
+# a line saying both for the run's log. The scenario calls it before the app stops, on the run
+# whose count the results line records.
+# Usage: record_long_tasks
+#
+record_long_tasks() {
+    local answer
+    answer="$(control '{"command":"long-tasks"}')"
+    [ "$(printf '%s' "$answer" | jq -r '.ok')" = "true" ] || fail "the long-tasks command failed: $answer"
+    local report
+    report="$(printf '%s' "$answer" | jq -r '.value')"
+    local count method
+    count="$(printf '%s' "$report" | jq -r '.count')"
+    method="$(printf '%s' "$report" | jq -r '.method')"
+    [[ "$count" =~ ^[0-9]+$ ]] || fail_perf_assertion "the long task count $count is not a whole number"
+    PERF_LONG_TASKS="$count"
+    echo "The last run's UI thread had $count tasks that blocked it for longer than 50 ms, counted by the $method method."
 }
 
 #
@@ -339,6 +474,9 @@ write_results_line() {
     if [ -n "$PERF_IDLE_MEMORY_KB" ]; then
         args+=(--idle-memory-kb "$PERF_IDLE_MEMORY_KB")
     fi
+    if [ -n "$PERF_LONG_TASKS" ]; then
+        args+=(--long-tasks "$PERF_LONG_TASKS")
+    fi
     local line
     line="$(bun "$PERF_RESULTS_SCRIPT" "${args[@]}")" || fail "the results module could not build the results line of $SCENARIO_NAME"
     [ -n "$line" ] || fail_perf_assertion "the results module printed no results line for $SCENARIO_NAME"
@@ -346,4 +484,5 @@ write_results_line() {
     : > "$PERF_TIMINGS_FILE"
     PERF_RESOURCES_JSON=""
     PERF_IDLE_MEMORY_KB=""
+    PERF_LONG_TASKS=""
 }

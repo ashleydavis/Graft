@@ -27,6 +27,7 @@ import { activePaneClasses } from "../../../../pages/repo-explorer/components/ac
 import { changeRowCount, ChangesPane, changesSummary, matchingChanges, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { fakeSearchMode } from "../../../fake-search-mode";
+import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
 //
 // A working tree with a modified file and an untracked file unstaged, a deleted file staged, and
@@ -84,10 +85,10 @@ interface IRenderOptions {
 }
 
 //
-// Renders the pane with the options.
+// The props of the pane rendered with the options.
 //
-function renderPane(options: IRenderOptions): void {
-    render(createElement(ChangesPane, {
+function paneProps(options: IRenderOptions): Parameters<typeof ChangesPane>[0] {
+    return {
         repoPath: "/repo",
         changes: options.changes,
         error: options.error,
@@ -112,7 +113,14 @@ function renderPane(options: IRenderOptions): void {
         search: fakeSearchMode(undefined),
         view: options.view ?? "paths",
         onChangeView: options.onChangeView ?? jest.fn(),
-    }));
+    };
+}
+
+//
+// Renders the pane with the options.
+//
+function renderPane(options: IRenderOptions): void {
+    render(createElement(ChangesPane, paneProps(options)));
 }
 
 //
@@ -772,5 +780,68 @@ describe("ChangesPane file views", () => {
         fireEvent.click(elementWithDataId("changes-config"));
         fireEvent.click(screen.getByLabelText("Full paths"));
         expect(onChangeView).toHaveBeenCalledWith("paths");
+    });
+});
+
+describe("ChangesPane performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records changes-pane:lists-shown once the lists are drawn with the changes they first read, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const { rerender } = render(createElement(ChangesPane, paneProps({
+            changes: undefined,
+        })));
+        expect(fake.marks.map(mark => mark.name)).not.toContain("changes-pane:lists-shown");
+        rerender(createElement(ChangesPane, paneProps({
+            changes,
+        })));
+        expect(fake.marks.map(mark => mark.name)).toContain("changes-pane:lists-shown");
+    });
+
+    test("records changes-pane:lists-updated each time the lists are drawn again with changes read afresh, and lists-shown again after the changes go away, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const { rerender } = render(createElement(ChangesPane, paneProps({
+            changes,
+        })));
+        expect(fake.marks.map(mark => mark.name)).toContain("changes-pane:lists-shown");
+        //
+        // A read afresh gives the pane a new changes object, as a stage or an unstage does.
+        //
+        rerender(createElement(ChangesPane, paneProps({
+            changes: {
+                unstaged: [...changes.unstaged],
+                staged: [...changes.staged],
+            },
+        })));
+        expect(fake.marks.map(mark => mark.name)).toContain("changes-pane:lists-updated");
+        //
+        // Closing the pane takes the changes away, and opening it on them again shows the lists
+        // for the first time.
+        //
+        rerender(createElement(ChangesPane, paneProps({
+            changes: undefined,
+        })));
+        rerender(createElement(ChangesPane, paneProps({
+            changes: {
+                unstaged: [...changes.unstaged],
+                staged: [...changes.staged],
+            },
+        })));
+        const shownCount = fake.marks.filter(mark => mark.name === "changes-pane:lists-shown").length;
+        expect(shownCount).toBe(2);
+    });
+
+    test("records changes-pane:stage-clicked when a row's stage button is clicked, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const onToggleStaged = jest.fn();
+        renderPane({
+            changes,
+            onToggleStaged,
+        });
+        fireEvent.click(elementWithDataId("stage-notes.txt"));
+        expect(fake.marks.map(mark => mark.name)).toContain("changes-pane:stage-clicked");
+        expect(onToggleStaged).toHaveBeenCalledWith(changes.unstaged[0], false);
     });
 });

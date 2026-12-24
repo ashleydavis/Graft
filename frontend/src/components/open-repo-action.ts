@@ -7,6 +7,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { openPage } from "../lib/navigation";
 import { openPickedRepo, openRepoActionName } from "../lib/open-repo";
+import { recordPerfMark } from "../lib/perf-marks";
 import { openRepoAtRoot } from "../lib/repo-root";
 import { useRepo } from "./repo-context";
 import { useToasts } from "./toasts";
@@ -25,10 +26,19 @@ export function useOpenRepoAction(): void {
     const { openRepo } = useRepo();
     const { showError } = useToasts();
     useEffect(() => {
-        window.ziggy.registerAction(openRepoActionName, () => openPickedRepo(pickedRepoPath => openRepoAtRoot(pickedRepoPath, repoPath => {
-            openRepo(repoPath);
-            openPage(navigate, "/repo-explorer");
-        }, showError)));
+        window.ziggy.registerAction(openRepoActionName, () => {
+            //
+            // The performance tests time opening another repo from here: the mark records that the
+            // user chose Open repo, before the folder picker shows and the repo opens in place of
+            // the one open before. The welcome page's Open repo button runs this action too, so
+            // the mark is recorded there as well.
+            //
+            recordPerfMark("open-repo:action-clicked");
+            openPickedRepo(pickedRepoPath => openRepoAtRoot(pickedRepoPath, repoPath => {
+                openRepo(repoPath);
+                openPage(navigate, "/repo-explorer");
+            }, showError));
+        });
         return () => {
             window.ziggy.removeAction(openRepoActionName);
         };

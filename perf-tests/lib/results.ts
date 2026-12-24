@@ -58,6 +58,10 @@ export interface IResultsLine {
     timings: Record<string, ITimingSummary>;
     resources?: IResources;
     idleMemoryKb?: number;
+
+    // How many tasks blocked the UI thread for longer than 50 ms during the last run, counted
+    // through the long-tasks test command. A line recorded before the field was kept has none.
+    longTasks?: number;
 }
 
 //
@@ -83,6 +87,10 @@ export interface IResultsLineInput {
     runCount: number;
     resources: IResources | undefined;
     idleMemoryKb: number | undefined;
+
+    // How many tasks blocked the UI thread for longer than 50 ms during the last run, or undefined
+    // when the scenario did not read the count.
+    longTasks: number | undefined;
 }
 
 //
@@ -138,6 +146,9 @@ export function buildResultsLine(input: IResultsLineInput): IResultsLine {
     }
     if (input.idleMemoryKb !== undefined) {
         line.idleMemoryKb = input.idleMemoryKb;
+    }
+    if (input.longTasks !== undefined) {
+        line.longTasks = input.longTasks;
     }
     return line;
 }
@@ -380,6 +391,12 @@ export function toResultsLine(value: unknown): IResultsLine | undefined {
         }
         line.idleMemoryKb = value.idleMemoryKb;
     }
+    if (value.longTasks !== undefined) {
+        if (typeof value.longTasks !== "number") {
+            return undefined;
+        }
+        line.longTasks = value.longTasks;
+    }
     return line;
 }
 
@@ -441,6 +458,16 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
         }
         idleMemoryKb = parsed;
     }
+    let longTasks: number | undefined;
+    const longTasksText = flagValue(args, "long-tasks");
+    if (longTasksText !== undefined) {
+        const parsed = Number.parseInt(longTasksText, 10);
+        if (!Number.isInteger(parsed) || parsed < 0) {
+            io.writeLine(`The line command's --long-tasks ${longTasksText} is not a whole number of tasks.`);
+            return 2;
+        }
+        longTasks = parsed;
+    }
     const timingsFile = flags["timings-file"];
     let timingsText: string;
     try {
@@ -464,6 +491,7 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
         runCount: runCount,
         resources: resources,
         idleMemoryKb: idleMemoryKb,
+        longTasks: longTasks,
     });
     io.writeLine(JSON.stringify(line));
     return 0;
@@ -613,7 +641,7 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
 //
 export async function cliMain(argv: string[], io: ICliIo): Promise<number> {
     if (argv.length === 0) {
-        io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--resources <json>] [--idle-memory-kb <kb>]");
+        io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--resources <json>] [--idle-memory-kb <kb>] [--long-tasks <count>]");
         io.writeLine("       check-results.ts check --where <id> --results-file <path> --budgets-file <path> --scenarios <names>");
         return 2;
     }

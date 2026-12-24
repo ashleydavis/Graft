@@ -4,13 +4,15 @@
 // a result is turned into JSON. The type command is also performed on a text box React controls,
 // to check React sees the typed value. The width command reads an element's width in whole pixels.
 // The run-task command queues a task on a fake window.ziggy. The perf-marks command is performed on
-// a fake of window.performance.
+// a fake of window.performance. The measure-scroll command scrolls a fake element over frames the
+// test delivers itself, and returns the frame times and dropped frames with the marks it records.
 //
 
 import { render } from "@testing-library/react";
 import { ChangeEvent, createElement } from "react";
 import type { ITaskCompletedEvent, ITaskResult } from "ziggy";
-import { elementInsideResult, elementInViewResult, elementWidthResult, IBounds, IElementFinder, IFoundElement, performTestCommand, runTaskCommand, testResultToJson } from "../../lib/test-commands";
+import { elementInsideResult, elementInViewResult, elementWidthResult, IBounds, IElementFinder, IFoundElement, ITestResult, measureScrollCommand, performTestCommand, runTaskCommand, testResultToJson } from "../../lib/test-commands";
+import { IFrameWindow } from "../../lib/scroll-frames";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../fake-ziggy";
 import { FAKE_MARK_STEP_MS, installFakePerformance, leaveTestMode } from "../fake-performance";
 import { recordPerfMark } from "../../lib/perf-marks";
@@ -850,5 +852,179 @@ describe("performTestCommand perf-marks", () => {
             ok: true,
             value: "[]",
         });
+    });
+});
+
+//
+// A fake window whose animation frames the test delivers itself, holding every callback scheduled
+// for the frame, because the measure-scroll command schedules its scroll and the frame measurement
+// on the same window.
+//
+interface IFakeScrollWindow extends IFrameWindow {
+    // Delivers one animation frame to every callback scheduled for it.
+    deliver(timeMs: number): void;
+
+    // Fires the guard timer the frame measurement sets.
+    fireGuard(): void;
+}
+
+//
+// Builds the fake window.
+//
+function makeFakeScrollWindow(): IFakeScrollWindow {
+    let pendingFrames: ((timeMs: number) => void)[] = [];
+    let guardCallback: (() => void) | undefined;
+    const fake: IFakeScrollWindow = {
+        requestAnimationFrame(callback: (timeMs: number) => void): number {
+            pendingFrames.push(callback);
+            return pendingFrames.length;
+        },
+        setTimeout(callback: () => void): number {
+            guardCallback = callback;
+            return 2;
+        },
+        clearTimeout(): void {
+            guardCallback = undefined;
+        },
+        deliver(timeMs: number): void {
+            const callbacks = pendingFrames;
+            pendingFrames = [];
+            for (const callback of callbacks) {
+                callback(timeMs);
+            }
+        },
+        fireGuard(): void {
+            expect(guardCallback).not.toBeUndefined();
+            guardCallback?.();
+        },
+    };
+    return fake;
+}
+
+describe("measureScrollCommand", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("fails for a command with no dataId, a missing element, no distance or duration, or one that is not positive", () => {
+        const fake = makeFakeScrollWindow();
+        const finder = makeFinder(makeElement("", undefined));
+        let result: ITestResult | undefined;
+        const onResult = (given: ITestResult): void => {
+            result = given;
+        };
+        measureScrollCommand(fake, finder, {
+            command: "measure-scroll",
+        }, onResult);
+        expect(result).toEqual({
+            ok: false,
+            error: "The measure-scroll command needs a dataId.",
+        });
+        measureScrollCommand(fake, finder, {
+            command: "measure-scroll",
+            dataId: "missing",
+            distancePx: 100,
+            durationMs: 100,
+        }, onResult);
+        expect(result).toEqual({
+            ok: false,
+            error: "No element has the data-id missing.",
+        });
+        measureScrollCommand(fake, finder, {
+            command: "measure-scroll",
+            dataId: "target",
+        }, onResult);
+        expect(result).toEqual({
+            ok: false,
+            error: "The measure-scroll command needs distancePx and durationMs.",
+        });
+        measureScrollCommand(fake, finder, {
+            command: "measure-scroll",
+            dataId: "target",
+            distancePx: 0,
+            durationMs: 100,
+        }, onResult);
+        expect(result).toEqual({
+            ok: false,
+            error: "The measure-scroll command's distance 0 and duration 100 must both be positive.",
+        });
+    });
+
+    test("scrolls the element the distance over the duration, records the frames and returns the measurement with the marks, in test mode", async () => {
+        const fakePerformance = installFakePerformance(true);
+        const fake = makeFakeScrollWindow();
+        const element = makeElement("", undefined);
+        const finder = makeFinder(element);
+        let result: ITestResult | undefined;
+        measureScrollCommand(fake, finder, {
+            command: "measure-scroll",
+            dataId: "target",
+            distancePx: 100,
+            durationMs: 100,
+        }, given => {
+            result = given;
+        });
+        expect(fakePerformance.marks.map(mark => mark.name)).toEqual([
+            "scroll:started",
+        ]);
+        //
+        // The scroll moves a step each frame, in step with the clock, until the duration has
+        // passed: ten frames of 10 milliseconds each.
+        //
+        fake.deliver(0);
+        for (let timeMs = 10; timeMs <= 100; timeMs += 10) {
+            fake.deliver(timeMs);
+        }
+        expect(element.scrollTop).toBe(100);
+        //
+        // The measurement's result is sent from a promise callback, so the microtask queue is
+        // flushed before it is read.
+        //
+        await Promise.resolve();
+        expect(result).toEqual({
+            ok: true,
+            value: JSON.stringify({
+                frameTimesMs: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+                droppedFrames: 0,
+                scrolledPx: 100,
+            }),
+        });
+        expect(fakePerformance.marks.map(mark => mark.name)).toEqual([
+            "scroll:started",
+            "scroll:measured",
+        ]);
+    });
+
+    test("ends the measurement with the frames it got when the frames stop, before the scroll's duration ends", async () => {
+        installFakePerformance(true);
+        const fake = makeFakeScrollWindow();
+        const element = makeElement("", undefined);
+        const finder = makeFinder(element);
+        let result: ITestResult | undefined;
+        measureScrollCommand(fake, finder, {
+            command: "measure-scroll",
+            dataId: "target",
+            distancePx: 100,
+            durationMs: 100,
+        }, given => {
+            result = given;
+        });
+        //
+        // Two frames, then the frames stop and the guard timer fires: the measurement ends with
+        // the one gap it got and the scroll stops where it is.
+        //
+        fake.deliver(0);
+        fake.deliver(10);
+        fake.fireGuard();
+        await Promise.resolve();
+        expect(result).toEqual({
+            ok: true,
+            value: JSON.stringify({
+                frameTimesMs: [10],
+                droppedFrames: 0,
+                scrolledPx: 10,
+            }),
+        });
+        expect(element.scrollTop).toBe(10);
     });
 });

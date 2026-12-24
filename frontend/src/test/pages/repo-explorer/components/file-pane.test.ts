@@ -21,6 +21,7 @@ import { activeFlatPaneClasses } from "../../../../pages/repo-explorer/component
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { FilePane } from "../../../../pages/repo-explorer/components/file-pane";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
+import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 import { ToastProvider } from "../../../../components/toasts";
 
 //
@@ -446,5 +447,20 @@ describe("FilePane collapse", () => {
         expect(document.querySelector("[data-id=\"file-pane-strip-title\"]")?.textContent).toBe("setup.md");
         fireEvent.click(screen.getByLabelText("Restore file diff"));
         expect(onToggleCollapse).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("FilePane performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records file-pane:diff-shown once the diff is read and drawn, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const ziggy = installFakeTaskZiggy();
+        renderPane(jest.fn(), false);
+        expect(fake.marks.map(mark => mark.name)).not.toContain("file-pane:diff-shown");
+        completeTask(ziggy, diffResult("--- a/notes.txt\n+++ b/notes.txt\n@@ -1 +1 @@\n-old\n+new\n"));
+        expect(fake.marks.map(mark => mark.name)).toContain("file-pane:diff-shown");
     });
 });

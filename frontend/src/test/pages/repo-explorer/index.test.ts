@@ -88,6 +88,7 @@ import { activeFlatPaneClasses, activePaneClasses } from "../../../pages/repo-ex
 import { openRowClasses } from "../../../pages/repo-explorer/components/commit-list";
 import { IFakeListLayout, installFakeListLayout } from "../../fake-list-layout";
 import { makeFakeMediaQuery } from "../../fake-media-query";
+import { installFakePerformance, leaveTestMode } from "../../fake-performance";
 import { boxOfWidth } from "../../fake-box";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../fake-ziggy";
 import { RepoOpener } from "../../repo-opener";
@@ -4801,5 +4802,24 @@ describe("RepoExplorerPage file list views", () => {
             });
         }
         expect((ziggy.setState as jest.Mock).mock.calls).toEqual([]);
+    });
+});
+
+describe("repo explorer page performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records repo-explorer:key-pressed each time the page takes a key, in test mode", async () => {
+        const fake = installFakePerformance(true);
+        const ziggy = installFakeTaskZiggy();
+        //
+        // Down and Enter open the commit pane, each taken by the page, so the mark is recorded
+        // for each of them.
+        //
+        await listTwoCommits(ziggy);
+        expect(fake.marks.filter(mark => mark.name === "repo-explorer:key-pressed")).toHaveLength(2);
+        pressKey("ArrowDown");
+        expect(fake.marks.filter(mark => mark.name === "repo-explorer:key-pressed")).toHaveLength(3);
     });
 });

@@ -16,6 +16,7 @@ import { TreeGuides } from "../../../components/tree-guides";
 import { canCommit, commitButtonText, commitTip } from "../../../lib/commit";
 import { FileListView } from "../../../lib/file-list-view";
 import { paneWidthStyle } from "../../../lib/pane-widths";
+import { recordPerfMark } from "../../../lib/perf-marks";
 import { changeKey, changeKeyPath } from "../../../lib/repo-explorer";
 import { isSearchApplied, matchingFiles } from "../../../lib/search";
 import { TreeGuide } from "../../../lib/tree-rows";
@@ -120,9 +121,35 @@ export interface IChangesPaneProps {
 // restore it, and close it. Its border is in the style guide's active pane colour while the pane is
 // active. The page's AnimatedPane column animates it as it opens and closes. The commit section sits at the bottom of the card, under the lists, as
 // the style guide's Commit pane sits under its Changes pane. While it is collapsed it draws the
-// strip with "Changes" down it in its place.
+// strip with "Changes" down it in its place. In test mode it records the performance marks the
+// performance tests time: changes-pane:lists-shown once the lists are drawn with the changes they
+// first read, changes-pane:lists-updated each time the lists are drawn again with changes read
+// afresh, and changes-pane:stage-clicked when a row's stage or unstage button is clicked.
 //
 export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onSelectChange, onToggleStaged, commitSummary, commitDescription, isCommitting, onCommitSummaryChange, onCommitDescriptionChange, onCommit, onCancelCommit, onClose, width, search, view, onChangeView }: IChangesPaneProps): JSX.Element {
+    //
+    // Records the performance marks the performance tests time: changes-pane:lists-shown once the
+    // lists are drawn with the changes they first read, and changes-pane:lists-updated each time
+    // the lists are drawn again with changes read afresh, as after a stage or an unstage. The
+    // two moments have their own marks, because a results line holds one summary per timing. The
+    // record starts again when the changes go away, as closing the pane does, so the lists show
+    // for the first time again when the pane opens on them afresh.
+    //
+    const listsWereShownRef = useRef(false);
+    useEffect(() => {
+        if (changes === undefined) {
+            listsWereShownRef.current = false;
+            return;
+        }
+        if (listsWereShownRef.current) {
+            recordPerfMark("changes-pane:lists-updated");
+        }
+        else {
+            listsWereShownRef.current = true;
+            recordPerfMark("changes-pane:lists-shown");
+        }
+    }, [changes]);
+
     if (isCollapsed) {
         return <CollapsedStrip paneLabel="Changes" title="Changes" paneDataId="changes-pane" isActive={isActive} onRestore={onToggleCollapse} />;
     }
@@ -499,6 +526,7 @@ export function StageButton({ path, isStaged, onClick }: IStageButtonProps): JSX
                 size="small"
                 onClick={event => {
                     event.stopPropagation();
+                    recordPerfMark("changes-pane:stage-clicked");
                     onClick();
                 }}
                 className={`h-[calc(var(--icon-md)*0.85+var(--space-2))] w-[calc(var(--icon-md)*0.85+var(--space-2))] flex-none rounded-[var(--radius-sm)] p-0 text-[length:calc(var(--icon-md)*0.85)] ${classes}`}

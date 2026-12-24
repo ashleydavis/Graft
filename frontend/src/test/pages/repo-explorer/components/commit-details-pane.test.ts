@@ -31,6 +31,7 @@ import { openRowClasses } from "../../../../pages/repo-explorer/components/commi
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
 import { ToastProvider } from "../../../../components/toasts";
 import { fakeSearchMode } from "../../../fake-search-mode";
+import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
 //
 // Where the tests place the pane's scrolling area and each changed file's row, by data-id, in
@@ -794,5 +795,31 @@ describe("CommitDetailsPane file views", () => {
         fireEvent.click(elementWithDataId("commit-details-config"));
         fireEvent.click(screen.getByLabelText("Full paths"));
         expect(onChangeView).toHaveBeenCalledWith("paths");
+    });
+});
+
+describe("CommitDetailsPane performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    test("records commit-details:files-shown once the commit's files are listed, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const ziggy = installFakeTaskZiggy();
+        renderPane(undefined, jest.fn(), jest.fn(), false, jest.fn());
+        expect(fake.marks.map(mark => mark.name)).not.toContain("commit-details:files-shown");
+        completeTask(ziggy, succeededResult([], ""));
+        expect(fake.marks.map(mark => mark.name)).toContain("commit-details:files-shown");
+    });
+
+    test("records commit-details:file-clicked when a changed file's row is clicked, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const ziggy = installFakeTaskZiggy();
+        const onSelectFile = jest.fn();
+        renderPane(undefined, onSelectFile, jest.fn(), false, jest.fn());
+        completeTask(ziggy, succeededResult([], ""));
+        fireEvent.click(elementWithDataId("changed-file-notes.txt"));
+        expect(fake.marks.map(mark => mark.name)).toContain("commit-details:file-clicked");
+        expect(onSelectFile).toHaveBeenCalledWith("notes.txt");
     });
 });

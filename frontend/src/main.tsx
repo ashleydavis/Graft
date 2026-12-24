@@ -11,9 +11,10 @@ import { createRoot } from "react-dom/client";
 import { AppLayout } from "./components/app-layout";
 import { AppTheme, systemDarkQuery } from "./components/app-theme";
 import { RepoProvider } from "./components/repo-context";
+import { startLongTaskCounting, takeLongTaskResult } from "./lib/long-tasks";
 import { recordPerfMark } from "./lib/perf-marks";
 import { IDocumentLike, installSplashScreen } from "./lib/splash";
-import { ITestCommand, ITestResult, performTestCommand, runTaskCommand, testResultToJson } from "./lib/test-commands";
+import { ITestCommand, ITestResult, measureScrollCommand, performTestCommand, runTaskCommand, testResultToJson } from "./lib/test-commands";
 import { AboutPage } from "./pages/about";
 import { RepoExplorerPage } from "./pages/repo-explorer";
 import { HelpPage } from "./pages/help";
@@ -139,6 +140,11 @@ export function showSplashScreen(page: IDocumentLike | Document): void {
 //
 export function listenForTestCommands(search: string, page: Document): void {
     if (new URLSearchParams(search).get("testMode") === "1") {
+        //
+        // The tasks that block the UI thread are counted from now on, so every performance run
+        // can report how much of it kept the page from drawing.
+        //
+        const longTaskCounter = startLongTaskCounting(window);
         window.ziggy.onTestCommand<ITestCommand>(event => {
             function sendResult(result: ITestResult): void {
                 window.ziggy.sendTestResult(event.requestId, testResultToJson(result))
@@ -147,16 +153,26 @@ export function listenForTestCommands(search: string, page: Document): void {
                     });
             }
 
-            if (event.command.command === "run-task") {
-                // The task ends after this callback returns, so its result is sent when it ends.
-                runTaskCommand(`run-task-${event.requestId}`, event.command, sendResult);
-                return;
-            }
             const finder = {
                 find: (dataId: string) => page.querySelector<HTMLElement>(`[data-id="${dataId}"]`),
                 windowWidth: window.innerWidth,
                 windowHeight: window.innerHeight,
             };
+            if (event.command.command === "run-task") {
+                // The task ends after this callback returns, so its result is sent when it ends.
+                runTaskCommand(`run-task-${event.requestId}`, event.command, sendResult);
+                return;
+            }
+            if (event.command.command === "long-tasks") {
+                sendResult(takeLongTaskResult(longTaskCounter));
+                return;
+            }
+            if (event.command.command === "measure-scroll") {
+                // The scroll and its measurement end after this callback returns, so the result
+                // is sent once the scroll has ended.
+                measureScrollCommand(window, finder, event.command, sendResult);
+                return;
+            }
             sendResult(performTestCommand(finder, event.command));
         });
         window.ziggy.testUiReady();
