@@ -400,6 +400,16 @@ export const graftComponents: Components<Omit<Theme, "components">> = {
                 // Room above and below keeps a column of switches apart.
                 //
                 margin: "var(--space-1) var(--space-2) var(--space-1) var(--space-1)",
+                //
+                // The thumb's inset from the track's edge, which keeps the thumb centred in the
+                // track in both states. It sits on the root because MaterialUI's size variants set
+                // the switchBase padding through a rule that reaches into the root, and a rule on
+                // the root wins that contest, so the inset holds for every switch whatever size it
+                // is asked for.
+                //
+                "& .MuiSwitch-switchBase": {
+                    padding: "2px",
+                },
                 "& .MuiSwitch-switchBase.Mui-focusVisible .MuiSwitch-thumb": {
                     outline: "var(--focus-ring-width) solid var(--color-focus)",
                     outlineOffset: "var(--focus-ring-offset)",
@@ -426,7 +436,6 @@ export const graftComponents: Components<Omit<Theme, "components">> = {
                 boxShadow: "none",
             },
             switchBase: {
-                padding: "2px",
                 "&.Mui-checked": {
                     transform: "translateX(16px)",
                 },
