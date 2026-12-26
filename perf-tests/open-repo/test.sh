@@ -58,6 +58,7 @@ for size in small medium large; do
             record_run_resources
             record_long_tasks
         fi
+        record_backend_timings "$run"
         stop_measured_app
     done
     write_results_line "$size"

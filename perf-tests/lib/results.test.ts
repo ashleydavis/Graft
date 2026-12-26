@@ -7,8 +7,8 @@
 // command line parses its flags and reports bad files and bad flags.
 //
 
-import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, lineHeading, proposeBudget, runCheckCommand, runLineCommand, sizeKey, slownessWarnings, summariseTimings, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
-import type { IResultsLine, ITimingRecord } from "./results";
+import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, lineHeading, proposeBudget, runCheckCommand, runLineCommand, sizeKey, slownessWarnings, summariseBackendTimings, summariseTimings, toBackendTimingRecord, toBackendTimingRecords, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
+import type { IBackendTimingRecord, IResultsLine, ITimingRecord } from "./results";
 
 //
 // The fake outside world the command line runs on: the files it can read, the lines it prints and
@@ -50,6 +50,19 @@ function record(run: number, name: string, ms: number): ITimingRecord {
         run: run,
         name: name,
         ms: ms,
+    };
+}
+
+//
+// Builds one backend timing record for a task or a message.
+//
+function backendRecord(run: number, kind: string, name: string, runMs: number, gitMs: number): IBackendTimingRecord {
+    return {
+        run: run,
+        kind: kind,
+        name: name,
+        runMs: runMs,
+        gitMs: gitMs,
     };
 }
 
@@ -131,6 +144,7 @@ describe("buildResultsLine", () => {
                 record(4, "welcome:shown", 630),
                 record(5, "welcome:shown", 640),
             ],
+            backendRecords: [],
             runCount: 5,
             resources: undefined,
             idleMemoryKb: undefined,
@@ -140,6 +154,7 @@ describe("buildResultsLine", () => {
             "splash:shown",
             "welcome:shown",
         ]);
+        expect(built.backendTimings).toBeUndefined();
         expect(built.where).toBe("machine1");
         expect(built.repoSize).toBeUndefined();
         expect(built.timings["splash:shown"].medianMs).toBe(320);
@@ -160,6 +175,7 @@ describe("buildResultsLine", () => {
                 record(4, "repo-details:shown", 28),
                 record(5, "repo-details:shown", 29),
             ],
+            backendRecords: [],
             runCount: 5,
             resources: {
                 peakMemoryKb: 500000,
@@ -193,6 +209,7 @@ describe("buildResultsLine", () => {
                 record(4, "welcome:shown", 630),
                 record(5, "welcome:shown", 640),
             ],
+            backendRecords: [],
             runCount: 5,
             resources: undefined,
             idleMemoryKb: 250000,
@@ -236,6 +253,87 @@ describe("buildResultsLine", () => {
             longTasks: undefined,
         });
         expect(withoutCount.longTasks).toBeUndefined();
+    });
+
+    test("holds the backend timings' median and 95th percentile of the run and git times per name, over the measured runs", () => {
+        const built = buildResultsLine({
+            time: new Date("2026-12-19T00:00:00Z"),
+            commit: "abc123",
+            machine: "machine1",
+            scenario: "open-repo",
+            repoSize: "small",
+            records: [
+                record(0, "commit-list:rows-shown", 30),
+                record(1, "commit-list:rows-shown", 25),
+                record(2, "commit-list:rows-shown", 26),
+                record(3, "commit-list:rows-shown", 27),
+                record(4, "commit-list:rows-shown", 28),
+                record(5, "commit-list:rows-shown", 29),
+            ],
+            backendRecords: [
+                backendRecord(0, "task", "commits", 99, 99),
+                backendRecord(1, "task", "commits", 10, 5),
+                backendRecord(2, "task", "commits", 12, 6),
+                backendRecord(3, "task", "commits", 11, 5),
+                backendRecord(4, "task", "commits", 13, 7),
+                backendRecord(5, "task", "commits", 12, 6),
+            ],
+            runCount: 5,
+            resources: undefined,
+            idleMemoryKb: undefined,
+        });
+        expect(built.backendTimings).toEqual({
+            commits: {
+                runMs: { medianMs: 12, p95Ms: 13 },
+                gitMs: { medianMs: 6, p95Ms: 7 },
+            },
+        });
+    });
+
+    test("leaves the backend timings out when a name was recorded in no measured run", () => {
+        const built = buildResultsLine({
+            time: new Date("2026-12-19T00:00:00Z"),
+            commit: "abc123",
+            machine: "machine1",
+            scenario: "open-repo",
+            repoSize: "small",
+            records: [
+                record(0, "commit-list:rows-shown", 30),
+                record(1, "commit-list:rows-shown", 25),
+                record(2, "commit-list:rows-shown", 26),
+                record(3, "commit-list:rows-shown", 27),
+                record(4, "commit-list:rows-shown", 28),
+                record(5, "commit-list:rows-shown", 29),
+            ],
+            backendRecords: [
+                backendRecord(0, "task", "commits", 99, 99),
+            ],
+            runCount: 5,
+            resources: undefined,
+            idleMemoryKb: undefined,
+        });
+        expect(built.backendTimings).toBeUndefined();
+    });
+});
+
+describe("summariseBackendTimings", () => {
+    test("is the median and 95th percentile of the run and git times over the measured runs, leaving the warm-up run out", () => {
+        expect(summariseBackendTimings([
+            backendRecord(0, "task", "commits", 99, 99),
+            backendRecord(1, "task", "commits", 10, 5),
+            backendRecord(2, "task", "commits", 20, 15),
+            backendRecord(3, "task", "commits", 30, 25),
+        ])).toEqual({
+            runMs: { medianMs: 20, p95Ms: 30 },
+            gitMs: { medianMs: 15, p95Ms: 25 },
+        });
+    });
+
+    test("is undefined when the name was recorded in no measured run", () => {
+        expect(summariseBackendTimings([
+            backendRecord(0, "task", "commits", 99, 99),
+        ])).toBeUndefined();
+        expect(summariseBackendTimings([])).toBeUndefined();
     });
 });
 
@@ -435,6 +533,70 @@ describe("toTimingRecord", () => {
     });
 });
 
+describe("toBackendTimingRecord", () => {
+    test("returns the record when it holds the run, what was timed, its name and the two times", () => {
+        expect(toBackendTimingRecord({
+            run: 1,
+            kind: "task",
+            name: "commits",
+            runMs: 12,
+            gitMs: 8,
+        })).toEqual({
+            run: 1,
+            kind: "task",
+            name: "commits",
+            runMs: 12,
+            gitMs: 8,
+        });
+    });
+
+    test("returns undefined for values that are not backend timing records", () => {
+        expect(toBackendTimingRecord(null)).toBeUndefined();
+        expect(toBackendTimingRecord({
+            run: 1.5,
+            kind: "task",
+            name: "commits",
+            runMs: 12,
+            gitMs: 8,
+        })).toBeUndefined();
+        expect(toBackendTimingRecord({
+            run: -1,
+            kind: "task",
+            name: "commits",
+            runMs: 12,
+            gitMs: 8,
+        })).toBeUndefined();
+        expect(toBackendTimingRecord({
+            run: 1,
+            kind: "",
+            name: "commits",
+            runMs: 12,
+            gitMs: 8,
+        })).toBeUndefined();
+        expect(toBackendTimingRecord({
+            run: 1,
+            kind: "task",
+            name: "",
+            runMs: 12,
+            gitMs: 8,
+        })).toBeUndefined();
+        expect(toBackendTimingRecord({
+            run: 1,
+            kind: "task",
+            name: "commits",
+            runMs: -1,
+            gitMs: 8,
+        })).toBeUndefined();
+        expect(toBackendTimingRecord({
+            run: 1,
+            kind: "task",
+            name: "commits",
+            runMs: 12,
+            gitMs: "8",
+        })).toBeUndefined();
+    });
+});
+
 describe("toResultsLine", () => {
     const valid = {
         time: "2026-12-19T00:00:00.000Z",
@@ -472,6 +634,24 @@ describe("toResultsLine", () => {
         });
         expect(built?.idleMemoryKb).toBe(4000);
         expect(built?.longTasks).toBe(7);
+    });
+
+    test("returns the line with the backend timings when the line has them", () => {
+        const built = toResultsLine({
+            ...valid,
+            backendTimings: {
+                commits: {
+                    runMs: { medianMs: 12, p95Ms: 13 },
+                    gitMs: { medianMs: 6, p95Ms: 7 },
+                },
+            },
+        });
+        expect(built?.backendTimings).toEqual({
+            commits: {
+                runMs: { medianMs: 12, p95Ms: 13 },
+                gitMs: { medianMs: 6, p95Ms: 7 },
+            },
+        });
     });
 
     test("returns undefined for values that are not results lines", () => {
@@ -516,6 +696,61 @@ describe("toResultsLine", () => {
             ...valid,
             longTasks: "7",
         })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            backendTimings: "not backend timings",
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            backendTimings: {
+                commits: {
+                    runMs: { medianMs: "12", p95Ms: 13 },
+                    gitMs: { medianMs: 6, p95Ms: 7 },
+                },
+            },
+        })).toBeUndefined();
+        expect(toResultsLine({
+            ...valid,
+            backendTimings: {
+                commits: {
+                    runMs: { medianMs: 12, p95Ms: 13 },
+                },
+            },
+        })).toBeUndefined();
+    });
+});
+
+describe("toBackendTimingRecords", () => {
+    const io = makeIo({});
+
+    test("returns the records in the file's order", () => {
+        expect(toBackendTimingRecords("{\"run\":0,\"kind\":\"task\",\"name\":\"commits\",\"runMs\":1,\"gitMs\":1}\n{\"run\":1,\"kind\":\"task\",\"name\":\"commits\",\"runMs\":2,\"gitMs\":2}\n", "backend-timings.jsonl", io)).toEqual([
+            {
+                run: 0,
+                kind: "task",
+                name: "commits",
+                runMs: 1,
+                gitMs: 1,
+            },
+            {
+                run: 1,
+                kind: "task",
+                name: "commits",
+                runMs: 2,
+                gitMs: 2,
+            },
+        ]);
+    });
+
+    test("returns an empty list for a file with no records", () => {
+        expect(toBackendTimingRecords("", "backend-timings.jsonl", io)).toEqual([]);
+        expect(toBackendTimingRecords("\n\n", "backend-timings.jsonl", io)).toEqual([]);
+    });
+
+    test("returns undefined for a line that is not valid JSON or not a backend timing record", () => {
+        expect(toBackendTimingRecords("not JSON\n", "backend-timings.jsonl", io)).toBeUndefined();
+        expect(toBackendTimingRecords("{\"run\":1}\n", "backend-timings.jsonl", io)).toBeUndefined();
+        expect(io.lines).toContain("Line 1 of backend-timings.jsonl is not valid JSON.");
     });
 });
 
@@ -605,6 +840,51 @@ describe("runLineCommand", () => {
         expect(printed.resources).toBeUndefined();
         expect(printed.idleMemoryKb).toBeUndefined();
         expect(printed.longTasks).toBeUndefined();
+        expect(printed.backendTimings).toBeUndefined();
+    });
+
+    test("prints the backend timings summed from the backend timings file when it is given", async () => {
+        const io = makeIo({
+            "timings.jsonl": timings,
+            "backend-timings.jsonl": [
+                backendRecord(0, "task", "commits", 99, 99),
+                backendRecord(1, "task", "commits", 10, 5),
+                backendRecord(2, "task", "commits", 20, 15),
+                backendRecord(3, "task", "commits", 30, 25),
+            ].map(backendTiming => JSON.stringify(backendTiming)).join("\n"),
+        });
+        const exitCode = await runLineCommand([
+            ...baseArgs.slice(1),
+            "--backend-timings-file", "backend-timings.jsonl",
+        ], io);
+        expect(exitCode).toBe(0);
+        const printed = JSON.parse(io.lines[0]) as IResultsLine;
+        expect(printed.backendTimings).toEqual({
+            commits: {
+                runMs: { medianMs: 20, p95Ms: 30 },
+                gitMs: { medianMs: 15, p95Ms: 25 },
+            },
+        });
+    });
+
+    test("exits with 1 for an unreadable backend timings file and for a file with a bad record", async () => {
+        const unreadableBackend = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand([
+            ...baseArgs.slice(1),
+            "--backend-timings-file", "backend-timings.jsonl",
+        ], unreadableBackend)).toBe(1);
+        expect(unreadableBackend.lines[0]).toContain("could not be read");
+
+        const badBackend = makeIo({
+            "timings.jsonl": timings,
+            "backend-timings.jsonl": "{\"run\":1}\n",
+        });
+        expect(await runLineCommand([
+            ...baseArgs.slice(1),
+            "--backend-timings-file", "backend-timings.jsonl",
+        ], badBackend)).toBe(1);
     });
 
     test("exits with 2 for missing flags, a bad run count, bad resources, a bad idle memory and a bad long task count", async () => {

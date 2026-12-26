@@ -33,6 +33,8 @@ To add a benchmark, add its timing function to `backend/src/benchmarks/bench-sta
 
 Only in test mode, which `--remote-control` turns on, does Graft record performance marks named `<feature>:<step>` with the web view's `performance.mark`, through `frontend/src/lib/perf-marks.ts`. The `perf-marks` remote control command returns the marks recorded since the last call, each with its time in milliseconds since the Unix epoch, and clears them. A timing runs from one mark to another, or from Graft's process starting to a mark, and is named after the mark it ends at. The shell never times anything itself, because the smoke tests' `wait_for_*` helpers poll and would mostly measure the polling.
 
+Also in test mode the backend records, for each message it handles and each task it runs, how long its handler ran and the total time its `git` commands ran, in whole milliseconds, under the message's name or the task's type. The backend sends each record to the frontend as an event of the app's own, `frontend/src/lib/backend-timings.ts` keeps them, and the `perf-marks` command returns them with the marks. A scenario gathers them with `record_backend_timings`, and the results module sums the records of the measured runs into the results line's `backendTimings` field: the median and the 95th percentile of the run time and of the `git` time for each name.
+
 To add a scenario, record the marks it needs with `recordPerfMark`, then add a directory to `perf-tests/` with a `test.sh` that sources `../lib/perf.sh` and a `test.md`. `perf-tests/lib/perf.md` gives the functions a scenario uses.
 
 ## The whole commit list has loaded
@@ -48,7 +50,7 @@ Every scenario reports the number of tasks that blocked the UI thread for longer
 Each run of the performance tests appends one JSON line to `perf-tests/results.jsonl` for each scenario and repo size:
 
 ```json
-{"time":"2026-11-25T09:00:00.000Z","commit":"<commit hash>","machine":"<machine id>","where":"<machine id or workflow name>","scenario":"<scenario>","repoSize":"large","timings":{"<feature>:<step>":{"medianMs":480,"p95Ms":520,"coldMs":950}},"resources":{"peakMemoryKb":500000,"cpuMs":1200,"fileWatchers":12},"idleMemoryKb":250000,"longTasks":12}
+{"time":"2026-11-25T09:00:00.000Z","commit":"<commit hash>","machine":"<machine id>","where":"<machine id or workflow name>","scenario":"<scenario>","repoSize":"large","timings":{"<feature>:<step>":{"medianMs":480,"p95Ms":520,"coldMs":950}},"backendTimings":{"commits":{"runMs":{"medianMs":12,"p95Ms":20},"gitMs":{"medianMs":8,"p95Ms":15}}},"resources":{"peakMemoryKb":500000,"cpuMs":1200,"fileWatchers":12},"idleMemoryKb":250000,"longTasks":12}
 ```
 
 - `time`: when the run finished, in UTC.
@@ -57,6 +59,7 @@ Each run of the performance tests appends one JSON line to `perf-tests/results.j
 - `where`: the name the run's budgets are kept under: the machine id locally and the workflow's name in CI.
 - `repoSize`: `small`, `medium` or `large`. A scenario that opens no repo leaves it out.
 - `timings`: one entry per timing, named after the mark it ends at, holding the median, the 95th percentile (nearest rank: the value at rank ceil(n * 0.95) of the sorted measured runs) and the cold start in milliseconds.
+- `backendTimings`: one entry per message name and task type the runs recorded, holding the median and the 95th percentile (nearest rank) of the handler's run time and of the `git` commands' time over the measured runs, in milliseconds. A scenario whose runs recorded no backend timing leaves it out.
 - `resources`: the resources the last run's Graft processes used, on Linux only (see "Resources" below).
 - `idleMemoryKb`: the memory in use once Graft was idle after the last run, which only the startup scenario records (see "Startup" below).
 - `longTasks`: how many tasks blocked the UI thread for longer than 50 ms during the last run (see "Long tasks" below). A line recorded before the field was kept has none.

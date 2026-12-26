@@ -11,6 +11,7 @@ import { createRoot } from "react-dom/client";
 import { AppLayout } from "./components/app-layout";
 import { AppTheme, systemDarkQuery } from "./components/app-theme";
 import { RepoProvider } from "./components/repo-context";
+import { isBackendTimingEvent, recordBackendTiming } from "./lib/backend-timings";
 import { startLongTaskCounting, takeLongTaskResult } from "./lib/long-tasks";
 import { recordPerfMark } from "./lib/perf-marks";
 import { IDocumentLike, installSplashScreen } from "./lib/splash";
@@ -145,6 +146,18 @@ export function listenForTestCommands(search: string, page: Document): void {
         // can report how much of it kept the page from drawing.
         //
         const longTaskCounter = startLongTaskCounting(window);
+        //
+        // The backend's performance timings arrive as events of the app's own, which the backend
+        // sends only in test mode. This listener keeps them in backend-timings.ts for the perf-marks
+        // command to return beside the frontend's marks. The splash screen's own event listener, for
+        // the page coming into sight, is a separate one: window.ziggy.onEvent keeps every listener it
+        // is given.
+        //
+        window.ziggy.onEvent((event: unknown) => {
+            if (isBackendTimingEvent(event)) {
+                recordBackendTiming(event);
+            }
+        });
         window.ziggy.onTestCommand<ITestCommand>(event => {
             function sendResult(result: ITestResult): void {
                 window.ziggy.sendTestResult(event.requestId, testResultToJson(result))

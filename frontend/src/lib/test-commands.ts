@@ -1,4 +1,5 @@
 import type { IAddTask, IJsonObject, IJsonValue, ITaskCompletedEvent } from "ziggy";
+import { takeBackendTimings } from "./backend-timings";
 import { recordPerfMark, takePerfMarks } from "./perf-marks";
 import { IFrameMeasurement, IFrameWindow, recordFrameTimes } from "./scroll-frames";
 
@@ -157,10 +158,15 @@ export function performTestCommand(finder: IElementFinder, command: ITestCommand
         };
     }
     if (command.command === "perf-marks") {
-        // The marks go as JSON text, because a result's value is text.
+        // The marks and the backend's timings go as JSON text, because a result's value is text. The
+        // backend's timings are the records it sent as events of the app's own, which the layout
+        // keeps; taking them empties both, so each call returns only what is new.
         return {
             ok: true,
-            value: JSON.stringify(takePerfMarks()),
+            value: JSON.stringify({
+                marks: takePerfMarks(),
+                backendTimings: takeBackendTimings(),
+            }),
         };
     }
     if (command.dataId === undefined) {

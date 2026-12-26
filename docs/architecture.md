@@ -119,6 +119,7 @@ Graft's UI grows one small piece at a time, one ticket at a time. Each page, but
 - Graft runs on Linux, Windows and macOS (Intel and Apple silicon).
 - The smoke tests drive the release build itself, started with `--remote-control`. Without that option the app opens no remote control connection.
 - Only in test mode, which `--remote-control` turns on, does the frontend record performance marks with the web view's `performance.mark`. The `perf-marks` remote control command returns them, so the performance tests time Graft from inside it.
+- Only in test mode does the backend also record, for each message and each task, how long its handler ran and how long its `git` commands ran, and send each record to the frontend, where the `perf-marks` command returns them with the marks. The travel is by messages, so no state is shared between the threads: a task's wrapper, on the task's worker, measures the run time and sends it to the main thread as a task event, while the Git interface function already sends each command's duration as a `git-command` event. The main thread's `on_task_event` hook adds the durations up and its `on_task_end` hook turns the run time and the `git` time into one record, which the main thread sends to the frontend as an event of the app's own. A message's wrapper runs on the main thread, measures its run time and sends its record the same way. The threads keep no shared state: the worker measures and sends, and the main thread keeps the records it has been sent.
 
 ## Similar products
 

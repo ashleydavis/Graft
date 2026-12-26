@@ -82,6 +82,16 @@ pub const MockGitOptions = struct {
     // cannot be started, or null to answer.
     //
     start_error: ?anyerror,
+
+    //
+    // The duration, in whole milliseconds, the mock sends with a `git-command` event after the
+    // command runs, as the real Git interface function sends the duration it measured, or null for
+    // the mock to send no event, as the mocks of the tests that do not read the events do. The
+    // tests of the backend's performance timings set it, so a task that runs mocked commands
+    // records a `git` time equal to the sum of the durations. The mock runs on a task's worker in
+    // those tests, which is where the TaskServices to send the event with come from.
+    //
+    command_event_duration_ms: ?u64 = null,
 };
 
 //
@@ -101,8 +111,6 @@ pub fn mock_git(comptime options: MockGitOptions) git_interface.RunGit {
             allocator: std.mem.Allocator,
             command: git_interface.GitCommand,
         ) anyerror!git_interface.GitResult {
-            _ = io;
-            _ = services;
             if (options.start_error) |err| {
                 return err;
             }
@@ -121,6 +129,16 @@ pub fn mock_git(comptime options: MockGitOptions) git_interface.RunGit {
 
             const stdout = try allocator.dupe(u8, options.stdout);
             errdefer allocator.free(stdout);
+
+            if (options.command_event_duration_ms) |duration_ms| {
+                try git_interface.send_git_command_event(
+                    io,
+                    services,
+                    allocator,
+                    command,
+                    duration_ms,
+                );
+            }
 
             return .{
                 .exit_code = options.exit_code,

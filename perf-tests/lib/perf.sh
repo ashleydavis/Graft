@@ -36,6 +36,15 @@ PERF_MARKS_FILE="$ZIGGY_TEST_DIR/marks.jsonl"
 PERF_TIMINGS_FILE="$ZIGGY_TEST_DIR/timings.jsonl"
 
 #
+# The file the backend timings of the run being measured are gathered in, and the file the backend
+# timings of every run of the scenario are recorded in with their run number, both in the scenario's
+# own directory. The backend records its timings only in test mode, which these runs are in, so the
+# runs gather the records the backend sends for the messages and tasks they run.
+#
+PERF_BACKEND_TIMINGS_FILE="$ZIGGY_TEST_DIR/backend-timings.jsonl"
+PERF_BACKEND_TIMINGS_RECORD_FILE="$ZIGGY_TEST_DIR/backend-timings-records.jsonl"
+
+#
 # The results module the timings are summed and the results line built with, beside this library.
 #
 PERF_RESULTS_SCRIPT="$(dirname "${BASH_SOURCE[0]}")/check-results.ts"
@@ -119,6 +128,8 @@ start_measured_app() {
     [ -n "$ZIGGY_TEST_DIR" ] || fail_perf_assertion "ZIGGY_TEST_DIR is empty"
     : > "$PERF_MARKS_FILE"
     [ ! -s "$PERF_MARKS_FILE" ] || fail_perf_assertion "the marks file $PERF_MARKS_FILE was not emptied"
+    : > "$PERF_BACKEND_TIMINGS_FILE"
+    [ ! -s "$PERF_BACKEND_TIMINGS_FILE" ] || fail_perf_assertion "the backend timings file $PERF_BACKEND_TIMINGS_FILE was not emptied"
     start_remote_control_server
     ziggy_platform_start "$ZIGGY_TEST_DIR" || fail "the app did not start"
     PERF_APP_START_MS="$(process_start_epoch_ms)"
@@ -179,7 +190,8 @@ wait_for_mark() {
             waited=$((waited + 1))
             continue
         fi
-        printf '%s' "$answer" | jq -c '.value | fromjson | .[]' >> "$PERF_MARKS_FILE"
+        printf '%s' "$answer" | jq -c '.value | fromjson | .marks | .[]' >> "$PERF_MARKS_FILE"
+        printf '%s' "$answer" | jq -c '.value | fromjson | .backendTimings[]?' >> "$PERF_BACKEND_TIMINGS_FILE" || fail "could not gather the backend timings"
         time="$(jq -r --arg name "$1" 'select(.name == $name) | .epochMs' "$PERF_MARKS_FILE" | tail -n 1)"
         if [ -n "$time" ]; then
             [[ "$time" =~ ^[0-9]+(\.[0-9]+)?$ ]] || fail_perf_assertion "the mark $1 has the time $time, which is not a number of milliseconds"
@@ -239,7 +251,7 @@ wait_for_mark_while_scrolling() {
             waited=$((waited + 1))
             continue
         fi
-        printf '%s' "$answer" | jq -c '.value | fromjson | .[]' >> "$PERF_MARKS_FILE"
+        printf '%s' "$answer" | jq -c '.value | fromjson | .marks | .[]' >> "$PERF_MARKS_FILE"
         count="$(jq -r --arg name "$2" 'select(.name == $name) | .epochMs' "$PERF_MARKS_FILE" | wc -l)"
         [[ "$count" =~ ^[0-9]+$ ]] || fail_perf_assertion "the mark count $count is not a number"
         if [ "$count" -ge "$3" ]; then
@@ -306,6 +318,41 @@ record_long_tasks() {
     [[ "$count" =~ ^[0-9]+$ ]] || fail_perf_assertion "the long task count $count is not a whole number"
     PERF_LONG_TASKS="$count"
     echo "The last run's UI thread had $count tasks that blocked it for longer than 50 ms, counted by the $method method."
+}
+
+#
+# Takes the backend timings Graft has recorded since the last perf-marks call and gathers them into
+# the run's backend timings file. The perf-marks command returns the marks and the backend timings
+# recorded since the last call and clears both, so this gathers the backend timings the wait_for_mark
+# calls have not taken, the ones recorded after the last mark was waited for. Call it while Graft is
+# still running, before stop_measured_app.
+# Usage: take_backend_timings
+#
+take_backend_timings() {
+    local answer
+    answer="$(control '{"command":"perf-marks"}')"
+    [ "$(printf '%s' "$answer" | jq -r '.ok')" = "true" ] || fail "the perf-marks command failed: $answer"
+    printf '%s' "$answer" | jq -c '.value | fromjson | .backendTimings[]?' >> "$PERF_BACKEND_TIMINGS_FILE" || fail "could not gather the backend timings"
+}
+
+#
+# Records the run's backend timings: takes whatever Graft has left to give, writes each backend
+# timing gathered for the run into the scenario's backend timings record file with its run number,
+# and empties the gathered file, so the next run gathers afresh. The results module sums the records
+# of every measured run into the results line's backend timings. Call it once per run, while Graft is
+# still running, before stop_measured_app.
+# Usage: record_backend_timings <run>
+#
+record_backend_timings() {
+    [ "$#" -eq 1 ] || fail_perf_assertion "record_backend_timings takes the run number and was given $#"
+    local run="$1"
+    [ "$run" -le "$PERF_RUN_COUNT" ] || fail_perf_assertion "run $run is past the last run, $PERF_RUN_COUNT"
+    [ "$run" -ge 0 ] || fail_perf_assertion "run $run is before the warm-up run, 0"
+    take_backend_timings
+    if [ -s "$PERF_BACKEND_TIMINGS_FILE" ]; then
+        jq -c --argjson run "$run" '. + {run: $run}' "$PERF_BACKEND_TIMINGS_FILE" >> "$PERF_BACKEND_TIMINGS_RECORD_FILE" || fail "could not record the backend timings of run $run"
+    fi
+    : > "$PERF_BACKEND_TIMINGS_FILE"
 }
 
 #
@@ -458,9 +505,10 @@ record_idle_memory() {
 
 #
 # Appends the scenario's results line to the results file, built by the results module from the
-# timings recorded for the repo size, or for no repo when the size is empty, and from the resources
-# and the idle memory recorded for the run. Then it clears the timings and the recorded resources,
-# so the next repo size starts afresh.
+# timings recorded for the repo size, or for no repo when the size is empty, from the backend timings
+# recorded for the runs when there are any, and from the resources and the idle memory recorded for
+# the run. Then it clears the timings, the backend timings and the recorded resources, so the next
+# repo size starts afresh.
 # Usage: write_results_line <repo-size or "">
 #
 write_results_line() {
@@ -468,6 +516,9 @@ write_results_line() {
     [ -n "$PERF_RESULTS_FILE" ] || fail_perf_assertion "PERF_RESULTS_FILE is empty"
     local args
     args=(line --scenario "$SCENARIO_NAME" --repo-size "$1" --commit "$PERF_COMMIT" --machine "$PERF_MACHINE" --run-count "$PERF_RUN_COUNT" --timings-file "$PERF_TIMINGS_FILE")
+    if [ -s "$PERF_BACKEND_TIMINGS_RECORD_FILE" ]; then
+        args+=(--backend-timings-file "$PERF_BACKEND_TIMINGS_RECORD_FILE")
+    fi
     if [ -n "$PERF_RESOURCES_JSON" ]; then
         args+=(--resources "$PERF_RESOURCES_JSON")
     fi
@@ -482,6 +533,7 @@ write_results_line() {
     [ -n "$line" ] || fail_perf_assertion "the results module printed no results line for $SCENARIO_NAME"
     printf '%s\n' "$line" >> "$PERF_RESULTS_FILE" || fail "could not append the results line of $SCENARIO_NAME"
     : > "$PERF_TIMINGS_FILE"
+    : > "$PERF_BACKEND_TIMINGS_RECORD_FILE"
     PERF_RESOURCES_JSON=""
     PERF_IDLE_MEMORY_KB=""
     PERF_LONG_TASKS=""

@@ -25,6 +25,7 @@ for run in $(seq 0 "$PERF_RUN_COUNT"); do
         record_run_resources
         record_long_tasks
     fi
+    record_backend_timings "$run"
     stop_measured_app
 done
 write_results_line ""

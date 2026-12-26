@@ -4,8 +4,9 @@
 // a result is turned into JSON. The type command is also performed on a text box React controls,
 // to check React sees the typed value. The width command reads an element's width in whole pixels.
 // The run-task command queues a task on a fake window.ziggy. The perf-marks command is performed on
-// a fake of window.performance. The measure-scroll command scrolls a fake element over frames the
-// test delivers itself, and returns the frame times and dropped frames with the marks it records.
+// a fake of window.performance and returns the marks and the backend timings kept since the last
+// call. The measure-scroll command scrolls a fake element over frames the test delivers itself, and
+// returns the frame times and dropped frames with the marks it records.
 //
 
 import { render } from "@testing-library/react";
@@ -15,6 +16,7 @@ import { elementInsideResult, elementInViewResult, elementWidthResult, IBounds, 
 import { IFrameWindow } from "../../lib/scroll-frames";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../fake-ziggy";
 import { FAKE_MARK_STEP_MS, installFakePerformance, leaveTestMode } from "../fake-performance";
+import { recordBackendTiming, takeBackendTimings } from "../../lib/backend-timings";
 import { recordPerfMark } from "../../lib/perf-marks";
 
 //
@@ -831,26 +833,51 @@ describe("performTestCommand perf-marks", () => {
         leaveTestMode();
     });
 
-    test("returns the marks recorded since the last call as JSON, without an element, and clears them", () => {
+    test("returns the marks and the backend timings recorded since the last call as JSON, without an element, and clears them", () => {
+        //
+        // The backend timings are kept in a module variable, so the test starts with none.
+        //
+        takeBackendTimings();
         installFakePerformance(true);
         recordPerfMark("welcome:shown");
+        recordBackendTiming({
+            type: "backend-timing",
+            kind: "task",
+            name: "commits",
+            runMs: 12,
+            gitMs: 8,
+        });
         const finder = makeFinder(makeElement("", undefined));
         expect(performTestCommand(finder, {
             command: "perf-marks",
         })).toEqual({
             ok: true,
-            value: JSON.stringify([
-                {
-                    name: "welcome:shown",
-                    epochMs: performance.timeOrigin + FAKE_MARK_STEP_MS,
-                },
-            ]),
+            value: JSON.stringify({
+                marks: [
+                    {
+                        name: "welcome:shown",
+                        epochMs: performance.timeOrigin + FAKE_MARK_STEP_MS,
+                    },
+                ],
+                backendTimings: [
+                    {
+                        type: "backend-timing",
+                        kind: "task",
+                        name: "commits",
+                        runMs: 12,
+                        gitMs: 8,
+                    },
+                ],
+            }),
         });
         expect(performTestCommand(finder, {
             command: "perf-marks",
         })).toEqual({
             ok: true,
-            value: "[]",
+            value: JSON.stringify({
+                marks: [],
+                backendTimings: [],
+            }),
         });
     });
 });

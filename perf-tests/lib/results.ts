@@ -36,6 +36,37 @@ export interface ITimingSummary {
 }
 
 //
+// One backend timing a run recorded for one message or task: which run it was, what was timed, its
+// name, how long the handler ran and how long its `git` commands ran, in whole milliseconds. The
+// backend records these only in test mode, so a run that recorded none has no lines for them.
+//
+export interface IBackendTimingRecord {
+    run: number;
+    kind: string;
+    name: string;
+    runMs: number;
+    gitMs: number;
+}
+
+//
+// One backend timing's median and 95th percentile (nearest rank) over the measured runs, for one of
+// the handler's or the `git` commands' times.
+//
+export interface IBackendTimingStat {
+    medianMs: number;
+    p95Ms: number;
+}
+
+//
+// One message name or task type's backend timings over the measured runs: the handler's run time and
+// the `git` commands' time, each a median and a 95th percentile.
+//
+export interface IBackendTimingSummary {
+    runMs: IBackendTimingStat;
+    gitMs: IBackendTimingStat;
+}
+
+//
 // The resources one run's Graft processes used, read from /proc on Linux.
 //
 export interface IResources {
@@ -47,6 +78,8 @@ export interface IResources {
 //
 // One line of results.jsonl. A scenario that opens no repo leaves repoSize out, and a platform
 // without /proc leaves resources out, as the results format the performance tests keep requires.
+// backendTimings is left out when the runs recorded no backend timing, as repoSize and resources
+// are left out when they have nothing to hold.
 //
 export interface IResultsLine {
     time: Date;
@@ -56,6 +89,7 @@ export interface IResultsLine {
     scenario: string;
     repoSize?: string;
     timings: Record<string, ITimingSummary>;
+    backendTimings?: Record<string, IBackendTimingSummary>;
     resources?: IResources;
     idleMemoryKb?: number;
 
@@ -75,7 +109,8 @@ export interface ICliIo {
 }
 
 //
-// What one results line holds, from the scenario's timings and the run's resources.
+// What one results line holds, from the scenario's timings, the backend timings the runs recorded
+// and the run's resources.
 //
 export interface IResultsLineInput {
     time: Date;
@@ -84,6 +119,7 @@ export interface IResultsLineInput {
     scenario: string;
     repoSize: string;
     records: ITimingRecord[];
+    backendRecords: IBackendTimingRecord[];
     runCount: number;
     resources: IResources | undefined;
     idleMemoryKb: number | undefined;
@@ -115,8 +151,40 @@ export function summariseTimings(records: ITimingRecord[], runCount: number): IT
 }
 
 //
-// Builds the results line for one scenario and repo size from its timing records, with the timings
-// in the order they were first recorded, so the report lists them in the order a user meets them.
+// Sums one message name or task type's backend timing records into its summary: the median and the
+// 95th percentile (nearest rank) of the handler's run time and of the `git` commands' time, over the
+// measured runs (run after the warm-up), sorted from the least. The warm-up run (run 0) is left out,
+// as it is from the marks' median and 95th percentile. Returns undefined when the name was recorded
+// in no measured run, so the caller leaves it out of the line.
+//
+export function summariseBackendTimings(records: IBackendTimingRecord[]): IBackendTimingSummary | undefined {
+    const measured = records.filter(record => record.run > 0);
+    if (measured.length === 0) {
+        return undefined;
+    }
+    const runMs = measured
+        .map(record => record.runMs)
+        .sort((first, second) => first - second);
+    const gitMs = measured
+        .map(record => record.gitMs)
+        .sort((first, second) => first - second);
+    return {
+        runMs: {
+            medianMs: runMs[Math.floor((runMs.length - 1) / 2)],
+            p95Ms: runMs[Math.ceil(runMs.length * 0.95) - 1],
+        },
+        gitMs: {
+            medianMs: gitMs[Math.floor((gitMs.length - 1) / 2)],
+            p95Ms: gitMs[Math.ceil(gitMs.length * 0.95) - 1],
+        },
+    };
+}
+
+//
+// Builds the results line for one scenario and repo size from its timing records and the backend
+// timings the runs recorded, with the timings in the order they were first recorded, so the report
+// lists them in the order a user meets them. The backend timings are left out when the runs recorded
+// none, or none in a measured run.
 //
 export function buildResultsLine(input: IResultsLineInput): IResultsLine {
     console.assert(input.records.length > 0, "A results line was built with no timing records.");
@@ -138,6 +206,22 @@ export function buildResultsLine(input: IResultsLineInput): IResultsLine {
         scenario: input.scenario,
         timings: timings,
     };
+    const backendNames: string[] = [];
+    for (const record of input.backendRecords) {
+        if (!backendNames.includes(record.name)) {
+            backendNames.push(record.name);
+        }
+    }
+    const backendTimings: Record<string, IBackendTimingSummary> = {};
+    for (const name of backendNames) {
+        const summary = summariseBackendTimings(input.backendRecords.filter(record => record.name === name));
+        if (summary !== undefined) {
+            backendTimings[name] = summary;
+        }
+    }
+    if (Object.keys(backendTimings).length > 0) {
+        line.backendTimings = backendTimings;
+    }
     if (input.repoSize !== "") {
         line.repoSize = input.repoSize;
     }
@@ -334,6 +418,38 @@ export function toTimingRecord(value: unknown): ITimingRecord | undefined {
 }
 
 //
+// Returns the value as a backend timing record when it holds the run, what was timed, its name and
+// the two times the backend recorded, and undefined otherwise.
+//
+export function toBackendTimingRecord(value: unknown): IBackendTimingRecord | undefined {
+    if (!isObject(value)) {
+        return undefined;
+    }
+    if (typeof value.run !== "number" || !Number.isInteger(value.run) || value.run < 0) {
+        return undefined;
+    }
+    if (typeof value.kind !== "string" || value.kind === "") {
+        return undefined;
+    }
+    if (typeof value.name !== "string" || value.name === "") {
+        return undefined;
+    }
+    if (typeof value.runMs !== "number" || value.runMs < 0) {
+        return undefined;
+    }
+    if (typeof value.gitMs !== "number" || value.gitMs < 0) {
+        return undefined;
+    }
+    return {
+        run: value.run,
+        kind: value.kind,
+        name: value.name,
+        runMs: value.runMs,
+        gitMs: value.gitMs,
+    };
+}
+
+//
 // Returns the value as a results line when it holds the fields results.jsonl holds, and undefined
 // otherwise. The time is read back as a Date, because the line writes its time from one.
 //
@@ -364,6 +480,24 @@ export function toResultsLine(value: unknown): IResultsLine | undefined {
             coldMs: summary.coldMs,
         };
     }
+    let backendTimings: Record<string, IBackendTimingSummary> | undefined;
+    if (value.backendTimings !== undefined) {
+        if (!isObject(value.backendTimings)) {
+            return undefined;
+        }
+        backendTimings = {};
+        for (const [name, summary] of Object.entries(value.backendTimings)) {
+            if (!isObject(summary) || !isObject(summary.runMs) || !isObject(summary.gitMs)
+                || typeof summary.runMs.medianMs !== "number" || typeof summary.runMs.p95Ms !== "number"
+                || typeof summary.gitMs.medianMs !== "number" || typeof summary.gitMs.p95Ms !== "number") {
+                return undefined;
+            }
+            backendTimings[name] = {
+                runMs: { medianMs: summary.runMs.medianMs, p95Ms: summary.runMs.p95Ms },
+                gitMs: { medianMs: summary.gitMs.medianMs, p95Ms: summary.gitMs.p95Ms },
+            };
+        }
+    }
     const line: IResultsLine = {
         time: new Date(value.time),
         commit: value.commit,
@@ -372,6 +506,9 @@ export function toResultsLine(value: unknown): IResultsLine | undefined {
         scenario: value.scenario,
         timings: timings,
     };
+    if (backendTimings !== undefined) {
+        line.backendTimings = backendTimings;
+    }
     if (value.repoSize !== undefined) {
         line.repoSize = value.repoSize;
     }
@@ -481,6 +618,28 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
     if (records === undefined) {
         return 1;
     }
+    //
+    // The backend timings are optional: the scenario passes the file only when its runs recorded a
+    // backend timing, so a scenario whose runs recorded none passes no file and the line holds no
+    // backend timings.
+    //
+    let backendRecords: IBackendTimingRecord[] = [];
+    const backendTimingsFile = flagValue(args, "backend-timings-file");
+    if (backendTimingsFile !== undefined) {
+        let backendText: string;
+        try {
+            backendText = await io.readFile(backendTimingsFile);
+        }
+        catch {
+            io.writeLine(`The backend timings file ${backendTimingsFile} could not be read.`);
+            return 1;
+        }
+        const parsedBackend = toBackendTimingRecords(backendText, backendTimingsFile, io);
+        if (parsedBackend === undefined) {
+            return 1;
+        }
+        backendRecords = parsedBackend;
+    }
     const line = buildResultsLine({
         time: new Date(),
         commit: flags["commit"],
@@ -488,6 +647,7 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
         scenario: flags["scenario"],
         repoSize: flagValue(args, "repo-size") ?? "",
         records: records,
+        backendRecords: backendRecords,
         runCount: runCount,
         resources: resources,
         idleMemoryKb: idleMemoryKb,
@@ -523,6 +683,34 @@ export function toTimingRecords(text: string, path: string, io: ICliIo): ITiming
     if (records.length === 0) {
         io.writeLine(`${path} holds no timing records.`);
         return undefined;
+    }
+    return records;
+}
+
+//
+// Returns the backend timing records in a backend timings file's text, or undefined after writing
+// why the file is not usable: every line must be one backend timing record. An empty file holds no
+// records and is not a failure, because a scenario whose runs recorded no backend timing records
+// none.
+//
+export function toBackendTimingRecords(text: string, path: string, io: ICliIo): IBackendTimingRecord[] | undefined {
+    const records: IBackendTimingRecord[] = [];
+    const lines = text.split("\n").filter(line => line !== "");
+    for (const [index, lineText] of lines.entries()) {
+        let parsed: unknown;
+        try {
+            parsed = JSON.parse(lineText);
+        }
+        catch {
+            io.writeLine(`Line ${index + 1} of ${path} is not valid JSON.`);
+            return undefined;
+        }
+        const record = toBackendTimingRecord(parsed);
+        if (record === undefined) {
+            io.writeLine(`Line ${index + 1} of ${path} is not a backend timing record.`);
+            return undefined;
+        }
+        records.push(record);
     }
     return records;
 }
@@ -641,7 +829,7 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
 //
 export async function cliMain(argv: string[], io: ICliIo): Promise<number> {
     if (argv.length === 0) {
-        io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--resources <json>] [--idle-memory-kb <kb>] [--long-tasks <count>]");
+        io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--backend-timings-file <path>] [--resources <json>] [--idle-memory-kb <kb>] [--long-tasks <count>]");
         io.writeLine("       check-results.ts check --where <id> --results-file <path> --budgets-file <path> --scenarios <names>");
         return 2;
     }

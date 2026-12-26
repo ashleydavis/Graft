@@ -17,6 +17,7 @@ import { installedZiggy } from "./install-app-window";
 import { ITestCommand } from "../lib/test-commands";
 import { createAppRouter, listenForTestCommands, showSplashScreen } from "../main";
 import { WELCOME_OPEN_REPO_BUTTON_DATA_ID } from "../pages/welcome";
+import { takeBackendTimings } from "../lib/backend-timings";
 import { installFakePerformance, leaveTestMode } from "./fake-performance";
 import { makeFakeRepoRootZiggy } from "./fake-repo-root-ziggy";
 import { installFakeZiggy } from "./fake-ziggy";
@@ -48,7 +49,7 @@ function elementWithDataId(dataId: string): HTMLElement | undefined {
 //
 // The calls of window.ziggy listenForTestCommands makes.
 //
-type TestCommandZiggy = Pick<IZiggyBridge, "onTestCommand" | "sendTestResult" | "testUiReady">;
+type TestCommandZiggy = Pick<IZiggyBridge, "onTestCommand" | "sendTestResult" | "testUiReady" | "onEvent">;
 
 //
 // The calls of window.ziggy showSplashScreen makes.
@@ -63,6 +64,7 @@ function installTestCommandZiggy(sendTestResult: jest.Mock): TestCommandZiggy {
         onTestCommand: jest.fn(),
         sendTestResult,
         testUiReady: jest.fn(),
+        onEvent: jest.fn(),
     });
 }
 
@@ -255,6 +257,41 @@ describe("listenForTestCommands", () => {
         listenForTestCommands("?testMode=0", document);
         expect(ziggy.onTestCommand).not.toHaveBeenCalled();
         expect(ziggy.testUiReady).not.toHaveBeenCalled();
+        expect(ziggy.onEvent).not.toHaveBeenCalled();
+    });
+
+    test("in test mode, keeps the backend timings the backend sends as app events and ignores its other events", () => {
+        //
+        // The backend timings are kept in a module variable, so the test starts with none.
+        //
+        takeBackendTimings();
+        const ziggy = installTestCommandZiggy(jest.fn().mockResolvedValue(undefined));
+        listenForTestCommands("?testMode=1", document);
+        const onEvent = ziggy.onEvent as jest.Mock;
+        expect(onEvent).toHaveBeenCalledTimes(1);
+        const onAppEvent = onEvent.mock.calls[0][0];
+        onAppEvent({
+            type: "backend-timing",
+            kind: "task",
+            name: "commits",
+            runMs: 12,
+            gitMs: 8,
+        });
+        onAppEvent({
+            type: "git-command",
+            command: "git log",
+            directoryCommand: "cd /repo",
+            durationMs: 5,
+        });
+        expect(takeBackendTimings()).toEqual([
+            {
+                type: "backend-timing",
+                kind: "task",
+                name: "commits",
+                runMs: 12,
+                gitMs: 8,
+            },
+        ]);
     });
 
     test("in test mode, says it is ready and answers a command from the page", async () => {
@@ -296,6 +333,7 @@ describe("listenForTestCommands", () => {
             onTestCommand: jest.fn(),
             sendTestResult: jest.fn().mockResolvedValue(undefined),
             testUiReady: jest.fn(),
+            onEvent: jest.fn(),
             addTask: jest.fn(),
             onTaskCompleted: jest.fn(),
             removeTaskCompletedListener: jest.fn(),
