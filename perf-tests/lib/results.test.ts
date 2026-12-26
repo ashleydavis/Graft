@@ -1,13 +1,14 @@
 //
 // Tests the performance results module on a fake of its outside world: the timings are summed into
 // the median, the 95th percentile and the cold start, the results line is built with and without a
-// repo size, the resources and the idle memory, the budget check fails on a median over its budget
+// repo size, the resources and the idle memory, the name results are kept under is the workflow's
+// name in CI and the machine's id elsewhere, the budget check fails on a median over its budget
 // and gives the budget 125% of the median would set for a timing with none, the slowdown warning is
 // printed for a median more than 10% slower than the run before it and left out in CI, and the
 // command line parses its flags and reports bad files and bad flags.
 //
 
-import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, lineHeading, proposeBudget, runCheckCommand, runLineCommand, sizeKey, slownessWarnings, summariseBackendTimings, summariseTimings, toBackendTimingRecord, toBackendTimingRecords, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
+import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, lineHeading, proposeBudget, resolveWhere, runCheckCommand, runLineCommand, sizeKey, slownessWarnings, summariseBackendTimings, summariseTimings, toBackendTimingRecord, toBackendTimingRecords, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
 import type { IBackendTimingRecord, IResultsLine, ITimingRecord } from "./results";
 
 //
@@ -128,6 +129,7 @@ describe("buildResultsLine", () => {
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
             machine: "machine1",
+            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records: [
@@ -165,6 +167,7 @@ describe("buildResultsLine", () => {
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
             machine: "machine1",
+            where: "machine1",
             scenario: "open-repo",
             repoSize: "large",
             records: [
@@ -199,6 +202,7 @@ describe("buildResultsLine", () => {
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
             machine: "machine1",
+            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records: [
@@ -334,6 +338,34 @@ describe("summariseBackendTimings", () => {
             backendRecord(0, "task", "commits", 99, 99),
         ])).toBeUndefined();
         expect(summariseBackendTimings([])).toBeUndefined();
+    });
+});
+
+describe("resolveWhere", () => {
+    test("returns the workflow's name when the run is on GitHub Actions", () => {
+        expect(resolveWhere({
+            GITHUB_ACTIONS: "true",
+            GITHUB_WORKFLOW: "Release Linux",
+        }, "machine1")).toBe("Release Linux");
+    });
+
+    test("returns the machine's id when the run is not on GitHub Actions", () => {
+        expect(resolveWhere({}, "machine1")).toBe("machine1");
+        expect(resolveWhere({
+            GITHUB_ACTIONS: "false",
+            GITHUB_WORKFLOW: "Release Linux",
+        }, "machine1")).toBe("machine1");
+    });
+
+    test("returns undefined when GitHub Actions gives no workflow name and when there is no machine id", () => {
+        expect(resolveWhere({
+            GITHUB_ACTIONS: "true",
+        }, "machine1")).toBeUndefined();
+        expect(resolveWhere({
+            GITHUB_ACTIONS: "true",
+            GITHUB_WORKFLOW: "",
+        }, "machine1")).toBeUndefined();
+        expect(resolveWhere({}, "")).toBeUndefined();
     });
 });
 
@@ -887,6 +919,41 @@ describe("runLineCommand", () => {
         ], badBackend)).toBe(1);
     });
 
+    test("records the machine's id as where off GitHub Actions and the workflow's name on it", async () => {
+        const local = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand(baseArgs.slice(1), local)).toBe(0);
+        expect((JSON.parse(local.lines[0]) as IResultsLine).where).toBe("machine1");
+
+        const inCi = makeIo({
+            "timings.jsonl": timings,
+        }, {
+            GITHUB_ACTIONS: "true",
+            GITHUB_WORKFLOW: "Release Linux",
+        });
+        expect(await runLineCommand(baseArgs.slice(1), inCi)).toBe(0);
+        const printed = JSON.parse(inCi.lines[0]) as IResultsLine;
+        expect(printed.where).toBe("Release Linux");
+        expect(printed.machine).toBe("machine1");
+    });
+
+    test("exits with 2 when the run has no name to record where it was made under", async () => {
+        const inCi = makeIo({
+            "timings.jsonl": timings,
+        }, {
+            GITHUB_ACTIONS: "true",
+        });
+        expect(await runLineCommand(baseArgs.slice(1), inCi)).toBe(2);
+        expect(inCi.lines[0]).toContain("cannot work out where the run was made");
+
+        const noMachine = makeIo({
+            "timings.jsonl": timings,
+        });
+        expect(await runLineCommand(withFlag(baseArgs.slice(1), "machine", ""), noMachine)).toBe(2);
+        expect(noMachine.lines[0]).toContain("cannot work out where the run was made");
+    });
+
     test("exits with 2 for missing flags, a bad run count, bad resources, a bad idle memory and a bad long task count", async () => {
         const missing = makeIo({});
         expect(await runLineCommand(["line", "--scenario", "startup"], missing)).toBe(2);
@@ -960,6 +1027,12 @@ describe("runCheckCommand", () => {
         "--budgets-file", "budgets.json",
         "--scenarios", "startup,open-repo",
     ];
+    const baseArgsWithoutWhere = [
+        "check",
+        "--results-file", "results.jsonl",
+        "--budgets-file", "budgets.json",
+        "--scenarios", "startup,open-repo",
+    ];
 
     test("passes and prints the proposed budgets for the timings with no budget", async () => {
         const io = makeIo({
@@ -1021,6 +1094,48 @@ describe("runCheckCommand", () => {
         });
         expect(await runCheckCommand(baseArgs.slice(1), inCi)).toBe(0);
         expect(inCi.lines).toEqual([]);
+    });
+
+    test("works out where the run was made from the machine's id off GitHub Actions and from the workflow's name on it, when no --where is given", async () => {
+        const resultsOneLine = JSON.stringify(line("startup", undefined, 400));
+        const budgets = JSON.stringify({
+            machine1: {
+                startup: {
+                    none: {
+                        "welcome:shown": 300,
+                    },
+                },
+            },
+            "Release Linux": {
+                startup: {
+                    none: {
+                        "welcome:shown": 600,
+                    },
+                },
+            },
+        });
+        const local = makeIo({
+            "results.jsonl": resultsOneLine,
+            "budgets.json": budgets,
+        });
+        expect(await runCheckCommand([...baseArgsWithoutWhere.slice(1), "--machine", "machine1"], local)).toBe(1);
+        expect(local.lines).toContain("startup, no repo welcome:shown: the median 400 ms is over its budget of 300 ms.");
+
+        const inCi = makeIo({
+            "results.jsonl": JSON.stringify(line("startup", undefined, 400, "Release Linux")),
+            "budgets.json": budgets,
+        }, {
+            GITHUB_ACTIONS: "true",
+            GITHUB_WORKFLOW: "Release Linux",
+        });
+        expect(await runCheckCommand([...baseArgsWithoutWhere.slice(1), "--machine", "machine1"], inCi)).toBe(0);
+        expect(inCi.lines).toEqual([]);
+    });
+
+    test("exits with 2 when no --where is given and the run has no name to be checked under", async () => {
+        const io = makeIo({});
+        expect(await runCheckCommand(baseArgsWithoutWhere.slice(1), io)).toBe(2);
+        expect(io.lines[0]).toContain("cannot work out where the run was made");
     });
 
     test("exits with 2 for missing flags and for no scenario names", async () => {

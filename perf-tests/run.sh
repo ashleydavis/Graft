@@ -3,8 +3,9 @@
 #
 # Runs Graft's performance test scenarios on Linux: generates the performance test repos when they
 # are missing or were made by an older generator, builds Graft once, runs each scenario, which
-# appends its results lines to perf-tests/results.jsonl, and prints the results at a glance. See
-# run.md.
+# appends its results lines to the results file, and prints the results at a glance. The results
+# file is perf-tests/results.jsonl on a machine and a file under the project's tmp/ on GitHub
+# Actions, whose job uploads it as its artifact. See run.md.
 #
 
 set -u
@@ -98,11 +99,27 @@ if [ "$stored_generator_hash" != "$generator_hash" ]; then
 fi
 
 #
-# What every scenario records in its results lines: the results file they are appended to, this
-# machine's id and the commit checked out. The id is a hash, not the host name, because the results
-# file is committed and a host name can hold the developer's name.
+# The results file the scenarios append their lines to. A run on GitHub Actions writes its own
+# results file under the project's tmp/, which the job uploads as its artifact, so the results a CI
+# runner made are never added to the committed perf-tests/results.jsonl. Every other run appends to
+# the committed file, which is this machine's record of its own results.
 #
-export PERF_RESULTS_FILE="$PERF_DIR/results.jsonl"
+if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+    export PERF_RESULTS_FILE="$APP_DIR/tmp/perf-test-results/results.jsonl"
+    mkdir -p "$APP_DIR/tmp/perf-test-results" || {
+        echo "FAILED: could not make the directory for the run's results file." >&2
+        exit 1
+    }
+else
+    export PERF_RESULTS_FILE="$PERF_DIR/results.jsonl"
+fi
+
+#
+# What every scenario records in its results lines: this machine's id and the commit checked out.
+# The id is a hash, not the host name, because the results file is committed and a host name can
+# hold the developer's name. The results module keeps the run's results and budgets under the
+# workflow's name in CI and under this id everywhere else.
+#
 export PERF_MACHINE
 PERF_MACHINE="$("$APP_DIR/scripts/test/perf-machine-id.sh")" || {
     echo "FAILED: could not work out this machine's id." >&2
@@ -223,7 +240,7 @@ fi
 #
 if [ "$failed" -eq 0 ]; then
     echo "--- budgets"
-    if ! bun "$PERF_DIR/lib/check-results.ts" check --where "$PERF_MACHINE" --results-file "$PERF_RESULTS_FILE" --budgets-file "$PERF_DIR/budgets.json" --scenarios "$ran_names"; then
+    if ! bun "$PERF_DIR/lib/check-results.ts" check --machine "$PERF_MACHINE" --results-file "$PERF_RESULTS_FILE" --budgets-file "$PERF_DIR/budgets.json" --scenarios "$ran_names"; then
         echo "FAILED: a median is over its budget, or the results could not be checked. See the messages above." >&2
         failed=$((failed + 1))
     fi
@@ -232,7 +249,11 @@ fi
 echo "Passed $passed, failed $failed."
 if [ "$passed" -gt 0 ]; then
     echo
-    "$APP_DIR/scripts/test/show-perf-results.sh" "$PERF_MACHINE"
+    if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+        "$APP_DIR/scripts/test/show-perf-results.sh" "$GITHUB_WORKFLOW" "$PERF_RESULTS_FILE"
+    else
+        "$APP_DIR/scripts/test/show-perf-results.sh" "$PERF_MACHINE"
+    fi
 fi
 if [ "$failed" -ne 0 ]; then
     echo "Failed:$failed_names"

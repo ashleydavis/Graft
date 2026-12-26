@@ -19,6 +19,16 @@ bun run test:perf
 
 `bun run test:perf` runs every scenario in `perf-tests/` and prints the results at a glance. `./perf-tests/run.sh <scenario>` runs one. They run on Linux only, because Graft's start time is read from `/proc`. They generate the performance test repos first when they are missing, build Graft and start it afresh for every run. Each scenario runs once to warm up, then `PERF_RUN_COUNT` times (set in `perf-tests/lib/perf.sh`), and reports the median and the 95th percentile (nearest rank) of each timing, with the warm-up run as the cold start. They take several minutes, so they run on their own, outside the pre-commit hook. `perf-tests/run.md` gives the details.
 
+## Release workflows
+
+The Linux release workflow runs the performance tests on every push, after its smoke tests, and its release job waits on them, so a median over its budget publishes no release. The tests run on Linux only, so the Linux release workflow is the one that runs them.
+
+Its job caches the generated test repos with `actions/cache`, keyed on the runner's OS and architecture and the hash of `scripts/test/generate-perf-test-repos.sh`, so the large repo is made again only when the generator changes: on a cache miss the run generates them and the cache saves them, and on a hit the run finds the generator's hash beside the restored repos and skips making them.
+
+A CI run writes its results to its own results file under the project's `tmp/` rather than to the committed `perf-tests/results.jsonl`, and uploads that file as the `graft-perf-test-results-linux` artifact of the run, even when a test fails. The artifact is on the run's page, under Artifacts. Its lines record the workflow's name in `where`, so their budgets are read under the workflow's name (see "Budgets" below). The 10% slowdown warning is checked locally only, because a CI run has no earlier result of its own to compare with.
+
+To set a release workflow's budgets from its first runs: download the run's results artifact, read the medians in its lines or print them with `./scripts/test/show-perf-results.sh "<workflow name>" <results file>`, take the budget each check prints (125% of the timing's median), have the developer approve them, then add them to `perf-tests/budgets.json` under the workflow's name (`Release Linux`) and commit. A scenario with no budget for the workflow passes and records its result, so the first run never fails for lack of a budget.
+
 ## Benchmarks of the slow backend operations
 
 ```bash
@@ -47,7 +57,7 @@ Every scenario reports the number of tasks that blocked the UI thread for longer
 
 ## Results
 
-Each run of the performance tests appends one JSON line to `perf-tests/results.jsonl` for each scenario and repo size:
+A run on a machine appends one JSON line to `perf-tests/results.jsonl` for each scenario and repo size; a CI run appends its lines to its own results file under `tmp/` and uploads them as its artifact (see "Release workflows" above):
 
 ```json
 {"time":"2026-11-25T09:00:00.000Z","commit":"<commit hash>","machine":"<machine id>","where":"<machine id or workflow name>","scenario":"<scenario>","repoSize":"large","timings":{"<feature>:<step>":{"medianMs":480,"p95Ms":520,"coldMs":950}},"backendTimings":{"commits":{"runMs":{"medianMs":12,"p95Ms":20},"gitMs":{"medianMs":8,"p95Ms":15}}},"resources":{"peakMemoryKb":500000,"cpuMs":1200,"fileWatchers":12},"idleMemoryKb":250000,"longTasks":12}

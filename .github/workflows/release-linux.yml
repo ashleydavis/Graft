@@ -2,11 +2,11 @@
 # runner fleet cannot change CI under unchanged code.
 name: Release Linux
 
-# Smoke tests Graft on Linux, packages it for Linux and, when both passed on the default branch, publishes the
-# packages as the GitHub release named "Graft Linux", replacing the one before. It runs on every push. The app is never
-# version tagged, but a GitHub release is always attached to a git tag, so the release sits on the tag `release-linux`, which
-# this workflow moves to the commit it built. A run that fails anywhere publishes nothing. The unit tests and the cross-build
-# are in the CI workflow.
+# Smoke tests Graft on Linux, runs its performance tests, packages it for Linux and, when all three passed on the default
+# branch, publishes the packages as the GitHub release named "Graft Linux", replacing the one before. It runs on every push.
+# The app is never version tagged, but a GitHub release is always attached to a git tag, so the release sits on the tag
+# `release-linux`, which this workflow moves to the commit it built. A run that fails anywhere publishes no release, so a
+# performance test over its budget holds up the release. The unit tests and the cross-build are in the CI workflow.
 
 env:
   BUN_VERSION: "1.3.14"
@@ -162,12 +162,96 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
+  performance-tests:
+    # The app's performance tests on Linux, on a virtual display, with the generated test repos restored from a cache keyed on
+    # the generator script's hash, so a large repo is made again only when the generator changes. The results the run wrote go
+    # to a file under tmp/ rather than to the committed perf-tests/results.jsonl, and are uploaded as an artifact even when a
+    # test fails, so the run's numbers can be read whatever happened. A median over its budget for this workflow's name fails
+    # the job, and create-release needs it, so the release is held until the budgets are set from these runs. It runs after
+    # the smoke tests and starts from the Zig build cache they saved, as package-release does.
+    needs: app-smoke-tests
+    timeout-minutes: 90
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup Zig (version from mise.toml)
+        uses: jdx/mise-action@v2
+        with:
+          install_args: zig jq
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install the web view's runtime libraries and the display tools (Linux)
+        uses: ./.github/actions/install-apt-packages
+        with:
+          packages: libgtk-3-0 libwebkit2gtk-4.1-0 gstreamer1.0-plugins-good gstreamer1.0-libav xvfb x11-utils zip
+          verify: xvfb-run xwininfo zip
+
+      - name: Install dependencies
+        uses: ./.github/actions/retry-install
+        with:
+          run: bun install
+
+      - name: Restore the Zig build caches
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .zig-cache
+          key: ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-${{ github.sha }}-smoke-linux
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
+
+      # The generated test repos, keyed on the generator script's hash: on a cache hit the runner's
+      # perf-tests/run.sh finds the generator's hash beside the repos and skips making them, and
+      # on a miss it makes them and this action saves them afterwards.
+      - name: Cache the generated performance test repos
+        uses: actions/cache@v4
+        with:
+          path: tmp/perf-test-repos
+          key: ${{ runner.os }}-${{ runner.arch }}-graft-perf-test-repos-${{ hashFiles('scripts/test/generate-perf-test-repos.sh') }}
+
+      # A step that hits its own timeout fails normally and keeps its log, so a hang shows up in the log.
+      - name: Run the performance tests
+        timeout-minutes: 75
+        shell: bash
+        run: bun run test:perf
+
+      # The results this run wrote, uploaded whatever happened to the job, so the numbers behind a
+      # failed budget check can be read from the run page. Kept long enough to set this workflow's
+      # budgets from its first runs and to compare later runs against them.
+      - name: Upload the performance test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graft-perf-test-results-linux
+          path: tmp/perf-test-results/results.jsonl
+          if-no-files-found: warn
+          retention-days: 30
+
   create-release:
-    # Publishes the packages, only when the smoke tests and the packaging passed, and only for a push to the default branch,
-    # so a run on another branch or a pull request tests everything and publishes nothing. This platform's release and its tag
-    # are deleted and made again on the commit this run built.
+    # Publishes the packages, only when the smoke tests, the performance tests and the packaging passed, and only for a push
+    # to the default branch, so a run on another branch or a pull request tests everything and publishes no release. This
+    # platform's release and its tag are deleted and made again on the commit this run built.
     if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
-    needs: [app-smoke-tests, package-release]
+    needs: [app-smoke-tests, performance-tests, package-release]
     timeout-minutes: 15
     runs-on: ubuntu-26.04
     permissions:

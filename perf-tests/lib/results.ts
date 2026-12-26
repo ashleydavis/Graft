@@ -100,7 +100,7 @@ export interface IResultsLine {
 
 //
 // The outside world the command line runs on: the files it reads, the lines it prints and the
-// environment it checks for CI.
+// environment it reads for CI and the workflow's name.
 //
 export interface ICliIo {
     readFile(path: string): Promise<string>;
@@ -116,6 +116,7 @@ export interface IResultsLineInput {
     time: Date;
     commit: string;
     machine: string;
+    where: string;
     scenario: string;
     repoSize: string;
     records: ITimingRecord[];
@@ -181,6 +182,27 @@ export function summariseBackendTimings(records: IBackendTimingRecord[]): IBacke
 }
 
 //
+// Returns the name a run's results and budgets are kept under, from the environment the run has:
+// the workflow's name on GitHub Actions, where every run of that workflow shares the name whatever
+// runner it lands on, and the machine's id everywhere else. Returns undefined when the run has no
+// name to use: on GitHub Actions with no GITHUB_WORKFLOW workflow name, or off it with no machine
+// id, so the caller can report why instead of recording the run under an empty name.
+//
+export function resolveWhere(env: Record<string, string | undefined>, machineId: string): string | undefined {
+    if (env["GITHUB_ACTIONS"] === "true") {
+        const workflowName = env["GITHUB_WORKFLOW"];
+        if (!workflowName) {
+            return undefined;
+        }
+        return workflowName;
+    }
+    if (!machineId) {
+        return undefined;
+    }
+    return machineId;
+}
+
+//
 // Builds the results line for one scenario and repo size from its timing records and the backend
 // timings the runs recorded, with the timings in the order they were first recorded, so the report
 // lists them in the order a user meets them. The backend timings are left out when the runs recorded
@@ -202,7 +224,7 @@ export function buildResultsLine(input: IResultsLineInput): IResultsLine {
         time: input.time,
         commit: input.commit,
         machine: input.machine,
-        where: input.machine,
+        where: input.where,
         scenario: input.scenario,
         timings: timings,
     };
@@ -605,6 +627,11 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
         }
         longTasks = parsed;
     }
+    const where = resolveWhere(io.env, flags["machine"]);
+    if (where === undefined) {
+        io.writeLine("The line command cannot work out where the run was made: it needs a machine id from --machine off GitHub Actions, and GitHub Actions runs need their GITHUB_WORKFLOW workflow name.");
+        return 2;
+    }
     const timingsFile = flags["timings-file"];
     let timingsText: string;
     try {
@@ -644,6 +671,7 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
         time: new Date(),
         commit: flags["commit"],
         machine: flags["machine"],
+        where: where,
         scenario: flags["scenario"],
         repoSize: flagValue(args, "repo-size") ?? "",
         records: records,
@@ -720,10 +748,12 @@ export function toBackendTimingRecords(text: string, path: string, io: ICliIo): 
 // scenario and repo size made where the run was made, fails on every median over its budget, gives
 // the budget 125% of the median would set for every timing with none, and warns about every median
 // more than 10% slower than the run before it. The slowdown warning is left out in CI, which has
-// no earlier result of its own to compare with.
+// no earlier result of its own to compare with. The name the results are checked under comes from
+// --where when it is given, and from the environment otherwise: the workflow's name on GitHub
+// Actions, the machine's id from --machine everywhere else.
 //
 export async function runCheckCommand(args: string[], io: ICliIo): Promise<number> {
-    const names = ["where", "results-file", "budgets-file", "scenarios"];
+    const names = ["results-file", "budgets-file", "scenarios"];
     const flags: Record<string, string> = {};
     const missing: string[] = [];
     for (const name of names) {
@@ -739,7 +769,19 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
         io.writeLine(`The check command is missing the flags ${missing.join(", ")}.`);
         return 2;
     }
-    const where = flags["where"];
+    const whereFlag = flagValue(args, "where");
+    let where: string;
+    if (whereFlag !== undefined) {
+        where = whereFlag;
+    }
+    else {
+        const resolved = resolveWhere(io.env, flagValue(args, "machine") ?? "");
+        if (resolved === undefined) {
+            io.writeLine("The check command cannot work out where the run was made: give --where <id>, or --machine <id> off GitHub Actions, and GitHub Actions runs need their GITHUB_WORKFLOW workflow name.");
+            return 2;
+        }
+        where = resolved;
+    }
     const resultsFile = flags["results-file"];
     const budgetsFile = flags["budgets-file"];
     const scenarios = flags["scenarios"].split(",").filter(scenario => scenario !== "");
@@ -830,7 +872,7 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
 export async function cliMain(argv: string[], io: ICliIo): Promise<number> {
     if (argv.length === 0) {
         io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--backend-timings-file <path>] [--resources <json>] [--idle-memory-kb <kb>] [--long-tasks <count>]");
-        io.writeLine("       check-results.ts check --where <id> --results-file <path> --budgets-file <path> --scenarios <names>");
+        io.writeLine("       check-results.ts check [--where <id>] [--machine <id>] --results-file <path> --budgets-file <path> --scenarios <names>");
         return 2;
     }
     const command = argv[0];
