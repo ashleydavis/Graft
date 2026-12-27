@@ -15,7 +15,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { allBranchesVisible, initialBranchVisibility } from "../../../../lib/branch-visibility";
 import { ICommit } from "../../../../lib/commits";
-import { ICommitColumns } from "../../../../lib/commit-columns";
+import { commitTableColumns, ITableColumnChoices } from "../../../../lib/table-columns";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
@@ -37,14 +37,24 @@ afterEach(() => {
 });
 
 //
+// Makes what the commit list's columns are set to with the columns named shown and every width left
+// to the column's own.
+//
+function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
+    const choices: ITableColumnChoices = {};
+    for (const column of commitTableColumns) {
+        choices[column.id] = {
+            shown: shownColumnIds.includes(column.id),
+            widthPx: undefined,
+        };
+    }
+    return choices;
+}
+
+//
 // Every column showing, so the rows show every part of a commit as the pane always could.
 //
-const allColumns: ICommitColumns = {
-    badges: true,
-    author: true,
-    date: true,
-    hash: true,
-};
+const allChoices: ITableColumnChoices = choicesWith(["message", "badges", "author", "date", "hash"]);
 
 //
 // A commit to list.
@@ -96,8 +106,10 @@ function renderPane(isActive: boolean, onSelectCommit: jest.Mock, onClose: jest.
         branchVisibility: allBranchesVisible,
         onOpenOptions: jest.fn(),
         onChangeBranchVisibility: jest.fn(),
-        columns: allColumns,
+        choices: allChoices,
         onChangeColumn: jest.fn(),
+        onResizeColumn: jest.fn(),
+        onResetColumns: jest.fn(),
     }));
     return container;
 }
@@ -137,8 +149,10 @@ describe("CommitPane", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
-            columns: allColumns,
+            choices: allChoices,
             onChangeColumn: jest.fn(),
+            onResizeColumn: jest.fn(),
+            onResetColumns: jest.fn(),
             dateFormat: {
                 locale: "en-US",
                 timeZone: "UTC",
@@ -184,8 +198,10 @@ describe("CommitPane", () => {
                 branchVisibility: initialBranchVisibility("feature/x"),
                 onOpenOptions,
                 onChangeBranchVisibility: jest.fn(),
-                columns: allColumns,
+                choices: allChoices,
                 onChangeColumn: jest.fn(),
+                onResizeColumn: jest.fn(),
+                onResetColumns: jest.fn(),
                 dateFormat: {
                     locale: "en-US",
                     timeZone: "UTC",
@@ -280,8 +296,10 @@ describe("CommitPane maximise button", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
-            columns: allColumns,
+            choices: allChoices,
             onChangeColumn: jest.fn(),
+            onResizeColumn: jest.fn(),
+            onResetColumns: jest.fn(),
         }));
         expect(container.querySelector("[data-id=\"commit-pane\"]")?.className).toContain(maximisedPaneClasses);
         expect(container.querySelector("[data-id=\"commit-pane-collapse\"]")).toBeNull();
@@ -323,8 +341,10 @@ describe("CommitPane collapse", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
-            columns: allColumns,
+            choices: allChoices,
             onChangeColumn: jest.fn(),
+            onResizeColumn: jest.fn(),
+            onResetColumns: jest.fn(),
         }));
         const collapse = container.querySelector<HTMLElement>("[data-id=\"commit-pane-collapse\"]");
         expect(collapse).not.toBeNull();
@@ -367,8 +387,10 @@ describe("CommitPane collapse", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
-            columns: allColumns,
+            choices: allChoices,
             onChangeColumn: jest.fn(),
+            onResizeColumn: jest.fn(),
+            onResetColumns: jest.fn(),
         }));
         expect(container.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
         expect(container.querySelector("[data-id=\"commit-list\"]")).toBeNull();
@@ -380,13 +402,7 @@ describe("CommitPane collapse", () => {
 });
 
 describe("CommitPane columns", () => {
-    test("shows or hides each column's parts in every row as the columns prop says", () => {
-        const columns: ICommitColumns = {
-            badges: false,
-            author: false,
-            date: true,
-            hash: false,
-        };
+    test("shows or hides each column's parts in every row as the choices prop says", () => {
         const { container } = render(createElement(CommitPane, {
             branch: undefined,
             commits: [commit],
@@ -408,8 +424,10 @@ describe("CommitPane columns", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
-            columns,
+            choices: choicesWith(["message", "date"]),
             onChangeColumn: jest.fn(),
+            onResizeColumn: jest.fn(),
+            onResetColumns: jest.fn(),
             dateFormat: {
                 locale: "en-US",
                 timeZone: "UTC",
@@ -449,13 +467,10 @@ describe("CommitPane columns", () => {
             branchVisibility: allBranchesVisible,
             onOpenOptions: jest.fn(),
             onChangeBranchVisibility: jest.fn(),
-            columns: {
-                badges: true,
-                author: false,
-                date: false,
-                hash: false,
-            },
+            choices: choicesWith(["message", "badges"]),
             onChangeColumn,
+            onResizeColumn: jest.fn(),
+            onResetColumns: jest.fn(),
             dateFormat: {
                 locale: "en-US",
                 timeZone: "UTC",

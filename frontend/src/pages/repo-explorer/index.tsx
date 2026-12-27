@@ -52,7 +52,8 @@ import { CommitDetailsPane } from "./components/commit-details-pane";
 import { CommitInfoPane } from "./components/commit-info-pane";
 import { matchingCommits } from "./components/commit-list";
 import { CommitPane } from "./components/commit-pane";
-import { useSavedCommitColumns } from "./components/commit-columns-state";
+import { commitTableColumns, changesTableColumns } from "../../lib/table-columns";
+import { useSavedTableColumns } from "./components/table-columns-state";
 import { DirectoryBrowserPane } from "./components/directory-browser-pane";
 import { useDirectoryBrowser } from "./components/directory-browser-state";
 import { useFileListView } from "./components/file-list-view-state";
@@ -351,7 +352,8 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     const commitsWidth = usePaneWidth("commits");
     const commitDetailsWidth = usePaneWidth("commitDetails");
     const changesWidth = usePaneWidth("changes");
-    const savedColumns = useSavedCommitColumns();
+    const savedCommitColumns = useSavedTableColumns("commits", commitTableColumns);
+    const savedChangesColumns = useSavedTableColumns("changes", changesTableColumns);
 
     //
     // Gives the keys back to the page, as ending a search does, so the keys act on the pane that
@@ -940,8 +942,10 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             branchVisibility={branchVisibility}
                             onOpenOptions={readBranchRefList}
                             onChangeBranchVisibility={setBranchVisibility}
-                            columns={savedColumns.columns}
-                            onChangeColumn={savedColumns.changeColumn}
+                            choices={savedCommitColumns.choices}
+                            onChangeColumn={savedCommitColumns.changeShown}
+                            onResizeColumn={savedCommitColumns.changeWidth}
+                            onResetColumns={savedCommitColumns.resetColumns}
                         />
                         {explorer.openHash !== undefined && hasResizeHandle(1) && (
                             <ResizeHandle label="commit pane" dataId="commit-pane-resize-handle" limits={PANE_LIMITS.commits} onWidth={commitsWidth.changeWidth} onReset={commitsWidth.resetWidth} />
@@ -1016,6 +1020,10 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             search={changesSearch}
                             view={fileList.view}
                             onChangeView={fileList.setView}
+                            choices={savedChangesColumns.choices}
+                            onChangeColumn={savedChangesColumns.changeShown}
+                            onResizeColumn={savedChangesColumns.changeWidth}
+                            onResetColumns={savedChangesColumns.resetColumns}
                         />
                         {openChange !== undefined && hasResizeHandle(1) && (
                             <ResizeHandle label="changes pane" dataId="changes-pane-resize-handle" limits={PANE_LIMITS.changes} onWidth={changesWidth.changeWidth} onReset={changesWidth.resetWidth} />

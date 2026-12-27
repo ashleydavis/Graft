@@ -10,11 +10,12 @@ import { useVirtualizer, VirtualItem } from "@tanstack/react-virtual";
 import { JSX, useEffect, useRef } from "react";
 import { codeField, CopyTip, ICopyField, multilineField, PinnableTooltip, textField } from "../../../components/tooltip";
 import { isNearEnd } from "../../../lib/commit-pages";
-import { ICommitColumns } from "../../../lib/commit-columns";
 import { recordPerfMark } from "../../../lib/perf-marks";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime, formatIsoDate, IDateFormatOptions } from "../../../lib/date-format";
 import { matchesSearch } from "../../../lib/search";
+import { columnById, columnStyle, commitTableColumns, ITableColumnChoices, isColumnShown, shownColumns } from "../../../lib/table-columns";
+import { DataTable } from "./data-table";
 import { refBadge, RefBadges } from "./ref-badges";
 
 //
@@ -51,9 +52,12 @@ export interface ICommitListProps {
     // The locale and time zone each commit's date is shown in.
     dateFormat: IDateFormatOptions;
 
-    // Which columns of the commit list show, as the options drop-down's column switches set them.
-    // The title always shows and takes the room a hidden column leaves.
-    columns: ICommitColumns;
+    // What the commit list's columns are set to: which show and how wide each was dragged, as the
+    // options drop-down's column switches and the header's resize handles set them.
+    choices: ITableColumnChoices;
+
+    // Called with a column's id and its new width after a drag or a key press on its resize handle.
+    onResizeColumn(columnId: string, widthPx: number): void;
 
     // Called with the hash of the commit the user clicks.
     onSelectCommit(hash: string): void;
@@ -98,11 +102,11 @@ export function openRowClass(isOpen: boolean): string {
 }
 
 //
-// The Tailwind classes of the hash column, which the header row's "Hash" and each row's short hash
-// share: seven characters of the monospace font wide, so the header's name starts where the hashes
-// do.
+// The Tailwind classes of each row's short hash: the monospace font at the size the header row's
+// names are, so the hash reads as the code it is. Its width comes from the column, which the
+// resize handle sets.
 //
-export const hashColumnClasses = "w-[7ch] flex-none font-[family-name:var(--font-mono)] text-[length:var(--text-sm)]";
+export const shortHashClasses = "font-[family-name:var(--font-mono)] text-[length:var(--text-sm)]";
 
 //
 // Picks the Tailwind class of the commit title's weight: bold for the open commit, normal for the
@@ -169,13 +173,13 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 //
 // Lists the commits in a virtual list built with TanStack Virtual, which draws only the rows in
 // view and a few either side, so a repo with any number of commits scrolls smoothly. Each row shows
-// the commit's title and, as the columns prop shows them, its refs, author, date and short hash.
-// The title always shows and takes the room a hidden column leaves. Each row is a MaterialUI
+// the commit's message and, as its column shows, its refs, author, date and short hash, each cell
+// taking the width its column is set to. Each row is a MaterialUI
 // ListItemButton,
 // so the selected commit shows the selected background, and the open commit's row has a bar at its
-// left edge and a bold title, as in the style guide's commit list. The refs keep a narrow column of
-// their own after the title, which shows only the badges that fit, so the title always keeps its
-// room and the author, date and hash line up from row to row. As in the style guide's commit list,
+// left edge and a bold title, as in the style guide's commit list. The refs keep a column of
+// their own after the message, which shows only the badges that fit, and the author, date and hash
+// line up from row to row. As in the style guide's commit list,
 // the title, author, date and short hash each show a pinnable tooltip of fields to copy. The
 // title's holds the title and description. The author's holds the name and email. The date's holds
 // the long date and the ISO 8601 date. The short hash's holds the full and short hash. Clicking a
@@ -185,18 +189,16 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 // of list row that listEndRow picks, in muted text as in the style guide. When the last row drawn
 // comes near the last commit read it calls onNearEnd, so the next page is read as the user scrolls.
 // When the selected commit changes, it scrolls the least amount that brings the commit's row into
-// view, so the selected row stays in sight as the arrow keys move it. Above the scrolling area a
-// header row names the columns that show, Message always and Author, Date and Hash while their
-// columns do, each lined up with its column in
-// the rows and styled as the style guide's table header, so it stays in view as the list scrolls.
-// Over the badges' column, while it shows, it leaves a blank space of the same width. In test mode
-// it records the performance marks the performance tests time: commit-list:rows-shown when its
-// first rows are on the page, commit-list:page-loaded each time a page of commits is added,
-// commit-list:all-loaded once the last page has been read and drawn, and
-// commit-list:selection-shown once the selected commit's row is drawn. Clicking a row records
-// commit-list:commit-clicked.
+// view, so the selected row stays in sight as the arrow keys move it. Above the scrolling area the
+// common table component draws the header row naming the columns that show, each lined up with its
+// column in the rows and each with a resize handle at its right edge, so it stays in view as the
+// list scrolls and the user can make a column narrower or wider. In test mode it records the
+// performance marks the performance tests time: commit-list:rows-shown when its first rows are on
+// the page, commit-list:page-loaded each time a page of commits is added, commit-list:all-loaded
+// once the last page has been read and drawn, and commit-list:selection-shown once the selected
+// commit's row is drawn. Clicking a row records commit-list:commit-clicked.
 //
-export function CommitList({ commits, isSearching, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, columns, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
+export function CommitList({ commits, isSearching, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, choices, onResizeColumn, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
     const scrollRef = useRef<HTMLDivElement>(null);
     const virtualizer = useVirtualizer({
         count: commits.length,
@@ -267,16 +269,7 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
     }, [selectedHash]);
 
     return (
-        <>
-            <div data-id="commit-list-header" className="flex flex-none items-center gap-3 border-b border-[var(--color-border)] px-3 py-[var(--space-1)] text-[length:var(--text-sm)] leading-[var(--leading-normal)] font-[var(--weight-medium)] text-[var(--color-text-muted)] [scrollbar-gutter:stable] overflow-y-hidden">
-                <span data-id="commit-list-header-message" className="min-w-0 flex-1 truncate">Message</span>
-                {columns.badges && <span className="w-[calc(var(--space-8)*5)] flex-none" />}
-                {columns.author && <span data-id="commit-list-header-author" className="w-[80px] flex-none truncate">Author</span>}
-                {columns.date && <span data-id="commit-list-header-date" className="w-[52px] flex-none text-right">Date</span>}
-                {columns.hash && <span data-id="commit-list-header-hash" className={hashColumnClasses}>
-                    <span className="font-[family-name:var(--font-sans)]">Hash</span>
-                </span>}
-            </div>
+        <DataTable dataId="commit-list" columns={shownColumns(commitTableColumns, choices)} choices={choices} onResizeColumn={onResizeColumn}>
             <div ref={scrollRef} data-id="commit-list-scroll" className="min-h-0 flex-1 overflow-auto [scrollbar-gutter:stable]">
                 <List data-id="commit-list" aria-busy={isLoading} disablePadding={true} className="relative w-full" style={{
                     height: `${virtualizer.getTotalSize()}px`,
@@ -300,19 +293,27 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
                                     transform: `translateY(${row.start}px)`,
                                 }}
                             >
-                                <PinnableTooltip dataId={`commit-title-${commit.hash}-tip`} enterDelayMs={500} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={titleFields(commit)} action={pinButton} />}>
-                                    <span data-id={`commit-title-${commit.hash}`} className={`min-w-0 flex-1 truncate text-[var(--color-text)] ${titleWeightClass(isOpen)}`}>{commit.title}</span>
-                                </PinnableTooltip>
-                                {columns.badges && <RefBadges hash={commit.hash} refs={commit.refs} />}
-                                {columns.author && <PinnableTooltip dataId={`commit-author-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Author", commit.authorName), codeField("Email", commit.authorEmail)]} action={pinButton} />}>
-                                    <span className="w-[80px] flex-none truncate text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.authorName}</span>
-                                </PinnableTooltip>}
-                                {columns.date && <PinnableTooltip dataId={`commit-date-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Written", formatDateTime(commit.authorDate, dateFormat)), codeField("ISO 8601", formatIsoDate(commit.authorDate, dateFormat))]} action={pinButton} />}>
-                                    <span className="w-[52px] flex-none text-right text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{formatDate(commit.authorDate, dateFormat)}</span>
-                                </PinnableTooltip>}
-                                {columns.hash && <PinnableTooltip dataId={`commit-hash-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={[codeField("Commit hash", commit.hash), codeField("Short hash", commit.hash.slice(0, 7))]} action={pinButton} />}>
-                                    <code data-id={`commit-hash-${commit.hash}`} className={`${hashColumnClasses} text-[var(--color-text-muted)]`}>{commit.hash.slice(0, 7)}</code>
-                                </PinnableTooltip>}
+                                {isColumnShown(choices, "message") && (
+                                    <PinnableTooltip dataId={`commit-title-${commit.hash}-tip`} enterDelayMs={500} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={titleFields(commit)} action={pinButton} />}>
+                                        <span data-id={`commit-title-${commit.hash}`} style={columnStyle(columnById(commitTableColumns, "message"), choices)} className={`min-w-0 truncate text-[var(--color-text)] ${titleWeightClass(isOpen)}`}>{commit.title}</span>
+                                    </PinnableTooltip>
+                                )}
+                                {isColumnShown(choices, "badges") && <RefBadges hash={commit.hash} refs={commit.refs} style={columnStyle(columnById(commitTableColumns, "badges"), choices)} />}
+                                {isColumnShown(choices, "author") && (
+                                    <PinnableTooltip dataId={`commit-author-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Author", commit.authorName), codeField("Email", commit.authorEmail)]} action={pinButton} />}>
+                                        <span style={columnStyle(columnById(commitTableColumns, "author"), choices)} className="min-w-0 truncate text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.authorName}</span>
+                                    </PinnableTooltip>
+                                )}
+                                {isColumnShown(choices, "date") && (
+                                    <PinnableTooltip dataId={`commit-date-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Written", formatDateTime(commit.authorDate, dateFormat)), codeField("ISO 8601", formatIsoDate(commit.authorDate, dateFormat))]} action={pinButton} />}>
+                                        <span style={columnStyle(columnById(commitTableColumns, "date"), choices)} className="min-w-0 truncate text-right text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{formatDate(commit.authorDate, dateFormat)}</span>
+                                    </PinnableTooltip>
+                                )}
+                                {isColumnShown(choices, "hash") && (
+                                    <PinnableTooltip dataId={`commit-hash-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={[codeField("Commit hash", commit.hash), codeField("Short hash", commit.hash.slice(0, 7))]} action={pinButton} />}>
+                                        <code data-id={`commit-hash-${commit.hash}`} style={columnStyle(columnById(commitTableColumns, "hash"), choices)} className={`${shortHashClasses} min-w-0 truncate text-[var(--color-text-muted)]`}>{commit.hash.slice(0, 7)}</code>
+                                    </PinnableTooltip>
+                                )}
                             </ListItemButton>
                         );
                     })}
@@ -324,7 +325,7 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
                     <p data-id={endRow.dataId} aria-live="polite" className="m-0 min-h-[var(--space-8)] px-[var(--space-4)] py-[var(--space-2)] text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{endRow.text}</p>
                 )}
             </div>
-        </>
+        </DataTable>
     );
 }
 

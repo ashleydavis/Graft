@@ -11,10 +11,10 @@ import { JSX } from "react";
 import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { IBranchVisibility } from "../../../lib/branch-visibility";
 import { ICommit } from "../../../lib/commits";
-import { CommitColumn, ICommitColumns } from "../../../lib/commit-columns";
 import { IDateFormatOptions } from "../../../lib/date-format";
 import { paneWidthStyle } from "../../../lib/pane-widths";
 import { isSearchApplied } from "../../../lib/search";
+import { commitTableColumns, ITableColumnChoices } from "../../../lib/table-columns";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { CommitList } from "./commit-list";
@@ -100,12 +100,19 @@ export interface ICommitPaneProps {
     // Called with the visibility the options drop-down changed it to.
     onChangeBranchVisibility(visibility: IBranchVisibility): void;
 
-    // Which columns of the commit list show, as the options drop-down's column switches set them.
-    columns: ICommitColumns;
+    // What the commit list's columns are set to: which show and how wide each was dragged.
+    choices: ITableColumnChoices;
 
-    // Called when a column's switch in the options drop-down is flipped, with the column and
+    // Called when a column's switch in the options drop-down is flipped, with the column's id and
     // whether it shows.
-    onChangeColumn(column: CommitColumn, shown: boolean): void;
+    onChangeColumn(columnId: string, shown: boolean): void;
+
+    // Called with a column's id and its new width after a drag or a key press on the column's
+    // resize handle in the header row.
+    onResizeColumn(columnId: string, widthPx: number): void;
+
+    // Called when the user clicks "Reset columns" in the options drop-down.
+    onResetColumns(): void;
 }
 
 //
@@ -146,7 +153,7 @@ export function commitPaneTitle(branch: string | undefined): JSX.Element {
 // commit pane and the branch pane alike. While search mode is on the search box shows under the
 // header. While it is collapsed it draws the strip with its title down it in its place.
 //
-export function CommitPane({ branch, commits, search, readCount, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility, columns, onChangeColumn }: ICommitPaneProps): JSX.Element {
+export function CommitPane({ branch, commits, search, readCount, isLoading, error, hasReadLastPage, selectedHash, openHash, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, dateFormat, onSelectCommit, onNearEnd, onClose, width, branchRefNames, branchRefsError, branchVisibility, onOpenOptions, onChangeBranchVisibility, choices, onChangeColumn, onResizeColumn, onResetColumns }: ICommitPaneProps): JSX.Element {
     const label = commitPaneLabel(branch);
     if (isCollapsed) {
         return <CollapsedStrip paneLabel={label} title={label} paneDataId="commit-pane" isActive={isActive} onRestore={onToggleCollapse} />;
@@ -156,13 +163,13 @@ export function CommitPane({ branch, commits, search, readCount, isLoading, erro
             <PaneHeader title={commitPaneTitle(branch)} titleDataId="commit-pane-heading" collapseDataId="commit-pane-collapse" onCollapse={collapseHandler(isMaximised, onToggleCollapse)} action={(
                 <>
                     <SearchButton search={search} what="the commits" dataId="commit-pane-search" />
-                    <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} columns={columns} onOpen={onOpenOptions} onChangeVisibility={onChangeBranchVisibility} onChangeColumn={onChangeColumn} />
+                    <CommitListOptions refNames={branchRefNames} error={branchRefsError} visibility={branchVisibility} columns={commitTableColumns} choices={choices} onOpen={onOpenOptions} onChangeVisibility={onChangeBranchVisibility} onChangeColumn={onChangeColumn} onResetColumns={onResetColumns} />
                     <MaximiseButton isMaximised={isMaximised} dataId="commit-pane-maximise" onToggleMaximise={onToggleMaximise} />
                     <CloseButton paneLabel={label} dataId="commit-pane-close" onClose={onClose} />
                 </>
             )} />
             <SearchBox search={search} what="the commits" dataId="commit-search" matchCount={commits.length} totalCount={readCount} />
-            <CommitList commits={commits} isSearching={isSearchApplied(search.query)} isLoading={isLoading} error={error} hasReadLastPage={hasReadLastPage} selectedHash={selectedHash} openHash={openHash} dateFormat={dateFormat} columns={columns} onSelectCommit={onSelectCommit} onNearEnd={onNearEnd} />
+            <CommitList commits={commits} isSearching={isSearchApplied(search.query)} isLoading={isLoading} error={error} hasReadLastPage={hasReadLastPage} selectedHash={selectedHash} openHash={openHash} dateFormat={dateFormat} choices={choices} onResizeColumn={onResizeColumn} onSelectCommit={onSelectCommit} onNearEnd={onNearEnd} />
         </section>
     );
 }

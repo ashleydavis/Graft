@@ -6,7 +6,7 @@
 import { faCloud, faCodeBranch, faEllipsis, faTag, IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Chip, IconButton, Popover } from "@mui/material";
-import { JSX, useLayoutEffect, useRef, useState } from "react";
+import { CSSProperties, JSX, useLayoutEffect, useRef, useState } from "react";
 import { shownBadgeCount } from "../../../lib/ref-badge-count";
 import { LabelTooltip } from "../../../components/tooltip";
 
@@ -93,19 +93,23 @@ export interface IRefBadgesProps {
 
     // The commit's refs as git log's %D names them, in git's order.
     refs: string[];
+
+    // The style that gives the column its width, so the badges show the ones that fit the width the
+    // column's resize handle set rather than a width of their own.
+    style: CSSProperties;
 }
 
 //
-// Shows a commit's refs in a column of fixed width, as the style guide's commit list does, so the
-// commit's title before it always keeps its room. The badges are measured in a hidden copy and the
-// column shows the ones that fit its measured width. A shown badge may shrink, so a first badge
+// Shows a commit's refs in the column the commit list gives it, so the commit's title before it
+// always keeps its room. The badges are measured in a hidden copy and the column shows the ones
+// that fit its measured width. A shown badge may shrink, so a first badge
 // too wide for the column on its own is cut short with an ellipsis. When some are left out it
 // shows a "…" button after them, whose tooltip shows how many, and a click on it opens a drop-down
 // under it listing every badge. The drop-down closes on Escape or a click outside it. Clicks on
 // the button and in the drop-down stop at the column, so the row's selected and open commits stay
 // as they were.
 //
-export function RefBadges({ hash, refs }: IRefBadgesProps): JSX.Element {
+export function RefBadges({ hash, refs, style }: IRefBadgesProps): JSX.Element {
     const columnRef = useRef<HTMLSpanElement>(null);
     const measureRef = useRef<HTMLSpanElement>(null);
     const [shownCount, setShownCount] = useState(refs.length);
@@ -137,7 +141,7 @@ export function RefBadges({ hash, refs }: IRefBadgesProps): JSX.Element {
         "data-id": `commit-refs-backdrop-${hash}`,
     };
     return (
-        <span ref={columnRef} data-id={`commit-refs-${hash}`} className="relative flex w-[calc(var(--space-8)*5)] flex-none items-center gap-[var(--space-1)] overflow-hidden">
+        <span ref={columnRef} data-id={`commit-refs-${hash}`} style={style} className="relative flex min-w-0 items-center gap-[var(--space-1)] overflow-hidden">
             <span ref={measureRef} aria-hidden="true" className="pointer-events-none invisible absolute flex gap-[var(--space-1)] whitespace-nowrap">
                 {refs.map(gitRef => (
                     <span key={gitRef} className="flex-none">

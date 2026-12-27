@@ -3341,7 +3341,7 @@ function setColumnWidth(dataId: string, width: number): jest.SpyInstance {
 // Lists the data-ids of the resize handles the page draws, from left to right.
 //
 function resizeHandleIds(): (string | null)[] {
-    return Array.from(document.querySelectorAll("[role=separator]")).map(handle => handle.getAttribute("data-id"));
+    return Array.from(document.querySelectorAll("[role=separator][data-id$=\"-pane-resize-handle\"]")).map(handle => handle.getAttribute("data-id"));
 }
 
 //

@@ -5,7 +5,7 @@
 # that repo with the welcome page's Open repo button and checks what each of the repo explorer
 # page's columns shows: the commit pane's rows, the commit details pane a click on a commit opens
 # and the file pane a click on a changed file opens, and that each pane that opens is scrolled into
-# view. It turns the Author, Date and Short sha columns on in the commit pane's options drop-down
+# view. It turns the Author, Date and Hash columns on in the commit pane's options drop-down
 # first, because they start hidden. Then it opens a second test repo with more commits than the
 # commit list shows at once, scrolls the list to its end and checks the header row naming the
 # columns is still in view. See test.md.

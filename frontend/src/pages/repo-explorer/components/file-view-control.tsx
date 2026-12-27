@@ -8,7 +8,7 @@
 import { faFolderTree, faList, faSliders, faTableColumns, IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton, Popover, ToggleButton, ToggleButtonGroup, Tooltip } from "@mui/material";
-import { JSX, useState } from "react";
+import { JSX, ReactNode, useState } from "react";
 import { DetailTooltip } from "../../../components/tooltip";
 import { FileListView, FILE_LIST_VIEWS } from "../../../lib/file-list-view";
 
@@ -69,19 +69,23 @@ export interface IFileViewControlProps {
 
     // Called with the view the user picks in the drop-down.
     onChangeView(view: FileListView): void;
+
+    // The pane's other config options, which the drop-down shows under "List files as", or nothing
+    // for a pane whose view is its only option.
+    children?: ReactNode;
 }
 
 //
 // Shows the pane's Config button, the style guide's sliders icon button like the commit pane's
 // options button, its tooltip naming what the drop-down configures and the key, T, which moves
 // through the views. A click opens the pane's config drop-down under it, aligned to its right
-// edge: the pane's config options in a column, so another option can go under "List files as"
-// when one is added. Under the "List files as" heading the drop-down holds the three views as
+// edge: the pane's config options in a column, "List files as" first and the options the pane gives
+// it under that. Under the "List files as" heading the drop-down holds the three views as
 // toggle buttons in the order T moves through them, the view the pane shows now picked, each with
 // its name in a tooltip. Picking a view reports it and closes the drop-down, as the theme menu's
 // rows do. Escape or a click outside closes the drop-down.
 //
-export function FileViewControl({ dataId, view, onChangeView }: IFileViewControlProps): JSX.Element {
+export function FileViewControl({ dataId, view, onChangeView, children }: IFileViewControlProps): JSX.Element {
     const [anchor, setAnchor] = useState<HTMLElement | undefined>(undefined);
 
     const backdropProps = {
@@ -157,6 +161,7 @@ export function FileViewControl({ dataId, view, onChangeView }: IFileViewControl
                             })}
                         </ToggleButtonGroup>
                     </section>
+                    {children}
                 </div>
             </Popover>
         </>

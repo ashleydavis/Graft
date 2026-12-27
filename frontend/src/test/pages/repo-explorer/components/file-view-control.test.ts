@@ -3,7 +3,8 @@
 // the commit pane's options button, opens the pane's config drop-down with the three views as
 // toggle buttons in the order T moves through them, with the view the pane's files show now
 // picked, that its tooltip names the key, T, that picking a view reports it and closes the
-// drop-down, and that Escape closes the drop-down.
+// drop-down, that the pane's other options show under the views, and that Escape closes the
+// drop-down.
 //
 
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -92,6 +93,19 @@ describe("FileViewControl", () => {
         fireEvent.click(screen.getByLabelText("File name and directory"));
         expect(onChangeView).toHaveBeenCalledWith("columns");
         expect(screen.queryByRole("dialog")).toBeNull();
+    });
+
+    test("shows the pane's other config options under List files as", () => {
+        render(createElement(FileViewControl, {
+            dataId: "pane",
+            view: "paths",
+            onChangeView: jest.fn(),
+        }, createElement("section", {
+            "aria-label": "Columns",
+        })));
+        fireEvent.click(elementWithDataId("pane-config"));
+        const listFilesAs = elementWithDataId("pane-config-list-files-heading").parentElement;
+        expect(listFilesAs?.nextElementSibling?.getAttribute("aria-label")).toBe("Columns");
     });
 
     test("closes the drop-down on Escape", () => {

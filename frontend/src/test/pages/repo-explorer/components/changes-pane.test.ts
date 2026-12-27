@@ -21,10 +21,11 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { FileListView } from "../../../../lib/file-list-view";
 import { changeKey } from "../../../../lib/repo-explorer";
+import { changesTableColumns, ITableColumnChoices } from "../../../../lib/table-columns";
 import { IWorkingChanges } from "../../../../lib/working-changes";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
-import { changeRowCount, ChangesPane, changesSummary, matchingChanges, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
+import { changeRowCount, ChangesPane, changesSummary, fileStatusClasses, matchingChanges, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { fakeSearchMode } from "../../../fake-search-mode";
 import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
@@ -82,6 +83,24 @@ interface IRenderOptions {
     onClose?: jest.Mock;
     view?: FileListView;
     onChangeView?: jest.Mock;
+    onChangeColumn?: jest.Mock;
+    onResetColumns?: jest.Mock;
+    choices?: ITableColumnChoices;
+}
+
+//
+// Makes what the file lists' columns are set to with the columns named shown and every width left
+// to the column's own.
+//
+function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
+    const choices: ITableColumnChoices = {};
+    for (const column of changesTableColumns) {
+        choices[column.id] = {
+            shown: shownColumnIds.includes(column.id),
+            widthPx: undefined,
+        };
+    }
+    return choices;
 }
 
 //
@@ -113,6 +132,10 @@ function paneProps(options: IRenderOptions): Parameters<typeof ChangesPane>[0] {
         search: fakeSearchMode(undefined),
         view: options.view ?? "paths",
         onChangeView: options.onChangeView ?? jest.fn(),
+        choices: options.choices ?? choicesWith(["file"]),
+        onChangeColumn: options.onChangeColumn ?? jest.fn(),
+        onResizeColumn: jest.fn(),
+        onResetColumns: options.onResetColumns ?? jest.fn(),
     };
 }
 
@@ -667,6 +690,79 @@ describe("changeRowCount", () => {
     });
 });
 
+describe("ChangesPane columns", () => {
+    test("gives each list a header row naming the columns that show, with a resize handle at the right of each", () => {
+        renderPane({
+            changes,
+            choices: choicesWith(["status", "file"]),
+        });
+        const header = elementWithDataId("changes-unstaged-header");
+        expect(header.children[0].getAttribute("data-id")).toBe("changes-unstaged-header-status");
+        expect(header.children[0].textContent).toContain("Status");
+        expect(header.children[1].getAttribute("data-id")).toBe("changes-unstaged-header-file");
+        expect(header.children[1].textContent).toContain("File");
+        expect(header.querySelector("[data-id=\"changes-unstaged-resize-status\"]")).not.toBeNull();
+        expect(header.querySelector("[data-id=\"changes-unstaged-resize-file\"]")).not.toBeNull();
+        expect(elementWithDataId("changes-staged-header").children.length).toBe(2);
+    });
+
+    test("shows a row's git status in the status column at the column's width", () => {
+        renderPane({
+            changes,
+            choices: choicesWith(["status", "file"]),
+        });
+        const status = elementWithDataId("change-unstaged-notes.txt-status");
+        expect(status.textContent).toBe("M");
+        expect(status.getAttribute("style")).toContain("width: 64px");
+        expect(status.className).toContain(fileStatusClasses);
+    });
+
+    test("hides the status column with no saved choice and shows every row's file", () => {
+        renderPane({
+            changes,
+        });
+        expect(document.querySelector("[data-id=\"change-unstaged-notes.txt-status\"]")).toBeNull();
+        expect(elementWithDataId("change-unstaged-notes.txt").textContent).toContain("notes.txt");
+    });
+
+    test("draws no file cell for a row when the file column is hidden", () => {
+        renderPane({
+            changes,
+            choices: choicesWith(["status"]),
+        });
+        expect(screen.queryByText("notes.txt")).toBeNull();
+        expect(elementWithDataId("change-unstaged-notes.txt-status").textContent).toBe("M");
+    });
+
+    test("the config drop-down's column switches report the column and whether it shows", () => {
+        const onChangeColumn = jest.fn();
+        renderPane({
+            changes,
+            onChangeColumn,
+        });
+        fireEvent.click(elementWithDataId("changes-config"));
+        const statusToggle = document.querySelector<HTMLInputElement>("[data-id=\"changes-pane-options-toggle-column-status\"]");
+        expect(statusToggle?.checked).toBe(false);
+        //
+        // The cast is safe because the expect above fails the test on null, and a type guard cannot
+        // narrow it because Jest's expect does not narrow the type.
+        //
+        fireEvent.click(statusToggle as HTMLInputElement);
+        expect(onChangeColumn).toHaveBeenCalledWith("status", true);
+    });
+
+    test("the config drop-down's Reset columns button reports its click", () => {
+        const onResetColumns = jest.fn();
+        renderPane({
+            changes,
+            onResetColumns,
+        });
+        fireEvent.click(elementWithDataId("changes-config"));
+        fireEvent.click(elementWithDataId("changes-pane-options-reset-columns"));
+        expect(onResetColumns).toHaveBeenCalledTimes(1);
+    });
+});
+
 describe("ChangesPane search", () => {
     test("shows the search button and, while a search is applied, only the matching files with a message for a list with none", () => {
         render(createElement(ChangesPane, {
@@ -703,6 +799,10 @@ describe("ChangesPane search", () => {
             search: fakeSearchMode("notes"),
             view: "paths",
             onChangeView: jest.fn(),
+            choices: choicesWith(["file"]),
+            onChangeColumn: jest.fn(),
+            onResizeColumn: jest.fn(),
+            onResetColumns: jest.fn(),
         }));
         expect(elementWithDataId("changes-search").getAttribute("aria-pressed")).toBe("true");
         expect(screen.getByText("notes.txt")).toBeTruthy();
@@ -780,6 +880,32 @@ describe("ChangesPane file views", () => {
         fireEvent.click(elementWithDataId("changes-config"));
         fireEvent.click(screen.getByLabelText("Full paths"));
         expect(onChangeView).toHaveBeenCalledWith("paths");
+    });
+
+    test("draws the tree with no header row, no status and no column options, because a tree has no columns", () => {
+        renderPane({
+            changes: nestedChanges,
+            view: "tree",
+            choices: choicesWith(["status", "file"]),
+        });
+        expect(document.querySelector("[data-id=\"changes-unstaged-header\"]")).toBeNull();
+        expect(document.querySelector("[data-id^=\"change-unstaged-\"][data-id$=\"-status\"]")).toBeNull();
+        expect(elementWithDataId("changes-unstaged-scroll")).toBeTruthy();
+        fireEvent.click(elementWithDataId("changes-config"));
+        expect(elementWithDataId("changes-config-view-tree")).toBeTruthy();
+        expect(document.querySelector("[data-id=\"changes-pane-options-columns-heading\"]")).toBeNull();
+    });
+
+    test("draws the file name and directory in the file column in the columns view", () => {
+        renderPane({
+            changes: nestedChanges,
+            view: "columns",
+            choices: choicesWith(["status", "file"]),
+        });
+        expect(elementWithDataId("changes-unstaged-header-file").textContent).toBe("File");
+        const path = nestedChanges.unstaged[0].path;
+        expect(elementWithDataId(`change-unstaged-${path}-status`).textContent).toBe(nestedChanges.unstaged[0].status);
+        expect(elementWithDataId(`change-unstaged-${path}-path`).textContent).toBe(`${path.slice(path.lastIndexOf("/") + 1)}${path.slice(0, path.lastIndexOf("/"))}`);
     });
 });
 

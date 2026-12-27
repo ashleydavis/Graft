@@ -1,0 +1,173 @@
+#!/usr/bin/env bash
+
+#
+# Creates a test repo of the smoke test's own with a changed file, starts the real app with remote
+# control on and checks Graft's tables draw their columns through the common table component: that
+# the commit list's header row names each column and gives it a resize handle, that pressing Right on
+# a handle makes the column the width the key reached and saves it in Graft's state file, that the
+# next run opens the column at that width, that "Reset columns" in the pane's options drop-down puts
+# the column back to the width it starts at and clears the saved width, and that it puts a column the
+# test turned on back to hidden. It does the same for the changes pane's file lists. See test.md.
+#
+
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
+
+repo="$ZIGGY_TEST_DIR/repo"
+"$ZIGGY_SMOKE_APP_DIR/scripts/test/create-test-repo.sh" "$repo" || fail "could not create the test repo at $repo"
+printf 'The changed note.\n' > "$repo/notes.txt" || fail "could not change notes.txt"
+state_file="$ZIGGY_TEST_DIR/state/state.json"
+
+#
+# Waits until Graft's state file holds the value at the key path, written as jq writes it, so null
+# matches a key missing from the file. Usage: wait_for_saved_state <key path> <value>
+#
+wait_for_saved_state() {
+    local waited=0
+    while [ "$(jq -c --arg path "$1" 'getpath($path | split("."))' "$state_file" 2>/dev/null)" != "$2" ]; do
+        if [ "$waited" -ge 300 ]; then
+            cat "$state_file" >&2 2>/dev/null
+            fail "the state file $state_file did not hold $2 at $1 within 30 seconds"
+        fi
+        sleep 0.1
+        waited=$((waited + 1))
+    done
+}
+
+#
+# Waits until the element with the data-id is the width given, in whole pixels.
+# Usage: wait_for_width <data-id> <width>
+#
+wait_for_width() {
+    local waited=0
+    while [ "$(width_of "$1")" != "$2" ]; do
+        if [ "$waited" -ge 300 ]; then
+            fail "$1 did not become $2 pixels wide within 30 seconds. It is $(width_of "$1") pixels wide"
+        fi
+        sleep 0.1
+        waited=$((waited + 1))
+    done
+}
+
+#
+# Opens the repo and the commit pane, and waits until the commit list has drawn its header row. The
+# badges column shows by default, so the test can measure it straight away. Usage: open_commits
+#
+open_commits() {
+    open_repo_with_button "$repo"
+    open_sidebar_page repo-explorer
+    open_commit_pane
+    wait_for_element commit-list-header-badges 30
+}
+
+#
+# Opens the changes pane beside the commit pane the test has already opened, and picks the full
+# paths view in its config drop-down, because the lists start as a tree, which has no columns. Then
+# it waits until the lists have drawn their header rows. The status column starts hidden, so the
+# test turns it on after this. Usage: open_changes
+#
+open_changes() {
+    click repo-details-changes
+    wait_for_element changes-unstaged-list 30
+    click changes-config
+    wait_for_element changes-config-view-paths 30
+    click changes-config-view-paths
+    wait_for_missing_element changes-config-menu 30
+    wait_for_element changes-unstaged-header-file 30
+}
+
+#
+# Opens the commit pane's options drop-down, clicks a column's switch and closes it again, as a user
+# does. Usage: toggle_commit_column <column id>
+#
+toggle_commit_column() {
+    click commit-pane-options
+    wait_for_element "commit-pane-options-toggle-column-$1" 30
+    click "commit-pane-options-toggle-column-$1"
+    press_key Escape
+    wait_for_missing_element commit-pane-options-menu 30
+}
+
+start_app_on_start_page
+
+#
+# The commit list's columns. The badges column shows by default at 160 pixels, so the test presses
+# Right on its handle, checks the column is 8 pixels wider and Graft's state file holds the width,
+# starts Graft again and checks the column opens at that width, then clicks "Reset columns" and
+# checks the column is back to the width it starts at and the saved width is gone.
+#
+open_commits
+wait_for_width commit-list-header-badges 160
+
+focus_element commit-list-resize-badges
+press_key Right
+wait_for_width commit-list-header-badges 168
+wait_for_saved_state commits.widths.badges 168
+
+restart_app_on_start_page
+open_commits
+wait_for_width commit-list-header-badges 168
+
+click commit-pane-options
+wait_for_element commit-pane-options-reset-columns 30
+click commit-pane-options-reset-columns
+press_key Escape
+wait_for_missing_element commit-pane-options-menu 30
+wait_for_width commit-list-header-badges 160
+wait_for_saved_state commits.widths.badges null
+
+# A column the test turned on goes back to hidden when the columns are reset, and turning it on
+# again shows it at the width it starts at, because the reset cleared the width it was dragged to.
+toggle_commit_column author
+wait_for_element commit-list-header-author 30
+wait_for_width commit-list-header-author 80
+wait_for_saved_state commits.columns.author true
+
+click commit-pane-options
+wait_for_element commit-pane-options-reset-columns 30
+click commit-pane-options-reset-columns
+press_key Escape
+wait_for_missing_element commit-pane-options-menu 30
+wait_for_missing_element commit-list-header-author 30
+wait_for_saved_state commits.columns.author false
+
+toggle_commit_column author
+wait_for_width commit-list-header-author 80
+
+#
+# The changes pane's file lists draw their columns through the same component. The test turns the
+# status column on, checks both lists name it at the width it starts at, presses Right on the handle
+# in the unstaged list and checks both lists' columns are the same width and Graft's state file holds
+# it, then clicks "Reset columns" and checks the column is hidden again and its width is gone, and
+# that turning it on again shows it at the width it starts at.
+#
+open_changes
+click changes-config
+wait_for_element changes-pane-options-toggle-column-status 30
+click changes-pane-options-toggle-column-status
+press_key Escape
+wait_for_missing_element changes-config-menu 30
+wait_for_element changes-unstaged-header-status 30
+wait_for_width changes-unstaged-header-status 64
+wait_for_width changes-staged-header-status 64
+
+focus_element changes-unstaged-resize-status
+press_key Right
+wait_for_width changes-unstaged-header-status 72
+wait_for_width changes-staged-header-status 72
+wait_for_saved_state changes.widths.status 72
+
+click changes-config
+wait_for_element changes-pane-options-reset-columns 30
+click changes-pane-options-reset-columns
+press_key Escape
+wait_for_missing_element changes-config-menu 30
+wait_for_missing_element changes-unstaged-header-status 30
+wait_for_saved_state changes.widths.status null
+wait_for_saved_state changes.columns.status false
+
+click changes-config
+wait_for_element changes-pane-options-toggle-column-status 30
+click changes-pane-options-toggle-column-status
+press_key Escape
+wait_for_missing_element changes-config-menu 30
+wait_for_width changes-unstaged-header-status 64

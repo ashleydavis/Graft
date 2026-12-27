@@ -3,7 +3,7 @@
 #
 # Creates a test repo of the smoke test's own with one more commit, which adds src/graph/lanes.ts,
 # starts the real app with remote control on and opens that repo with the welcome page's Open repo
-# button. It turns the Short sha column on in the commit pane's options drop-down, because the
+# button. It turns the Hash column on in the commit pane's options drop-down, because the
 # column starts hidden, and checks a commit's short hash shows its full hash in a tooltip. It checks a changed
 # file's tooltip stays open when pinned with P after the pointer leaves, and that Escape goes to
 # the page and closes the commit details pane while the tooltip shows. It

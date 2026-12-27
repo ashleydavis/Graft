@@ -9,7 +9,7 @@ import { Button, IconButton, ListItemButton, Popover, Switch } from "@mui/materi
 import { JSX, useState } from "react";
 import { DetailTooltip } from "../../../components/tooltip";
 import { branchName, canHideBranch, IBranchVisibility, isBranchVisible, selectBranch, showAllBranches, showOnlySelectedBranch, toggleBranchVisible } from "../../../lib/branch-visibility";
-import { commitColumnLabels, CommitColumn, ICommitColumns } from "../../../lib/commit-columns";
+import { isColumnShown, ITableColumn, ITableColumnChoices } from "../../../lib/table-columns";
 
 //
 // What the options drop-down lists and what it reports.
@@ -25,8 +25,11 @@ export interface ICommitListOptionsProps {
     // Which branches are visible and which row is selected.
     visibility: IBranchVisibility;
 
-    // Which columns of the commit list show.
-    columns: ICommitColumns;
+    // Every column of the commit list, in the order the drop-down lists their switches in.
+    columns: ITableColumn[];
+
+    // What the commit list's columns are set to: which show and how wide each was dragged.
+    choices: ITableColumnChoices;
 
     // Called when the drop-down opens, so the branches are read afresh.
     onOpen(): void;
@@ -34,8 +37,12 @@ export interface ICommitListOptionsProps {
     // Called with the visibility a toggle, a row or a button changed it to.
     onChangeVisibility(visibility: IBranchVisibility): void;
 
-    // Called when a column's switch is flipped, with the column and whether it shows.
-    onChangeColumn(column: CommitColumn, shown: boolean): void;
+    // Called when a column's switch is flipped, with the column's id and whether it shows.
+    onChangeColumn(columnId: string, shown: boolean): void;
+
+    // Called when the user clicks "Reset columns", which puts every column back to the choice and
+    // width it starts at.
+    onResetColumns(): void;
 }
 
 //
@@ -45,12 +52,13 @@ export interface ICommitListOptionsProps {
 // that shows or hides it. Clicking a row selects the branch for "Show only this branch", which is
 // disabled while no row is selected. "Show all branches" shows every branch. The toggle of the
 // only visible branch is disabled, so the list always reads at least one branch. Under a "Columns"
-// heading it lists the columns of the commit list that can be shown or hidden, each with its name,
-// a line saying what the column shows and a switch. The groups sit
+// heading it lists every column of the commit list, each with its name,
+// a line saying what the column shows and a switch, and a "Reset columns" button under them that
+// puts every column back to the choice and width it starts at. The groups sit
 // in a column, so another group of options can go under the branches. Escape or a click outside
 // closes it.
 //
-export function CommitListOptions({ refNames, error, visibility, columns, onOpen, onChangeVisibility, onChangeColumn }: ICommitListOptionsProps): JSX.Element {
+export function CommitListOptions({ refNames, error, visibility, columns, choices, onOpen, onChangeVisibility, onChangeColumn, onResetColumns }: ICommitListOptionsProps): JSX.Element {
     const [anchor, setAnchor] = useState<HTMLElement | undefined>(undefined);
 
     //
@@ -131,21 +139,21 @@ export function CommitListOptions({ refNames, error, visibility, columns, onOpen
                         <div data-id="commit-pane-options-columns-heading" className="text-[length:var(--text-sm)] font-[var(--weight-bold)] text-[var(--color-text-muted)]">
                             Columns
                         </div>
-                        {commitColumnLabels.map(({ column, label, detail }) => {
+                        {columns.map(({ id, label, detail }) => {
                             const inputProps = {
                                 "aria-label": `Show the ${label.toLowerCase()} column`,
-                                "data-id": `commit-pane-options-toggle-column-${column}`,
+                                "data-id": `commit-pane-options-toggle-column-${id}`,
                             };
                             return (
-                                <div key={column} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[var(--space-3)]">
+                                <div key={id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[var(--space-3)]">
                                     <div className="flex min-w-0 flex-col">
                                         <span className="text-[length:var(--text-sm)] font-[var(--weight-medium)]">{label}</span>
                                         <span className="text-[length:var(--text-xs)] text-[var(--color-text-muted)]">{detail}</span>
                                     </div>
                                     <Switch
                                         size="small"
-                                        checked={columns[column]}
-                                        onChange={event => onChangeColumn(column, event.target.checked)}
+                                        checked={isColumnShown(choices, id)}
+                                        onChange={event => onChangeColumn(id, event.target.checked)}
                                         slotProps={{
                                             input: inputProps,
                                         }}
@@ -153,6 +161,18 @@ export function CommitListOptions({ refNames, error, visibility, columns, onOpen
                                 </div>
                             );
                         })}
+                        <DetailTooltip title="Reset columns" detail="Puts every column back to showing as it does by default and to the width it starts at.">
+                            <span className="block">
+                                <Button
+                                    data-id="commit-pane-options-reset-columns"
+                                    variant="outlined"
+                                    size="small"
+                                    onClick={onResetColumns}
+                                >
+                                    Reset columns
+                                </Button>
+                            </span>
+                        </DetailTooltip>
                     </section>
                 </div>
             </Popover>

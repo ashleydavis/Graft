@@ -20,9 +20,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
-import { defaultCommitColumns, ICommitColumns } from "../../../../lib/commit-columns";
+import { commitTableColumns, defaultColumnChoices, ITableColumnChoices } from "../../../../lib/table-columns";
 import { formatDate } from "../../../../lib/date-format";
-import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, hashColumnClasses, lastRowIndex, listEndRow, matchingCommits, openRowClass, openRowClasses, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
+import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, shortHashClasses, lastRowIndex, listEndRow, matchingCommits, openRowClass, openRowClasses, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
 import { FAKE_LIST_HEIGHT_PX, IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
 import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
@@ -54,14 +54,33 @@ const secondCommit: ICommit = {
 };
 
 //
+// Reads the inline style an element was given as text, so a test can check the width a column's
+// style gives it and its row's cells. querySelector hands back an Element, which has no style of
+// its own, so the style is read from the attribute React writes it to.
+//
+function styleOf(element: Element | undefined): string {
+    return element?.getAttribute("style") ?? "";
+}
+
+//
+// Makes what the table's columns are set to with the columns named shown and every width left to
+// the column's own, so a test can name the columns it wants without spelling out the others.
+//
+function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
+    const choices: ITableColumnChoices = {};
+    for (const column of commitTableColumns) {
+        choices[column.id] = {
+            shown: shownColumnIds.includes(column.id),
+            widthPx: undefined,
+        };
+    }
+    return choices;
+}
+
+//
 // Every column showing, so the rows show every part of a commit as the list always could.
 //
-const allColumns: ICommitColumns = {
-    badges: true,
-    author: true,
-    date: true,
-    hash: true,
-};
+const allChoices: ITableColumnChoices = choicesWith(["message", "badges", "author", "date", "hash"]);
 
 //
 // Renders the list of both commits with the selected commit, the open commit and the callback, in
@@ -80,7 +99,8 @@ function renderList(selectedHash: string | undefined, openHash: string | undefin
             locale: "en-US",
             timeZone: "UTC",
         },
-        columns: allColumns,
+        choices: allChoices,
+        onResizeColumn: jest.fn(),
         onSelectCommit,
         onNearEnd: jest.fn(),
     }));
@@ -118,7 +138,8 @@ function listProps(commits: ICommit[], onNearEnd: jest.Mock): Parameters<typeof 
             locale: "en-US",
             timeZone: "UTC",
         },
-        columns: allColumns,
+        choices: allChoices,
+        onResizeColumn: jest.fn(),
         onSelectCommit: jest.fn(),
         onNearEnd,
     };
@@ -156,7 +177,7 @@ describe("CommitList", () => {
         expect(header?.nextElementSibling?.getAttribute("data-id")).toBe("commit-list-scroll");
         expect(header?.children[0].getAttribute("data-id")).toBe("commit-list-header-message");
         expect(header?.children[0].textContent).toBe("Message");
-        expect(header?.children[1].textContent).toBe("");
+        expect(header?.children[1].getAttribute("data-id")).toBe("commit-list-header-badges");
         expect(header?.children[2].getAttribute("data-id")).toBe("commit-list-header-author");
         expect(header?.children[2].textContent).toBe("Author");
         expect(header?.children[3].getAttribute("data-id")).toBe("commit-list-header-date");
@@ -164,14 +185,13 @@ describe("CommitList", () => {
         expect(header?.children[4].getAttribute("data-id")).toBe("commit-list-header-hash");
         expect(header?.children[4].textContent).toBe("Hash");
         const row = container.querySelector(`[data-id="commit-${commit.hash}"]`);
-        expect(header?.children[1].className).toContain("w-[calc(var(--space-8)*5)]");
-        expect(row?.children[1].className).toContain("w-[calc(var(--space-8)*5)]");
-        expect(header?.children[2].className).toContain("w-[80px]");
-        expect(row?.children[2].className).toContain("w-[80px]");
-        expect(header?.children[3].className).toContain("w-[52px]");
-        expect(row?.children[3].className).toContain("w-[52px]");
-        expect(header?.children[4].className).toBe(hashColumnClasses);
-        expect(row?.children[4].className).toContain(hashColumnClasses);
+        expect(header?.children[1].querySelector("[data-id^=\"commit-list-resize-\"]")?.getAttribute("data-id")).toBe("commit-list-resize-badges");
+        expect(header?.children[4].querySelector("[data-id^=\"commit-list-resize-\"]")?.getAttribute("data-id")).toBe("commit-list-resize-hash");
+        expect(styleOf(header?.children[2])).toContain("width: 80px");
+        expect(styleOf(row?.children[2])).toContain("width: 80px");
+        expect(styleOf(header?.children[3])).toContain("width: 52px");
+        expect(styleOf(row?.children[3])).toContain("width: 52px");
+        expect(row?.children[4].className).toContain(shortHashClasses);
     });
 
     test("draws each row as a MaterialUI ListItemButton in a list item", () => {
@@ -632,14 +652,14 @@ describe("CommitList search", () => {
 });
 
 describe("CommitList columns", () => {
-    test("with no saved choice shows the badges and hides the author, date and short hash in every row and the header", () => {
+    test("with no saved choice shows the message and the badges and hides the author, date and short hash in every row and the header", () => {
         const { container } = render(createElement(CommitList, {
             ...listProps([commit, secondCommit], jest.fn()),
-            columns: defaultCommitColumns,
+            choices: defaultColumnChoices(commitTableColumns),
         }));
         const row = container.querySelector(`[data-id="commit-${commit.hash}"]`);
         expect(row?.children[0].textContent).toBe("The first commit");
-        expect(row?.children[0].className).toContain("flex-1");
+        expect(styleOf(row?.children[0])).toContain("flex-grow: 1");
         expect(row?.children[1].getAttribute("data-id")).toBe(`commit-refs-${commit.hash}`);
         expect(row?.children.length).toBe(2);
         expect(container.querySelector(`[data-id="commit-author-${commit.hash}-tip"]`)).toBeNull();
@@ -655,18 +675,13 @@ describe("CommitList columns", () => {
     test("hides the badges' column and shows a column the switch turns on", () => {
         const { container } = render(createElement(CommitList, {
             ...listProps([commit], jest.fn()),
-            columns: {
-                badges: false,
-                author: true,
-                date: false,
-                hash: false,
-            },
+            choices: choicesWith(["message", "author"]),
         }));
         const row = container.querySelector(`[data-id="commit-${commit.hash}"]`);
         expect(row?.children.length).toBe(2);
         expect(container.querySelector(`[data-id="commit-refs-${commit.hash}"]`)).toBeNull();
         expect(row?.children[1].textContent).toBe("Ada Author");
-        expect(row?.children[1].className).toContain("w-[80px]");
+        expect(styleOf(row?.children[1])).toContain("width: 80px");
         const header = container.querySelector("[data-id=\"commit-list-header\"]");
         expect(header?.children.length).toBe(2);
         expect(header?.children[1].getAttribute("data-id")).toBe("commit-list-header-author");

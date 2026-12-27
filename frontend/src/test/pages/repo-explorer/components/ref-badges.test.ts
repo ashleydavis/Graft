@@ -71,6 +71,9 @@ function renderColumn(refs: string[], onRowClick: jest.Mock, onRowMouseDown: jes
     }, createElement(RefBadges, {
         hash,
         refs,
+        style: {
+            width: "160px",
+        },
     })));
     return container;
 }
