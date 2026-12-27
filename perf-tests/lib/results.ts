@@ -18,6 +18,16 @@ const PROPOSED_BUDGET_FACTOR = 1.25;
 const SLOWDOWN_RATIO = 1.1;
 
 //
+// How many result lines of one where, scenario and repo size the results file keeps. Every reader
+// of the file needs the newest line of a group and the one before it, the at-a-glance view's last
+// run and the budget check's compare against the previous same-machine line, so a handful of each
+// group is enough. It is a handful rather than two because a run whose numbers look wrong is worth
+// checking against the runs around it. Every run appends one line per scenario and repo size to a
+// file that is committed, so capping each group is what stops the file growing open endedly.
+//
+const RESULT_LINES_PER_GROUP = 5;
+
+//
 // One timing recorded for one run: run 0 is the warm-up run, whose time is the cold start.
 //
 export interface ITimingRecord {
@@ -99,11 +109,12 @@ export interface IResultsLine {
 }
 
 //
-// The outside world the command line runs on: the files it reads, the lines it prints and the
-// environment it reads for CI and the workflow's name.
+// The outside world the command line runs on: the files it reads, the file the trim command writes
+// back, the lines it prints and the environment it reads for CI and the workflow's name.
 //
 export interface ICliIo {
     readFile(path: string): Promise<string>;
+    writeFile(path: string, text: string): Promise<void>;
     writeLine(line: string): void;
     env: Record<string, string | undefined>;
 }
@@ -278,6 +289,47 @@ export function sizeKey(line: IResultsLine): string {
         return "none";
     }
     return line.repoSize;
+}
+
+//
+// Returns the key a results line is capped under: the machine or workflow it was recorded under,
+// then the scenario, then the repo size. The at-a-glance view and the budget check both read a
+// group one where at a time, so each machine's and each workflow's lines are capped on their own
+// and one busy machine cannot push another's history out of the file.
+//
+export function resultGroupKey(line: IResultsLine): string {
+    console.assert(line.scenario !== "", "A results line with no scenario reached resultGroupKey.");
+    return `${line.where} ${line.scenario} ${sizeKey(line)}`;
+}
+
+//
+// Returns the positions in the results file's lines of the lines the cap keeps: the newest
+// RESULT_LINES_PER_GROUP of each where, scenario and repo size, with no other line kept. They are
+// positions: the trim command writes back the text of the lines it keeps as it read them, so
+// trimming a file changes only the lines the cap drops.
+//
+export function keptResultLinePositions(lines: IResultsLine[]): Set<number> {
+    const groups = new Map<string, number[]>();
+    for (const [position, line] of lines.entries()) {
+        const key = resultGroupKey(line);
+        const positions = groups.get(key);
+        if (positions === undefined) {
+            groups.set(key, [position]);
+        }
+        else {
+            positions.push(position);
+        }
+    }
+    const kept = new Set<number>();
+    for (const positions of groups.values()) {
+        const firstKept = Math.max(0, positions.length - RESULT_LINES_PER_GROUP);
+        for (const position of positions.slice(firstKept)) {
+            kept.add(position);
+        }
+    }
+    console.assert(kept.size <= lines.length, `The cap kept ${kept.size} of ${lines.length} results lines, which is more than there are.`);
+    console.assert(lines.length === 0 || kept.size > 0, "The cap kept no line of a results file that holds lines.");
+    return kept;
 }
 
 //
@@ -865,14 +917,76 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
 }
 
 //
+// Runs the trim command: reads the results file, drops every line the cap does not keep and writes
+// the rest back as the text it was read as, so a run leaves the committed file within its bound
+// whatever it recorded. It prints nothing when the file is already within the cap, because there is
+// then nothing that changed and nothing for a reader of the run to act on.
+//
+export async function runTrimCommand(args: string[], io: ICliIo): Promise<number> {
+    const resultsFile = flagValue(args, "results-file");
+    if (resultsFile === undefined) {
+        io.writeLine("The trim command is missing the flag --results-file.");
+        return 2;
+    }
+    let resultsText: string;
+    try {
+        resultsText = await io.readFile(resultsFile);
+    }
+    catch {
+        io.writeLine(`The results file ${resultsFile} could not be read.`);
+        return 1;
+    }
+    const resultLines = resultsText.split("\n").filter(line => line !== "");
+    const lines: IResultsLine[] = [];
+    for (const [index, lineText] of resultLines.entries()) {
+        let parsed: unknown;
+        try {
+            parsed = JSON.parse(lineText);
+        }
+        catch {
+            io.writeLine(`Line ${index + 1} of the results file ${resultsFile} is not valid JSON.`);
+            return 1;
+        }
+        const line = toResultsLine(parsed);
+        if (line === undefined) {
+            io.writeLine(`Line ${index + 1} of the results file ${resultsFile} is not a results line.`);
+            return 1;
+        }
+        lines.push(line);
+    }
+    const kept = keptResultLinePositions(lines);
+    if (kept.size === lines.length) {
+        return 0;
+    }
+    const keptLines: string[] = [];
+    for (const [index, lineText] of resultLines.entries()) {
+        if (kept.has(index)) {
+            keptLines.push(lineText);
+        }
+    }
+    console.assert(keptLines.length === kept.size, `The ${kept.size} lines the cap kept were written back as ${keptLines.length}.`);
+    try {
+        await io.writeFile(resultsFile, `${keptLines.join("\n")}\n`);
+    }
+    catch {
+        io.writeLine(`The results file ${resultsFile} could not be written.`);
+        return 1;
+    }
+    io.writeLine(`Trimmed ${resultsFile} from ${lines.length} result lines to ${kept.size}.`);
+    return 0;
+}
+
+//
 // Runs the command line: the line command prints a results line, the check command checks the
-// results against the budgets. Returns the exit code: 0 when all is well, 1 for a failed check or
-// an unreadable file, 2 for a bad command line.
+// results against the budgets and the trim command keeps the results file within its cap. Returns
+// the exit code: 0 when all is well, 1 for a failed check or an unreadable file, 2 for a bad
+// command line.
 //
 export async function cliMain(argv: string[], io: ICliIo): Promise<number> {
     if (argv.length === 0) {
         io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--backend-timings-file <path>] [--resources <json>] [--idle-memory-kb <kb>] [--long-tasks <count>]");
         io.writeLine("       check-results.ts check [--where <id>] [--machine <id>] --results-file <path> --budgets-file <path> --scenarios <names>");
+        io.writeLine("       check-results.ts trim --results-file <path>");
         return 2;
     }
     const command = argv[0];
@@ -882,6 +996,9 @@ export async function cliMain(argv: string[], io: ICliIo): Promise<number> {
     if (command === "check") {
         return runCheckCommand(argv.slice(1), io);
     }
-    io.writeLine(`The command ${command} is not line or check.`);
+    if (command === "trim") {
+        return runTrimCommand(argv.slice(1), io);
+    }
+    io.writeLine(`The command ${command} is not line, check or trim.`);
     return 2;
 }

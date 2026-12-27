@@ -76,6 +76,12 @@ A run on a machine appends one JSON line to `perf-tests/results.jsonl` for each 
 - `idleMemoryKb`: the memory in use once Graft was idle after the last run, which only the startup scenario records (see "Startup" below).
 - `longTasks`: how many tasks blocked the UI thread for longer than 50 ms during the last run (see "Long tasks" below). A line recorded before the field was kept has none.
 
+## How the results file stays bounded
+
+Every run appends one line per scenario and repo size to a file that is committed, so `perf-tests/run.sh` and `perf-tests/benchmarks/run.sh` each trim the file once the run has appended its lines, with `bun perf-tests/lib/check-results.ts trim --results-file perf-tests/results.jsonl`. The trim keeps the newest lines each where, scenario and repo size holds, up to the cap `RESULT_LINES_PER_GROUP` in `perf-tests/lib/results.ts` sets. It drops the older ones. It writes back the text of the lines it keeps exactly as it read them, so trimming a file changes only the lines the cap drops.
+
+Keeping the newest lines of each group is what the file's readers need. `scripts/test/show-perf-results.sh` shows the latest line of each scenario and repo size for one where and the line before it as the last run. The budget check compares the latest median with the previous line recorded under the same where. Each where is capped on its own, so a machine that runs often cannot push another machine's or a workflow's history out of the file.
+
 ## Resources
 
 On Linux, each scenario records the resources its last run's Graft and web view processes used, summed over the processes: the peak memory (`VmHWM` in `/proc/<pid>/status`), the CPU time (`utime` plus `stime` in `/proc/<pid>/stat`, turned into milliseconds with the clock tick rate) and the file watchers (the inotify watch entries under `/proc/<pid>/fdinfo`). Other platforms leave them out of the results line, because only Linux has `/proc`.

@@ -5,8 +5,8 @@
 # when it is missing, captures the git log and git status output the benchmarks parse from it into
 # the project's tmp/, builds the benchmark program in release mode and runs it. The program times
 # Graft's parsers on the captured output and Graft's directory reader on the large repo's wide
-# directory, prints each benchmark's median and 95th percentile and appends one results line per
-# benchmark to perf-tests/results.jsonl. See run.md.
+# directory, prints each benchmark's median and 95th percentile, appends one results line per
+# benchmark to perf-tests/results.jsonl and trims that file back to its cap. See run.md.
 #
 
 set -eu
@@ -127,3 +127,10 @@ echo "Building the benchmarks in release mode."
 
 echo "Running the benchmarks."
 "$APP_DIR/zig-out/bin/graft-benchmarks" "$CAPTURES_DIR" "$LISTED_DIRECTORY" "$APP_DIR/perf-tests/results.jsonl" "$RUN_TIME" "$COMMIT" "$MACHINE"
+
+#
+# Keeps the results file within the cap the results module sets, so the committed file stops growing
+# by one line per benchmark per run. It runs after the program has appended its lines, so the cap
+# covers them. The script's set -e stops the run if the file could not be kept within it.
+#
+bun "$APP_DIR/perf-tests/lib/check-results.ts" trim --results-file "$APP_DIR/perf-tests/results.jsonl"

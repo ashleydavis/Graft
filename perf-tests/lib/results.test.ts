@@ -4,37 +4,49 @@
 // repo size, the resources and the idle memory, the name results are kept under is the workflow's
 // name in CI and the machine's id elsewhere, the budget check fails on a median over its budget
 // and gives the budget 125% of the median would set for a timing with none, the slowdown warning is
-// printed for a median more than 10% slower than the run before it and left out in CI, and the
-// command line parses its flags and reports bad files and bad flags.
+// printed for a median more than 10% slower than the run before it and left out in CI, the results
+// file is trimmed to the newest lines of each where, scenario and repo size. The command line
+// parses its flags and reports bad files and bad flags.
 //
 
-import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, lineHeading, proposeBudget, resolveWhere, runCheckCommand, runLineCommand, sizeKey, slownessWarnings, summariseBackendTimings, summariseTimings, toBackendTimingRecord, toBackendTimingRecords, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
+import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, keptResultLinePositions, lineHeading, proposeBudget, resolveWhere, resultGroupKey, runCheckCommand, runLineCommand, runTrimCommand, sizeKey, slownessWarnings, summariseBackendTimings, summariseTimings, toBackendTimingRecord, toBackendTimingRecords, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
 import type { IBackendTimingRecord, IResultsLine, ITimingRecord } from "./results";
 
 //
-// The fake outside world the command line runs on: the files it can read, the lines it prints and
-// the environment it checks for CI.
+// The fake outside world the command line runs on: the files it can read, the files it writes back,
+// the lines it prints and the environment it checks for CI.
 //
 interface IFakeIo {
     readFile(path: string): Promise<string>;
+    writeFile(path: string, text: string): Promise<void>;
     writeLine(line: string): void;
     env: Record<string, string | undefined>;
     lines: string[];
+    written: Record<string, string>;
 }
 
 //
-// Builds the fake outside world over the given files and environment, and returns it with the
-// lines it has printed so far.
+// Builds the fake outside world over the given files and environment and returns it. The fake
+// carries the lines it has printed and the files it has written so far. A file whose name the test
+// gave as UNWRITABLE refuses to be written, the mock of a file system that will not take the write.
 //
 function makeIo(files: Record<string, string>, env: Record<string, string | undefined> = {}): IFakeIo {
     const io: IFakeIo = {
         lines: [],
+        written: {},
         env: env,
         readFile(path: string): Promise<string> {
             if (Object.prototype.hasOwnProperty.call(files, path)) {
                 return Promise.resolve(files[path]);
             }
             return Promise.reject(new Error(`The file ${path} does not exist.`));
+        },
+        writeFile(path: string, text: string): Promise<void> {
+            if (path === "UNWRITABLE") {
+                return Promise.reject(new Error("The file UNWRITABLE is read only."));
+            }
+            io.written[path] = text;
+            return Promise.resolve();
         },
         writeLine(line: string): void {
             io.lines.push(line);
@@ -103,6 +115,20 @@ function line(scenario: string, repoSize: string | undefined, medianMs: number, 
         built.repoSize = repoSize;
     }
     return built;
+}
+
+//
+// Builds the text of a results file whose startup lines on machine1 are more than the cap keeps,
+// with one open-repo line on the large repo beside them, so a trim of it drops the oldest startup
+// lines and leaves the open-repo line.
+//
+function resultsTextOverTheCap(): string {
+    const lines: string[] = [];
+    for (let run = 0; run < 7; run += 1) {
+        lines.push(JSON.stringify(line("startup", undefined, 100 + run)));
+    }
+    lines.push(JSON.stringify(line("open-repo", "large", 200)));
+    return `${lines.join("\n")}\n`;
 }
 
 describe("summariseTimings", () => {
@@ -408,6 +434,38 @@ describe("sizeKey", () => {
     test("is none for a scenario that opens no repo and the size itself otherwise", () => {
         expect(sizeKey(line("startup", undefined, 100))).toBe("none");
         expect(sizeKey(line("open-repo", "large", 100))).toBe("large");
+    });
+});
+
+describe("resultGroupKey", () => {
+    test("holds the where, the scenario and the repo size, so each machine's and each workflow's lines are capped on their own", () => {
+        expect(resultGroupKey(line("startup", undefined, 100))).toBe("machine1 startup none");
+        expect(resultGroupKey(line("open-repo", "large", 100, "machine2"))).toBe("machine2 open-repo large");
+    });
+});
+
+describe("keptResultLinePositions", () => {
+    test("keeps every line while each where, scenario and repo size holds no more lines than the cap", () => {
+        const lines = [
+            line("startup", undefined, 100),
+            line("startup", undefined, 101),
+            line("open-repo", "large", 102),
+        ];
+        expect([...keptResultLinePositions(lines)]).toEqual([0, 1, 2]);
+    });
+
+    test("keeps only the newest lines of the group that is over the cap and keeps the other groups whole", () => {
+        const lines: IResultsLine[] = [];
+        for (let run = 0; run < 7; run += 1) {
+            lines.push(line("startup", undefined, 100 + run));
+        }
+        lines.push(line("open-repo", "large", 200));
+        lines.push(line("startup", undefined, 300, "machine2"));
+        expect([...keptResultLinePositions(lines)]).toEqual([2, 3, 4, 5, 6, 7, 8]);
+    });
+
+    test("keeps nothing for a results file with no lines", () => {
+        expect([...keptResultLinePositions([])]).toEqual([]);
     });
 });
 
@@ -1218,6 +1276,58 @@ describe("runCheckCommand", () => {
     });
 });
 
+describe("runTrimCommand", () => {
+    test("writes back the text of the lines the cap keeps and prints how many it dropped", async () => {
+        const text = resultsTextOverTheCap();
+        const io = makeIo({
+            "results.jsonl": text,
+        });
+        expect(await runTrimCommand(["--results-file", "results.jsonl"], io)).toBe(0);
+        expect(io.lines).toEqual(["Trimmed results.jsonl from 8 result lines to 6."]);
+        expect(io.written["results.jsonl"]).toBe(text.split("\n").slice(2).join("\n"));
+    });
+
+    test("writes nothing and prints nothing when every group is already within the cap", async () => {
+        const io = makeIo({
+            "results.jsonl": `${JSON.stringify(line("startup", undefined, 100))}\n`,
+        });
+        expect(await runTrimCommand(["--results-file", "results.jsonl"], io)).toBe(0);
+        expect(io.written).toEqual({});
+        expect(io.lines).toEqual([]);
+    });
+
+    test("exits with 2 when the results file flag is missing", async () => {
+        const io = makeIo({});
+        expect(await runTrimCommand([], io)).toBe(2);
+        expect(io.lines).toEqual(["The trim command is missing the flag --results-file."]);
+    });
+
+    test("exits with 1 for an unreadable file, a broken line and a file it cannot write", async () => {
+        const unreadable = makeIo({});
+        expect(await runTrimCommand(["--results-file", "results.jsonl"], unreadable)).toBe(1);
+        expect(unreadable.lines[0]).toContain("The results file results.jsonl could not be read.");
+
+        const badJson = makeIo({
+            "results.jsonl": "not JSON\n",
+        });
+        expect(await runTrimCommand(["--results-file", "results.jsonl"], badJson)).toBe(1);
+        expect(badJson.lines[0]).toContain("Line 1 of the results file results.jsonl is not valid JSON.");
+
+        const brokenLine = makeIo({
+            "results.jsonl": "{\"time\":\"2026-12-19T00:00:00Z\"}\n",
+        });
+        expect(await runTrimCommand(["--results-file", "results.jsonl"], brokenLine)).toBe(1);
+        expect(brokenLine.lines[0]).toContain("Line 1 of the results file results.jsonl is not a results line.");
+
+        const readOnly = makeIo({
+            UNWRITABLE: resultsTextOverTheCap(),
+        });
+        expect(await runTrimCommand(["--results-file", "UNWRITABLE"], readOnly)).toBe(1);
+        expect(readOnly.lines[0]).toContain("The results file UNWRITABLE could not be written.");
+        expect(readOnly.written).toEqual({});
+    });
+});
+
 describe("cliMain", () => {
     test("prints the usage and exits with 2 for no command, and with 2 for an unknown command", async () => {
         const none = makeIo({});
@@ -1226,10 +1336,10 @@ describe("cliMain", () => {
 
         const unknown = makeIo({});
         expect(await cliMain(["summarise"], unknown)).toBe(2);
-        expect(unknown.lines[0]).toContain("The command summarise is not line or check.");
+        expect(unknown.lines[0]).toContain("The command summarise is not line, check or trim.");
     });
 
-    test("runs the line command and the check command", async () => {
+    test("runs the line command, the check command and the trim command", async () => {
         const timings = [
             record(0, "a:b", 10),
             record(1, "a:b", 11),
@@ -1262,5 +1372,14 @@ describe("cliMain", () => {
             "--budgets-file", "budgets.json",
             "--scenarios", "startup",
         ], checkIo)).toBe(1);
+
+        const trimIo = makeIo({
+            "results.jsonl": resultsTextOverTheCap(),
+        });
+        expect(await cliMain([
+            "trim",
+            "--results-file", "results.jsonl",
+        ], trimIo)).toBe(0);
+        expect(trimIo.lines).toEqual(["Trimmed results.jsonl from 8 result lines to 6."]);
     });
 });

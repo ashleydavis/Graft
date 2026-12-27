@@ -8,6 +8,8 @@ The directory listing benchmark reads no capture: it is given the large repo's w
 
 It then builds the benchmark program with `zig build bench -Doptimize=ReleaseSafe`, the release mode the app ships in, and runs it. The program runs each benchmark once to warm up, then `measured_run_count` times (set in `backend/src/benchmarks/bench-stats.zig`), prints each benchmark's median and 95th percentile and appends one results line per benchmark to `perf-tests/results.jsonl`, in the same form as the performance tests' lines, with the run's time, the commit checked out and the machine's id. See [performance-tests.md](../../docs/performance-tests.md) for the results file and how to add a benchmark.
 
+When the program has run, it trims the results file with `bun perf-tests/lib/check-results.ts trim`, which keeps the newest lines each where, scenario and repo size holds and drops the older ones. [performance-tests.md](../../docs/performance-tests.md) describes how the results file is kept bounded.
+
 ## How it is invoked
 
 ```bash
@@ -17,4 +19,4 @@ bun run bench
 
 ## Arguments
 
-It takes no arguments; an argument prints the usage and exits with 2. It exits with 0 when the benchmarks ran, and with 1 when the repo could not be generated, the captures could not be made, the build failed or the program failed.
+It takes no arguments; an argument prints the usage and exits with 2. It exits with 0 when the benchmarks ran, and with 1 when the repo could not be generated, the captures could not be made, the build failed, the program failed or the results file could not be trimmed.

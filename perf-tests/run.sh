@@ -3,9 +3,9 @@
 #
 # Runs Graft's performance test scenarios on Linux: generates the performance test repos when they
 # are missing or were made by an older generator, builds Graft once, runs each scenario, which
-# appends its results lines to the results file, and prints the results at a glance. The results
-# file is perf-tests/results.jsonl on a machine and a file under the project's tmp/ on GitHub
-# Actions, whose job uploads it as its artifact. See run.md.
+# appends its results lines to the results file, trims that file back to its cap and prints the
+# results at a glance. The results file is perf-tests/results.jsonl on a machine and a file under
+# the project's tmp/ on GitHub Actions, whose job uploads it as its artifact. See run.md.
 #
 
 set -u
@@ -244,6 +244,17 @@ if [ "$failed" -eq 0 ]; then
         echo "FAILED: a median is over its budget, or the results could not be checked. See the messages above." >&2
         failed=$((failed + 1))
     fi
+fi
+
+#
+# Keeps the results file within the cap the results module sets, so the committed file stops growing
+# by one line per scenario per run. It runs whatever happened to the scenarios, because a run that
+# recorded anything still leaves those lines behind. It runs before the results are printed, so what
+# the developer sees is the file the run leaves.
+#
+if ! bun "$PERF_DIR/lib/check-results.ts" trim --results-file "$PERF_RESULTS_FILE"; then
+    echo "FAILED: the results file could not be kept within its cap. See the message above." >&2
+    failed=$((failed + 1))
 fi
 
 #
