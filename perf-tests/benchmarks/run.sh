@@ -4,8 +4,9 @@
 # Runs the benchmarks of the slow backend operations: generates the large performance test repo
 # when it is missing, captures the git log and git status output the benchmarks parse from it into
 # the project's tmp/, builds the benchmark program in release mode and runs it. The program times
-# Graft's parsers on the captured output, prints each benchmark's median and 95th percentile and
-# appends one results line per benchmark to perf-tests/results.jsonl. See run.md.
+# Graft's parsers on the captured output and Graft's directory reader on the large repo's wide
+# directory, prints each benchmark's median and 95th percentile and appends one results line per
+# benchmark to perf-tests/results.jsonl. See run.md.
 #
 
 set -eu
@@ -58,6 +59,20 @@ if [ ! -f "$LARGE_REPO/.git/$MARKER_NAME" ]; then
     "$APP_DIR/scripts/test/generate-perf-test-repos.sh" large "$PERF_REPOS_DIR"
 fi
 
+#
+# The directory the list-directory benchmark reads: the large repo's wide directory, which the
+# generator fills with WIDE_DIRECTORY_ENTRY_COUNT subdirectories, one file in each, so the benchmark
+# times the reader on a directory of thousands of entries. A repo made before the generator gave
+# the wide directory its subdirectories holds files there, which the reader lists as no directory,
+# so the run is refused rather than timed on the wrong thing.
+#
+LISTED_DIRECTORY="$LARGE_REPO/wide"
+subdirectory_count="$(find "$LISTED_DIRECTORY" -mindepth 1 -maxdepth 1 -type d | wc -l)"
+if [ "$subdirectory_count" -eq 0 ]; then
+    echo "FAILED: $LISTED_DIRECTORY holds no directories, so the performance test repos were made by an older version of the generator. Delete $PERF_REPOS_DIR and run bun run bench again." >&2
+    exit 1
+fi
+
 echo "Capturing the git output the benchmarks parse."
 mkdir -p "$CAPTURES_DIR"
 
@@ -103,11 +118,12 @@ COMMIT="$(git -C "$APP_DIR" rev-parse HEAD)"
 MACHINE="$("$APP_DIR/scripts/test/perf-machine-id.sh")"
 
 #
-# The benchmark program, built in the release mode the app ships in, then run on the captures. It
-# prints each benchmark's median and 95th percentile and appends its results line.
+# The benchmark program, built in the release mode the app ships in, then run on the captures and
+# on the directory to list. It prints each benchmark's median and 95th percentile and appends its
+# results line.
 #
 echo "Building the benchmarks in release mode."
 (cd "$APP_DIR" && zig build bench -Doptimize=ReleaseSafe)
 
 echo "Running the benchmarks."
-"$APP_DIR/zig-out/bin/graft-benchmarks" "$CAPTURES_DIR" "$APP_DIR/perf-tests/results.jsonl" "$RUN_TIME" "$COMMIT" "$MACHINE"
+"$APP_DIR/zig-out/bin/graft-benchmarks" "$CAPTURES_DIR" "$LISTED_DIRECTORY" "$APP_DIR/perf-tests/results.jsonl" "$RUN_TIME" "$COMMIT" "$MACHINE"

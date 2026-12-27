@@ -21,7 +21,7 @@ The files are added evenly through the history, starting with the first commit. 
 The large repo also holds the files below, counted among its files and commits. Their sizes are named constants at the top of the script.
 
 - A deep directory: `deep/` with `DEEP_DIRECTORY_DEPTH` (40) nested directories below it and one file at every level.
-- A wide directory: `wide/` with `WIDE_DIRECTORY_ENTRY_COUNT` (5000) files.
+- A wide directory: `wide/` with `WIDE_DIRECTORY_ENTRY_COUNT` (5000) subdirectories, each holding one file, so one directory holds thousands of directories for a directory browser to list.
 - Big binary files: `BINARY_FILE_COUNT` (4) files in `assets/`, each `BINARY_FILE_SIZE_BYTES` (8388608 bytes, 8 MiB) of random bytes.
 - Big diffs: `big-diff/generated.txt` has `BIG_DIFF_LINE_COUNT` (20000) lines. `BIG_DIFF_COMMIT_COUNT` (5) commits spread through the history rewrite every line of it, so each of those diffs removes every line and adds as many new ones.
 

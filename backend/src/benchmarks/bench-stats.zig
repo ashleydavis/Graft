@@ -2,11 +2,12 @@
 // The benchmarks' own code: runs one of Graft's parsers once to warm up and measured_run_count
 // times to measure, on the awake clock as the Git interface times git, works out the median and
 // the 95th percentile (nearest rank) of the measured runs and builds the results line a benchmark
-// appends to perf-tests/results.jsonl. It starts no git and opens no file, so its unit tests run
-// it on output held in memory.
+// appends to perf-tests/results.jsonl. It starts no git, so its unit tests run the parsers on
+// output held in memory and the directory listing on a directory of the test's own.
 //
 
 const std = @import("std");
+const directory_reader = @import("../lib/directory-reader.zig");
 const git_log = @import("../lib/git-log.zig");
 const git_status = @import("../lib/git-status.zig");
 
@@ -288,4 +289,39 @@ fn time_parse_status_parse(arena: std.mem.Allocator, output: []const u8, page_si
     assert(page_size == 0);
     const changes = try git_status.parse_status_output(arena, output);
     return changes.staged.len + changes.unstaged.len;
+}
+
+//
+// Times Graft's reading of the directories inside the directory at the absolute path, for the
+// list-directory benchmark: one warm-up run and measured_run_count measured runs. The path is the
+// large performance test repo's wide directory, which holds thousands of entries, so what the runs
+// measure is the reader's work of listing a directory of that size. Each run reads the directory
+// and frees what it read before the next starts, so one run's allocations do not pile onto the
+// next. Returns the runs' nanoseconds, the warm-up run first.
+//
+pub fn time_list_directory(
+    io: std.Io,
+    allocator: std.mem.Allocator,
+    path: []const u8,
+) !RunTimings {
+    assert(path.len > 0);
+    assert(std.fs.path.isAbsolute(path));
+
+    var nanoseconds: [measured_run_count + 1]u64 = undefined;
+    for (&nanoseconds) |*slot| {
+        const started = std.Io.Clock.awake.now(io);
+        const subdirectories = try directory_reader.read_subdirectories(io, allocator, path);
+        const ended = std.Io.Clock.awake.now(io);
+
+        directory_reader.free_subdirectory_names(allocator, subdirectories);
+        allocator.free(subdirectories);
+
+        assert(ended.nanoseconds >= started.nanoseconds);
+        slot.* = @intCast(started.durationTo(ended).nanoseconds);
+        assert(slot.* > 0);
+    }
+    assert(nanoseconds.len == measured_run_count + 1);
+    return .{
+        .nanoseconds = nanoseconds,
+    };
 }

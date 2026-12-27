@@ -1,10 +1,11 @@
 //
 // The benchmark program: times Graft's parsing of the git log and git status output the runner
-// script captured from the performance test repos, prints each benchmark's median and 95th
-// percentile and appends each benchmark's results line to perf-tests/results.jsonl. All of the
-// benchmarks' own code, the timing, the median and the 95th percentile and the results line, is in
-// bench-stats.zig, which its unit tests cover. This file only reads the captured files, prints and
-// writes the lines, so it holds no timing or reporting logic of its own.
+// script captured from the performance test repos and Graft's reading of the directory with
+// thousands of entries the runner script names, prints each benchmark's median and 95th percentile
+// and appends each benchmark's results line to perf-tests/results.jsonl. All of the benchmarks' own
+// code, the timing, the median and the 95th percentile and the results line, is in bench-stats.zig,
+// which its unit tests cover. This file only reads the captured files, prints and writes the lines,
+// so it holds no timing or reporting logic of its own.
 //
 
 const std = @import("std");
@@ -49,19 +50,20 @@ const RunRecord = struct {
 
 //
 // Runs the benchmarks on the output perf-tests/benchmarks/run.sh captured into the captures
-// directory, and appends the results to the results file. The arguments name the captures
-// directory, the results file, the time of the run in ISO UTC text, the commit checked out and the
-// machine's id, each the runner script reads or makes. The summaries print to `out` and the usage
-// to `err`, passed in so a unit test can run them on files of its own instead of the process's
-// streams.
+// directory and on the directory it names to list, and appends the results to the results file. The
+// arguments name the captures directory, the directory the list-directory benchmark lists, the
+// results file, the time of the run in ISO UTC text, the commit checked out and the machine's id,
+// each the runner script reads or makes. The summaries print to `out` and the usage to `err`,
+// passed in so a unit test can run them on files of its own instead of the process's streams.
 //
 pub fn run_benchmarks(init: std.process.Init, out: std.Io.File, err: std.Io.File) !u8 {
     const args = try init.minimal.args.toSlice(init.arena.allocator());
-    if (args.len != 6) {
+    if (args.len != 7) {
         try print_line(
             err,
             init.io,
-            "Usage: graft-benchmarks <captures directory> <results file> <time> <commit> <machine>",
+            "Usage: graft-benchmarks <captures directory> <directory to list> " ++
+            "<results file> <time> <commit> <machine>",
         );
         return 2;
     }
@@ -72,11 +74,13 @@ pub fn run_benchmarks(init: std.process.Init, out: std.Io.File, err: std.Io.File
     const arena = arena_state.allocator();
 
     const captures_dir = args[1];
-    const results_path = args[2];
-    const time_text = args[3];
-    const commit = args[4];
-    const machine = args[5];
+    const listed_directory = args[2];
+    const results_path = args[3];
+    const time_text = args[4];
+    const commit = args[5];
+    const machine = args[6];
     assert(captures_dir.len > 0);
+    assert(listed_directory.len > 0);
     assert(results_path.len > 0);
 
     const run = RunRecord{
@@ -94,7 +98,8 @@ pub fn run_benchmarks(init: std.process.Init, out: std.Io.File, err: std.Io.File
     // Each benchmark: the captured output it parses, its name in the results, and the page size the
     // parse is given. The page benchmark parses one page of the commit pane, whose page size is the
     // frontend's COMMIT_PAGE_SIZE; the whole benchmark parses every commit in one page, so it is
-    // given the largest page size there is.
+    // given the largest page size there is. The last benchmark reads the directory the runner
+    // script names rather than captured output, as the directory browser reads it.
     //
     const log_page_timings = try bench_stats.time_parse_log(init.io, init.gpa, log_page_output, 50);
     try report_benchmark(init.io, out, arena, run, "parse-log-page", log_page_timings);
@@ -109,6 +114,13 @@ pub fn run_benchmarks(init: std.process.Init, out: std.Io.File, err: std.Io.File
 
     const status_timings = try bench_stats.time_parse_status(init.io, init.gpa, status_output);
     try report_benchmark(init.io, out, arena, run, "parse-status", status_timings);
+
+    const listing_timings = try bench_stats.time_list_directory(
+        init.io,
+        init.gpa,
+        listed_directory,
+    );
+    try report_benchmark(init.io, out, arena, run, "list-directory", listing_timings);
 
     return 0;
 }

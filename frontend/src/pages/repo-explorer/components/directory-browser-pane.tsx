@@ -12,6 +12,7 @@ import { JSX, KeyboardEvent, useEffect, useRef } from "react";
 import { LabelTooltip } from "../../../components/tooltip";
 import { TreeView } from "../../../components/tree-view";
 import { browserTree, crumbsOf, listedDirectoryAt } from "../../../lib/directory-browser";
+import { recordPerfMark } from "../../../lib/perf-marks";
 import { activePaneClass } from "./active-pane-style";
 import { IDirectoryBrowser } from "./directory-browser-state";
 import { PaneHeader } from "./pane-header";
@@ -72,6 +73,46 @@ export function DirectoryBrowserPane({ browser, isActive, onOpenRepo, onSelectRe
             preventScroll: true,
         });
     }, [isActive, listing]);
+
+    //
+    // The rows the tree draws: the directories inside the one being looked at, and the directories
+    // inside each of those that has been opened and read.
+    //
+    const hasRows = 0 < tree.items.length;
+
+    //
+    // Records the performance marks the directory listing scenario times, which recordPerfMark
+    // keeps in test mode only: the pane when it is on the page, its rows when the directory being
+    // looked at has been read and drawn, a directory the user opened in the tree when it is
+    // opened, and its rows when that directory has been read and drawn. The scenario times the
+    // listing from the pane to its rows and from opening a directory to its rows, so the shell
+    // times nothing.
+    //
+    useEffect(() => {
+        recordPerfMark("directory-browser:pane-shown");
+    }, []);
+
+    useEffect(() => {
+        if (hasRows) {
+            recordPerfMark("directory-browser:rows-shown");
+        }
+    }, [hasRows]);
+
+    useEffect(() => {
+        if (hasRows && 0 < state.openedListings.size) {
+            recordPerfMark("directory-browser:directory-rows-shown");
+        }
+    }, [hasRows, state.openedListings]);
+
+    //
+    // Opens the directory at the path in the tree, which the user opened, and reads it so the
+    // directories inside it show under it. The mark gives the time it was opened, so the scenario
+    // times the reading of it from the click.
+    //
+    function openDirectoryRow(treePath: string): void {
+        recordPerfMark("directory-browser:directory-opened");
+        browser.openDirectory(listedDirectoryAt(tree, treePath).path);
+    }
 
     //
     // Opens the repo at the tree path, or, for a directory that is not a repo, goes into it when
@@ -175,7 +216,7 @@ export function DirectoryBrowserPane({ browser, isActive, onOpenRepo, onSelectRe
                         label="Directories"
                         items={tree.items}
                         isOpenAtStart={false}
-                        onOpenDirectory={treePath => browser.openDirectory(listedDirectoryAt(tree, treePath).path)}
+                        onOpenDirectory={openDirectoryRow}
                         rowIcon={treePath => {
                             if (listedDirectoryAt(tree, treePath).isRepo) {
                                 return faGitAlt;

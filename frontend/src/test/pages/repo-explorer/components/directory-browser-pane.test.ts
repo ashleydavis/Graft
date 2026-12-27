@@ -5,15 +5,17 @@
 // icon and the menu on each repo, a click, Up, Down and Enter on a repo and on a directory that is
 // not one, Backspace, opening a directory in the tree, the empty directory's text, why a directory
 // opened in the tree could not be read and the active pane's border and keyboard focus.
+// In test mode it checks the pane records its performance marks, on a fake of window.performance.
 //
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
+import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 import { IDirectoryListing } from "../../../../lib/directories";
 import { browserStateAfterListing, browserStateAfterOpenedListing, browserStateAfterVisit, IDirectoryBrowserState } from "../../../../lib/directory-browser";
 import { err, ok } from "../../../../lib/result";
 import { activePaneClasses, inactivePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
-import { DIRECTORY_TREE_DATA_ID, DirectoryBrowserPane } from "../../../../pages/repo-explorer/components/directory-browser-pane";
+import { DIRECTORY_TREE_DATA_ID, DirectoryBrowserPane, IDirectoryBrowserPaneProps } from "../../../../pages/repo-explorer/components/directory-browser-pane";
 import { IDirectoryBrowser } from "../../../../pages/repo-explorer/components/directory-browser-state";
 
 //
@@ -85,6 +87,25 @@ function renderPane(state: IDirectoryBrowserState, isActive: boolean): IPaneMock
         onOpenRepoInNewWindow: mocks.onOpenRepoInNewWindow,
     }));
     return mocks;
+}
+
+//
+// Builds the props the pane is rendered with, with a browser of Jest mocks of its own, for a test
+// that renders the pane itself and so keeps the rerender handle. renderPane renders the pane and
+// hands back the mocks it calls; this builds only the props.
+//
+function buildPaneProps(state: IDirectoryBrowserState, isActive: boolean): IDirectoryBrowserPaneProps {
+    return {
+        browser: {
+            state,
+            goTo: jest.fn(),
+            openDirectory: jest.fn(),
+        },
+        isActive,
+        onOpenRepo: jest.fn(),
+        onSelectRepo: jest.fn(),
+        onOpenRepoInNewWindow: jest.fn(),
+    };
 }
 
 //
@@ -269,5 +290,58 @@ describe("DirectoryBrowserPane", () => {
         renderPane(browserStateAfterVisit(1), true);
         act(() => undefined);
         expect(document.activeElement).toBe(document.body);
+    });
+});
+
+describe("DirectoryBrowserPane performance marks", () => {
+    afterEach(() => {
+        leaveTestMode();
+    });
+
+    //
+    // The listing of /home/user/notes, the directory opened in the tree, holding one directory.
+    //
+    const notesListing: IDirectoryListing = {
+        path: "/home/user/notes",
+        parentPath: "/home/user",
+        directories: [
+            {
+                name: "site",
+                path: "/home/user/notes/site",
+                isRepo: true,
+            },
+        ],
+    };
+
+    test("records the pane and its rows once they are on the page, and a directory's once it is opened and read, in test mode", () => {
+        const fake = installFakePerformance(true);
+        const { rerender } = render(createElement(DirectoryBrowserPane, buildPaneProps(homeState, false)));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "directory-browser:pane-shown",
+            "directory-browser:rows-shown",
+        ]);
+        fireEvent.click(elementWithDataId(`${DIRECTORY_TREE_DATA_ID}-toggle-notes`));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "directory-browser:pane-shown",
+            "directory-browser:rows-shown",
+            "directory-browser:directory-opened",
+        ]);
+        const openedState = browserStateAfterOpenedListing(homeState, 1, ok(notesListing));
+        rerender(createElement(DirectoryBrowserPane, buildPaneProps(openedState, false)));
+        expect(fake.marks.map(mark => mark.name)).toEqual([
+            "directory-browser:pane-shown",
+            "directory-browser:rows-shown",
+            "directory-browser:directory-opened",
+            "directory-browser:directory-rows-shown",
+        ]);
+    });
+
+    test("records no performance mark outside test mode", () => {
+        const fake = installFakePerformance(false);
+        const { rerender } = render(createElement(DirectoryBrowserPane, buildPaneProps(homeState, false)));
+        fireEvent.click(elementWithDataId(`${DIRECTORY_TREE_DATA_ID}-toggle-notes`));
+        const openedState = browserStateAfterOpenedListing(homeState, 1, ok(notesListing));
+        rerender(createElement(DirectoryBrowserPane, buildPaneProps(openedState, false)));
+        expect(fake.marks).toEqual([]);
     });
 });

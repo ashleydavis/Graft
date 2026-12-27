@@ -1,10 +1,10 @@
 //
 // Tests the benchmark program end to end on a temporary directory of the test's own, as
 // directory-reader.test.zig tests the directory reader on a real directory: it checks that
-// run_benchmarks reads the captured git output, times each benchmark on it, prints the summaries
-// and appends the results lines to the results file, and that main prints the usage and exits with
-// 2 when the run is given the wrong number of arguments. It runs no git, as the benchmarks' rule
-// for their unit tests asks.
+// run_benchmarks reads the captured git output, times each benchmark on it, times the directory
+// listing on a directory of the test's own, prints the summaries and appends the results lines to
+// the results file, and that main prints the usage and exits with 2 when the run is given the
+// wrong number of arguments. It runs no git, as the benchmarks' rule for their unit tests asks.
 //
 
 const std = @import("std");
@@ -82,8 +82,8 @@ fn duplicate_with_sentinel(allocator: std.mem.Allocator, text: []const u8) ![*:0
 }
 
 //
-// Runs the benchmarks on the captures directory and the results file given, the way
-// perf-tests/benchmarks/run.sh runs them, and returns the code the program exits with. The
+// Runs the benchmarks on the captures directory, the directory to list and the results file given,
+// the way perf-tests/benchmarks/run.sh runs them, and returns the code the program exits with. The
 // summaries print to a file of the test's own in the temporary directory, never to the process's
 // stdout, because the build's test mode reads test results from the process's stdout. The run's
 // time, commit and machine id are the test's own.
@@ -91,16 +91,19 @@ fn duplicate_with_sentinel(allocator: std.mem.Allocator, text: []const u8) ![*:0
 fn run_benchmarks_on(
     tmp_dir: std.testing.TmpDir,
     captures_dir: []const u8,
+    listed_directory: []const u8,
     results_path: []const u8,
 ) !u8 {
     var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena_state.deinit();
 
     const captures_arg = try duplicate_with_sentinel(arena_state.allocator(), captures_dir);
+    const listed_arg = try duplicate_with_sentinel(arena_state.allocator(), listed_directory);
     const results_arg = try duplicate_with_sentinel(arena_state.allocator(), results_path);
     const argv = [_][*:0]const u8{
         "graft-benchmarks",
         captures_arg,
+        listed_arg,
         results_arg,
         test_time,
         test_commit,
@@ -139,8 +142,12 @@ fn run_benchmarks_on(
 //
 // Writes the three captured git output files the benchmark program reads into the temporary
 // directory: one page of the large repo's log, its whole log and the status of the changed copy.
+// It also makes the directory the list-directory benchmark lists, holding a repo and a directory
+// that is not one.
 //
 fn write_captures(tmp_dir: std.testing.TmpDir) !void {
+    try tmp_dir.dir.createDirPath(io, "listed/repo/.git");
+    try tmp_dir.dir.createDirPath(io, "listed/plain");
     try tmp_dir.dir.writeFile(io, .{
         .sub_path = "log-page.z",
         .data = captured_log_output,
@@ -161,7 +168,12 @@ fn write_captures(tmp_dir: std.testing.TmpDir) !void {
 // and naming the benchmark under its own name.
 //
 fn check_results_lines(lines: []const u8, expected_count: usize) !void {
-    const scenarios = [_][]const u8{ "parse-log-page", "parse-log-whole", "parse-status" };
+    const scenarios = [_][]const u8{
+        "parse-log-page",
+        "parse-log-whole",
+        "parse-status",
+        "list-directory",
+    };
 
     var line_count: usize = 0;
     var counter = std.mem.splitScalar(u8, lines, '\n');
@@ -190,7 +202,12 @@ fn check_results_lines(lines: []const u8, expected_count: usize) !void {
 // each naming the benchmark and giving its median, p95 and cold numbers in milliseconds.
 //
 fn check_printed_summaries(printed: []const u8) !void {
-    const scenarios = [_][]const u8{ "parse-log-page", "parse-log-whole", "parse-status" };
+    const scenarios = [_][]const u8{
+        "parse-log-page",
+        "parse-log-whole",
+        "parse-status",
+        "list-directory",
+    };
 
     var line_count: usize = 0;
     var counter = std.mem.splitScalar(u8, printed, '\n');
@@ -254,8 +271,16 @@ test "run_benchmarks writes the results lines to a new results file" {
         &.{ tmp_path, "results.jsonl" },
     );
     defer std.testing.allocator.free(results_path);
+    const listed_directory = try std.fs.path.join(
+        std.testing.allocator,
+        &.{ tmp_path, "listed" },
+    );
+    defer std.testing.allocator.free(listed_directory);
 
-    try std.testing.expectEqual(@as(u8, 0), try run_benchmarks_on(tmp_dir, tmp_path, results_path));
+    try std.testing.expectEqual(
+        @as(u8, 0),
+        try run_benchmarks_on(tmp_dir, tmp_path, listed_directory, results_path),
+    );
 
     const lines = try tmp_dir.dir.readFileAlloc(
         io,
@@ -264,7 +289,7 @@ test "run_benchmarks writes the results lines to a new results file" {
         .unlimited,
     );
     defer std.testing.allocator.free(lines);
-    try check_results_lines(lines, 3);
+    try check_results_lines(lines, 4);
 
     const printed = try tmp_dir.dir.readFileAlloc(
         io,
@@ -292,8 +317,16 @@ test "run_benchmarks appends the results lines after the lines earlier runs left
         &.{ tmp_path, "results.jsonl" },
     );
     defer std.testing.allocator.free(results_path);
+    const listed_directory = try std.fs.path.join(
+        std.testing.allocator,
+        &.{ tmp_path, "listed" },
+    );
+    defer std.testing.allocator.free(listed_directory);
 
-    try std.testing.expectEqual(@as(u8, 0), try run_benchmarks_on(tmp_dir, tmp_path, results_path));
+    try std.testing.expectEqual(
+        @as(u8, 0),
+        try run_benchmarks_on(tmp_dir, tmp_path, listed_directory, results_path),
+    );
 
     const lines = try tmp_dir.dir.readFileAlloc(
         io,
@@ -304,5 +337,5 @@ test "run_benchmarks appends the results lines after the lines earlier runs left
     defer std.testing.allocator.free(lines);
 
     try std.testing.expect(std.mem.startsWith(u8, lines, earlier_line));
-    try check_results_lines(lines[earlier_line.len..], 3);
+    try check_results_lines(lines[earlier_line.len..], 4);
 }

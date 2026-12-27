@@ -2,8 +2,9 @@
 // Tests the benchmarks' own code with git's output held in memory: the warm-up and measured runs
 // each parser is timed over, the median and the 95th percentile at the nearest ranks the
 // performance tests use, the rounding of the milliseconds, and the results line a benchmark
-// appends to perf-tests/results.jsonl. It runs no git and opens no file, as the benchmarks' rule
-// for their unit tests asks.
+// appends to perf-tests/results.jsonl. The directory listing benchmark is timed on a directory of
+// the test's own, as directory-reader.test.zig runs the reader on a real one. It runs no git, as
+// the benchmarks' rule for their unit tests asks.
 //
 
 const std = @import("std");
@@ -214,4 +215,46 @@ fn run_status_parse(
     output: []const u8,
 ) !void {
     _ = try bench_stats.time_parse_status(std.testing.io, allocator, output);
+}
+
+test "time_list_directory runs the directory reader once to warm up and five times to measure" {
+    var tmp_dir = std.testing.tmpDir(.{});
+    defer tmp_dir.cleanup();
+    try tmp_dir.dir.createDirPath(io, "listed/repo/.git");
+    try tmp_dir.dir.createDirPath(io, "listed/plain");
+    const path = try tmp_dir.dir.realPathFileAlloc(io, "listed", std.testing.allocator);
+    defer std.testing.allocator.free(path);
+
+    const timings = try bench_stats.time_list_directory(io, std.testing.allocator, path);
+    try std.testing.expectEqual(@as(u32, 6), timings.nanoseconds.len);
+    for (timings.nanoseconds) |nanoseconds| {
+        try std.testing.expect(nanoseconds > 0);
+    }
+}
+
+test "time_list_directory frees cleanly when every allocation can fail" {
+    var tmp_dir = std.testing.tmpDir(.{});
+    defer tmp_dir.cleanup();
+    try tmp_dir.dir.createDirPath(io, "listed/repo/.git");
+    try tmp_dir.dir.createDirPath(io, "listed/plain");
+    const path = try tmp_dir.dir.realPathFileAlloc(io, "listed", std.testing.allocator);
+    defer std.testing.allocator.free(path);
+
+    try std.testing.checkAllAllocationFailures(
+        std.testing.allocator,
+        run_list_directory,
+        .{path},
+    );
+}
+
+//
+// Runs the directory listing benchmark's timing on the given allocator, for
+// checkAllAllocationFailures. It takes the allocator as its first argument, as
+// checkAllAllocationFailures requires of the function it runs.
+//
+fn run_list_directory(
+    allocator: std.mem.Allocator,
+    path: []const u8,
+) !void {
+    _ = try bench_stats.time_list_directory(std.testing.io, allocator, path);
 }

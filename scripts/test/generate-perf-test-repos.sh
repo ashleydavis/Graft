@@ -71,7 +71,9 @@ DIRECTORIES_PER_GROUP=20
 DEEP_DIRECTORY_DEPTH=40
 
 #
-# The number of files in its one wide directory: thousands of entries in one tree.
+# The number of subdirectories in its one wide directory, each holding one file: thousands of
+# entries in one tree, so the directory browser and the directory listing benchmark both have a
+# directory of thousands of directories to read.
 #
 WIDE_DIRECTORY_ENTRY_COUNT=5000
 
@@ -249,7 +251,7 @@ set_added_file_path() {
         fi
         INDEX=$(( INDEX - BINARY_FILE_COUNT ))
         if [ "$INDEX" -lt "$WIDE_DIRECTORY_ENTRY_COUNT" ]; then
-            FILE_PATH="wide/entry-$INDEX.txt"
+            FILE_PATH="wide/entry-$INDEX/file.txt"
             return
         fi
         INDEX=$(( INDEX - WIDE_DIRECTORY_ENTRY_COUNT ))
