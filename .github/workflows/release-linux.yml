@@ -228,11 +228,37 @@ jobs:
           path: tmp/perf-test-repos
           key: ${{ runner.os }}-${{ runner.arch }}-graft-perf-test-repos-${{ hashFiles('scripts/test/generate-perf-test-repos.sh') }}
 
-      # A step that hits its own timeout fails normally and keeps its log, so a hang shows up in the log.
+      # A step that hits its own timeout fails normally and keeps its log, so a hang shows up in the log. The id lets the step
+      # summary below tell whether the tests passed.
       - name: Run the performance tests
+        id: performance-tests
         timeout-minutes: 75
         shell: bash
         run: bun run test:perf
+
+      # Writes the results this run made, from scripts/test/show-perf-results.sh, into the run's step summary, so a reader sees
+      # them on the run page without opening the job log. Always, so a failed budget check still shows its numbers. The block
+      # starts open when the tests did not pass, so a failure shows without a click. The step fails when the report cannot be
+      # printed, such as when the job failed before any scenario ran and wrote no results.
+      - name: Write the performance results to the step summary
+        if: always()
+        shell: bash
+        run: |
+          report="$(./scripts/test/show-perf-results.sh "$GITHUB_WORKFLOW" tmp/perf-test-results/results.jsonl)"
+          {
+              if [ "${{ steps.performance-tests.outcome }}" = "success" ]; then
+                  echo "<details>"
+              else
+                  echo "<details open>"
+              fi
+              echo "<summary>Performance test results</summary>"
+              echo
+              echo '```'
+              printf '%s\n' "$report"
+              echo '```'
+              echo
+              echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # The results this run wrote, uploaded whatever happened to the job, so the numbers behind a
       # failed budget check can be read from the run page. Kept long enough to set this workflow's

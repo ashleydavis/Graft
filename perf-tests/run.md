@@ -20,4 +20,4 @@ With no argument it prints its usage and exits with 2.
 
 - `all` or a scenario name: `all` runs every scenario. A scenario name, the name of its directory here, runs that scenario alone. An unknown name prints the usage and exits with 2.
 
-It exits with 0 when every scenario passed, and with 1 when one failed, the repos or Graft could not be built or a process it started was left running or could not be stopped. A failed assertion, which is a bug in the script, prints a message that starts with `Assertion failed in run.sh` and exits with 3.
+It exits with 0 when every scenario passed, and with 1 when one failed, the repos or Graft could not be built, a process it started was left running or could not be stopped, or the results at a glance could not be printed. A failed assertion, which is a bug in the script, prints a message that starts with `Assertion failed in run.sh` and exits with 3.

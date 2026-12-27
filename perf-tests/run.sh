@@ -246,15 +246,27 @@ if [ "$failed" -eq 0 ]; then
     fi
 fi
 
-echo "Passed $passed, failed $failed."
+#
+# Prints the results at a glance, for the workflow's name on GitHub Actions and for this machine
+# elsewhere, from the results file the run wrote. A report that cannot be printed fails the run,
+# because a run that shows no results has not shown its numbers to anyone.
+#
 if [ "$passed" -gt 0 ]; then
     echo
     if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
-        "$APP_DIR/scripts/test/show-perf-results.sh" "$GITHUB_WORKFLOW" "$PERF_RESULTS_FILE"
+        "$APP_DIR/scripts/test/show-perf-results.sh" "${GITHUB_WORKFLOW:-}" "$PERF_RESULTS_FILE" || {
+            echo "FAILED: could not print the results at a glance. See the messages above." >&2
+            failed=$((failed + 1))
+        }
     else
-        "$APP_DIR/scripts/test/show-perf-results.sh" "$PERF_MACHINE"
+        "$APP_DIR/scripts/test/show-perf-results.sh" "$PERF_MACHINE" || {
+            echo "FAILED: could not print the results at a glance. See the messages above." >&2
+            failed=$((failed + 1))
+        }
     fi
 fi
+
+echo "Passed $passed, failed $failed."
 if [ "$failed" -ne 0 ]; then
     echo "Failed:$failed_names"
     exit 1
