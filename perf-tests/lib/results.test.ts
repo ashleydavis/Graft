@@ -395,34 +395,6 @@ describe("resolveWhere", () => {
     });
 });
 
-describe("resolveWhere", () => {
-    test("returns the workflow's name when the run is on GitHub Actions", () => {
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "true",
-            GITHUB_WORKFLOW: "Release Linux",
-        }, "machine1")).toBe("Release Linux");
-    });
-
-    test("returns the machine's id when the run is not on GitHub Actions", () => {
-        expect(resolveWhere({}, "machine1")).toBe("machine1");
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "false",
-            GITHUB_WORKFLOW: "Release Linux",
-        }, "machine1")).toBe("machine1");
-    });
-
-    test("returns undefined when GitHub Actions gives no workflow name and when there is no machine id", () => {
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "true",
-        }, "machine1")).toBeUndefined();
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "true",
-            GITHUB_WORKFLOW: "",
-        }, "machine1")).toBeUndefined();
-        expect(resolveWhere({}, "")).toBeUndefined();
-    });
-});
-
 describe("proposeBudget", () => {
     test("is 125% of the median, rounded up to a whole millisecond", () => {
         expect(proposeBudget(400)).toBe(500);
