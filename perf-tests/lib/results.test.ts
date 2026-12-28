@@ -261,9 +261,11 @@ describe("buildResultsLine", () => {
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
             machine: "machine1",
+            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records,
+            backendRecords: [],
             runCount: 5,
             resources: undefined,
             idleMemoryKb: undefined,
@@ -274,9 +276,11 @@ describe("buildResultsLine", () => {
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
             machine: "machine1",
+            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records,
+            backendRecords: [],
             runCount: 5,
             resources: undefined,
             idleMemoryKb: undefined,
@@ -290,6 +294,7 @@ describe("buildResultsLine", () => {
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
             machine: "machine1",
+            where: "machine1",
             scenario: "open-repo",
             repoSize: "small",
             records: [
@@ -311,6 +316,7 @@ describe("buildResultsLine", () => {
             runCount: 5,
             resources: undefined,
             idleMemoryKb: undefined,
+            longTasks: undefined,
         });
         expect(built.backendTimings).toEqual({
             commits: {
@@ -325,6 +331,7 @@ describe("buildResultsLine", () => {
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
             machine: "machine1",
+            where: "machine1",
             scenario: "open-repo",
             repoSize: "small",
             records: [
@@ -341,6 +348,7 @@ describe("buildResultsLine", () => {
             runCount: 5,
             resources: undefined,
             idleMemoryKb: undefined,
+            longTasks: undefined,
         });
         expect(built.backendTimings).toBeUndefined();
     });
