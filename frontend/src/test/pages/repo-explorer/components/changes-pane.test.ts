@@ -761,15 +761,15 @@ describe("ChangesPane file views", () => {
         expect(elementWithDataId("change-unstaged-docs/guide.md-path").firstElementChild?.className).toContain("grid-cols-");
     });
 
-    test("shows the view control in its header, which reports the view the user picks", () => {
+    test("shows the Config button in its header, whose drop-down reports the view the user picks", () => {
         const onChangeView = jest.fn();
         renderPane({
             changes: nestedChanges,
             view: "tree",
             onChangeView,
         });
-        expect(elementWithDataId("changes-file-view")).toBeTruthy();
-        fireEvent.click(elementWithDataId("changes-file-view"));
+        expect(elementWithDataId("changes-config")).toBeTruthy();
+        fireEvent.click(elementWithDataId("changes-config"));
         fireEvent.click(screen.getByLabelText("Full paths"));
         expect(onChangeView).toHaveBeenCalledWith("paths");
     });

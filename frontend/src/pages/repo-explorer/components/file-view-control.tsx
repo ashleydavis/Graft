@@ -1,10 +1,11 @@
 //
-// The file list view control: the button in a file list pane's header that shows the view its
-// files show by its icon and opens the drop-down where the user picks any of the three views, as
-// the style guide's commit explorer's view control does.
+// The file list view control: the "Config" button in a file list pane's header, the style guide's
+// sliders icon button like the commit pane's options button, and the generic config drop-down it
+// opens, where the pane's config options sit in a column and "List files as", which picks any of
+// the three views the pane's files show, is the first of them.
 //
 
-import { faFolderTree, faList, faTableColumns, IconDefinition } from "@fortawesome/free-solid-svg-icons";
+import { faFolderTree, faList, faSliders, faTableColumns, IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconButton, Popover, ToggleButton, ToggleButtonGroup, Tooltip } from "@mui/material";
 import { JSX, useState } from "react";
@@ -13,7 +14,7 @@ import { FileListView, FILE_LIST_VIEWS } from "../../../lib/file-list-view";
 
 //
 // One of the three views the control picks: the view itself, the name its toggle shows and the
-// icon its toggle and the header's button show.
+// icon its toggle shows.
 //
 export interface IFileViewControl {
     // The view.
@@ -49,8 +50,7 @@ export const FILE_VIEW_CONTROLS: Record<FileListView, IFileViewControl> = {
 };
 
 //
-// Returns the control of the view, whose icon the header's button shows and whose toggle the
-// drop-down picks.
+// Returns the control of the view, whose name and icon the drop-down's toggle shows.
 //
 export function fileViewControlOf(view: FileListView): IFileViewControl {
     return FILE_VIEW_CONTROLS[view];
@@ -72,38 +72,38 @@ export interface IFileViewControlProps {
 }
 
 //
-// Shows the style guide's options button with the icon of the view the pane's files show now, its
-// tooltip naming what it does and the key, T, which moves through the views. A click opens a
-// drop-down under it, aligned to its right edge, as the style guide's commit explorer's view
-// control is: under a "List files as" heading, the three views as toggle buttons in the order T
-// moves through them, the view the pane shows now picked, each with its name in a tooltip. Picking
-// a view reports it and closes the drop-down, as the theme menu's rows do. Escape or a click
-// outside closes the drop-down.
+// Shows the pane's Config button, the style guide's sliders icon button like the commit pane's
+// options button, its tooltip naming what the drop-down configures and the key, T, which moves
+// through the views. A click opens the pane's config drop-down under it, aligned to its right
+// edge: the pane's config options in a column, so another option can go under "List files as"
+// when one is added. Under the "List files as" heading the drop-down holds the three views as
+// toggle buttons in the order T moves through them, the view the pane shows now picked, each with
+// its name in a tooltip. Picking a view reports it and closes the drop-down, as the theme menu's
+// rows do. Escape or a click outside closes the drop-down.
 //
 export function FileViewControl({ dataId, view, onChangeView }: IFileViewControlProps): JSX.Element {
     const [anchor, setAnchor] = useState<HTMLElement | undefined>(undefined);
-    const control = fileViewControlOf(view);
 
     const backdropProps = {
-        "data-id": `${dataId}-file-view-backdrop`,
+        "data-id": `${dataId}-config-backdrop`,
     };
 
     return (
         <>
-            <DetailTooltip title="List files as" detail="Full paths, file name and directory, or a tree of directories. Key: T.">
+            <DetailTooltip title="Config" detail="How the pane lists its files. Key: T.">
                 <IconButton
-                    data-id={`${dataId}-file-view`}
+                    data-id={`${dataId}-config`}
                     size="small"
-                    aria-label="List files as"
+                    aria-label="Config"
                     aria-haspopup="dialog"
                     aria-expanded={anchor !== undefined}
                     onClick={event => setAnchor(event.currentTarget)}
                 >
-                    <FontAwesomeIcon icon={control.icon} />
+                    <FontAwesomeIcon icon={faSliders} />
                 </IconButton>
             </DetailTooltip>
             <Popover
-                data-id={`${dataId}-file-view-menu`}
+                data-id={`${dataId}-config-menu`}
                 open={anchor !== undefined}
                 anchorEl={anchor}
                 onClose={() => setAnchor(undefined)}
@@ -119,14 +119,14 @@ export function FileViewControl({ dataId, view, onChangeView }: IFileViewControl
                     paper: {
                         className: "mt-[var(--space-1)]",
                         role: "dialog",
-                        "aria-label": "List files as",
+                        "aria-label": "Config",
                     },
                     backdrop: backdropProps,
                 }}
             >
                 <div className="flex w-[min(calc(var(--space-8)*10),calc(100vw-var(--space-8)))] flex-col gap-[var(--space-3)] p-[var(--space-4)]">
                     <section aria-label="List files as" className="flex flex-col gap-[var(--space-2)]">
-                        <div data-id={`${dataId}-file-view-heading`} className="text-[length:var(--text-sm)] font-[var(--weight-bold)] text-[var(--color-text-muted)]">
+                        <div data-id={`${dataId}-config-list-files-heading`} className="text-[length:var(--text-sm)] font-[var(--weight-bold)] text-[var(--color-text-muted)]">
                             List files as
                         </div>
                         <ToggleButtonGroup
@@ -146,7 +146,7 @@ export function FileViewControl({ dataId, view, onChangeView }: IFileViewControl
                                 return (
                                     <Tooltip key={fileView} title={each.label}>
                                         <ToggleButton
-                                            data-id={`${dataId}-file-view-${fileView}`}
+                                            data-id={`${dataId}-config-view-${fileView}`}
                                             value={fileView}
                                             aria-label={each.label}
                                         >

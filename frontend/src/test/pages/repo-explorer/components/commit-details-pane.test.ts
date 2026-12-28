@@ -697,8 +697,8 @@ describe("CommitDetailsPane collapse", () => {
         const onToggleCollapse = jest.fn();
         render(collapsiblePane(false, onToggleCollapse, jest.fn()));
         expect(elementWithDataId("commit-details-pane-collapse").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-search");
-        expect(elementWithDataId("commit-details-search").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-file-view");
-        expect(elementWithDataId("commit-details-file-view").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-maximise");
+        expect(elementWithDataId("commit-details-search").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-config");
+        expect(elementWithDataId("commit-details-config").nextElementSibling?.getAttribute("data-id")).toBe("commit-details-maximise");
         fireEvent.click(elementWithDataId("commit-details-pane-collapse"));
         expect(onToggleCollapse).toHaveBeenCalledTimes(1);
     });
@@ -783,15 +783,15 @@ describe("CommitDetailsPane file views", () => {
         expect(elementWithDataId("changed-file-docs/new.md-path").firstElementChild?.className).toContain("grid-cols-");
     });
 
-    test("shows the view control in its header, which reports the view the user picks", () => {
+    test("shows the Config button in its header, whose drop-down reports the view the user picks", () => {
         const onChangeView = jest.fn();
         render(createElement(CommitDetailsPane, {
             ...paneProps(undefined, jest.fn(), jest.fn(), false, jest.fn()),
             view: "tree",
             onChangeView,
         }));
-        expect(elementWithDataId("commit-details-file-view")).toBeTruthy();
-        fireEvent.click(elementWithDataId("commit-details-file-view"));
+        expect(elementWithDataId("commit-details-config")).toBeTruthy();
+        fireEvent.click(elementWithDataId("commit-details-config"));
         fireEvent.click(screen.getByLabelText("Full paths"));
         expect(onChangeView).toHaveBeenCalledWith("paths");
     });

@@ -7,8 +7,8 @@
 # page's Open repo button and checks the commit's files show as a tree first, then that T moves the
 # list through full paths, columns of file name and directory and back to the tree, saving each
 # view in Graft's state file. It checks the changes pane shows the one view, picks the tree in the
-# pane's view control, moves on with T again and checks the last view is kept when Graft starts
-# again. See test.md.
+# pane's config drop-down, moves on with T again and checks the last view is kept when Graft
+# starts again. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -89,14 +89,14 @@ wait_for_in_view changes-pane 30
 press_key Right
 wait_for_text change-unstaged-docs/extra.md-path "extra.mddocs" 30
 
-# The pane's view control shows the view the list shows and picks any of the three: its drop-down
-# picks the tree, which draws the docs row again. The drop-down leaves the page before the next key
-# is pressed, so the key reaches the page and not the drop-down's button, which still holds the
-# focus while the drop-down fades out.
-click changes-file-view
-wait_for_element changes-file-view-menu 30
-click changes-file-view-tree
-wait_for_missing_element changes-file-view-menu 30
+# The pane's Config button opens the pane's config drop-down, whose "List files as" option picks
+# any of the three: it picks the tree, which draws the docs row again. The drop-down leaves the
+# page before the next key is pressed, so the key reaches the page and not the drop-down's button,
+# which still holds the focus while the drop-down fades out.
+click changes-config
+wait_for_element changes-config-menu 30
+click changes-config-view-tree
+wait_for_missing_element changes-config-menu 30
 wait_for_saved_state fileList.view '"tree"'
 wait_for_element changes-unstaged-files-row-docs 30
 wait_for_text change-unstaged-docs/extra.md-path "extra.md" 30

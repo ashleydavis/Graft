@@ -1,7 +1,8 @@
 //
-// Tests the file list view control: that the header's button opens the drop-down with the three
-// views as toggle buttons in the order T moves through them, with the view the pane's files show
-// now picked, that its tooltip names the key, T, that picking a view reports it and closes the
+// Tests the file list view control: that the header's Config button, the sliders icon button like
+// the commit pane's options button, opens the pane's config drop-down with the three views as
+// toggle buttons in the order T moves through them, with the view the pane's files show now
+// picked, that its tooltip names the key, T, that picking a view reports it and closes the
 // drop-down, and that Escape closes the drop-down.
 //
 
@@ -44,7 +45,7 @@ function renderControl(view: FileListView): { onChangeView: jest.Mock } {
 afterEach(cleanup);
 
 describe("fileViewControlOf", () => {
-    test("returns the control of each view with the name and icon the toggle and the button show", () => {
+    test("returns the control of each view with the name and icon its toggle shows", () => {
         expect(fileViewControlOf("paths").view).toBe("paths");
         expect(fileViewControlOf("paths").label).toBe("Full paths");
         expect(fileViewControlOf("columns").view).toBe("columns");
@@ -56,25 +57,26 @@ describe("fileViewControlOf", () => {
 });
 
 describe("FileViewControl", () => {
-    test("shows its button before the drop-down opens and names the key, T, in its tooltip", async () => {
+    test("shows its Config button, the sliders icon like the commit pane's options button, before the drop-down opens and names the key, T, in its tooltip", async () => {
         renderControl("tree");
-        const button = screen.getByLabelText("List files as");
-        expect(button.getAttribute("data-id")).toBe("pane-file-view");
+        const button = screen.getByLabelText("Config");
+        expect(button.getAttribute("data-id")).toBe("pane-config");
         expect(button.getAttribute("aria-haspopup")).toBe("dialog");
         expect(button.getAttribute("aria-expanded")).toBe("false");
+        expect(button.querySelector("svg")?.getAttribute("data-icon")).toBe("sliders");
         fireEvent.mouseEnter(button);
-        await waitFor(() => expect(screen.getByText("Full paths, file name and directory, or a tree of directories. Key: T.")).toBeTruthy());
+        await waitFor(() => expect(screen.getByText("How the pane lists its files. Key: T.")).toBeTruthy());
     });
 
-    test("opens the drop-down with the three views as toggle buttons in the order T moves through them, the view the pane shows now picked", () => {
+    test("opens the config drop-down with the three views as toggle buttons in the order T moves through them, the view the pane shows now picked", () => {
         renderControl("columns");
-        fireEvent.click(screen.getByLabelText("List files as"));
+        fireEvent.click(screen.getByLabelText("Config"));
         const dialog = screen.getByRole("dialog");
-        expect(dialog.getAttribute("aria-label")).toBe("List files as");
-        const group = dialog.querySelector("[data-id=\"pane-file-view-paths\"]")?.parentElement;
+        expect(dialog.getAttribute("aria-label")).toBe("Config");
+        const group = dialog.querySelector("[data-id=\"pane-config-view-paths\"]")?.parentElement;
         expect(group).not.toBeNull();
         const toggles = Array.from(group?.children ?? []).map(child => child.getAttribute("data-id"));
-        expect(toggles).toEqual(["pane-file-view-paths", "pane-file-view-columns", "pane-file-view-tree"]);
+        expect(toggles).toEqual(["pane-config-view-paths", "pane-config-view-columns", "pane-config-view-tree"]);
         expect(screen.getByLabelText("File name and directory").className).toContain("Mui-selected");
         expect(screen.getByLabelText("Full paths").className).not.toContain("Mui-selected");
         expect(screen.getByLabelText("Tree").className).not.toContain("Mui-selected");
@@ -82,11 +84,11 @@ describe("FileViewControl", () => {
 
     test("reports the view the user picks and closes the drop-down", () => {
         const { onChangeView } = renderControl("paths");
-        fireEvent.click(elementWithDataId("pane-file-view"));
+        fireEvent.click(elementWithDataId("pane-config"));
         fireEvent.click(screen.getByLabelText("Tree"));
         expect(onChangeView).toHaveBeenCalledWith("tree");
         expect(screen.queryByRole("dialog")).toBeNull();
-        fireEvent.click(elementWithDataId("pane-file-view"));
+        fireEvent.click(elementWithDataId("pane-config"));
         fireEvent.click(screen.getByLabelText("File name and directory"));
         expect(onChangeView).toHaveBeenCalledWith("columns");
         expect(screen.queryByRole("dialog")).toBeNull();
@@ -94,7 +96,7 @@ describe("FileViewControl", () => {
 
     test("closes the drop-down on Escape", () => {
         renderControl("tree");
-        fireEvent.click(screen.getByLabelText("List files as"));
+        fireEvent.click(screen.getByLabelText("Config"));
         expect(screen.getByRole("dialog")).toBeTruthy();
         fireEvent.keyDown(screen.getByRole("dialog"), {
             key: "Escape",
