@@ -1,5 +1,19 @@
 # Todo
 
+## Issue
+
+- Can't view diffs for for stage todo.md in Graft's project/ dir. 
+
+    ~/.local/share/au.com.codecapers.graft/logs/graft-2026-12-11T10-22-03-1276361.log:
+
+    [2026-12-11T10:22:23.095Z] [TOOL] == [Worker 1] git stderr ==
+    fatal: pathspec 'todo.md' did not match any files
+
+    [2026-12-11T10:22:23.095Z] [ERROR] [Worker 1] git add exited with an error, so the file was not staged.
+
+- The folder picker has quirky behaviour. You can't just be in the repo, you must be one level above it and pick the repo from the list for it to get the right directory.
+- Graft has quirky behaviour when opening a non-repo of a sub directory, it shows the changes but staging produces an error. Graft should allow a non-repo to be picked and opened.
+
 ## Now
 
 - Reduce merge conflicts again. infra-1 halved them (about one per two approved tickets on 2026-11-23, from about one per ticket before), but they still happen. The causes are in `docs/reducing-conflicts.md` under "Session of 2026-11-23".
@@ -27,12 +41,17 @@
 - Repo/Commits: There is a flicker when chagning between Commits and different branches. What is need here is a quick but soft non-lineary cross fade between the different Commits panes with no "blank" part in between where nothing is shown. This should be the sane regardless of whether items or clicked or change with up/down keys. This should be the same for item click or selection change that causes a pane to change from one to another, so the same when changing between different commands, different files and everything else the user can change between. Mak sure you get all of them!
 - Horizontal/vertical scrollbars: Make it always be shown when there is something that can be scrolled. Hidden scrollbars are really annoying. Make sure it's 2x wider than it currently is by default and has a slight visual change on hover. Don't change the width on hover.
 - Left sidebar: This is too wide when collapsed with too much white space (border?) on left and right side.
-- Navigating with up/down keys doesn't open the pane to the right. It should open it and not focus the pane so that up/down continue to work. This applies to the Directory browser, Repo, Commits and Files. Anything that can be navigated by up/down keys should automatically open (but not select) the next pane to the right. Clicking any item should open the pane and select it.
+- Error toast: Errors that reference a log file should be a link that opens the log file.
+- Error log: Need a menu item that opens the current error log.
+- Directory browser: This doesn't appear to have an entry in the breadcrumb trail.
+- Breadcrumb trail: Selecting an entry should select (and scroll into view) the relevant pane.
 
 ## Code Review
 
 ## Later
 
+- Log: It would be good to have a log in a draw that slides up from the bottom. Toast messages should appear there. The log can be cleared when the repo changes. Toast messages can have a button that open the log and selects that message in the log. The log needs a clear button so the user can clear it out. Each message in the log needs a copy button. The log should be the same as messages in toasts, but if there's is more detail, log message could be expanded to show all the detail.
+- Commits: When searching it should search every aspect of a commit and not just the message, the description, the author and other aspects of the commit.
 - Selected: Pane when ever a pane is selected or focused, make sure it is scrolled fully into view. Same when minimizing/restoring or maximising/restoring a pane.
 - Pane titlebars: Double clicking should minimize the pan. Double clicking anywhere on the collapse pane should restore it.
 - Directory browser: Can we have it search several levels deep for repos and expand the tree to show them. Also make sure each repo is slightly bolder or brigher than other items in the tree so the repos stand out.
