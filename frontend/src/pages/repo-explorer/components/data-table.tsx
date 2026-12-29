@@ -35,12 +35,14 @@ export interface IDataTableProps {
 // from the columns' choices, the same widths the rows' cells take, so a name sits over its column
 // whatever width the handles set. The header row is small muted text of medium weight underlined by
 // a border, with the scrollbar's room held back so the names line up with the rows as the table
-// scrolls.
+// scrolls. It never scrolls sideways, so it shows no scrollbar of its own: when the columns are
+// wider than the pane the rows scroll and the header clips at the pane's edge, because scrolling a
+// row of column names sideways has no purpose.
 //
 export function DataTable({ dataId, columns, choices, onResizeColumn, children }: IDataTableProps): JSX.Element {
     return (
         <>
-            <div data-id={`${dataId}-header`} className="flex flex-none items-center gap-3 border-b border-[var(--color-border)] px-3 py-[var(--space-1)] text-[length:var(--text-sm)] leading-[var(--leading-normal)] font-[var(--weight-medium)] text-[var(--color-text-muted)] [scrollbar-gutter:stable] overflow-y-hidden">
+            <div data-id={`${dataId}-header`} className="flex flex-none items-center gap-3 border-b border-[var(--color-border)] px-3 py-[var(--space-1)] text-[length:var(--text-sm)] leading-[var(--leading-normal)] font-[var(--weight-medium)] text-[var(--color-text-muted)] [scrollbar-gutter:stable] overflow-y-hidden overflow-x-hidden">
                 {columns.map(column => (
                     <div
                         key={column.id}

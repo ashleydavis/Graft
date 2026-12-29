@@ -6,6 +6,8 @@ For the commit list it opens the commit pane with the repo details pane's Commit
 
 For the changes pane it opens the pane with the repo details pane's Changes link, picks the full paths view in the pane's config drop-down because the lists start as a tree, which has no columns, turns the Status column on in the same drop-down because it starts hidden, and checks both the unstaged and the staged lists name it at the width the column starts at. It presses Right on the handle in the unstaged list and checks both lists' columns are the same width and Graft's state file holds it at `changes.widths.status`. It then clicks "Reset columns" and checks the column is hidden again and the saved width is gone. It turns the column on again and checks both lists name it at the width it starts at.
 
+For the header row's own scrollbar it measures the commit list's header row's height at the start of the test, while the commit pane is open and its columns fit the pane, because the header row never scrolls sideways and a scrollbar of its own would grow the row by its height. It then writes column widths wider than the pane into Graft's state file, starts Graft again on them, checks the Badges column opens at the width it was written at, and checks the header row's height has not grown since the start of the test.
+
 ## How it is invoked
 
 `smoke-tests/run.sh` runs it with every other smoke test, through `bun run test:smoke`. To run it alone:

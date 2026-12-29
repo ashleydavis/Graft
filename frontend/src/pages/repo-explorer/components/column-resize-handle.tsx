@@ -51,12 +51,13 @@ export function resizedColumnWidthPx(handle: HTMLElement): number {
 }
 
 //
-// Draws the handle as a strip down the right edge of its header cell, with a line that shows in the
-// accent colour under the pointer, while dragging and while the handle has the keyboard focus.
-// Dragging moves the column's right edge with the pointer, Left and Right move it a step, each
-// inside the column's limits. It holds the pointer during a drag, so the drag goes on when the
-// pointer leaves the strip. It is a vertical separator for assistive technology, with the column's
-// limits.
+// Draws the handle as a strip down the right edge of its header cell, with a line at the cell's
+// right edge that marks the border between columns: it shows all the time in the border colour, so
+// it is clear where to grab, and in the accent colour under the pointer, while dragging and while
+// the handle has the keyboard focus. Dragging moves the column's right edge with the pointer, Left
+// and Right move it a step, each inside the column's limits. It holds the pointer during a drag, so
+// the drag goes on when the pointer leaves the strip. It is a vertical separator for assistive
+// technology, with the column's limits.
 //
 export function ColumnResizeHandle({ label, dataId, column, onWidth }: IColumnResizeHandleProps): JSX.Element {
     const dragStart = useRef<IDragStart | undefined>(undefined);
@@ -114,9 +115,9 @@ export function ColumnResizeHandle({ label, dataId, column, onWidth }: IColumnRe
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
                 onKeyDown={onKeyDown}
-                className="group absolute right-0 top-0 bottom-0 flex w-[var(--space-3)] cursor-col-resize touch-none justify-center outline-none"
+                className="group absolute right-0 top-0 bottom-0 w-[var(--space-3)] cursor-col-resize touch-none outline-none"
             >
-                <span aria-hidden="true" className="h-full w-[2px] rounded-[var(--radius-full)] transition-colors group-hover:bg-[var(--color-select-pane)] group-focus-visible:bg-[var(--color-select-pane)] group-active:bg-[var(--color-select-pane)]" />
+                <span aria-hidden="true" className="absolute right-0 top-0 bottom-0 w-[2px] rounded-[var(--radius-full)] bg-[var(--color-border)] transition-colors group-hover:bg-[var(--color-select-pane)] group-focus-visible:bg-[var(--color-select-pane)] group-active:bg-[var(--color-select-pane)]" />
             </div>
         </Tooltip>
     );

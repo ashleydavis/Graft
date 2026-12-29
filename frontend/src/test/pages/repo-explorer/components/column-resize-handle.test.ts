@@ -1,10 +1,11 @@
 //
 // Tests the column resize handle: renders it in a header cell whose width the test sets, and checks
-// it is a vertical separator with the column's limits and a column resize pointer, that a drag moves
-// the column's right edge with the pointer, that Left and Right make the column a step narrower or
-// wider, that each stops at the column's limits, that a pointer moving with no drag changes no
-// width, that its tooltip names the column and says how to use the handle, and the fault a handle in
-// no header cell reports.
+// it is a vertical separator with the column's limits and a column resize pointer, that its line
+// marks the border between columns at the cell's right edge and shows in the accent colour under the
+// pointer, that a drag moves the column's right edge with the pointer, that Left and Right make the
+// column a step narrower or wider, that each stops at the column's limits, that a pointer moving
+// with no drag changes no width, that its tooltip names the column and says how to use the handle,
+// and the fault a handle in no header cell reports.
 //
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -118,7 +119,7 @@ describe("ColumnResizeHandle", () => {
         expect(handle.tabIndex).toBe(0);
     });
 
-    test("is a strip down the right edge of its header cell, with the column resize pointer and a line that shows in the accent colour", () => {
+    test("is a strip down the right edge of its header cell, with the column resize pointer and a line at the cell's right edge that marks the border between columns and shows in the accent colour under the pointer", () => {
         const { handle } = renderHandle(80);
         expect(handle.className).toContain("w-[var(--space-3)]");
         expect(handle.className).toContain("absolute");
@@ -127,7 +128,10 @@ describe("ColumnResizeHandle", () => {
         const line = handle.firstElementChild;
         expect(line).not.toBeNull();
         expect(line?.getAttribute("aria-hidden")).toBe("true");
+        expect(line?.className).toContain("absolute");
+        expect(line?.className).toContain("right-0");
         expect(line?.className).toContain("w-[2px]");
+        expect(line?.className).toContain("bg-[var(--color-border)]");
         expect(line?.className).toContain("group-hover:bg-[var(--color-select-pane)]");
         expect(line?.className).toContain("group-focus-visible:bg-[var(--color-select-pane)]");
         expect(line?.className).toContain("group-active:bg-[var(--color-select-pane)]");

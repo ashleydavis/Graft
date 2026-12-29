@@ -49,6 +49,14 @@ wait_for_width() {
 }
 
 #
+# Prints the height in pixels of the element with the data-id, from the bounds the frontend reports.
+# Usage: height_of <data-id>
+#
+height_of() {
+    control "{\"command\":\"bounds\",\"dataId\":\"$1\"}" | jq -r '.value | fromjson | (.bottom - .top)'
+}
+
+#
 # Opens the repo and the commit pane, and waits until the commit list has drawn its header row. The
 # badges column shows by default, so the test can measure it straight away. Usage: open_commits
 #
@@ -97,6 +105,13 @@ start_app_on_start_page
 #
 open_commits
 wait_for_width commit-list-header-badges 160
+
+# The header row's height now, with the columns at their starting widths and so fitting the pane.
+# The check at the end of the test compares it with the height the header row has when its columns
+# are wider than the pane. It is measured here because the commit pane is open now: the Changes
+# link opened later in the test replaces the commit pane, so the header row is gone from the page
+# by the time the test writes the wide widths.
+header_height_columns_fit="$(height_of commit-list-header)"
 
 focus_element commit-list-resize-badges
 press_key Right
@@ -171,3 +186,27 @@ click changes-pane-options-toggle-column-status
 press_key Escape
 wait_for_missing_element changes-config-menu 30
 wait_for_width changes-unstaged-header-status 64
+#
+# The header row never scrolls sideways, so it shows no scrollbar of its own. The test measured the
+# commit list's header row's height at the start of the run, when its columns fit the pane, because
+# a scrollbar of its own would grow the row by its height. It writes column widths wider than the
+# pane into Graft's state file, starts Graft again on them, checks the Badges column opens at the
+# width it was written at, and checks the header row's height has not grown since the start of the
+# run.
+#
+cat > "$state_file" <<'WIDE'
+{
+  "commits": {
+    "columns": { "message": true, "badges": true, "author": true, "date": true, "hash": true },
+    "widths": { "badges": 400, "author": 400, "date": 400, "hash": 400 }
+  }
+}
+WIDE
+
+restart_app_on_start_page
+open_commits
+wait_for_width commit-list-header-badges 400
+header_height_columns_wide="$(height_of commit-list-header)"
+if [ "$header_height_columns_fit" != "$header_height_columns_wide" ]; then
+    fail "the commit list's header row grew by a scrollbar when its columns are wider than the pane: $header_height_columns_fit pixels with the columns fitting the pane, $header_height_columns_wide pixels with them wider"
+fi

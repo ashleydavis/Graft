@@ -1,8 +1,8 @@
 //
 // Tests the common table component: renders it with the columns that show and a body below them,
 // and checks the header row names each column in order with a resize handle at its right edge, that
-// each cell takes the width its column is set to, that dragging a handle reports the column and its
-// new width, and that the body sits below the header.
+// each cell takes the width its column is set to, that the header row never scrolls sideways, that
+// dragging a handle reports the column and its new width, and that the body sits below the header.
 //
 
 import { fireEvent, render } from "@testing-library/react";
@@ -86,11 +86,13 @@ describe("DataTable", () => {
         expect(header.children[2].getAttribute("data-id")).toBe("commit-list-header-author");
     });
 
-    test("is styled as the commit list's header row has always been", () => {
+    test("is styled as the commit list's header row has always been, and never scrolls sideways", () => {
         const { header } = renderTable(["message"]);
         expect(header.className).toContain("border-b");
         expect(header.className).toContain("text-[var(--color-text-muted)]");
         expect(header.className).toContain("[scrollbar-gutter:stable]");
+        expect(header.className).toContain("overflow-y-hidden");
+        expect(header.className).toContain("overflow-x-hidden");
     });
 
     test("puts a resize handle at the right edge of every column it names", () => {
