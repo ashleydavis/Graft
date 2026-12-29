@@ -34,15 +34,13 @@
 // closes. It checks each pane with a pane to
 // its right has a resize handle, which the keys and a double-click on it resize and reset with the
 // width saved in the state file, and that the panes open at their saved widths.
-// Each pane after the repo details pane fades in as it opens, and as it closes stays drawn, inert,
-// in a column that fades and narrows until its animation ends, while the keys and clicks still act
-// on the other panes. Opening another commit or file keeps the commit details pane's or the file
-// pane's column, so only its content changes. Under reduced motion the columns have an empty
-// animation class and a closed pane goes at once.
+// Each pane after the repo details pane opens and closes at once, with no animation: its column
+// and content appear in the frame the pane opens and a closed pane's column is not kept drawn.
+// Opening another commit or file keeps the commit details pane's or the file pane's column, so
+// only its content changes.
 // Each pane's maximise button and M make the pane fill the page with the other panes hidden, still
 // drawn, and restore them. M is left to a text box and to a press with a modifier held. The
-// maximised pane stays active, its keys work, and closing it puts the other panes back. Hiding
-// and showing a pane never starts its opening or closing animation.
+// maximised pane stays active, its keys work, and closing it puts the other panes back.
 // Each pane's collapse button and C fold it into a strip with its title and the strip's restore
 // button and C restore it. Left and Right move through a collapsed pane, whose strip shows the
 // active pane's border, Up and Down still act on it, a pane that closes while collapsed opens again
@@ -74,7 +72,6 @@ import { ToastProvider } from "../../../components/toasts";
 import { ITrailStep } from "../../../lib/breadcrumb-trail";
 import { ICommit } from "../../../lib/commits";
 import { formatDateTime } from "../../../lib/date-format";
-import { REDUCED_MOTION_QUERY } from "../../../lib/pane-animation";
 import { IHorizontalEdges } from "../../../lib/pane-scroll";
 import { browserColumnClass, pageWidthClass, paneEdgesWithMargin, RepoExplorerPage, scrollPaneIntoView, scrollPaneIntoViewAtOnce, startingExplorerState } from "../../../pages/repo-explorer";
 import { COMMITS_LINK, initialRepoExplorerState, selectLink } from "../../../lib/repo-explorer";
@@ -87,7 +84,6 @@ import { Result } from "../../../lib/result";
 import { activeFlatPaneClasses, activePaneClasses } from "../../../pages/repo-explorer/components/active-pane-style";
 import { openRowClasses } from "../../../pages/repo-explorer/components/commit-list";
 import { IFakeListLayout, installFakeListLayout } from "../../fake-list-layout";
-import { makeFakeMediaQuery } from "../../fake-media-query";
 import { installFakePerformance, leaveTestMode } from "../../fake-performance";
 import { boxOfWidth } from "../../fake-box";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../fake-ziggy";
@@ -167,21 +163,6 @@ function lastPaneStepIds(): string[] {
 }
 
 //
-// Installs a fake window.matchMedia whose reduced motion query matches when isReducedMotion is
-// true. jsdom has no window.matchMedia and runs no animations, so a closing pane would stay drawn
-// for good. Most tests check what the page draws once a pane has gone, so they run with reduced
-// motion, where a closed pane goes at once. The tests of the animation turn it off and end each
-// closing animation themselves.
-//
-function installReducedMotion(isReducedMotion: boolean): void {
-    window.matchMedia = (query: string): MediaQueryList => makeFakeMediaQuery(query, query === REDUCED_MOTION_QUERY && isReducedMotion);
-}
-
-beforeEach(() => {
-    installReducedMotion(true);
-});
-
-//
 // Reads the data-id of each pane the page scrolled into view and the edge it brought to the edge
 // of the area the page is drawn in, as "<data-id> <inline>", in the order it scrolled them.
 //
@@ -247,7 +228,7 @@ function paneLeftInRow(element: Element, offsetPx: number): number | undefined {
     if (element.parentElement?.getAttribute("data-id") !== "repo-explorer-columns") {
         return undefined;
     }
-    const openPanes = Array.from(element.parentElement.querySelectorAll(":scope > :not([inert])"));
+    const openPanes = Array.from(element.parentElement.querySelectorAll(":scope > *"));
     const index = openPanes.indexOf(element);
     if (index === -1) {
         return undefined;
@@ -606,12 +587,10 @@ function isSelected(dataId: string): boolean {
 //
 // Returns the data-ids of the open panes whose border is in the style guide's active pane colour,
 // graft.css's --color-select-pane, so a test reads which pane is active. The file pane marks it
-// with the classes of activeFlatPaneClass. A closing pane keeps how it last looked, so only the
-// panes still open count.
+// with the classes of activeFlatPaneClass.
 //
 function activePaneIds(): (string | null)[] {
     return paneElements()
-        .filter(pane => pane.closest("[inert]") === null)
         .filter(pane => pane instanceof HTMLElement && (pane.className.includes(activePaneClasses) || pane.className.includes(activeFlatPaneClasses)))
         .map(pane => pane.getAttribute("data-id"));
 }
@@ -1849,22 +1828,16 @@ function columnOf(dataId: string): HTMLElement {
     return column as HTMLElement;
 }
 
-describe("RepoExplorerPage pane animation", () => {
-    beforeEach(() => {
-        installReducedMotion(false);
-    });
-
-    test("fades each pane in as it opens", async () => {
+describe("RepoExplorerPage panes open and close at once", () => {
+    test("opens each pane at once, with no animation class on its column", async () => {
         const ziggy = installFakeTaskZiggy();
         await openCommitDetails(ziggy);
         fireEvent.click(elementWithDataId("changed-file-README.md"));
         for (const dataId of ["commit-pane", "commit-details-pane", "file-pane"]) {
-            expect(columnOf(dataId).className).toContain("graft-pane-in");
-            expect(columnOf(dataId).className).not.toContain("graft-pane-out");
-            expect(columnOf(dataId).hasAttribute("inert")).toBe(false);
+            expect(columnOf(dataId).className).not.toContain("graft-pane");
         }
         expect(columnOf("repo-details-pane").parentElement).toBe(elementWithDataId("repo-explorer-columns"));
-        expect(columnOf("repo-details-pane").className).not.toContain("graft-pane-in");
+        expect(columnOf("repo-details-pane").className).not.toContain("graft-pane");
     });
 
     test("grows the file pane's column into the width left over and keeps every other column its pane's width", async () => {
@@ -1879,67 +1852,26 @@ describe("RepoExplorerPage pane animation", () => {
         }
     });
 
-    test("keeps the file pane's column growing while it closes", async () => {
+    test("closes the file pane at once and stops drawing its column", async () => {
         const ziggy = installFakeTaskZiggy();
         await openCommitDetails(ziggy);
         fireEvent.click(elementWithDataId("changed-file-README.md"));
         fireEvent.click(elementWithDataId("file-pane-close"));
-        expect(columnOf("file-pane").className).toContain("graft-pane-out");
-        expect(columnOf("file-pane").className.split(" ")).toContain("flex-[1_0_auto]");
-    });
-
-    test("keeps a closing pane drawn, inert and fading out, until its own animation ends", async () => {
-        const ziggy = installFakeTaskZiggy();
-        await openCommitDetails(ziggy);
-        fireEvent.click(elementWithDataId("changed-file-README.md"));
-        fireEvent.click(elementWithDataId("file-pane-close"));
-        const column = columnOf("file-pane");
-        expect(column.className).toContain("graft-pane-out");
-        expect(column.className).not.toContain("graft-pane-in");
-        expect(column.hasAttribute("inert")).toBe(true);
-        fireEvent.animationEnd(elementWithDataId("file-pane"));
-        expect(columnOf("file-pane")).toBe(column);
-        fireEvent.animationEnd(column);
         expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
-        expect(columnOf("commit-details-pane").className).toContain("graft-pane-in");
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).not.toBeNull();
     });
 
-    test("narrows a closing pane from its column's width as the animation starts", async () => {
-        const ziggy = installFakeTaskZiggy();
-        await openCommitDetails(ziggy);
-        fireEvent.click(elementWithDataId("commit-details-close"));
-        const column = columnOf("commit-details-pane");
-        jest.spyOn(column, "offsetWidth", "get").mockReturnValue(450);
-        fireEvent.animationStart(elementWithDataId("commit-details-pane"));
-        expect(column.style.getPropertyValue("--pane-width")).toBe("");
-        fireEvent.animationStart(column);
-        expect(column.style.getPropertyValue("--pane-width")).toBe("450px");
-    });
-
-    test("moves the focus out of a closing pane as its animation starts", async () => {
+    test("closes the commit details pane at once with the file pane and keeps nothing of either drawn", async () => {
         const ziggy = installFakeTaskZiggy();
         await openCommitDetails(ziggy);
         fireEvent.click(elementWithDataId("changed-file-README.md"));
-        const closeButton = document.querySelector<HTMLElement>("[data-id=\"file-pane-close\"]");
-        //
-        // The button's focus ripple starts and stops after a promise settles, so the focus and the
-        // blur run in an async act that waits for it.
-        //
-        await act(async () => {
-            closeButton?.focus();
-        });
-        expect(document.activeElement).toBe(closeButton);
-        fireEvent.click(elementWithDataId("file-pane-close"));
-        const column = columnOf("file-pane");
-        await act(async () => {
-            fireEvent.animationStart(column);
-        });
-        expect(document.activeElement).toBe(document.body);
-        pressKey("Escape");
-        expect(columnOf("commit-details-pane").className).toContain("graft-pane-out");
+        fireEvent.click(elementWithDataId("commit-details-close"));
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
+        expect(columnOf("commit-pane")).not.toBeNull();
     });
 
-    test("closes the panes with the keys while they animate and reopens a closing pane", async () => {
+    test("closes the panes with the keys and reopens a closed pane", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoCommits(ziggy);
         pressKey("ArrowDown");
@@ -1948,23 +1880,23 @@ describe("RepoExplorerPage pane animation", () => {
         pressKey("Enter");
         pressKey("Escape");
         pressKey("Escape");
-        expect(columnOf("file-pane").className).toContain("graft-pane-out");
-        expect(columnOf("commit-details-pane").className).toContain("graft-pane-out");
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
         expect(activePaneIds()).toEqual(["commit-pane"]);
         pressKey("Enter");
-        expect(columnOf("commit-details-pane").className).toContain("graft-pane-in");
-        expect(columnOf("commit-details-pane").hasAttribute("inert")).toBe(false);
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).not.toBeNull();
+        expect(columnOf("commit-details-pane").className).not.toContain("graft-pane");
         expect(activePaneIds()).toEqual(["commit-details-pane"]);
-        fireEvent.animationEnd(columnOf("file-pane"));
-        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
     });
 
-    test("clicks the open panes while a pane closes", async () => {
+    test("reopens the commit details pane on a click after it closed", async () => {
         const ziggy = installFakeTaskZiggy();
         await openCommitDetails(ziggy);
         fireEvent.click(elementWithDataId("commit-details-close"));
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
         fireEvent.click(elementWithDataId(`commit-${commitJson.hash}`));
-        expect(columnOf("commit-details-pane").className).toContain("graft-pane-in");
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).not.toBeNull();
+        expect(columnOf("commit-details-pane").className).not.toContain("graft-pane");
     });
 
     test("scrolls the last pane still open into view as a pane closes", async () => {
@@ -1974,7 +1906,7 @@ describe("RepoExplorerPage pane animation", () => {
         paneRow = layOutPanes(24);
         scrollIntoView.mockClear();
         fireEvent.click(elementWithDataId("file-pane-close"));
-        expect(columnOf("file-pane").hasAttribute("inert")).toBe(true);
+        expect(document.querySelector("[data-id=\"file-pane\"]")).toBeNull();
         expect(scrolledPanes()).toEqual(["commit-details-pane end"]);
     });
 
@@ -1995,9 +1927,7 @@ describe("RepoExplorerPage pane animation", () => {
         expect(columnOf("commit-details-pane")).toBe(column);
         fireEvent.click(elementWithDataId(`commit-${secondCommitJson.hash}`));
         expect(columnOf("commit-details-pane")).toBe(column);
-        expect(column.className).toContain("graft-pane-in");
-        expect(column.className).not.toContain("graft-pane-out");
-        expect(column.hasAttribute("inert")).toBe(false);
+        expect(column.className).not.toContain("graft-pane");
         expect(scrollIntoView).not.toHaveBeenCalled();
     });
 
@@ -2021,8 +1951,7 @@ describe("RepoExplorerPage pane animation", () => {
         expect(elementWithDataId("file-pane-path").textContent).toBe("notes.txt");
         expect(columnOf("file-pane")).toBe(column);
         expect(scrollIntoView).not.toHaveBeenCalled();
-        expect(column.className).toContain("graft-pane-in");
-        expect(column.hasAttribute("inert")).toBe(false);
+        expect(column.className).not.toContain("graft-pane");
     });
 
     test("closes the commit pane as the Changes link opens the changes pane in its place", async () => {
@@ -2030,20 +1959,9 @@ describe("RepoExplorerPage pane animation", () => {
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
         fireEvent.click(await screen.findByText("Changes"));
-        expect(columnOf("commit-pane").className).toContain("graft-pane-out");
-        expect(columnOf("changes-pane").className).toContain("graft-pane-in");
+        expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
+        expect(columnOf("changes-pane").className).not.toContain("graft-pane");
         expect(taskTypeAt(ziggy, 1)).toBe("working-changes");
-    });
-});
-
-describe("RepoExplorerPage pane animation under reduced motion", () => {
-    test("gives the columns no animation class and removes a closed pane at once", async () => {
-        const ziggy = installFakeTaskZiggy();
-        await openCommitDetails(ziggy);
-        expect(columnOf("commit-details-pane").className).not.toContain("graft-pane");
-        fireEvent.click(elementWithDataId("commit-details-close"));
-        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
-        expect(columnOf("commit-pane").className).not.toContain("graft-pane");
     });
 });
 
@@ -2140,34 +2058,6 @@ describe("scrollPaneIntoView", () => {
             behavior: "smooth",
             block: "nearest",
             inline: "start",
-        });
-    });
-
-    test("passes over a closing pane, whose column is inert, when it counts the open panes", () => {
-        const scroller = document.createElement("div");
-        const columns = document.createElement("div");
-        const closingPane = document.createElement("section");
-        closingPane.setAttribute("inert", "");
-        const openPane = document.createElement("section");
-        columns.append(closingPane, openPane);
-        placeScroller(scroller, {
-            left: 0,
-            right: 500,
-        });
-        placeElement(openPane, {
-            left: 400,
-            right: 600,
-        });
-        setScrollMargin(openPane, 0);
-        scrollPaneIntoView({
-            scroller,
-            columns,
-        }, 0, "active");
-        expect(scrollIntoView.mock.contexts).toEqual([openPane]);
-        expect(scrollIntoView).toHaveBeenCalledWith({
-            behavior: "smooth",
-            block: "nearest",
-            inline: "end",
         });
     });
 
@@ -2280,14 +2170,12 @@ describe("scrollPaneIntoView", () => {
         ]);
     });
 
-    test("also scrolls towards the last open pane, passing over a closing pane, when shown is active-then-last", () => {
+    test("also scrolls towards the last open pane when shown is active-then-last", () => {
         const scroller = document.createElement("div");
         const columns = document.createElement("div");
         const activePane = document.createElement("section");
         const lastPane = document.createElement("section");
-        const closingPane = document.createElement("section");
-        closingPane.setAttribute("inert", "");
-        columns.append(activePane, lastPane, closingPane);
+        columns.append(activePane, lastPane);
         placeScroller(scroller, {
             left: 0,
             right: 500,
@@ -3219,38 +3107,27 @@ describe("RepoExplorerPage maximise", () => {
     });
 });
 
-describe("RepoExplorerPage maximise with motion", () => {
-    beforeEach(() => {
-        installReducedMotion(false);
-    });
-
-    test("hides and shows the panes without starting their opening or closing animation", async () => {
+describe("RepoExplorerPage maximise hides and shows the panes", () => {
+    test("hides and shows the panes as it maximises and restores, with no animation class", async () => {
         const ziggy = installFakeTaskZiggy();
         await openCommitDetails(ziggy);
-        fireEvent.animationEnd(elementWithDataId("commit-pane"));
-        expect(columnOf("commit-pane").className).toContain("graft-pane-in");
-        fireEvent.animationEnd(columnOf("commit-pane"));
-        fireEvent.animationEnd(columnOf("commit-details-pane"));
-        expect(columnOf("commit-pane").className).not.toContain("graft-pane-in");
         clickMaximise("commit-details-maximise");
-        expect(columnOf("commit-pane").className).not.toContain("graft-pane-out");
-        expect(columnOf("commit-pane").hasAttribute("inert")).toBe(false);
+        expect(columnOf("commit-pane").className).toContain("hidden");
         clickMaximise("commit-details-maximise");
         for (const dataId of ["commit-pane", "commit-details-pane"]) {
-            expect(columnOf(dataId).className).not.toContain("graft-pane-in");
-            expect(columnOf(dataId).className).not.toContain("graft-pane-out");
+            expect(columnOf(dataId).className).not.toContain("hidden");
+            expect(columnOf(dataId).className).not.toContain("graft-pane");
         }
     });
 
-    test("fades a pane in again when it opens afresh after its first opening ended", async () => {
+    test("opens a pane afresh at once after it closed", async () => {
         const ziggy = installFakeTaskZiggy();
         await openCommitDetails(ziggy);
-        fireEvent.animationEnd(columnOf("commit-details-pane"));
-        expect(columnOf("commit-details-pane").className).not.toContain("graft-pane-in");
         fireEvent.click(elementWithDataId("commit-details-close"));
-        fireEvent.animationEnd(columnOf("commit-details-pane"));
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
         fireEvent.click(await screen.findByText("The first commit"));
-        expect(columnOf("commit-details-pane").className).toContain("graft-pane-in");
+        expect(document.querySelector("[data-id=\"commit-details-pane\"]")).not.toBeNull();
+        expect(columnOf("commit-details-pane").className).not.toContain("graft-pane");
     });
 });
 

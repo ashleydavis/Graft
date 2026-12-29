@@ -9,7 +9,7 @@
 # details at once, Up and Down in the commit details pane after Enter, a click in it or Right open
 # no other commit, Enter opens one of its files, Escape closes the panes one at a time and then the
 # repo, which is opened again, Ctrl+1 returns to the repo explorer from the Help page and Escape
-# then Enter at once closes the commit pane and opens it again while it animates. See test.md.
+# then Enter at once closes the commit pane and opens it again at once. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -139,8 +139,7 @@ press_key Down
 press_key Enter
 wait_for_text commit-list "Change the note" 30
 
-# Escape closes the commit pane and Enter, pressed at once while the pane animates as it closes,
-# opens it again. The pane stays open once the animation is over.
+# Escape closes the commit pane at once and Enter, pressed at once after it, opens it again.
 press_key Escape
 press_key Enter
 wait_for_text commit-list "Change the note" 30

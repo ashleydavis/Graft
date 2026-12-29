@@ -1091,10 +1091,9 @@ export function pageWidthClass(isMaximised: boolean): string {
 // two smooth scrolls at once stop each other, with scrollIntoView, which keeps the scroll margin
 // each column sets clear beside the pane and scrolls the right distance in a zoomed window. It
 // measures the area inside the scroller's borders and scroll bar, the part the user can see. It
-// counts only the open panes, passing over a closing pane, whose column is inert while it animates,
-// because the active pane's index counts the open panes. It leaves the page where it is when the
-// panes are already in view. The scroller and the columns are missing only before React has drawn
-// them, when there is no pane to show.
+// counts the open panes, because the active pane's index counts the open panes. It leaves the page
+// where it is when the panes are already in view. The scroller and the columns are missing only
+// before React has drawn them, when there is no pane to show.
 //
 export function scrollPaneIntoView(elements: { scroller: HTMLElement | null | undefined; columns: HTMLElement | null }, paneIndex: number, shown: PanesShown): void {
     const { scroller, columns } = elements;
@@ -1104,7 +1103,7 @@ export function scrollPaneIntoView(elements: { scroller: HTMLElement | null | un
     if (!columns) {
         return;
     }
-    const openPanes = columns.querySelectorAll(":scope > :not([inert])");
+    const openPanes = columns.querySelectorAll(":scope > *");
     const pane = openPanes.item(paneIndex);
     if (!pane) {
         return;

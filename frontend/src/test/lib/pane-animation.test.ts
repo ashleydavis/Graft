@@ -1,42 +1,10 @@
 //
-// Tests how a pane of the repo explorer animates: which pane is closing after a pane gives way,
-// which animation class a pane's column takes as it opens and closes and under reduced motion, and
-// the names of the open panes the columns animate from, worked out from the explorer's state.
+// Tests the names of the repo explorer's open panes, worked out from the explorer's state, which
+// the panes' columns are drawn from: panes open and close at once, with no animation.
 //
 
-import { closingPaneId, COMMIT_DETAILS_PANE_ID, COMMIT_INFO_PANE_ID, FILE_PANE_ID, openPaneIds, paneAnimationClass } from "../../lib/pane-animation";
+import { COMMIT_DETAILS_PANE_ID, COMMIT_INFO_PANE_ID, FILE_PANE_ID, openPaneIds } from "../../lib/pane-animation";
 import { branchLink, changeKey, CHANGES_LINK, COMMIT_DETAILS_PATH, COMMITS_LINK, initialRepoExplorerState, IRepoExplorerState, tagLink } from "../../lib/repo-explorer";
-
-describe("closingPaneId", () => {
-    test("closes the pane that was open when no pane takes its place", () => {
-        expect(closingPaneId("abc", undefined, false)).toBe("abc");
-    });
-
-    test("closes no pane when another pane takes its place or one opens", () => {
-        expect(closingPaneId("abc", "def", false)).toBeUndefined();
-        expect(closingPaneId(undefined, "def", false)).toBeUndefined();
-    });
-
-    test("closes no pane when none was open", () => {
-        expect(closingPaneId(undefined, undefined, false)).toBeUndefined();
-    });
-
-    test("closes no pane under reduced motion, so the pane goes at once", () => {
-        expect(closingPaneId("abc", undefined, true)).toBeUndefined();
-    });
-});
-
-describe("paneAnimationClass", () => {
-    test("fades an opening pane in and a closing pane out", () => {
-        expect(paneAnimationClass(false, false)).toBe("graft-pane-in");
-        expect(paneAnimationClass(true, false)).toBe("graft-pane-out");
-    });
-
-    test("gives no animation class under reduced motion", () => {
-        expect(paneAnimationClass(false, true)).toBe("");
-        expect(paneAnimationClass(true, true)).toBe("");
-    });
-});
 
 describe("openPaneIds", () => {
     test("names no pane while the repo details pane is alone", () => {
