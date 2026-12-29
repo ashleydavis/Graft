@@ -1,5 +1,5 @@
 # Every job names a fixed image rather than a -latest one: ubuntu-26.04 and macos-26 are what ubuntu-latest and macos-latest
-# resolve to, and windows-2022 is the Windows image that carries unzip (the windows-2025-vs2026 image built on 2026-12-07 does not).
+# resolve to. The Windows jobs run on windows-2025-vs2026, which carries WebView2 158 or later. windows-2022 carries WebView2 131.
 name: Splash videos
 
 # Builds Graft on Linux, Windows and macOS, starts it and records the screen from before it opens until after its splash screen
@@ -65,7 +65,7 @@ jobs:
 
   splash-video-windows:
     timeout-minutes: 45
-    runs-on: windows-2022
+    runs-on: windows-2025-vs2026
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -94,7 +94,8 @@ jobs:
         run: |
           asset=ffmpeg-n8.1-latest-win64-gpl-8.1.zip
           gh release download latest --repo BtbN/FFmpeg-Builds --pattern "$asset" --dir "$RUNNER_TEMP"
-          unzip -q "$RUNNER_TEMP/$asset" -d "$RUNNER_TEMP/ffmpeg"
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          "$SYSTEMROOT/System32/tar.exe" -xf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/ffmpeg"
           dirname "$(find "$RUNNER_TEMP/ffmpeg" -name ffmpeg.exe -type f | head -1)" >> "$GITHUB_PATH"
 
       - name: Install dependencies
