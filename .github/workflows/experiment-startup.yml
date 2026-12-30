@@ -1,5 +1,5 @@
-# Root cause experiment for the startup scenario of Performance Tests: runs it with the runner's clock as it is, held still and stepped.
-name: Experiment startup clock
+# Root cause experiment for the startup scenario of Performance Tests: runs it with the runner's date command and with GNU date.
+name: Experiment startup date
 on:
   push:
     branches: [tmp-root-cause-windows-macos-perf]
@@ -32,30 +32,26 @@ jobs:
           built="$(ls -d /tmp/ziggy-tests/graft-run-*/build | head -1)"
           test -d "$built"
           echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
-      - name: What sets the runner's clock
+      - name: What date prints for known times
         shell: bash
         run: |
-          timedatectl || true
-          systemctl list-units --type=service --state=running | grep -iE "chron|time|hyper|hv|wala" || true
-          grep -vE '^\s*(#|$)' /etc/chrony/chrony.conf || true
-          chronyc -n sources || true
-          chronyc tracking || true
-          cat /sys/devices/system/clocksource/clocksource0/current_clocksource
-          lsmod | grep -iE "hv_|ptp" || true
-      - name: The runner's clock as it is
+          . /etc/os-release; echo "$PRETTY_NAME"
+          ls -l /usr/bin/date /usr/bin/gnudate
+          for command in date gnudate; do
+              echo "== $command: $($command --version | head -1)"
+              for time in 1000.004123456 1000.045123456 1000.081999999 1000.451234567; do
+                  echo "$command -d @$time +%s%3N printed $($command -d @$time +%s%3N)"
+              done
+          done
+      - name: Cause present, the runner's date called when the milliseconds start with a zero
         if: always()
         shell: bash
-        run: bash root-cause/repeat-startup.sh as-it-is 12
-      - name: Cause removed, no time service sets the clock
+        run: DATE_COMMAND=/usr/bin/date bash root-cause/repeat-startup.sh present 5 root-cause/date-at-low-milliseconds
+      - name: Cause removed, GNU date called when the milliseconds start with a zero
         if: always()
         shell: bash
-        run: |
-          sudo systemctl stop chrony systemd-timesyncd || true
-          bash root-cause/repeat-startup.sh removed 12
-      - name: Cause present, the clock is stepped forward and back
+        run: DATE_COMMAND=/usr/bin/gnudate bash root-cause/repeat-startup.sh removed 5 root-cause/date-at-low-milliseconds
+      - name: Cause removed, GNU date called at any time
         if: always()
         shell: bash
-        run: |
-          sudo python3 root-cause/step-clock.py &
-          bash root-cause/repeat-startup.sh present 5
-          sudo pkill -f step-clock.py || true
+        run: bash root-cause/repeat-startup.sh removed-natural 24 root-cause/gnu-date

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#
+# Runs DATE_COMMAND for the milliseconds since the Unix epoch once the clock is 50 to 90 ms into a second, where the milliseconds
+# start with a zero. Any other use runs it at once.
+#
+if [ "$*" = "+%s%3N" ]; then
+    python3 -c '
+import time
+while not 0.050 <= time.time() % 1 <= 0.090:
+    time.sleep(0.002)
+'
+fi
+exec "$DATE_COMMAND" "$@"
