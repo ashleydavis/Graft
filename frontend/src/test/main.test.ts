@@ -134,7 +134,7 @@ describe("main", () => {
             elementWithDataId("repo-details-commits")?.click();
         });
         await waitFor(() => {
-            expect(elementWithDataId("commits-placeholder")?.getAttribute("aria-hidden")).toBe("true");
+            expect(elementWithDataId("commit-list")?.getAttribute("aria-busy")).toBe("true");
         });
         expect(ziggy.addTask).toHaveBeenCalledWith(expect.objectContaining({
             taskType: "commits",
@@ -170,7 +170,7 @@ describe("main", () => {
             elementWithDataId("repo-details-commits")?.click();
         });
         await waitFor(() => {
-            expect(elementWithDataId("commits-placeholder")?.getAttribute("aria-hidden")).toBe("true");
+            expect(elementWithDataId("commit-list")?.getAttribute("aria-busy")).toBe("true");
         });
         expect(ziggy.addTask).toHaveBeenCalledWith(expect.objectContaining({
             taskType: "commits",

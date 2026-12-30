@@ -1,8 +1,8 @@
 //
 // Tests the repo explorer page: renders it in a router with a fake window.ziggy made of Jest mocks,
 // and checks that it opens on the repo details pane with the repo's name and path, and that its
-// Commits link opens the commit pane, which queues the commits task for the repo, shows that it is
-// loading, then lists the commits or says why they could not be read. It also checks the columns:
+// Commits link opens the commit pane, which queues the commits task for the repo, marks the list
+// busy, then lists the commits or says why they could not be read. It also checks the columns:
 // clicking a commit opens the commit details pane and highlights the commit, clicking a changed
 // file opens the file pane and highlights the file and each pane closes, the commit pane with the
 // panes to its right, and that the page scrolls each pane that opens into view, and each pane that
@@ -340,14 +340,14 @@ async function clickCommitsLink(): Promise<void> {
 }
 
 //
-// Waits for the commit list's placeholder rows, which it shows while a page of commits is read, and
-// returns the element that holds them.
+// Waits for the commit list to be marked busy, which it is while a page of commits is read, and
+// returns the list.
 //
-async function findCommitsPlaceholder(): Promise<Element | undefined> {
+async function findBusyCommitList(): Promise<Element> {
     return waitFor(() => {
-        const placeholder = document.querySelector("[data-id=\"commits-placeholder\"]") ?? undefined;
-        expect(placeholder).not.toBeUndefined();
-        return placeholder;
+        const list = elementWithDataId("commit-list");
+        expect(list.getAttribute("aria-busy")).toBe("true");
+        return list;
     });
 }
 
@@ -479,7 +479,7 @@ const commitJson = {
 async function openCommitDetails(ziggy: FakeTaskZiggy): Promise<void> {
     renderRepoExplorerPage("/repo");
     await clickCommitsLink();
-    await findCommitsPlaceholder();
+    await findBusyCommitList();
     completeTaskAt(ziggy, 0, {
         commits: [commitJson],
     });
@@ -532,7 +532,7 @@ async function listTwoCommits(ziggy: FakeTaskZiggy): Promise<void> {
     await screen.findByText("Commits");
     pressKey("ArrowDown");
     pressKey("Enter");
-    await findCommitsPlaceholder();
+    await findBusyCommitList();
     completeTaskAt(ziggy, 0, {
         commits: [commitJson, secondCommitJson],
     });
@@ -646,7 +646,7 @@ describe("RepoExplorerPage", () => {
         installFakeTaskZiggy();
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         const paneIds = paneElements().map(pane => pane.getAttribute("data-id"));
         expect(paneIds).toEqual(["repo-details-pane", "commit-pane"]);
         expect(elementWithDataId("repo-details-commits").className).toContain(openRowClasses);
@@ -663,7 +663,7 @@ describe("RepoExplorerPage", () => {
         expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
         expect(document.querySelector("[data-id=\"changed-file-README.md\"]")).toBeNull();
         await clickCommitsLink();
-        expect((await findCommitsPlaceholder())?.getAttribute("aria-hidden")).toBe("true");
+        expect((await findBusyCommitList()).children.length).toBe(0);
         const task: IAddTask = paneTask(ziggy, paneTaskCount(ziggy) - 1);
         expect(task.taskType).toBe("commits");
         expect(task.data).toEqual({
@@ -674,11 +674,11 @@ describe("RepoExplorerPage", () => {
         });
     });
 
-    test("queues the commits task for the repo's first page and shows that it is loading", async () => {
+    test("queues the commits task for the repo's first page and marks the empty list busy", async () => {
         const ziggy = installFakeTaskZiggy();
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
-        expect((await findCommitsPlaceholder())?.getAttribute("aria-hidden")).toBe("true");
+        expect((await findBusyCommitList()).children.length).toBe(0);
         const task: IAddTask = paneTask(ziggy, 0);
         expect(task.taskType).toBe("commits");
         expect(task.data).toEqual({
@@ -693,7 +693,7 @@ describe("RepoExplorerPage", () => {
         const ziggy = installFakeTaskZiggy();
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         completeTask(ziggy, {
             taskId: "",
             status: "succeeded",
@@ -727,7 +727,7 @@ describe("RepoExplorerPage", () => {
         const ziggy = installFakeTaskZiggy();
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         completeTask(ziggy, {
             taskId: "",
             status: "succeeded",
@@ -766,7 +766,7 @@ describe("RepoExplorerPage", () => {
         const ziggy = installFakeTaskZiggy();
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         completeTask(ziggy, {
             taskId: "",
             status: "failed",
@@ -1281,7 +1281,7 @@ describe("RepoExplorerPage keys", () => {
         pressKey("Escape");
         expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
         pressKey("Enter");
-        expect((await findCommitsPlaceholder())?.getAttribute("aria-hidden")).toBe("true");
+        expect((await findBusyCommitList()).children.length).toBe(0);
         expect(paneTask(ziggy, 1).taskType).toBe("commits");
         expect(activePaneIds()).toEqual(["commit-pane"]);
     });
@@ -1605,7 +1605,7 @@ function taskDataAt(ziggy: FakeTaskZiggy, index: number): IAddTask["data"] {
 async function listFirstPage(ziggy: FakeTaskZiggy): Promise<void> {
     renderRepoExplorerPage("/repo");
     await clickCommitsLink();
-    await findCommitsPlaceholder();
+    await findBusyCommitList();
     completeTaskAt(ziggy, 0, {
         commits: commitPageJson(0, 50),
     });
@@ -1630,10 +1630,10 @@ describe("RepoExplorerPage commit pages", () => {
         const ziggy = installFakeTaskZiggy();
         await listFirstPage(ziggy);
         expect(paneTaskCount(ziggy)).toBe(1);
-        expect(document.querySelector("[data-id=\"commits-placeholder\"]")).toBeNull();
+        expect(elementWithDataId("commit-list").getAttribute("aria-busy")).toBe("false");
     });
 
-    test("reads the next page, skipping the commits read, when the list scrolls near the end, with placeholder rows while it is read", async () => {
+    test("reads the next page, skipping the commits read, when the list scrolls near the end, with the list marked busy while it is read", async () => {
         const ziggy = installFakeTaskZiggy();
         await listFirstPage(ziggy);
         scrollCommitListToEnd();
@@ -1646,13 +1646,13 @@ describe("RepoExplorerPage commit pages", () => {
             },
             refNames: null,
         });
-        expect(document.querySelector("[data-id=\"commits-placeholder\"]")).not.toBeNull();
+        expect(elementWithDataId("commit-list").getAttribute("aria-busy")).toBe("true");
         expect(screen.getByText("Commit 49")).toBeTruthy();
 
         completeTaskAt(ziggy, 1, {
             commits: commitPageJson(50, 50),
         });
-        expect(document.querySelector("[data-id=\"commits-placeholder\"]")).toBeNull();
+        expect(elementWithDataId("commit-list").getAttribute("aria-busy")).toBe("false");
         scrollCommitListToEnd();
         expect(screen.getByText("Commit 99")).toBeTruthy();
         expect(taskDataAt(ziggy, 2)).toEqual({
@@ -1675,7 +1675,7 @@ describe("RepoExplorerPage commit pages", () => {
         scrollCommitListToEnd();
         expect(screen.getByText("Commit 52")).toBeTruthy();
         expect(paneTaskCount(ziggy)).toBe(2);
-        expect(document.querySelector("[data-id=\"commits-placeholder\"]")).toBeNull();
+        expect(elementWithDataId("commit-list").getAttribute("aria-busy")).toBe("false");
     });
 
     test("shows an error row under the commits read when a later page could not be read, and reads no more", async () => {
@@ -1707,15 +1707,15 @@ describe("RepoExplorerPage commit pages", () => {
         const ziggy = installFakeTaskZiggy();
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         pressKey("Escape");
         pressKey("Enter");
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         completeTaskAt(ziggy, 0, {
             commits: commitPageJson(100, 2),
         });
         expect(screen.queryByText("Commit 100")).toBeNull();
-        expect(document.querySelector("[data-id=\"commits-placeholder\"]")).not.toBeNull();
+        expect(elementWithDataId("commit-list").getAttribute("aria-busy")).toBe("true");
         completeTaskAt(ziggy, 1, {
             commits: commitPageJson(0, 2),
         });
@@ -3547,7 +3547,7 @@ describe("RepoExplorerPage branches", () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
         fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         expect(taskTypeAt(ziggy, 0)).toBe("commits");
         expect(taskDataAt(ziggy, 0)).toEqual({
             repoPath: "/repo",
@@ -3612,7 +3612,7 @@ describe("RepoExplorerPage branches", () => {
         expect(taskDataAt(ziggy, 1)).toMatchObject({
             refNames: ["refs/heads/main"],
         });
-        expect(await findCommitsPlaceholder()).not.toBeUndefined();
+        expect((await findBusyCommitList()).children.length).toBe(0);
         expect(screen.queryByText("The first commit")).toBeNull();
         expect(elementWithDataId("commit-pane-heading").textContent).toBe("Commits main");
     });
@@ -3770,7 +3770,7 @@ describe("RepoExplorerPage tags", () => {
 async function openBranchOptions(ziggy: FakeTaskZiggy): Promise<void> {
     renderRepoExplorerPage("/repo");
     await clickCommitsLink();
-    await findCommitsPlaceholder();
+    await findBusyCommitList();
     completeTaskAt(ziggy, 0, {
         commits: [commitJson],
     });
@@ -3854,7 +3854,7 @@ describe("RepoExplorerPage commit list options", () => {
         const ziggy = installFakeTaskZiggy();
         renderRepoExplorerPage("/repo");
         await clickCommitsLink();
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         fireEvent.click(elementWithDataId("commit-pane-options"));
         expect(taskTypeAt(ziggy, 1)).toBe("branch-refs");
         const task = paneTask(ziggy, 1);
@@ -3898,7 +3898,7 @@ describe("RepoExplorerPage commit list options", () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
         fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
-        await findCommitsPlaceholder();
+        await findBusyCommitList();
         fireEvent.click(elementWithDataId("commit-pane-options"));
         expect(taskTypeAt(ziggy, 1)).toBe("branch-refs");
         completeTaskAt(ziggy, 1, {

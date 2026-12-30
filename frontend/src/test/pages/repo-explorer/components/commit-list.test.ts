@@ -1,15 +1,15 @@
 //
 // Tests the commit list: renders it with commits, while a page loads, with an error and once the
-// last page has been read, and checks the placeholder rows it shows while a page loads, that the end
-// of list row shows only in its cases, what each row shows, that a header row above the scrolling
-// area names the columns in line with them, that each row is a MaterialUI ListItemButton with the
-// selected commit's set as selected, that the open commit's row has the open bar and a bold title,
-// that the refs sit in their column after the title and that clicking a commit reports its hash. With
-// the scrolling area given a height, it checks the virtual list draws only the rows in view and a few
-// more, calls onNearEnd only once the last drawn row is near the last commit, and scrolls the
-// selected commit's row into view. It checks the title, author, date and short hash each show their
-// fields in a pinnable tooltip. It checks the fields of a title's tooltip with and without a
-// description.
+// last page has been read. It checks the list shows only the commits already read while a page
+// loads, that the end of list row shows only in its cases, what each row shows, that a header row
+// above the scrolling area names the columns in line with them, that each row is a MaterialUI
+// ListItemButton with the selected commit's set as selected, that the open commit's row has the
+// open bar and a bold title, that the refs sit in their column after the title and that clicking a
+// commit reports its hash. With the scrolling area given a height, it checks the virtual list draws
+// only the rows in view and a few more, calls onNearEnd only once the last drawn row is near the
+// last commit and scrolls the selected commit's row into view. It checks the title, author, date
+// and short hash each show their fields in a pinnable tooltip. It checks the fields of a title's
+// tooltip with and without a description.
 // In test mode it checks the list records its performance marks on a fake of window.performance:
 // commit-list:rows-shown once its first rows are drawn, commit-list:page-loaded each time a page
 // of commits is added, commit-list:all-loaded once the last page has been read and drawn,
@@ -22,7 +22,7 @@ import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
 import { defaultCommitColumns, ICommitColumns } from "../../../../lib/commit-columns";
 import { formatDate } from "../../../../lib/date-format";
-import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, hashColumnClasses, LATER_PAGE_PLACEHOLDER_ROW_COUNT, lastRowIndex, listEndRow, matchingCommits, openRowClass, openRowClasses, placeholderRowCount, placeholderTitleWidth, scrollAreaHeightPx, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
+import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, hashColumnClasses, lastRowIndex, listEndRow, matchingCommits, openRowClass, openRowClasses, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
 import { FAKE_LIST_HEIGHT_PX, IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
 import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
@@ -201,65 +201,44 @@ describe("CommitList", () => {
         expect(screen.getByText("The second commit").className).toContain("font-[var(--weight-normal)]");
     });
 
-    test("shows placeholder rows under the last commit while a later page is read, with the list marked busy", () => {
+    test("shows only the commits already read while a later page is read, with the list marked busy", () => {
         const { container } = render(createElement(CommitList, {
             ...listProps([commit], jest.fn()),
             isLoading: true,
         }));
         expect(screen.getByText("The first commit")).toBeTruthy();
-        const placeholder = container.querySelector("[data-id=\"commits-placeholder\"]");
-        expect(placeholder?.previousElementSibling?.getAttribute("data-id")).toBe("commit-list");
-        expect(placeholder?.getAttribute("aria-hidden")).toBe("true");
-        expect(placeholder?.querySelectorAll("[data-id=\"commits-placeholder-row\"]").length).toBe(LATER_PAGE_PLACEHOLDER_ROW_COUNT);
-        expect(container.querySelector("[data-id=\"commit-list\"]")?.getAttribute("aria-busy")).toBe("true");
-        expect(container.querySelector(".MuiCircularProgress-root")).toBeNull();
-        expect(screen.queryByText("Loading the commits.")).toBeNull();
+        const list = container.querySelector("[data-id=\"commit-list\"]");
+        expect(list?.getAttribute("aria-busy")).toBe("true");
+        expect(list?.children.length).toBe(1);
+        expect(list?.nextElementSibling).toBeNull();
+        expect(container.querySelector(".MuiSkeleton-root")).toBeNull();
     });
 
-    test("fills the visible part of the list with placeholder rows before the first page is read", () => {
+    test("is blank and marked busy before the first page is read", () => {
         const { container } = render(createElement(CommitList, {
             ...listProps([], jest.fn()),
             isLoading: true,
         }));
-        expect(container.querySelectorAll("li").length).toBe(0);
-        const rows = container.querySelectorAll("[data-id=\"commits-placeholder-row\"]");
-        expect(rows.length).toBe(Math.ceil(FAKE_LIST_HEIGHT_PX / COMMIT_ROW_HEIGHT_PX));
-        expect(container.querySelector("[data-id=\"commit-list\"]")?.getAttribute("aria-busy")).toBe("true");
+        const list = container.querySelector("[data-id=\"commit-list\"]");
+        expect(list?.getAttribute("aria-busy")).toBe("true");
+        expect(list?.children.length).toBe(0);
+        expect(list?.nextElementSibling).toBeNull();
+        expect(container.querySelector("[data-id=\"commit-list-scroll\"]")?.textContent).toBe("");
+        expect(container.querySelector(".MuiSkeleton-root")).toBeNull();
     });
 
-    test("draws each placeholder row the height of a commit row, with grey blocks where the title, author, date and hash go", () => {
-        const { container } = render(createElement(CommitList, {
-            ...listProps([commit], jest.fn()),
-            isLoading: true,
-        }));
-        const commitRow = container.querySelector(`[data-id="commit-${commit.hash}"]`);
-        const row = container.querySelector("[data-id=\"commits-placeholder-row\"]");
-        expect(row?.className).toContain("h-[calc(var(--space-8)+var(--space-1))]");
-        expect(commitRow?.className).toContain("h-[calc(var(--space-8)+var(--space-1))]");
-        const blocks = row?.querySelectorAll(".MuiSkeleton-root");
-        expect(blocks?.length).toBe(4);
-        expect(row?.children[0].className).toContain("flex-1");
-        expect(row?.children[0].firstElementChild?.className).toContain("MuiSkeleton-text");
-        expect(row?.children[0].querySelector<HTMLElement>(".MuiSkeleton-text")?.style.width).toBe("80%");
-        expect(row?.children[1].className).toContain("w-[calc(var(--space-8)*5)]");
-        expect(row?.children[2].className).toContain("w-[80px]");
-        expect(row?.children[3].className).toContain("w-[52px]");
-        expect(row?.children[4].className).toContain("w-[7ch]");
-    });
-
-    test("removes the placeholder rows and the busy mark once the page arrives", () => {
+    test("removes the busy mark once the page arrives", () => {
         const props = {
             ...listProps([], jest.fn()),
             isLoading: true,
         };
         const { container, rerender } = render(createElement(CommitList, props));
-        expect(container.querySelector("[data-id=\"commits-placeholder\"]")).not.toBeNull();
+        expect(container.querySelector("[data-id=\"commit-list\"]")?.getAttribute("aria-busy")).toBe("true");
         rerender(createElement(CommitList, {
             ...props,
             commits: [commit],
             isLoading: false,
         }));
-        expect(container.querySelector("[data-id=\"commits-placeholder\"]")).toBeNull();
         expect(container.querySelector("[data-id=\"commit-list\"]")?.getAttribute("aria-busy")).toBe("false");
         expect(screen.getByText("The first commit")).toBeTruthy();
     });
@@ -271,7 +250,6 @@ describe("CommitList", () => {
         }));
         expect(screen.getByText("The first commit")).toBeTruthy();
         expect(screen.getByText("It broke.").getAttribute("data-id")).toBe("commits-error");
-        expect(document.querySelector("[data-id=\"commits-placeholder\"]")).toBeNull();
     });
 
     test("shows \"That is every commit.\" under the last commit once the last page has been read", () => {
@@ -452,34 +430,6 @@ describe("lastRowIndex", () => {
             size: 36,
             lane: 0,
         }])).toBe(4);
-    });
-});
-
-describe("placeholderRowCount", () => {
-    test("fills the list's height before the first page and shows a few rows under the commits after it", () => {
-        expect(placeholderRowCount(0, 360)).toBe(10);
-        expect(placeholderRowCount(0, 370)).toBe(11);
-        expect(placeholderRowCount(0, 0)).toBe(LATER_PAGE_PLACEHOLDER_ROW_COUNT);
-        expect(placeholderRowCount(50, 360)).toBe(LATER_PAGE_PLACEHOLDER_ROW_COUNT);
-    });
-});
-
-describe("scrollAreaHeightPx", () => {
-    test("reads the measured height, or 0 before the virtual list has measured one", () => {
-        expect(scrollAreaHeightPx({
-            width: 200,
-            height: 360,
-        })).toBe(360);
-        expect(scrollAreaHeightPx(null)).toBe(0);
-    });
-});
-
-describe("placeholderTitleWidth", () => {
-    test("cycles through the title widths, row by row", () => {
-        expect(placeholderTitleWidth(0)).toBe("80%");
-        expect(placeholderTitleWidth(1)).toBe("65%");
-        expect(placeholderTitleWidth(2)).toBe("72%");
-        expect(placeholderTitleWidth(3)).toBe("80%");
     });
 });
 
@@ -720,22 +670,5 @@ describe("CommitList columns", () => {
         const header = container.querySelector("[data-id=\"commit-list-header\"]");
         expect(header?.children.length).toBe(2);
         expect(header?.children[1].getAttribute("data-id")).toBe("commit-list-header-author");
-    });
-
-    test("draws the placeholder row's blocks only for the columns that show", () => {
-        const { container } = render(createElement(CommitList, {
-            ...listProps([commit], jest.fn()),
-            isLoading: true,
-            columns: {
-                badges: false,
-                author: false,
-                date: true,
-                hash: false,
-            },
-        }));
-        const row = container.querySelector("[data-id=\"commits-placeholder-row\"]");
-        expect(row?.querySelectorAll(".MuiSkeleton-root").length).toBe(2);
-        expect(row?.children.length).toBe(2);
-        expect(row?.children[1].className).toContain("w-[52px]");
     });
 });

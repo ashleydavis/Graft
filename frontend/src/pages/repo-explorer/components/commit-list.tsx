@@ -1,12 +1,12 @@
 //
 // The commit list: the commit pane's scrolling list of commits, one row each, under a header row
-// naming the columns, with grey placeholder rows under them while the next page loads, an error row
-// when it could not be read, a row once every commit has been read and a row when a search matches
-// no commit, and the match function the commit pane's search uses.
+// naming the columns, with an error row under them when a page could not be read, a row once every
+// commit has been read and a row when a search matches no commit. It also holds the match function
+// the commit pane's search uses.
 //
 
-import { List, ListItemButton, Skeleton } from "@mui/material";
-import { Rect, useVirtualizer, VirtualItem } from "@tanstack/react-virtual";
+import { List, ListItemButton } from "@mui/material";
+import { useVirtualizer, VirtualItem } from "@tanstack/react-virtual";
 import { JSX, useEffect, useRef } from "react";
 import { codeField, CopyTip, ICopyField, multilineField, PinnableTooltip, textField } from "../../../components/tooltip";
 import { isNearEnd } from "../../../lib/commit-pages";
@@ -29,7 +29,7 @@ export interface ICommitListProps {
     // row.
     isSearching: boolean;
 
-    // Whether a page of commits is being read, which the placeholder rows under the commits show.
+    // Whether a page of commits is being read, which marks the list busy for assistive technology.
     isLoading: boolean;
 
     // Why the last page of commits could not be read, which the error row under the commits
@@ -79,52 +79,6 @@ export const COMMIT_LIST_PADDING_PX = 8;
 // key press shows rows that are already drawn.
 //
 export const COMMIT_ROW_OVERSCAN_COUNT = 5;
-
-//
-// How many placeholder rows show under the commits while a later page is read: enough to show that
-// more commits are on the way, as the style guide's loading placeholder does with its rows.
-//
-export const LATER_PAGE_PLACEHOLDER_ROW_COUNT = 3;
-
-//
-// The widths of the title's placeholder in successive placeholder rows, in percent of the title's
-// room, taken from the style guide's loading placeholder so the rows look like titles of different
-// lengths.
-//
-export const PLACEHOLDER_TITLE_WIDTHS_PERCENT = [80, 65, 72];
-
-//
-// Works out how many placeholder rows to show while a page is read: enough to fill the visible
-// part of the list, which is viewHeightPx tall, before the first page arrives, and
-// LATER_PAGE_PLACEHOLDER_ROW_COUNT under the commits while a later page is read. Before the list's
-// height is measured it shows LATER_PAGE_PLACEHOLDER_ROW_COUNT rows, so a placeholder shows from the
-// first paint.
-//
-export function placeholderRowCount(commitCount: number, viewHeightPx: number): number {
-    if (commitCount > 0) {
-        return LATER_PAGE_PLACEHOLDER_ROW_COUNT;
-    }
-    return Math.max(LATER_PAGE_PLACEHOLDER_ROW_COUNT, Math.ceil(viewHeightPx / COMMIT_ROW_HEIGHT_PX));
-}
-
-//
-// Reads the height in pixels of the list's scrolling area from the size the virtual list measured,
-// so placeholderRowCount can fill it, or 0 while the virtual list has measured no size.
-//
-export function scrollAreaHeightPx(scrollRect: Rect | null): number {
-    if (!scrollRect) {
-        return 0;
-    }
-    return scrollRect.height;
-}
-
-//
-// Picks the width of the title's placeholder in the placeholder row at the index, cycling through
-// PLACEHOLDER_TITLE_WIDTHS_PERCENT.
-//
-export function placeholderTitleWidth(rowIndex: number): string {
-    return `${PLACEHOLDER_TITLE_WIDTHS_PERCENT[rowIndex % PLACEHOLDER_TITLE_WIDTHS_PERCENT.length]}%`;
-}
 
 //
 // The Tailwind classes of the bar a row draws at its left edge while what it stands for is open in
@@ -225,13 +179,9 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 // the title, author, date and short hash each show a pinnable tooltip of fields to copy. The
 // title's holds the title and description. The author's holds the name and email. The date's holds
 // the long date and the ISO 8601 date. The short hash's holds the full and short hash. Clicking a
-// commit calls onSelectCommit with its hash. While a page is read it shows grey placeholder rows
-// under the commits, built from MaterialUI's Skeleton as the style guide's loading placeholder is,
-// each the height of a commit row with grey blocks where the title and the columns that show,
-// author, date and hash, go.
-// Before the first page they fill the visible part of the list. The list is marked busy for
-// assistive technology while a page is read, and the placeholder rows are hidden from it. It shows
-// an error row when a page could not be read, and once the last page has been read it shows the end
+// commit calls onSelectCommit with its hash. The list is marked busy for assistive technology while
+// a page is read. The commits already read stay as they are until the page arrives. The list shows
+// an error row when a page could not be read. Once the last page has been read it shows the end
 // of list row that listEndRow picks, in muted text as in the style guide. When the last row drawn
 // comes near the last commit read it calls onNearEnd, so the next page is read as the user scrolls.
 // When the selected commit changes, it scrolls the least amount that brings the commit's row into
@@ -367,23 +317,6 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
                         );
                     })}
                 </List>
-                {isLoading && (
-                    <div data-id="commits-placeholder" aria-hidden="true">
-                        {Array.from({
-                            length: placeholderRowCount(commits.length, scrollAreaHeightPx(virtualizer.scrollRect)),
-                        }, (unusedValue, rowIndex) => (
-                            <div key={rowIndex} data-id="commits-placeholder-row" className="flex h-[calc(var(--space-8)+var(--space-1))] w-full items-center gap-3 px-3">
-                                <span className="min-w-0 flex-1">
-                                    <Skeleton variant="text" width={placeholderTitleWidth(rowIndex)} />
-                                </span>
-                                {columns.badges && <span className="w-[calc(var(--space-8)*5)] flex-none" />}
-                                {columns.author && <Skeleton variant="text" className="w-[80px] flex-none text-[length:var(--text-sm)]" />}
-                                {columns.date && <Skeleton variant="text" className="w-[52px] flex-none text-[length:var(--text-sm)]" />}
-                                {columns.hash && <Skeleton variant="text" className="w-[7ch] flex-none font-[family-name:var(--font-mono)] text-[length:var(--text-sm)]" />}
-                            </div>
-                        ))}
-                    </div>
-                )}
                 {error !== undefined && (
                     <p data-id="commits-error" className="m-3 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[var(--color-text)]">{error}</p>
                 )}

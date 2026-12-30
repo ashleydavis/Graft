@@ -79,9 +79,9 @@ while true; do
     waited=$((waited + 1))
 done
 wait_for_text "commit-title-$first_hash" "Add the readme" 30
-wait_for_missing_element commits-placeholder 30
-wait_for_missing_element commits-error 5
+# The end of list row shows only once the last page has been read.
 wait_for_text commits-end "That is every commit." 30
+wait_for_missing_element commits-error 5
 wait_for_missing_element commits-none 5
 
 # The right sidebar lists the git log that read the page after the first, the most recent command:

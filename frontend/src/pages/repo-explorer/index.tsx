@@ -233,10 +233,11 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 // page because the breadcrumb trail already names the page. It reads the first page of the repo's
 // commits, newest first, when the Commits link opens the commit pane, and reads them afresh each
 // time the pane opens. It reads the next page when the commit list scrolls near the last commit
-// read, one page at a time, until the page that ends at the repo's first commit. The commit pane
-// shows placeholder rows while a page is read and what went wrong when one could not be read. It owns
-// the repo explorer's state (lib/repo-explorer.ts): which pane is active, which link, commit and
-// file are selected, which are open and which panes are collapsed into a strip, because each pane opens the next: a newly clicked commit
+// read, one page at a time, until the page that ends at the repo's first commit. The commit list
+// is marked busy while a page is read and shows what went wrong when one could not be read. The page
+// owns the repo explorer's state (lib/repo-explorer.ts): which pane is active, which link, commit
+// and file are selected, which are open and which panes are collapsed into a strip, because each
+// pane opens the next: a newly clicked commit
 // closes the file pane and closing a pane closes the panes to its right. Dates are shown in the
 // browser's own locale and time zone. When a pane opens, the page scrolls sideways to bring it into
 // view, because the newest pane is the one the user wants to read and it can open beyond the right
