@@ -1,0 +1,41 @@
+# Root cause experiment for Release Linux. Builds once, then runs the breadcrumb tests, which print the trail's measurements.
+name: Experiment Linux
+on:
+  push:
+    branches: [tmp-root-cause-release-smoke-tests]
+jobs:
+  breadcrumbs:
+    timeout-minutes: 30
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: zig jq
+      - uses: ./.github/actions/install-apt-packages
+        with:
+          packages: libgtk-3-0 libwebkit2gtk-4.1-0 gstreamer1.0-plugins-good gstreamer1.0-libav xvfb x11-utils zip
+          verify: xvfb-run xwininfo zip
+      - run: bun install
+      - name: Show the fonts and text libraries
+        run: |
+          dpkg -l | grep -E 'libfreetype6|libharfbuzz0b|libfontconfig1|libcairo2 |libwebkit2gtk-4.1-0|fonts-|fontconfig-config' | awk '{print $2, $3}'
+          fc-match sans-serif; fc-match system-ui; fc-match -v "Mona Sans" | grep -E 'hint|antialias|rgba|lcd|family'
+      - name: Build
+        run: |
+          bash smoke-tests/run.sh linux no-such-scenario || true
+          built="$(ls -d /tmp/ziggy-tests/graft-run-*/build | head -1)"
+          test -f "$built/bin/graft"
+          echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
+      - name: breadcrumb-collapse
+        id: collapse
+        continue-on-error: true
+        run: bash smoke-tests/run.sh linux breadcrumb-collapse
+      - name: breadcrumb-trail
+        id: trail
+        continue-on-error: true
+        run: bash smoke-tests/run.sh linux breadcrumb-trail
+      - run: echo "collapse=${{ steps.collapse.outcome }} trail=${{ steps.trail.outcome }}"

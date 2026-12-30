@@ -150,7 +150,12 @@ fi
 click directory-browser-crumb-0
 wait_for_text directory-browser-current "$root_name" 30
 click directory-browser-home
-wait_for_text directory-browser-current "$(basename "$HOME")" 30
+expected_home="$HOME"
+if [ -n "${EXPERIMENT_EXPECT_APP_HOME:-}" ]; then
+    expected_home="$ZIGGY_TEST_DIR/home"
+fi
+echo "The test's HOME is $HOME. The app was started with HOME=$ZIGGY_TEST_DIR/home on macOS. The test expects $(basename "$expected_home")."
+wait_for_text directory-browser-current "$(basename "$expected_home")" 30
 
 if [ "$ZIGGY_SMOKE_PLATFORM" != "windows" ]; then
     chmod 755 "$locked_dir" || fail "could not give the permissions back to $locked_dir"

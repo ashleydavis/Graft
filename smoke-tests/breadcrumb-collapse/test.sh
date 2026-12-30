@@ -46,6 +46,9 @@ click "commit-$head_hash"
 wait_for_element changed-file-notes.txt 30
 click changed-file-notes.txt
 wait_for_text breadcrumb-pane-file "notes.txt" 30
+sleep 2
+echo "TRAIL MEASUREMENTS ($(viewport_size)):"
+text_of trail-measurements
 wait_for_missing_element breadcrumb-collapsed 5
 
 zoom_step_count=0

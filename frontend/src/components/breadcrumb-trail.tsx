@@ -8,7 +8,7 @@ import { faChevronDown, faChevronRight, faEllipsis, faMagnifyingGlass } from "@f
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Breadcrumbs, breadcrumbsClasses, IconButton, InputAdornment, MenuItem, MenuList, Popover, TextField } from "@mui/material";
 import { JSX, useLayoutEffect, useRef, useState } from "react";
-import { clipStepLabel, collapsedStepCount, ITrailOption, ITrailStep, ITrailWidths, PAGE_STEP_DATA_ID, searchMatches, trailMinWidthPx } from "../lib/breadcrumb-trail";
+import { clipStepLabel, collapsedStepCount, ITrailOption, ITrailStep, ITrailWidths, PAGE_STEP_DATA_ID, searchMatches, trailFullWidthPx, trailMinWidthPx } from "../lib/breadcrumb-trail";
 import { LabelTooltip } from "./tooltip";
 
 //
@@ -110,6 +110,7 @@ export function BreadcrumbTrail({ steps, onNavigate, measureRoom }: IBreadcrumbT
             const nav = navRef.current!;
             const widths = trailWidths(nav);
             const roomPx = measureRoom(nav);
+            recordTrailMeasurement(nav, stepsKey, widths, roomPx);
             setMeasurement({
                 stepsKey,
                 collapsedCount: collapsedStepCount(widths, roomPx),
@@ -158,6 +159,47 @@ export function BreadcrumbTrail({ steps, onNavigate, measureRoom }: IBreadcrumbT
             {items}
         </Breadcrumbs>
     );
+}
+
+//
+// Records one measurement of the trail in a hidden element the smoke test reads, so a run on the
+// runner shows the numbers the trail collapsed on. For the root cause experiments only.
+//
+function recordTrailMeasurement(nav: HTMLElement, stepsKey: string, widths: ITrailWidths, roomPx: number): void {
+    let record = document.querySelector<HTMLElement>("[data-id=\"trail-measurements\"]");
+    if (!record) {
+        record = document.createElement("div");
+        record.dataset.id = "trail-measurements";
+        record.style.display = "none";
+        document.body.appendChild(record);
+    }
+    const partBounds: Record<string, number[]> = {};
+    for (const dataId of ["top-bar", "left-sidebar-toggle", "top-bar-name", "top-bar-trail", "breadcrumb-trail", "top-bar-middle", "shortcuts-button", "right-sidebar-toggle"]) {
+        const bounds = document.querySelector(`[data-id="${dataId}"]`)?.getBoundingClientRect();
+        if (bounds) {
+            partBounds[dataId] = [bounds.left, bounds.width];
+        }
+    }
+    const middleButtons = Array.from(document.querySelectorAll("[data-id=\"top-bar-middle\"] button")).map(button => [button.textContent, button.getBoundingClientRect().width]);
+    const loadedFonts = Array.from(document.fonts).filter(font => font.status !== "unloaded").map(font => `${font.family} ${font.weight} ${font.status} ${font.unicodeRange.slice(0, 12)}`);
+    const steps = Array.from(nav.querySelectorAll<HTMLElement>(`.${breadcrumbsClasses.li}`)).map((step, index) => {
+        const text = step.querySelector<HTMLElement>("[data-id]")!;
+        const style = getComputedStyle(text);
+        return [text.textContent, widths.stepWidthsPx[index], style.fontSize, style.fontWeight];
+    });
+    record.textContent += `${JSON.stringify({
+        atMs: Math.round(performance.now()),
+        steps,
+        stepCount: stepsKey.split("\n").length,
+        separatorWidthPx: widths.separatorWidthPx,
+        neededPx: trailFullWidthPx(widths),
+        roomPx,
+        innerWidth: window.innerWidth,
+        devicePixelRatio: window.devicePixelRatio,
+        partBounds,
+        middleButtons,
+        loadedFonts,
+    })}\n`;
 }
 
 //

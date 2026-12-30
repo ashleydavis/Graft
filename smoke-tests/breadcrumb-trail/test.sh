@@ -81,6 +81,9 @@ wait_for_in_view breadcrumb-pane-commit 30
 click changed-file-notes.txt
 wait_for_text breadcrumb-pane-file "notes.txt" 30
 wait_for_in_view breadcrumb-pane-file 30
+sleep 2
+echo "TRAIL MEASUREMENTS ($(viewport_size)):"
+text_of trail-measurements
 wait_for_text breadcrumb-page "Repo explorer" 5
 wait_for_text breadcrumb-repo "repo" 5
 click file-pane-close

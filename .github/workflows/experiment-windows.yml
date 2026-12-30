@@ -1,0 +1,56 @@
+# Root cause experiment for Release Windows. Each job runs the failing step of the release workflow on the same image.
+name: Experiment Windows
+on:
+  push:
+    branches: [tmp-root-cause-release-smoke-tests]
+jobs:
+  cause-present:
+    # The two steps exactly as the release workflow has them.
+    timeout-minutes: 5
+    runs-on: windows-2025-vs2026
+    steps:
+      - name: Use the MSYS2 runtime for the smoke tests
+        shell: bash
+        run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+      - name: Show the shell, git and home directory
+        shell: bash
+        run: |
+          echo "bash=$(cygpath -w "$(command -v bash)") git=$(cygpath -w "$(command -v git)") HOME=$HOME ($(cygpath -w "$HOME")) USERPROFILE=$USERPROFILE"
+          ls -la /home || true
+          ls -ld "$HOME" || true
+          grep -v '^#' /etc/nsswitch.conf || true
+      - name: Give git a name and email for the smoke tests
+        shell: bash
+        run: |
+          git config --global user.name "Graft CI"
+          git config --global user.email "graft-ci@example.com"
+  home-directory-made:
+    # The same, with only the missing home directory made first.
+    timeout-minutes: 5
+    runs-on: windows-2025-vs2026
+    steps:
+      - name: Use the MSYS2 runtime for the smoke tests
+        shell: bash
+        run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+      - name: Make the home directory
+        shell: bash
+        run: mkdir -p "$HOME"
+      - name: Give git a name and email for the smoke tests
+        shell: bash
+        run: |
+          git config --global user.name "Graft CI"
+          git config --global user.email "graft-ci@example.com"
+          echo "HOME=$HOME name=$(git config --global user.name)"
+  git-for-windows-bash:
+    # The same step with the MSYS2 runtime left off PATH, so bash is Git for Windows' and HOME is the user's own directory.
+    timeout-minutes: 5
+    runs-on: windows-2025-vs2026
+    steps:
+      - name: Give git a name and email for the smoke tests
+        shell: bash
+        run: |
+          echo "bash=$(cygpath -w "$(command -v bash)") HOME=$HOME"
+          ls -ld "$HOME"
+          git config --global user.name "Graft CI"
+          git config --global user.email "graft-ci@example.com"
+          echo "name=$(git config --global user.name)"
