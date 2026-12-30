@@ -21,6 +21,7 @@
 
 ## Now
 
+- Tables: It would be good if the borders between columns could be a bit less bright or a bit transparent or something. Not the borders between column headers, but between columns themselves, they need to be downplayed a bit. The higlight of the entire border (header and column) is good, don't change that.
 - Changing between Commits panes seems to flicker. I think it's because you close one pane then leave it blank while the other pane loads showing nothing for a significant time. It's less noticable with other panes, but I'd like it fixed for all panes by only closing the previous pane when the new one has been fully loaded over the top of it.
 - Reduce merge conflicts again. infra-1 halved them (about one per two approved tickets on 2026-11-23, from about one per ticket before), but they still happen. The causes are in `docs/reducing-conflicts.md` under "Session of 2026-11-23".
 - Repo pane: show one "Branches" entry, not a list of every branch. Clicking it opens a Branches pane to its right that lists the branches. Opening a branch there shows its commit log.
