@@ -21,6 +21,15 @@
 
 ## Now
 
+- Clean up how the repo explorer page decides to scroll a pane into view (`frontend/src/pages/repo-explorer/index.tsx`, the  `useEffect` that calls `scrollPaneIntoView`). It lists every pane name one by one, so a new pane that is left off the list won't scroll into view, and it has a special case for the changed file's pane, whose name changes when the file is staged or unstaged. Give that pane one fixed name in `openPaneIds()` (`frontend/src/lib/pane-animation.ts`), as the commit file's pane has, then replace the list with `[...Object.values(paneIds), explorer.activePaneIndex]`. 
+  must still pass.
+- Use of JSON.stringify for React comparisons seems like an anti-pattern and should be removed.
+- Directory browser: It doesn't remember the expanded directrories or selected directory. Switching from directory browser to welcome screen and back to directory browser loses its place.
+- Commit pane: The file name and directory version of the file list doesn't use the table with header and columns.
+- Tables: Should be able to sort up and down by clicking in a header.
+- Badges: For tags, branches, etc: Hovering over one should produce a tooltip with full name and other details.
+- Directory browser: Double clicking a directory should expand or collapse it.
+- Commits/Tables: Clicking "Reset columns" causes the "Author" column to go off pane and there's no way to scroll  to see it. The table should support horizontal scrolling when columns go off screen. Also "Reset columns" should fit the columns to the pane width.
 - Tables: It would be good if the borders between columns could be a bit less bright or a bit transparent or something. Not the borders between column headers, but between columns themselves, they need to be downplayed a bit. The higlight of the entire border (header and column) is good, don't change that.
 - Changing between Commits panes seems to flicker. I think it's because you close one pane then leave it blank while the other pane loads showing nothing for a significant time. It's less noticable with other panes, but I'd like it fixed for all panes by only closing the previous pane when the new one has been fully loaded over the top of it.
 - Reduce merge conflicts again. infra-1 halved them (about one per two approved tickets on 2026-11-23, from about one per ticket before), but they still happen. The causes are in `docs/reducing-conflicts.md` under "Session of 2026-11-23".
@@ -57,6 +66,7 @@
 
 ## Later
 
+- Commits pane/Badges column: Badges are truncated even when a column is expanded wide enough to fit all of them. Don't truncate columns in tables unless they need to be.
 - Log: It would be good to have a log in a draw that slides up from the bottom. Toast messages should appear there. The log can be cleared when the repo changes. Toast messages can have a button that open the log and selects that message in the log. The log needs a clear button so the user can clear it out. Each message in the log needs a copy button. The log should be the same as messages in toasts, but if there's is more detail, log message could be expanded to show all the detail.
 - Commits: When searching it should search every aspect of a commit and not just the message, the description, the author and other aspects of the commit.
 - Selected: Pane when ever a pane is selected or focused, make sure it is scrolled fully into view. Same when minimizing/restoring or maximising/restoring a pane.
