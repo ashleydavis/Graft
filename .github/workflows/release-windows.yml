@@ -88,9 +88,11 @@ jobs:
         run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
 
       # The smoke tests make annotated tags, which git refuses to do without a name and email, and the runner has neither.
+      # git saves them in the home directory, which the MSYS2 runtime above sets to one the image does not have, so it is made first.
       - name: Give git a name and email for the smoke tests
         shell: bash
         run: |
+          mkdir -p "$HOME"
           git config --global user.name "Graft CI"
           git config --global user.email "graft-ci@example.com"
 
