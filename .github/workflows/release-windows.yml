@@ -47,10 +47,8 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Setup Zig (version from mise.toml)
+      - name: Setup the tools in mise.toml
         uses: jdx/mise-action@v5
-        with:
-          install_args: zig jq
 
       - name: Cache Bun dependencies
         uses: actions/cache@v4
