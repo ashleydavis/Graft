@@ -138,6 +138,12 @@ export function BreadcrumbTrail({ steps, onNavigate, measureRoom }: IBreadcrumbT
     if (collapsedCount === Math.max(0, steps.length - 2)) {
         stepClasses = "min-w-0 has-[>[data-id=breadcrumb-collapsed]]:shrink-0";
     }
+
+    //
+    // The chevrons sit closer to the steps than the theme puts them, as in the directory browser
+    // pane, so the whole trail fits the default window beside the Pull and Push buttons even where
+    // the system draws the text wider.
+    //
     return (
         <Breadcrumbs
             ref={navRef}
@@ -152,7 +158,7 @@ export function BreadcrumbTrail({ steps, onNavigate, measureRoom }: IBreadcrumbT
             classes={{
                 ol: "flex-nowrap",
                 li: stepClasses,
-                separator: "shrink-0",
+                separator: "shrink-0 mx-[var(--space-1)]",
             }}
         >
             {items}

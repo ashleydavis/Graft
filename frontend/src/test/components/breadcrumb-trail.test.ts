@@ -418,6 +418,14 @@ describe("BreadcrumbTrail laid out in the room it has", () => {
         expect(elementWithDataId("breadcrumb-trail")?.querySelector("ol")?.classList.contains("flex-nowrap")).toBe(true);
     });
 
+    test("puts the small space on each side of every chevron, so the whole trail fits the default window", () => {
+        layOutTrail(630);
+        renderTrail(fullTrail);
+        const chevrons = Array.from(document.querySelectorAll(".MuiBreadcrumbs-separator"));
+        expect(chevrons).toHaveLength(fullTrail.length - 1);
+        expect(chevrons.every(chevron => chevron.classList.contains("mx-[var(--space-1)]"))).toBe(true);
+    });
+
     test("keeps the width of its steps as its least width when the trail fits its room", () => {
         layOutTrail(700);
         renderTrail(fullTrail);
