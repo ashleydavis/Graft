@@ -51,7 +51,28 @@ search_for_docs() {
 start_app_on_start_page
 open_repo_with_button "$repo"
 open_commit_pane
-click "commit-$head_hash"
+# EXPERIMENT: with EXPERIMENT_WAIT_FOR_COMMIT=1 the test waits for the commit's row before it clicks it. Without it the
+# test clicks at once, as the real test does, and a failed click prints how much later the row showed.
+milliseconds_now() {
+    perl -MTime::HiRes=time -e 'printf "%d", time * 1000'
+}
+pane_shown_ms="$(milliseconds_now)"
+if [ "${EXPERIMENT_WAIT_FOR_COMMIT:-}" = "1" ]; then
+    wait_for_element "commit-$head_hash" 30
+fi
+click_answer="$(control "{\"command\":\"click\",\"dataId\":\"commit-$head_hash\"}")"
+clicked_ms="$(milliseconds_now)"
+echo "CLICK: $((clicked_ms - pane_shown_ms)) ms after the commit pane showed: $click_answer"
+if [ "$(printf '%s' "$click_answer" | jq -r '.ok')" != "true" ]; then
+    for attempt in $(seq 1 1000); do
+        row="$(control "{\"command\":\"get-text\",\"dataId\":\"commit-$head_hash\"}")"
+        if [ "$(printf '%s' "$row" | jq -r '.ok')" = "true" ]; then
+            echo "ROW: the commit's row showed $(( $(milliseconds_now) - clicked_ms )) ms after the failed click"
+            break
+        fi
+    done
+    fail "click commit-$head_hash failed: $click_answer"
+fi
 wait_for_commit_heading "${head_hash:0:7}"
 wait_for_every_file
 
