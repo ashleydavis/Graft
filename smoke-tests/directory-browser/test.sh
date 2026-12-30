@@ -149,8 +149,16 @@ if [ "$ZIGGY_SMOKE_PLATFORM" = "windows" ]; then
 fi
 click directory-browser-crumb-0
 wait_for_text directory-browser-current "$root_name" 30
+
+#
+# On macOS the app is started with a home directory of the test's own, so that is the one it goes to.
+#
+app_home="$HOME"
+if [ "$ZIGGY_SMOKE_PLATFORM" = "macos" ]; then
+    app_home="$ZIGGY_TEST_DIR/home"
+fi
 click directory-browser-home
-wait_for_text directory-browser-current "$(basename "$HOME")" 30
+wait_for_text directory-browser-current "$(basename "$app_home")" 30
 
 if [ "$ZIGGY_SMOKE_PLATFORM" != "windows" ]; then
     chmod 755 "$locked_dir" || fail "could not give the permissions back to $locked_dir"

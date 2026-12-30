@@ -12,7 +12,7 @@ It checks:
 - The repo menu's "Open in new window" starts window 2, which shows the repo explorer with the repo and its commits, reached by adding `"window": 2` to its commands, while window 1 still shows the commit's details.
 - The repo menu's "Open in this window" opens the repo afresh, with its commits and no commit open.
 - Up one directory goes to the test's own directory and a restarted Graft starts the browser there.
-- Enter on `browse` goes into it, the first step of the breadcrumbs goes to the root of the file system (the drive on Windows) and Home directory goes to the home directory.
+- Enter on `browse` goes into it, the first step of the breadcrumbs goes to the root of the file system (the drive on Windows) and Home directory goes to the home directory the app was started with, which on macOS is the test's own.
 
 It browses only its own temporary directory until the last step, so it runs in parallel with every other test.
 
