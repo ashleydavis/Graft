@@ -46,12 +46,13 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
+      # smoker is what runs the smoke tests.
       # what-changed is installed too because `bun run test:smoke` ends with `what-changed baseline capture test-smoke`. Without
       # it every smoke test passed and the step still failed with "what-changed: command not found" (exit code 127).
-      - name: Setup Zig and what-changed (versions from mise.toml)
+      - name: Setup Zig, smoker and what-changed (versions from mise.toml)
         uses: jdx/mise-action@v5
         with:
-          install_args: zig jq github:ashleydavis/what-changed
+          install_args: zig jq github:ashleydavis/smoker github:ashleydavis/what-changed
 
       - name: Cache Bun dependencies
         uses: actions/cache@v4
@@ -79,9 +80,14 @@ jobs:
       #
       # The runner's TMPDIR is behind the symbolic link /var and ends with a slash. Graft shows the path git prints, with links
       # followed, so the tests get the real path and the paths they expect match.
+      #
+      # One lane, because every app opens on the runner's one desktop, where tests running at once would share its clipboard
+      # and its focus.
       - name: Run the smoke tests
         timeout-minutes: 45
         shell: bash
+        env:
+          SMK_LANES: 1
         run: |
           TMPDIR="$(cd "$TMPDIR" && pwd -P)"
           export TMPDIR

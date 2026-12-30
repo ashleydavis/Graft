@@ -4,12 +4,12 @@ Smoke test of the theme menu in the top bar. It starts the real app with remote 
 
 ## How it is invoked
 
-`smoke-tests/run.sh` runs it with every other smoke test, through `bun run test:smoke`. To run it alone:
+`smk` runs it with every other smoke test, through `bun run test:smoke`. To run it alone:
 
 ```bash
-bash smoke-tests/run-desktop.sh theme-menu
+smk theme-menu
 ```
 
 ## Arguments
 
-It takes no arguments. `run.sh` gives it the platform, the remote control server and its own temporary directory through the environment, which `../lib/common.sh` reads. The test sets `ZIGGY_THEME` to `light` itself, so it starts on Light whatever the run says.
+It takes no arguments. `../lib/common.sh` gives it the platform and its own directory, from the environment `smk` sets, and starts its remote control server. The test sets `ZIGGY_THEME` to `light` itself, so it starts on Light whatever the run says.

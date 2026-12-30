@@ -1,6 +1,6 @@
 # lib/common.sh
 
-What every smoke test uses: it starts the app, talks to it through the remote control server and checks what the frontend shows. Each smoke test's `test.sh` sources it. It defines functions only, and stops the app when the smoke test ends, however it ends.
+What every smoke test uses: it starts the app, talks to it through the remote control server and checks what the frontend shows. Each smoke test's `test.sh` sources it. It stops the app when the smoke test ends, however it ends.
 
 - `start_test_app`: starts the remote control server and the app with `--remote-control`, which connects to the server, with `--theme` when `ZIGGY_THEME` is set and with `ZIGGY_APP_PATH` as its PATH when that is set. The app keeps its config and state files in the smoke test's own directory.
 - `start_app_on_start_page`: starts the app as `start_test_app` does and waits until it shows its start page, the welcome page. Every smoke test starts the app with it, so a change to the start page is one edit in this file.
@@ -44,7 +44,7 @@ What every smoke test uses: it starts the app, talks to it through the remote co
 - `viewport_size`: prints the size of the area the frontend is drawn in.
 - `run_task <task-type> <data-json>`: queues the backend task of the type with the data through the frontend, waits for it to end and prints its result as JSON, so a smoke test can send the backend invalid data.
 
-The platform library `run.sh` chooses (`linux.sh`, `windows.sh` or `macos.sh`) starts and stops the app for it.
+The platform library of the platform the tests run on (`linux.sh`, `windows.sh` or `macos.sh`) starts and stops the app for it.
 
 ## How it is invoked
 
@@ -56,4 +56,4 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
 
 ## Arguments
 
-It takes no arguments. It reads the platform, the smoke test directory and the smoke test's own temporary directory from the environment `run.sh` sets.
+It takes no arguments. It reads the platform, the smoke test directory and the smoke test's own temporary directory from the environment [smoker-environment.sh](smoker-environment.md) sets, or `perf-tests/run.sh` for a performance test. In a smoke test it changes to the project directory, so the tools mise locks are found.

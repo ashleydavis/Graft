@@ -2,7 +2,7 @@
 
 # What every scenario uses: start the app, talk to it through the remote control server, and check what the frontend shows.
 #
-# A scenario sources this file. It defines functions only. The platform library chosen by the runner implements:
+# A scenario sources this file. The platform library of the platform the tests run on implements:
 #
 #   ziggy_platform_prepare <run_dir>
 #       Puts the built app in the run directory: from the build directory ZIGGY_SMOKE_BUILD names when it is set, or else one the
@@ -40,6 +40,17 @@
 set -u
 
 SCENARIO_NAME="$(basename "$(dirname "${BASH_SOURCE[1]}")")"
+
+#
+# smk starts each smoke test in the test's own directory, outside the project. The project's
+# directory is where mise finds mise.toml, so the tools the test runs, such as jq and bun, are the
+# versions it locks. The performance tests set the ZIGGY_ variables themselves and run without smk.
+#
+if [ -n "${SMK_SUITE_DIR:-}" ]; then
+    source "$SMK_SUITE_DIR/lib/smoker-environment.sh"
+    cd "$ZIGGY_SMOKE_APP_DIR" || exit 1
+fi
+
 source "$ZIGGY_SMOKE_DIR/lib/process-control.sh"
 source "$ZIGGY_SMOKE_DIR/lib/$ZIGGY_SMOKE_PLATFORM.sh"
 

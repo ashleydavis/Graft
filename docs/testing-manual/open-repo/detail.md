@@ -52,7 +52,7 @@ bun run macos
     Press Ctrl+O (Command+O on macOS) and choose `/tmp/graft/test-repo/sub folder`. Check the repo details pane shows the path `/tmp/graft/test-repo` and no error toast shows. Open the right sidebar with the button at the far right of the top bar and check its Git commands panel lists `git rev-parse --show-toplevel` under the repo details pane's two `git for-each-ref` commands.
 13. Click the repo details pane's "Changes" link, then notes.txt. Check its diff shows "The changed note.". Click its Stage button and check notes.txt moves to the Staged list with no error toast.
 14. Close the window and start Graft again. Check it starts on the welcome page with no repo open.
-15. From the repo root, run `bash smoke-tests/run-desktop.sh refused-task-data`, which sends the `pick-repo-folder` task data that is not null, data outside what the window sends. Check it ends with `PASSED: refused-task-data`, so the task failed with "The folder picker task was given data. Send null, because Graft sets every option of the folder picker." and Graft kept running.
+15. From the repo root, run `smk refused-task-data`, which sends the `pick-repo-folder` task data that is not null, data outside what the window sends. Check it lists `PASSED    refused-task-data` and ends with `Passed 1, failed 0`, so the task failed with "The folder picker task was given data. Send null, because Graft sets every option of the folder picker." and Graft kept running.
 
 ## Expected result
 

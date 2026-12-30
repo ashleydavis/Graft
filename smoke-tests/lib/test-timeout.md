@@ -1,8 +1,8 @@
 # test-timeout.sh
 
-Caps how long a smoke test may run, so a stuck test fails with a clear message instead of hanging the run.
+Caps how long a performance test may run, so a stuck test fails with a clear message instead of hanging the run.
 
-Sourced by a test runner, never run: `source "<repo>/smoke-tests/lib/test-timeout.sh"`. It sources `process-control.sh`, and is safe to source twice.
+Sourced by `perf-tests/run.sh`, never run: `source "<repo>/smoke-tests/lib/test-timeout.sh"`. It sources `process-control.sh`, and is safe to source twice.
 
 - `run_test_with_timeout <seconds> <command...>`: runs one test with job control on and kills its whole process tree when it runs past the limit. Returns the test's exit code, or 124 when it timed out.
 - `test_timed_out <exit code>`: succeeds when the code is the timeout code.

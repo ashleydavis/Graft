@@ -53,13 +53,13 @@ Never run `scripts/test-everything.sh` with `--force`. Always run it without the
 - `bun run compile`: type-checks the frontend.
 - `bun run test`: the frontend's Jest unit tests.
 - `bun run test:zig`: builds the backend and runs its Zig unit tests.
-- `bun run test:smoke`: builds the app and runs the smoke tests in a hidden window, driving it through Ziggy's remote control server.
+- `bun run test:smoke`: builds the app and runs the smoke tests side by side in a hidden window with smoker's `smk`, driving it through Ziggy's remote control server.
 - `bun run test:perf`: runs the performance tests on Linux and prints the results. They take several minutes, so they run on their own, outside the pre-commit hook.
 - `bun run bench`: runs the benchmarks of the slow backend operations, which time Graft's parsers on git output captured from the large performance test repo, and appends their results to `perf-tests/results.jsonl`. They run on their own, outside the pre-commit hook and `bun run test:zig`.
 
 ## Configuration
 
-- `mise.toml`: the exact versions of Zig, Bun, Node, jq and what-changed.
+- `mise.toml`: the exact versions of Zig, Bun, Node, jq, what-changed and smoker.
 - `what-changed.yaml`: which files each check watches, for `scripts/test-everything.sh`.
 - `--remote-control <host:port>`: starts the app connected to a Ziggy remote control server, which puts it in test mode. The smoke tests pass it. A normal run does not.
 - Graft starts with no repo open, unless a window was opened with `--open-repo <path>`, which the directory browser's "Open in new window" passes. A smoke test that needs one opens its own test repo with the welcome page's Open repo button, through `open_repo_with_button` in `smoke-tests/lib/common.sh`.

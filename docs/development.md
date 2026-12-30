@@ -4,7 +4,7 @@ This guide covers everything needed to develop, test and contribute to Graft. Fo
 
 ## Prerequisites
 
-mise (with Zig, Bun, Node, jq and what-changed at the versions `mise.toml` locks), Git and the system packages Ziggy needs on your platform. [setup.md](setup.md) has the full list and how to install each.
+mise (with Zig, Bun, Node, jq, what-changed and smoker at the versions `mise.toml` locks), Git and the system packages Ziggy needs on your platform. [setup.md](setup.md) has the full list and how to install each.
 
 ## Setting up
 
@@ -87,10 +87,10 @@ A run of one test measures no coverage and records no pass with what-changed, be
 
 ```bash
 bun run test:smoke                                # Every smoke test, on this machine's desktop platform.
-bash smoke-tests/run-desktop.sh about-page        # One smoke test, by its directory name.
+smk about-page                                    # One smoke test, by its directory name.
 ```
 
-The runner builds the app, then runs each `test.sh` in a hidden window, with its own temporary directory and a timeout.
+[smoker](https://github.com/ashleydavis/smoker)'s command, `smk`, builds the app with `smoke-tests/setup.sh`, then runs each `test.sh` side by side in a hidden window, each with its own directory and a timeout. [smoke-tests/README.md](../smoke-tests/README.md) gives the options, how many tests run at once and what to set on macOS and Windows.
 
 A smoke test that reads a repo creates its own with `scripts/test/create-test-repo.sh "$ZIGGY_TEST_DIR/repo"`, so each smoke test running in parallel reads a repo of its own. It opens the repo the way a user does, with `open_repo_with_button` from `smoke-tests/lib/common.sh`: the helper gives the folder picker the repo's path with remote control's `pick-answer` command (`answer_picker`), clicks the welcome page's Open repo button and waits for the repo explorer page. A smoke test of the File menu or the shortcut gives the picker its path with `answer_picker` and opens the repo that way. A smoke test of the directory browser writes its own directory into Graft's state file as `directoryBrowser.directory` before Graft starts, so the browser lists only that directory. Graft starts with no repo open. `./scripts/test/create-test-repo.sh` creates a test repo at `/tmp/graft/test-repo` to open with File, Open repo.
 
@@ -106,7 +106,7 @@ Runs the performance tests on Linux and prints the results at a glance. See [per
 
 The unit tests of the Git interface function (`backend/src/test/git-interface.test.zig`) are the only ones that run `git`, in a repo of their own under the project's `tmp/`. Code that runs Git takes the Git interface function as an argument. Its unit tests pass `git_mock.mock_git` from `backend/src/test/git-mock.zig`, which checks the arguments it is given to run and to show and returns the result the test sets, and `git_mock.mock_services` as the task's services. Code that starts `git` more than once, such as the commit details task, gets `git_mock.mock_git_calls`, which picks each call's result by the arguments it was given.
 
-Run one smoke test with `smoke-tests/run-desktop.sh`, not `bun run test:smoke`: `bun run` adds extra arguments to the end of the script, after the baseline capture.
+Run one smoke test with `smk`, not `bun run test:smoke`: `bun run` adds extra arguments to the end of the script, after the baseline capture.
 
 ### Changed tests
 

@@ -1,6 +1,6 @@
 # lib/windows.sh
 
-The Windows platform library of Graft's smoke tests, run under Git Bash. `run.sh` sources it when the platform is `windows`, and `common.sh` calls its functions to put the app in place, start it and stop it. The app opens a normal window on the session's desktop.
+The Windows platform library of Graft's smoke tests, run under Git Bash. `setup.sh` and `common.sh` source it when the platform is `windows`, `setup.sh` calls it to put the app in place and `common.sh` to start and stop it. The app opens a normal window on the session's desktop.
 
 - `windows_native_path <path>`: prints the path in the form a native Windows program reads (`D:/a/...`), or the path unchanged where `cygpath` is missing.
 - `ziggy_platform_prepare <run dir>`: builds the app with `bun run build:windows` into the run directory, or takes the build in `ZIGGY_SMOKE_BUILD` when that is set, and copies it into the run directory.
@@ -14,12 +14,12 @@ The Windows platform library of Graft's smoke tests, run under Git Bash. `run.sh
 
 ## How it is invoked
 
-`run.sh` sources it:
+`setup.sh` and `common.sh` source it:
 
 ```bash
-source "smoke-tests/lib/windows.sh"
+source "$ZIGGY_SMOKE_DIR/lib/$ZIGGY_SMOKE_PLATFORM.sh"
 ```
 
 ## Arguments
 
-It takes no arguments. It reads `ZIGGY_SMOKE_APP_DIR`, `ZIGGY_SMOKE_RUN_DIR` and `ZIGGY_SMOKE_BUILD` from the environment `run.sh` sets, and `ZIGGY_REMOTE_CONTROL`, `ZIGGY_THEME` and `ZIGGY_APP_PATH` from `common.sh` and the smoke test.
+It takes no arguments. It reads `ZIGGY_SMOKE_APP_DIR`, `ZIGGY_SMOKE_RUN_DIR` and `ZIGGY_SMOKE_BUILD` from the environment `smoker-environment.sh` sets, and `ZIGGY_REMOTE_CONTROL`, `ZIGGY_THEME` and `ZIGGY_APP_PATH` from `common.sh` and the smoke test.

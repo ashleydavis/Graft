@@ -1,0 +1,10 @@
+# The settings of Graft's smoke test suite, which `smk` reads. See README.md.
+
+# How many tests run at once. SMK_LANES or --lanes changes it for one run.
+lanes = 8
+
+# Seconds one test may run before smk stops it as stuck.
+timeout_seconds = 600
+
+# Seconds setup.sh may take. It compiles the whole app, which is slow on a CI runner with no build cache.
+setup_timeout_seconds = 1800

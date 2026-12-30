@@ -99,9 +99,14 @@ jobs:
       # The output is kept in a file as well, so the failing test can still be read when the job's own
       # log is not: runs 45790519666 and 45815238631 failed the smoke tests here, then lost
       # communication with the server during the cache save, and neither job's log exists.
+      #
+      # One lane, because every app opens on the runner's one desktop, where tests running at once would share its clipboard
+      # and its focus.
       - name: Run the smoke tests
         timeout-minutes: 45
         shell: bash
+        env:
+          SMK_LANES: 1
         run: |
           set -o pipefail
           bun run test:smoke 2>&1 | tee smoke-tests.log

@@ -6,12 +6,12 @@ It waits for the welcome page Graft starts on, opens the repo there and opens th
 
 ## How it is invoked
 
-`smoke-tests/run.sh` runs it with every other smoke test, through `bun run test:smoke`. To run it alone:
+`smk` runs it with every other smoke test, through `bun run test:smoke`. To run it alone:
 
 ```bash
-bash smoke-tests/run-desktop.sh commit-keys
+smk commit-keys
 ```
 
 ## Arguments
 
-It takes no arguments. `run.sh` gives it the platform, the remote control server and its own temporary directory through the environment, which `../lib/common.sh` reads.
+It takes no arguments. `../lib/common.sh` gives it the platform and its own directory, from the environment `smk` sets, and starts its remote control server.
