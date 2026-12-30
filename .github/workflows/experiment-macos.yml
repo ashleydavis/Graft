@@ -1,0 +1,45 @@
+# Root cause experiment for search-changed-files in Release macOS arm64. Builds once, then runs the test with and without a wait for the commit.
+name: Experiment macOS
+on:
+  push:
+    branches: [tmp-root-cause-windows-macos-perf]
+    paths: [".github/workflows/experiment-macos.yml"]
+jobs:
+  search-changed-files:
+    timeout-minutes: 45
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: zig jq
+      - run: bun install
+      - name: Build
+        shell: bash
+        run: |
+          export TMPDIR="$(cd "$TMPDIR" && pwd -P)"
+          bash smoke-tests/run.sh macos no-such-scenario || true
+          built="$(ls -d "$TMPDIR"/ziggy-tests/graft-run-*/build | head -1)"
+          test -d "$built"
+          echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
+          echo "TMPDIR=$TMPDIR" >> "$GITHUB_ENV"
+          echo "REAL_GIT=$(command -v git)" >> "$GITHUB_ENV"
+      - name: Cause present, slow git log, no wait for the commit
+        if: always()
+        shell: bash
+        run: bash root-cause/repeat-search-changed-files.sh present 3 "$PWD/root-cause/slow-git:$PATH"
+      - name: Cause removed, slow git log, the test waits for the commit
+        if: always()
+        shell: bash
+        run: EXPERIMENT_WAIT_FOR_COMMIT=1 bash root-cause/repeat-search-changed-files.sh removed 3 "$PWD/root-cause/slow-git:$PATH"
+      - name: Cause present, the runner's own git, no wait for the commit
+        if: always()
+        shell: bash
+        run: bash root-cause/repeat-search-changed-files.sh present-natural 40 ""
+      - name: Cause removed, the runner's own git, the test waits for the commit
+        if: always()
+        shell: bash
+        run: EXPERIMENT_WAIT_FOR_COMMIT=1 bash root-cause/repeat-search-changed-files.sh removed-natural 40 ""
