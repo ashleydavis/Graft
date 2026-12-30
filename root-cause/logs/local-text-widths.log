@@ -1,0 +1,12 @@
+FreeType 2.13.2
+  no hinting                        repo=30  Commits=61  3c4f50f=50
+  light                             repo=30  Commits=60  3c4f50f=50
+  normal                            repo=30  Commits=60  3c4f50f=50
+  normal, automatic hinter forced   repo=31  Commits=63  3c4f50f=53
+  normal, automatic hinter off      repo=30  Commits=60  3c4f50f=50
+FreeType 2.14.2
+  no hinting                        repo=30  Commits=61  3c4f50f=50
+  light                             repo=30  Commits=60  3c4f50f=50
+  normal                            repo=31  Commits=63  3c4f50f=53
+  normal, automatic hinter forced   repo=31  Commits=63  3c4f50f=53
+  normal, automatic hinter off      repo=30  Commits=60  3c4f50f=50

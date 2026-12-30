@@ -1,0 +1,156 @@
+home-directory-made	Set up job	﻿2026-12-30T07:05:43.9448696Z Current runner version: '2.338.2'
+home-directory-made	Set up job	2026-12-30T07:05:43.9637382Z ##[group]Runner Image Provisioner
+home-directory-made	Set up job	2026-12-30T07:05:43.9637896Z Hosted Compute Agent
+home-directory-made	Set up job	2026-12-30T07:05:43.9638197Z Version: 20261207.648
+home-directory-made	Set up job	2026-12-30T07:05:43.9638532Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+home-directory-made	Set up job	2026-12-30T07:05:43.9638910Z Build Date: 2026-12-07T12:11:09Z
+home-directory-made	Set up job	2026-12-30T07:05:43.9639255Z Worker ID: {16c58914-b240-441e-b99f-1bfe00a36f8c}
+home-directory-made	Set up job	2026-12-30T07:05:43.9639626Z Region: westus2
+home-directory-made	Set up job	2026-12-30T07:05:43.9639907Z Cloud: Azure
+home-directory-made	Set up job	2026-12-30T07:05:43.9640183Z ##[endgroup]
+home-directory-made	Set up job	2026-12-30T07:05:43.9641154Z ##[group]Operating System
+home-directory-made	Set up job	2026-12-30T07:05:43.9641473Z Microsoft Windows Server 2025
+home-directory-made	Set up job	2026-12-30T07:05:43.9641823Z 10.0.26100
+home-directory-made	Set up job	2026-12-30T07:05:43.9642089Z Datacenter
+home-directory-made	Set up job	2026-12-30T07:05:43.9642360Z ##[endgroup]
+home-directory-made	Set up job	2026-12-30T07:05:43.9642642Z ##[group]Runner Image
+home-directory-made	Set up job	2026-12-30T07:05:43.9642942Z Image: windows-2025-vs2026
+home-directory-made	Set up job	2026-12-30T07:05:43.9643423Z Version: 20261213.340.1
+home-directory-made	Set up job	2026-12-30T07:05:43.9644077Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+home-directory-made	Set up job	2026-12-30T07:05:43.9645168Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+home-directory-made	Set up job	2026-12-30T07:05:43.9645678Z ##[endgroup]
+home-directory-made	Set up job	2026-12-30T07:05:43.9646319Z ##[group]GITHUB_TOKEN Permissions
+home-directory-made	Set up job	2026-12-30T07:05:43.9647468Z Contents: read
+home-directory-made	Set up job	2026-12-30T07:05:43.9647780Z Metadata: read
+home-directory-made	Set up job	2026-12-30T07:05:43.9648066Z Packages: read
+home-directory-made	Set up job	2026-12-30T07:05:43.9648370Z ##[endgroup]
+home-directory-made	Set up job	2026-12-30T07:05:43.9649691Z Secret source: Actions
+home-directory-made	Set up job	2026-12-30T07:05:43.9650131Z Cache mode: write
+home-directory-made	Set up job	2026-12-30T07:05:43.9650517Z Prepare workflow directory
+home-directory-made	Set up job	2026-12-30T07:05:44.0340188Z Prepare all required actions
+home-directory-made	Set up job	2026-12-30T07:05:44.0478479Z Complete job name: home-directory-made
+home-directory-made	Use the MSYS2 runtime for the smoke tests	﻿2026-12-30T07:05:44.4562482Z ##[group]Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+home-directory-made	Use the MSYS2 runtime for the smoke tests	2026-12-30T07:05:44.4563119Z ^[[36;1mecho "C:/msys64/usr/bin" >> "$GITHUB_PATH"^[[0m
+home-directory-made	Use the MSYS2 runtime for the smoke tests	2026-12-30T07:05:44.4625658Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+home-directory-made	Use the MSYS2 runtime for the smoke tests	2026-12-30T07:05:44.4626393Z ##[endgroup]
+home-directory-made	Make the home directory	﻿2026-12-30T07:05:45.0946698Z ##[group]Run mkdir -p "$HOME"
+home-directory-made	Make the home directory	2026-12-30T07:05:45.0947203Z ^[[36;1mmkdir -p "$HOME"^[[0m
+home-directory-made	Make the home directory	2026-12-30T07:05:45.1328208Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+home-directory-made	Make the home directory	2026-12-30T07:05:45.1328687Z ##[endgroup]
+home-directory-made	Give git a name and email for the smoke tests	﻿2026-12-30T07:05:45.8321102Z ##[group]Run git config --global user.name "Graft CI"
+home-directory-made	Give git a name and email for the smoke tests	2026-12-30T07:05:45.8322197Z ^[[36;1mgit config --global user.name "Graft CI"^[[0m
+home-directory-made	Give git a name and email for the smoke tests	2026-12-30T07:05:45.8323222Z ^[[36;1mgit config --global user.email "graft-ci@example.com"^[[0m
+home-directory-made	Give git a name and email for the smoke tests	2026-12-30T07:05:45.8324436Z ^[[36;1mecho "HOME=$HOME name=$(git config --global user.name)"^[[0m
+home-directory-made	Give git a name and email for the smoke tests	2026-12-30T07:05:45.8395103Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+home-directory-made	Give git a name and email for the smoke tests	2026-12-30T07:05:45.8396063Z ##[endgroup]
+home-directory-made	Give git a name and email for the smoke tests	2026-12-30T07:05:46.2979603Z HOME=/home/runneradmin name=Graft CI
+home-directory-made	Complete job	﻿2026-12-30T07:05:46.3558800Z Cleaning up orphan processes
+git-for-windows-bash	Set up job	﻿2026-12-30T07:05:43.1941974Z Current runner version: '2.338.2'
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1992753Z ##[group]Runner Image Provisioner
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1993716Z Hosted Compute Agent
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1994260Z Version: 20261207.648
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1994829Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1995945Z Build Date: 2026-12-07T12:11:09Z
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1996608Z Worker ID: {29f893a6-bd8c-4b3c-8bd7-0bbc3ad57651}
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1997649Z Region: centralus
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1998192Z Cloud: Azure
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.1998673Z ##[endgroup]
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2000012Z ##[group]Operating System
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2000619Z Microsoft Windows Server 2025
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2001223Z 10.0.26100
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2001717Z Datacenter
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2002186Z ##[endgroup]
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2002677Z ##[group]Runner Image
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2003236Z Image: windows-2025-vs2026
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2003796Z Version: 20261213.340.1
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2005250Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2007435Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2008393Z ##[endgroup]
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2009584Z ##[group]GITHUB_TOKEN Permissions
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2011949Z Contents: read
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2012483Z Metadata: read
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2013067Z Packages: read
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2013637Z ##[endgroup]
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2015775Z Secret source: Actions
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2016618Z Cache mode: write
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2017256Z Prepare workflow directory
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2331149Z Prepare all required actions
+git-for-windows-bash	Set up job	2026-12-30T07:05:43.2414674Z Complete job name: git-for-windows-bash
+git-for-windows-bash	Give git a name and email for the smoke tests	﻿2026-12-30T07:05:43.4045512Z ##[group]Run echo "bash=$(cygpath -w "$(command -v bash)") HOME=$HOME"
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.4046627Z ^[[36;1mecho "bash=$(cygpath -w "$(command -v bash)") HOME=$HOME"^[[0m
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.4047358Z ^[[36;1mls -ld "$HOME"^[[0m
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.4047830Z ^[[36;1mgit config --global user.name "Graft CI"^[[0m
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.4048414Z ^[[36;1mgit config --global user.email "graft-ci@example.com"^[[0m
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.4049088Z ^[[36;1mecho "name=$(git config --global user.name)"^[[0m
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.4067186Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.4068062Z ##[endgroup]
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:43.9739253Z bash=C:\Program Files\Git\usr\bin\bash.exe HOME=/c/Users/runneradmin
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:44.0705336Z drwxr-xr-x 1 runneradmin 197121 0 Dec 30 07:04 /c/Users/runneradmin
+git-for-windows-bash	Give git a name and email for the smoke tests	2026-12-30T07:05:44.5069477Z name=Graft CI
+git-for-windows-bash	Complete job	﻿2026-12-30T07:05:44.5259645Z Cleaning up orphan processes
+cause-present	Set up job	﻿2026-12-30T07:05:43.3634560Z Current runner version: '2.338.2'
+cause-present	Set up job	2026-12-30T07:05:43.3689041Z ##[group]Runner Image Provisioner
+cause-present	Set up job	2026-12-30T07:05:43.3689951Z Hosted Compute Agent
+cause-present	Set up job	2026-12-30T07:05:43.3690510Z Version: 20261207.648
+cause-present	Set up job	2026-12-30T07:05:43.3691110Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+cause-present	Set up job	2026-12-30T07:05:43.3691820Z Build Date: 2026-12-07T12:11:09Z
+cause-present	Set up job	2026-12-30T07:05:43.3692501Z Worker ID: {8e82fae3-c331-45e4-b664-2585528f2547}
+cause-present	Set up job	2026-12-30T07:05:43.3693195Z Region: centralus
+cause-present	Set up job	2026-12-30T07:05:43.3693711Z Cloud: Azure
+cause-present	Set up job	2026-12-30T07:05:43.3694221Z ##[endgroup]
+cause-present	Set up job	2026-12-30T07:05:43.3695579Z ##[group]Operating System
+cause-present	Set up job	2026-12-30T07:05:43.3696178Z Microsoft Windows Server 2025
+cause-present	Set up job	2026-12-30T07:05:43.3697337Z 10.0.26100
+cause-present	Set up job	2026-12-30T07:05:43.3697847Z Datacenter
+cause-present	Set up job	2026-12-30T07:05:43.3698340Z ##[endgroup]
+cause-present	Set up job	2026-12-30T07:05:43.3698881Z ##[group]Runner Image
+cause-present	Set up job	2026-12-30T07:05:43.3699482Z Image: windows-2025-vs2026
+cause-present	Set up job	2026-12-30T07:05:43.3700082Z Version: 20261213.340.1
+cause-present	Set up job	2026-12-30T07:05:43.3701262Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+cause-present	Set up job	2026-12-30T07:05:43.3703703Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+cause-present	Set up job	2026-12-30T07:05:43.3704687Z ##[endgroup]
+cause-present	Set up job	2026-12-30T07:05:43.3706136Z ##[group]GITHUB_TOKEN Permissions
+cause-present	Set up job	2026-12-30T07:05:43.3709860Z Contents: read
+cause-present	Set up job	2026-12-30T07:05:43.3710802Z Metadata: read
+cause-present	Set up job	2026-12-30T07:05:43.3711545Z Packages: read
+cause-present	Set up job	2026-12-30T07:05:43.3712336Z ##[endgroup]
+cause-present	Set up job	2026-12-30T07:05:43.3715201Z Secret source: Actions
+cause-present	Set up job	2026-12-30T07:05:43.3716907Z Cache mode: write
+cause-present	Set up job	2026-12-30T07:05:43.3717878Z Prepare workflow directory
+cause-present	Set up job	2026-12-30T07:05:43.4079103Z Prepare all required actions
+cause-present	Set up job	2026-12-30T07:05:43.4205397Z Complete job name: cause-present
+cause-present	Use the MSYS2 runtime for the smoke tests	﻿2026-12-30T07:05:43.5902749Z ##[group]Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+cause-present	Use the MSYS2 runtime for the smoke tests	2026-12-30T07:05:43.5904167Z ^[[36;1mecho "C:/msys64/usr/bin" >> "$GITHUB_PATH"^[[0m
+cause-present	Use the MSYS2 runtime for the smoke tests	2026-12-30T07:05:43.5928749Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+cause-present	Use the MSYS2 runtime for the smoke tests	2026-12-30T07:05:43.5930242Z ##[endgroup]
+cause-present	Show the shell, git and home directory	﻿2026-12-30T07:05:44.1114027Z ##[group]Run echo "bash=$(cygpath -w "$(command -v bash)") git=$(cygpath -w "$(command -v git)") HOME=$HOME ($(cygpath -w "$HOME")) USERPROFILE=$USERPROFILE"
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.1116344Z ^[[36;1mecho "bash=$(cygpath -w "$(command -v bash)") git=$(cygpath -w "$(command -v git)") HOME=$HOME ($(cygpath -w "$HOME")) USERPROFILE=$USERPROFILE"^[[0m
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.1117713Z ^[[36;1mls -la /home || true^[[0m
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.1118392Z ^[[36;1mls -ld "$HOME" || true^[[0m
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.1119154Z ^[[36;1mgrep -v '^#' /etc/nsswitch.conf || true^[[0m
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.1422813Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.1423836Z ##[endgroup]
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.7715150Z bash=C:\msys64\usr\bin\bash.exe git=C:\Program Files\Git\bin\git.exe HOME=/home/runneradmin (C:\msys64\home\runneradmin) USERPROFILE=C:\Users\runneradmin
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.8541755Z total 8
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.8543237Z drwxr-xr-x 1 runneradmin None 0 Dec 14 00:13 .
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.8545161Z drwxr-xr-x 1 runneradmin None 0 Dec 14 00:13 ..
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.8547218Z drwxr-xr-x 1 runneradmin None 0 Dec 14 00:13 packer
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.8703439Z ls: cannot access '/home/runneradmin': No such file or directory
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9661232Z 
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9662605Z passwd: files db
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9665207Z group: files db
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9666634Z 
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9667272Z db_enum: cache builtin
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9668493Z 
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9671207Z db_home: cygwin desc
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9672796Z db_shell: cygwin desc
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9674156Z db_gecos: cygwin desc
+cause-present	Show the shell, git and home directory	2026-12-30T07:05:44.9677903Z 
+cause-present	Give git a name and email for the smoke tests	﻿2026-12-30T07:05:44.9955540Z ##[group]Run git config --global user.name "Graft CI"
+cause-present	Give git a name and email for the smoke tests	2026-12-30T07:05:44.9957405Z ^[[36;1mgit config --global user.name "Graft CI"^[[0m
+cause-present	Give git a name and email for the smoke tests	2026-12-30T07:05:44.9959064Z ^[[36;1mgit config --global user.email "graft-ci@example.com"^[[0m
+cause-present	Give git a name and email for the smoke tests	2026-12-30T07:05:44.9966441Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+cause-present	Give git a name and email for the smoke tests	2026-12-30T07:05:44.9968073Z ##[endgroup]
+cause-present	Give git a name and email for the smoke tests	2026-12-30T07:05:45.4299129Z error: could not lock config file C:/msys64/home/runneradmin/.gitconfig: No such file or directory
+cause-present	Give git a name and email for the smoke tests	2026-12-30T07:05:45.4376694Z ##[error]Process completed with exit code 255.
+cause-present	Complete job	﻿2026-12-30T07:05:45.4523792Z Cleaning up orphan processes

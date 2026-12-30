@@ -1,0 +1,29 @@
+LD_LIBRARY_PATH=~/projects/git-client/playbook/project/worktrees/tmp-root-cause-release-smoke-tests/tmp/libraries/libfreetype6_2.14.2+dfsg-1ubuntu0.2_amd64/usr/lib/x86_64-linux-gnu
+	libharfbuzz.so.0 => /lib/x86_64-linux-gnu/libharfbuzz.so.0 (0x00007e3592d8c000)
+	libfreetype.so.6 => ~/projects/git-client/playbook/project/worktrees/tmp-root-cause-release-smoke-tests/tmp/libraries/libfreetype6_2.14.2+dfsg-1ubuntu0.2_amd64/usr/lib/x86_64-linux-gnu/libfreetype.so.6 (0x00007e3592b45000)
+Building the template for linux...
+--- breadcrumb-collapse
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-collapse-UqJKv4/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+TRAIL MEASUREMENTS (900x773):
+{"atMs":219,"steps":[["Welcome",70.640625,"16px","600"]],"stepCount":1,"separatorWidthPx":0,"neededPx":70.640625,"roomPx":611,"innerWidth":900,"devicePixelRatio":1,"partBounds":{"top-bar":[0,900],"left-sidebar-toggle":[8,26],"top-bar-name":[42,49.734375],"top-bar-trail":[107.734375,326.265625],"breadcrumb-trail":[124.734375,309.265625],"top-bar-middle":[450,0],"shortcuts-button":[760.5,26],"right-sidebar-toggle":[866,26]},"middleButtons":[],"loadedFonts":["Mona Sans 400 loaded U+0-ff, U+13","Mona Sans 500 error U+0-ff, U+13","Mona Sans 600 error U+0-ff, U+13"]}
+{"atMs":1321,"steps":[["repo",30.890625,"14px","400"],["Repo explorer",108.6875,"16px","600"],["Repo details",85.078125,"14px","500"]],"stepCount":3,"separatorWidthPx":31,"neededPx":286.65625,"roomPx":552,"innerWidth":900,"devicePixelRatio":1,"partBounds":{"top-bar":[0,900],"left-sidebar-toggle":[8,26],"top-bar-name":[42,52.921875],"top-bar-trail":[110.921875,295.078125],"breadcrumb-trail":[127.921875,278.078125],"top-bar-middle":[422,56],"shortcuts-button":[760.5,26],"right-sidebar-toggle":[866,26]},"middleButtons":[["",26],["",26]],"loadedFonts":["Mona Sans 400 loaded U+0-ff, U+13","Mona Sans 500 loaded U+0-ff, U+13","Mona Sans 600 loaded U+0-ff, U+13"]}
+{"atMs":1477,"steps":[["repo",30.890625,"14px","400"],["Repo explorer",108.6875,"16px","600"],["Repo details",85.046875,"14px","400"],["Commits",63.015625,"14px","500"]],"stepCount":4,"separatorWidthPx":31,"neededPx":380.640625,"roomPx":552,"innerWidth":900,"devicePixelRatio":1,"partBounds":{"top-bar":[0,900],"left-sidebar-toggle":[8,26],"top-bar-name":[42,52.921875],"top-bar-trail":[110.921875,295.078125],"breadcrumb-trail":[127.921875,278.078125],"top-bar-middle":[422,56],"shortcuts-button":[760.5,26],"right-sidebar-toggle":[866,26]},"middleButtons":[["",26],["",26]],"loadedFonts":["Mona Sans 400 loaded U+0-ff, U+13","Mona Sans 500 loaded U+0-ff, U+13","Mona Sans 600 loaded U+0-ff, U+13","Monaspace Neon 400 loaded U+0-10FFFF","Monaspace Neon 600 loaded U+0-10FFFF"]}
+{"atMs":1629,"steps":[["repo",30.890625,"14px","400"],["Repo explorer",108.6875,"16px","600"],["Repo details",85.046875,"14px","400"],["Commits",63.015625,"14px","400"],["3c4f50f",55.265625,"14px","500"]],"stepCount":5,"separatorWidthPx":31,"neededPx":466.90625,"roomPx":552,"innerWidth":900,"devicePixelRatio":1,"partBounds":{"top-bar":[0,900],"left-sidebar-toggle":[8,26],"top-bar-name":[42,52.921875],"top-bar-trail":[110.921875,295.078125],"breadcrumb-trail":[127.921875,278.078125],"top-bar-middle":[422,56],"shortcuts-button":[760.5,26],"right-sidebar-toggle":[866,26]},"middleButtons":[["",26],["",26]],"loadedFonts":["Mona Sans 400 loaded U+0-ff, U+13","Mona Sans 500 loaded U+0-ff, U+13","Mona Sans 600 loaded U+0-ff, U+13","Monaspace Neon 400 loaded U+0-10FFFF","Monaspace Neon 600 loaded U+0-10FFFF"]}
+{"atMs":1731,"steps":[["repo",30.890625,"14px","400"],["Repo explorer",108.6875,"16px","600"],["Repo details",85.046875,"14px","400"],["Commits",63.015625,"14px","400"],["3c4f50f",53.234375,"14px","400"],["notes.txt",61.671875,"14px","500"]],"stepCount":6,"separatorWidthPx":31,"neededPx":557.546875,"roomPx":552,"innerWidth":900,"devicePixelRatio":1,"partBounds":{"top-bar":[0,900],"left-sidebar-toggle":[8,26],"top-bar-name":[42,52.921875],"top-bar-trail":[110.921875,295.078125],"breadcrumb-trail":[127.921875,278.078125],"top-bar-middle":[422,56],"shortcuts-button":[760.5,26],"right-sidebar-toggle":[866,26]},"middleButtons":[["",26],["",26]],"loadedFonts":["Mona Sans 400 loaded U+0-ff, U+13","Mona Sans 500 loaded U+0-ff, U+13","Mona Sans 600 loaded U+0-ff, U+13","Monaspace Neon 400 loaded U+0-10FFFF","Monaspace Neon 600 loaded U+0-10FFFF"]}
+
+FAILED: the page still showed breadcrumb-collapsed. The last answer was: {"ok":true}
+FAILED: breadcrumb-collapse (exit 1). Its files are in /tmp/ziggy-tests/graft-breadcrumb-collapse-UqJKv4
+--- the end of app.log:
+SPLASH-EVENT started 1798614681014
+SPLASH-EVENT app-started 1798614681096
+The state file /tmp/ziggy-tests/graft-breadcrumb-collapse-UqJKv4/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798614681189
+SPLASH-EVENT frontend-ready-received 1798614681408
+SPLASH-EVENT app-web-view-visible 1798614681409
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:36531, the script on 127.0.0.1:46691.
+Passed 0, failed 1.
+Failed: breadcrumb-collapse
