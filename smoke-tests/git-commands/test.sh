@@ -75,7 +75,7 @@ check_durations() {
 run_shown_commands() {
     local directory_command
     directory_command="$(text_of git-commands-directory)"
-    [ "$directory_command" = "cd $repo" ] || fail "the sidebar showed \"$directory_command\", not \"cd $repo\""
+    [ "$(normalize_path "$directory_command")" = "cd $repo" ] || fail "the sidebar showed \"$directory_command\", not \"cd $repo\""
     local index=0
     local command
     local output
@@ -134,7 +134,7 @@ open_repo_with_button "$repo"
 wait_for_texts_in_any_order git-command-0-text "$tags_command" git-command-1-text "$branches_command" 30
 wait_for_text git-command-2-text "git rev-parse --show-toplevel" 30
 wait_for_missing_element git-command-3 30
-wait_for_text git-commands-directory "cd $repo" 30
+wait_for_path git-commands-directory "cd $repo" 30
 run_shown_commands
 
 # Right makes the commit pane active once the Commits link has opened it.
@@ -142,7 +142,7 @@ open_commit_pane
 press_key Right
 wait_for_text git-command-0-text "git log --no-show-signature --max-count=50 --branches --remotes HEAD --" 30
 wait_for_missing_element git-command-1 30
-wait_for_text git-commands-directory "cd $repo" 30
+wait_for_path git-commands-directory "cd $repo" 30
 run_shown_commands
 
 # A click on a commit leaves the commit pane active, so the sidebar keeps listing its git log.

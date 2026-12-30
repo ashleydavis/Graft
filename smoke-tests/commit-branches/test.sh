@@ -83,7 +83,7 @@ click right-sidebar-toggle
 press_key Right
 wait_for_text git-command-0-text "$SHOWN_LOG_COMMAND" 30
 directory_command="$(text_of git-commands-directory)"
-[ "$directory_command" = "cd $repo" ] || fail "the sidebar showed \"$directory_command\", not \"cd $repo\""
+[ "$(normalize_path "$directory_command")" = "cd $repo" ] || fail "the sidebar showed \"$directory_command\", not \"cd $repo\""
 shown_command="$(text_of git-command-0-text)"
 # The hash format goes before the command's closing `--`, after which git reads paths.
 hash_command="${shown_command% --} --format=%H --"

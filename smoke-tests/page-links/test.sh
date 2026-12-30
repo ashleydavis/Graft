@@ -43,7 +43,7 @@ start_app_on_start_page
 open_repo_with_button "$repo"
 open_sidebar_page repo-explorer
 wait_for_text breadcrumb-page "Repo explorer" 30
-wait_for_text repo-details-path "$repo" 30
+wait_for_path repo-details-path "$repo" 30
 check_no_redundant_page_text
 open_sidebar_page about
 wait_for_text about-heading "About Graft" 30

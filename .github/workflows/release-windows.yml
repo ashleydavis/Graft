@@ -87,6 +87,13 @@ jobs:
         shell: bash
         run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
 
+      # The smoke tests make annotated tags, which git refuses to do without a name and email, and the runner has neither.
+      - name: Give git a name and email for the smoke tests
+        shell: bash
+        run: |
+          git config --global user.name "Graft CI"
+          git config --global user.email "graft-ci@example.com"
+
       # A step that hits its own timeout fails normally and keeps its log, so a hang shows up in the log.
       #
       # The output is kept in a file as well, so the failing test can still be read when the job's own

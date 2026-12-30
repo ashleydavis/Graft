@@ -76,10 +76,16 @@ jobs:
             ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
 
       # A step that hits its own timeout fails normally and keeps its log, so a hang shows up in the log.
+      #
+      # The runner's TMPDIR is behind the symbolic link /var and ends with a slash. Graft shows the path git prints, with links
+      # followed, so the tests get the real path and the paths they expect match.
       - name: Run the smoke tests
         timeout-minutes: 45
         shell: bash
-        run: bun run test:smoke
+        run: |
+          TMPDIR="$(cd "$TMPDIR" && pwd -P)"
+          export TMPDIR
+          bun run test:smoke
 
       # Saved under this platform's own key so package-release, which builds the same release app, finds the Zig part already
       # built. Always, so a job that fails part way still leaves what it compiled.

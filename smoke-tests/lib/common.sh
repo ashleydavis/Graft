@@ -423,6 +423,45 @@ wait_for_text() {
 }
 
 #
+# Prints the path, or the cd command holding one, in one form on every platform, so a path a test
+# made can be compared with the one Graft shows. On Windows Graft writes `\` between the parts of a
+# path and quotes it in a cd command, where the tests write `/` and no quotes, so there each `\`
+# becomes `/` and the quotes are dropped. Other platforms' paths are printed as they are.
+# Usage: normalize_path <text>
+#
+normalize_path() {
+    local text="$1"
+    if [ "$ZIGGY_SMOKE_PLATFORM" = "windows" ]; then
+        text="${text//\\//}"
+        text="${text//\'/}"
+    fi
+    printf '%s\n' "$text"
+}
+
+#
+# Waits until the text of the element contains the path, or the cd command holding one, with both
+# put through normalize_path, and fails with what it did show when it never does.
+# Usage: wait_for_path <data-id> <path> <seconds>
+#
+wait_for_path() {
+    local wanted
+    wanted="$(normalize_path "$2")"
+    local waited=0
+    local shown=""
+    while [ "$waited" -lt "$3" ]; do
+        shown="$(normalize_path "$(text_of_if_present "$1")")"
+        case "$shown" in
+            *"$wanted"*)
+                return 0
+                ;;
+        esac
+        sleep 1
+        waited=$((waited + 1))
+    done
+    fail "$1 never showed the path \"$wanted\". It showed: $shown"
+}
+
+#
 # Waits until the two elements show the two texts, one text each in either order, and fails with
 # what they showed when they never do. The app can run two things at the same time, such as the
 # branches and the tags commands a pane queues when a repo opens, and it lists them in the order

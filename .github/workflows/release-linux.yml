@@ -81,6 +81,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-graft-zig-build-
 
+      # The smoke tests make annotated tags, which git refuses to do without a name and email, and the runner has neither.
+      - name: Give git a name and email for the smoke tests
+        shell: bash
+        run: |
+          git config --global user.name "Graft CI"
+          git config --global user.email "graft-ci@example.com"
+
       # A step that hits its own timeout fails normally and keeps its log, so a hang shows up in the log.
       - name: Run the smoke tests
         timeout-minutes: 45

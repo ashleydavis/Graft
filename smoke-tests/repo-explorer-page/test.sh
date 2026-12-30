@@ -23,7 +23,7 @@ start_app_on_start_page
 open_repo_with_button "$repo"
 wait_for_text repo-details-heading "Repo" 30
 wait_for_text repo-details-name "repo" 30
-wait_for_text repo-details-path "$repo" 30
+wait_for_path repo-details-path "$repo" 30
 wait_for_text repo-details-commits "Commits" 30
 wait_for_missing_element commit-pane 5
 
