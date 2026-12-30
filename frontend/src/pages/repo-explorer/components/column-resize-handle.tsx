@@ -1,6 +1,7 @@
 //
-// The strip at the right edge of one of a table's header cells, which a drag or the Left and Right
-// keys move to make the column narrower or wider, as the repo explorer's panes are resized.
+// The strip in the gap after one of a table's columns, as tall as the table, which a drag or the
+// Left and Right keys move to make the column narrower or wider, as the repo explorer's panes are
+// resized.
 //
 
 import Tooltip from "@mui/material/Tooltip";
@@ -37,27 +38,31 @@ interface IDragStart {
 }
 
 //
-// Reads the width on screen of the header cell the handle sits in. The handle is placed inside the
-// cell at its right edge, so the cell is the column's width. A handle in no cell is a fault in the
-// table that renders it, so it throws rather than return a width that would jump the column to its
-// limit.
+// Reads the width on screen of the column's cell the handle sits in. The table lays that cell out
+// at the column's width, so the cell is as wide as the column. A handle in no cell is a fault in
+// the table that renders it, so it throws rather than return a width that would jump the column to
+// its limit.
 //
 export function resizedColumnWidthPx(handle: HTMLElement): number {
-    const headerCell = handle.parentElement;
-    if (!headerCell) {
-        throw new Error("A column resize handle was rendered outside a header cell, so there is no column width to read. Render the handle inside the header cell of its column.");
+    const columnCell = handle.parentElement;
+    if (!columnCell) {
+        throw new Error("A column resize handle was rendered outside a column cell, so there is no column width to read. Render the handle inside the cell of its column.");
     }
-    return headerCell.getBoundingClientRect().width;
+    return columnCell.getBoundingClientRect().width;
 }
 
 //
-// Draws the handle as a strip down the right edge of its header cell, with a line at the cell's
-// right edge that marks the border between columns: it shows all the time in the border colour, so
-// it is clear where to grab, and in the accent colour under the pointer, while dragging and while
-// the handle has the keyboard focus. Dragging moves the column's right edge with the pointer, Left
-// and Right move it a step, each inside the column's limits. It holds the pointer during a drag, so
-// the drag goes on when the pointer leaves the strip. It is a vertical separator for assistive
-// technology, with the column's limits.
+// Draws the handle as a strip that fills the gap after its column's cell from the top of the table
+// to the bottom, so it covers none of the cells' text, with a line down its middle that marks the
+// border between columns. The line shows all the time in the border colour, so it is clear where to
+// grab, and in the accent colour under the pointer, while dragging and while the handle has the
+// keyboard focus. The strip takes the pointer itself, because the layer the table draws its borders
+// in lets the pointer through to the rows. Dragging moves the column's right edge with the pointer,
+// Left and Right move it a step, each inside the column's limits. It holds the pointer during a
+// drag, so the drag goes on when the pointer leaves the strip. It is a vertical separator for
+// assistive technology, with the column's limits. Its tooltip waits half a second, as the tooltips
+// in the rows do, so it stays closed while the pointer passes over the border on its way across a
+// row.
 //
 export function ColumnResizeHandle({ label, dataId, column, onWidth }: IColumnResizeHandleProps): JSX.Element {
     const dragStart = useRef<IDragStart | undefined>(undefined);
@@ -101,6 +106,7 @@ export function ColumnResizeHandle({ label, dataId, column, onWidth }: IColumnRe
                 </span>
             )}
             placement="top"
+            enterDelay={500}
             followCursor
         >
             <div
@@ -115,9 +121,9 @@ export function ColumnResizeHandle({ label, dataId, column, onWidth }: IColumnRe
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
                 onKeyDown={onKeyDown}
-                className="group absolute right-0 top-0 bottom-0 w-[var(--space-3)] cursor-col-resize touch-none outline-none"
+                className="group pointer-events-auto absolute left-full top-0 bottom-0 w-[var(--space-3)] cursor-col-resize touch-none outline-none"
             >
-                <span aria-hidden="true" className="absolute right-0 top-0 bottom-0 w-[2px] rounded-[var(--radius-full)] bg-[var(--color-border)] transition-colors group-hover:bg-[var(--color-select-pane)] group-focus-visible:bg-[var(--color-select-pane)] group-active:bg-[var(--color-select-pane)]" />
+                <span aria-hidden="true" className="absolute left-[calc(50%-1px)] top-0 bottom-0 w-[2px] bg-[var(--color-border)] transition-colors group-hover:bg-[var(--color-select-pane)] group-focus-visible:bg-[var(--color-select-pane)] group-active:bg-[var(--color-select-pane)]" />
             </div>
         </Tooltip>
     );

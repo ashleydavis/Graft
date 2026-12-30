@@ -102,8 +102,8 @@ export interface IRefBadgesProps {
 //
 // Shows a commit's refs in the column the commit list gives it, so the commit's title before it
 // always keeps its room. The badges are measured in a hidden copy and the column shows the ones
-// that fit its measured width. A shown badge may shrink, so a first badge
-// too wide for the column on its own is cut short with an ellipsis. When some are left out it
+// that fit its measured width. A shown badge may shrink, so a first badge too wide for the column
+// on its own is cut short with an ellipsis. When some are left out it
 // shows a "…" button after them, whose tooltip shows how many, and a click on it opens a drop-down
 // under it listing every badge. The drop-down closes on Escape or a click outside it. Clicks on
 // the button and in the drop-down stop at the column, so the row's selected and open commits stay

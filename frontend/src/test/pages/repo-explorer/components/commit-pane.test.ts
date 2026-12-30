@@ -15,7 +15,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { allBranchesVisible, initialBranchVisibility } from "../../../../lib/branch-visibility";
 import { ICommit } from "../../../../lib/commits";
-import { commitTableColumns, ITableColumnChoices } from "../../../../lib/table-columns";
+import { commitTableColumns, TableColumnChoices } from "../../../../lib/table-columns";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
@@ -40,8 +40,8 @@ afterEach(() => {
 // Makes what the commit list's columns are set to with the columns named shown and every width left
 // to the column's own.
 //
-function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
-    const choices: ITableColumnChoices = {};
+function choicesWith(shownColumnIds: string[]): TableColumnChoices {
+    const choices: TableColumnChoices = {};
     for (const column of commitTableColumns) {
         choices[column.id] = {
             shown: shownColumnIds.includes(column.id),
@@ -54,7 +54,7 @@ function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
 //
 // Every column showing, so the rows show every part of a commit as the pane always could.
 //
-const allChoices: ITableColumnChoices = choicesWith(["message", "badges", "author", "date", "hash"]);
+const allChoices: TableColumnChoices = choicesWith(["message", "badges", "author", "date", "hash"]);
 
 //
 // A commit to list.
@@ -402,7 +402,7 @@ describe("CommitPane collapse", () => {
 });
 
 describe("CommitPane columns", () => {
-    test("shows or hides each column's parts in every row as the choices prop says", () => {
+    test("shows or hides each column's parts in every row as the choices prop sets", () => {
         const { container } = render(createElement(CommitPane, {
             branch: undefined,
             commits: [commit],

@@ -5,7 +5,7 @@
 //
 
 import { useEffect, useRef, useState } from "react";
-import { clampColumnWidth, columnById, columnChoice, defaultColumnChoices, ITableColumn, ITableColumnChoice, ITableColumnChoices, savedColumnShown, savedColumnWidth, TableId, tableColumnChoicesKey, tableColumnWidthKey } from "../../../lib/table-columns";
+import { clampColumnWidth, columnById, columnChoice, defaultColumnChoices, ITableColumn, ITableColumnChoice, TableColumnChoices, savedColumnShown, savedColumnWidth, TableId, tableColumnChoicesKey, tableColumnWidthKey } from "../../../lib/table-columns";
 
 //
 // What a table's columns are set to and the calls that change them, for the repo explorer page to
@@ -13,7 +13,7 @@ import { clampColumnWidth, columnById, columnChoice, defaultColumnChoices, ITabl
 //
 export interface ISavedTableColumns {
     // What every column of the table is set to, keyed by the column's id.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
     // Shows or hides one column and saves the choice in Graft's state file.
     changeShown(columnId: string, shown: boolean): void;
@@ -34,15 +34,15 @@ export interface ISavedTableColumns {
 // expect, and the column falls back to the choice it starts at.
 //
 export function useSavedTableColumns(tableId: TableId, columns: ITableColumn[]): ISavedTableColumns {
-    const [choices, setChoices] = useState<ITableColumnChoices>(() => defaultColumnChoices(columns));
-    const changedColumns = useRef<string[]>([]);
+    const [choices, setChoices] = useState<TableColumnChoices>(() => defaultColumnChoices(columns));
+    const changedColumns = useRef<Set<string>>(new Set());
 
     useEffect(() => {
         for (const column of columns) {
             const choicesKey = tableColumnChoicesKey(tableId, column.id);
             window.ziggy.getState<boolean>(choicesKey)
                 .then(value => {
-                    if (changedColumns.current.includes(column.id)) {
+                    if (changedColumns.current.has(column.id)) {
                         return;
                     }
                     setChoices(previous => ({
@@ -59,7 +59,7 @@ export function useSavedTableColumns(tableId: TableId, columns: ITableColumn[]):
             const widthKey = tableColumnWidthKey(tableId, column.id);
             window.ziggy.getState<number>(widthKey)
                 .then(value => {
-                    if (changedColumns.current.includes(column.id)) {
+                    if (changedColumns.current.has(column.id)) {
                         return;
                     }
                     setChoices(previous => ({
@@ -77,7 +77,7 @@ export function useSavedTableColumns(tableId: TableId, columns: ITableColumn[]):
     }, [tableId, columns]);
 
     function saveColumnChoice(columnId: string, choice: ITableColumnChoice): void {
-        changedColumns.current = [...changedColumns.current, columnId];
+        changedColumns.current.add(columnId);
         setChoices(previous => ({
             ...previous,
             [columnId]: choice,
@@ -111,7 +111,7 @@ export function useSavedTableColumns(tableId: TableId, columns: ITableColumn[]):
 
     function resetColumns(): void {
         for (const column of columns) {
-            changedColumns.current = [...changedColumns.current, column.id];
+            changedColumns.current.add(column.id);
             window.ziggy.setState(tableColumnChoicesKey(tableId, column.id), column.defaultShown).catch(error => {
                 console.error(`Graft could not put the ${column.label} column back to showing as it does by default in its state file at ${tableColumnChoicesKey(tableId, column.id)}: ${String(error)}. The column stays as it is until Graft closes.`);
             });

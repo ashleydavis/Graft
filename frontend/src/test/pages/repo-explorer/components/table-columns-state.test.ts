@@ -1,10 +1,10 @@
 //
 // Tests what the columns of one of Graft's tables are set to: that each column's choice and width
-// are read from Graft's state file as the table first shows, that a change to either is saved at its
-// own key path and a reset puts every column back and clears both keys, that a change made before
-// the reads end is kept, that a saved width is kept inside the column's limits and that a failed
-// read, save or reset is logged. Each test puts a fake window.ziggy whose state file holds what the
-// test gives.
+// are read from Graft's state file as the table first shows, that a change to either is saved at
+// its own key path and a reset puts every column back and clears both keys, that a change made
+// before the reads end is kept, that a saved width is kept inside the column's limits and that a
+// failed read, save or reset is logged. Each test puts a fake window.ziggy whose state file holds
+// what the test gives.
 //
 
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
@@ -28,6 +28,17 @@ interface IFakeTableZiggy extends Pick<IZiggyBridge, "getState" | "setState"> {
 }
 
 //
+// One read of the state file the hook started and the test has yet to end.
+//
+interface IPendingRead {
+    // The key path the hook read.
+    path: string;
+
+    // Ends the read with the value the state file holds at the key path.
+    endRead(value: IJsonValue | undefined): void;
+}
+
+//
 // How the fake starts: the calls that fail.
 //
 interface IFakeTableZiggyOptions {
@@ -39,15 +50,15 @@ interface IFakeTableZiggyOptions {
 }
 
 //
-// Puts the fake on window.ziggy and returns it. Its getState reads wait until the test ends them, so
-// a test can change a column before the reads end.
+// Puts the fake on window.ziggy and returns it. Its getState reads wait until the test ends them,
+// so a test can change a column before the reads end.
 //
 function installFakeTableZiggy(options: IFakeTableZiggyOptions): IFakeTableZiggy {
     //
-    // Each read the hook started, with the key path it read and the call that ends it, so a test can
-    // hand the state file's values over and every read resolves with the value at its own key.
+    // Each read the hook started, with the key path it read and the call that ends it, so a test
+    // can hand the state file's values over and every read resolves with the value at its own key.
     //
-    const pendingReads: { path: string; endRead: (value: IJsonValue | undefined) => void; }[] = [];
+    const pendingReads: IPendingRead[] = [];
     const fake: IFakeTableZiggy = {
         stateReads: [],
         stateWrites: [],
@@ -66,8 +77,8 @@ function installFakeTableZiggy(options: IFakeTableZiggyOptions): IFakeTableZiggy
                     path,
                     endRead: value => {
                         //
-                        // The caller picks TValue, so a guard cannot narrow the saved value to it. The
-                        // fake returns whatever the test gives, as the real state file does.
+                        // The caller picks TValue, so a guard cannot narrow the saved value to it.
+                        // The fake returns whatever the test gives, as the real state file does.
                         //
                         resolve(value as TValue | undefined);
                     },

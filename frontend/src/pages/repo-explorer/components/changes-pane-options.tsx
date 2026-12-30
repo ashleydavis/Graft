@@ -6,7 +6,7 @@
 import { Button, Switch } from "@mui/material";
 import { JSX } from "react";
 import { DetailTooltip } from "../../../components/tooltip";
-import { isColumnShown, ITableColumn, ITableColumnChoices } from "../../../lib/table-columns";
+import { isColumnShown, ITableColumn, TableColumnChoices } from "../../../lib/table-columns";
 
 //
 // What the column options list and what they report.
@@ -16,7 +16,7 @@ export interface IChangesPaneOptionsProps {
     columns: ITableColumn[];
 
     // What the file lists' columns are set to: which show and how wide each was dragged.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
     // Called when a column's switch is flipped, with the column's id and whether it shows.
     onChangeColumn(columnId: string, shown: boolean): void;

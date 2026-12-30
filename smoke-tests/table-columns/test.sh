@@ -3,11 +3,12 @@
 #
 # Creates a test repo of the smoke test's own with a changed file, starts the real app with remote
 # control on and checks Graft's tables draw their columns through the common table component: that
-# the commit list's header row names each column and gives it a resize handle, that pressing Right on
-# a handle makes the column the width the key reached and saves it in Graft's state file, that the
-# next run opens the column at that width, that "Reset columns" in the pane's options drop-down puts
-# the column back to the width it starts at and clears the saved width, and that it puts a column the
-# test turned on back to hidden. It does the same for the changes pane's file lists. See test.md.
+# the commit list's header row names each column, that each column's resize handle runs the full
+# height of the table and lines up with the rows, that pressing Right on a handle makes the column
+# the width the key reached and saves it in Graft's state file, that the next run opens the column
+# at that width, that "Reset columns" in the pane's options drop-down puts the column back to the
+# width it starts at and clears the saved width, and that it puts a column the test turned on back
+# to hidden. It does the same for the changes pane's file lists. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -54,6 +55,27 @@ wait_for_width() {
 #
 height_of() {
     control "{\"command\":\"bounds\",\"dataId\":\"$1\"}" | jq -r '.value | fromjson | (.bottom - .top)'
+}
+
+#
+# Prints how far one edge of the element with the data-id is from the window's left or top edge, in
+# pixels. Usage: edge_of <data-id> <left|right|top|bottom>
+#
+edge_of() {
+    control "{\"command\":\"bounds\",\"dataId\":\"$1\"}" | jq -r --arg edge "$2" '.value | fromjson | .[$edge]'
+}
+
+#
+# Checks an edge of one element is where the edge of another is.
+# Usage: check_same_edge <data-id> <other data-id> <left|right|top|bottom>
+#
+check_same_edge() {
+    local edge other_edge
+    edge="$(edge_of "$1" "$3")"
+    other_edge="$(edge_of "$2" "$3")"
+    if [ "$edge" != "$other_edge" ]; then
+        fail "the $3 edge of $1 is at $edge pixels and the $3 edge of $2 is at $other_edge pixels, which should be the same"
+    fi
 }
 
 #
@@ -106,12 +128,17 @@ start_app_on_start_page
 open_commits
 wait_for_width commit-list-header-badges 160
 
-# The header row's height now, with the columns at their starting widths and so fitting the pane.
-# The check at the end of the test compares it with the height the header row has when its columns
-# are wider than the pane. It is measured here because the commit pane is open now: the Changes
-# link opened later in the test replaces the commit pane, so the header row is gone from the page
-# by the time the test writes the wide widths.
+# The header row's height with the columns at their starting widths and so fitting the pane. The
+# check at the end of the test compares it with the height the header row has when its columns are
+# wider than the pane. It is measured here because the commit pane is open here: the Changes link
+# opened later in the test replaces the commit pane, so the header row is gone from the page by the
+# time the test writes the wide widths.
 header_height_columns_fit="$(height_of commit-list-header)"
+
+# The border after a column runs from the top of the header row to the bottom of the rows, so it can
+# be dragged from anywhere down the table.
+check_same_edge commit-list-resize-badges commit-list-header top
+check_same_edge commit-list-resize-badges commit-list-scroll bottom
 
 focus_element commit-list-resize-badges
 press_key Right
@@ -151,9 +178,9 @@ wait_for_width commit-list-header-author 80
 #
 # The changes pane's file lists draw their columns through the same component. The test turns the
 # status column on, checks both lists name it at the width it starts at, presses Right on the handle
-# in the unstaged list and checks both lists' columns are the same width and Graft's state file holds
-# it, then clicks "Reset columns" and checks the column is hidden again and its width is gone, and
-# that turning it on again shows it at the width it starts at.
+# in the unstaged list and checks both lists' columns are the same width and Graft's state file
+# holds it, then clicks "Reset columns" and checks the column is hidden again and its width is gone,
+# and that turning it on again shows it at the width it starts at.
 #
 open_changes
 click changes-config
@@ -164,6 +191,13 @@ wait_for_missing_element changes-config-menu 30
 wait_for_element changes-unstaged-header-status 30
 wait_for_width changes-unstaged-header-status 64
 wait_for_width changes-staged-header-status 64
+
+# The status letter sits under its name, though the row's stage button comes before it, and the
+# border after the column runs the full height of the list.
+check_same_edge change-unstaged-notes.txt-status changes-unstaged-header-status left
+check_same_edge change-unstaged-notes.txt-status changes-unstaged-header-status right
+check_same_edge changes-unstaged-resize-status changes-unstaged-header top
+check_same_edge changes-unstaged-resize-status changes-unstaged-scroll bottom
 
 focus_element changes-unstaged-resize-status
 press_key Right
@@ -186,13 +220,14 @@ click changes-pane-options-toggle-column-status
 press_key Escape
 wait_for_missing_element changes-config-menu 30
 wait_for_width changes-unstaged-header-status 64
+
 #
-# The header row never scrolls sideways, so it shows no scrollbar of its own. The test measured the
-# commit list's header row's height at the start of the run, when its columns fit the pane, because
-# a scrollbar of its own would grow the row by its height. It writes column widths wider than the
-# pane into Graft's state file, starts Graft again on them, checks the Badges column opens at the
-# width it was written at, and checks the header row's height has not grown since the start of the
-# run.
+# The header row follows the rows as they scroll sideways, and shows no scrollbar of its own. The
+# test measured the commit list's header row's height at the start of the run, when its columns fit
+# the pane, because a scrollbar of its own would grow the row by its height. It writes column widths
+# wider than the pane into Graft's state file, starts Graft again on them, checks the Badges column
+# opens at the width it was written at, and checks the header row's height has not grown since the
+# start of the run.
 #
 cat > "$state_file" <<'WIDE'
 {
@@ -210,3 +245,22 @@ header_height_columns_wide="$(height_of commit-list-header)"
 if [ "$header_height_columns_fit" != "$header_height_columns_wide" ]; then
     fail "the commit list's header row grew by a scrollbar when its columns are wider than the pane: $header_height_columns_fit pixels with the columns fitting the pane, $header_height_columns_wide pixels with them wider"
 fi
+
+#
+# With the columns wider than the pane, giving the focus to the last column's resize handle scrolls
+# the table sideways to it. The header row and the rows scroll with it, so the name stays over its
+# column.
+#
+newest_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the newest commit of $repo"
+hash_left_before="$(edge_of commit-list-header-hash left)"
+focus_element commit-list-resize-hash
+waited=0
+while [ "$(edge_of commit-list-header-hash left)" = "$hash_left_before" ]; do
+    if [ "$waited" -ge 300 ]; then
+        fail "the header row did not scroll sideways to the Hash column within 30 seconds"
+    fi
+    sleep 0.1
+    waited=$((waited + 1))
+done
+wait_for_left_edge_to_settle commit-list-header-hash > /dev/null
+check_same_edge "commit-hash-$newest_hash" commit-list-header-hash left

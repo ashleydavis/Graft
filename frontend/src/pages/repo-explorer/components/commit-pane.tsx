@@ -14,7 +14,7 @@ import { ICommit } from "../../../lib/commits";
 import { IDateFormatOptions } from "../../../lib/date-format";
 import { paneWidthStyle } from "../../../lib/pane-widths";
 import { isSearchApplied } from "../../../lib/search";
-import { commitTableColumns, ITableColumnChoices } from "../../../lib/table-columns";
+import { commitTableColumns, TableColumnChoices } from "../../../lib/table-columns";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { CommitList } from "./commit-list";
@@ -101,7 +101,7 @@ export interface ICommitPaneProps {
     onChangeBranchVisibility(visibility: IBranchVisibility): void;
 
     // What the commit list's columns are set to: which show and how wide each was dragged.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
     // Called when a column's switch in the options drop-down is flipped, with the column's id and
     // whether it shows.

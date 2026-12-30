@@ -1,10 +1,10 @@
 //
-// Tests the columns of Graft's tables: what each table's columns are and how they are named, the key
-// paths their choices and widths take in Graft's state file, the choices a table starts with and the
-// one a column falls back to when the state file holds no choice for it, the width a drag or a key
-// press moves a column to and where each stops, the values read back from the state file, which
-// columns show, the style each column's cells take and the fault a call for a column the table does
-// not have reports.
+// Tests the columns of Graft's tables: what each table's columns are and how they are named, the
+// key paths their choices and widths take in Graft's state file, the choices a table starts with
+// and the one a column falls back to when the state file holds no choice for it, the width a drag
+// or a key press moves a column to and where each stops, the values read back from the state file,
+// which columns show, the style each column's cells take and the fault a call for a column the
+// table does not have reports.
 //
 
 import { changesTableColumns, clampColumnWidth, columnById, columnChoice, columnStyle, columnWidthPx, commitTableColumns, defaultColumnChoice, defaultColumnChoices, draggedColumnWidth, isColumnShown, savedColumnShown, savedColumnWidth, shownColumns, steppedColumnWidth, tableColumnChoicesKey, tableColumnWidthKey } from "../../lib/table-columns";
@@ -171,7 +171,7 @@ describe("tableColumnWidthKey", () => {
 });
 
 describe("defaultColumnChoice", () => {
-    test("shows the column as its definition says and leaves its width to the column", () => {
+    test("shows the column as its definition sets and leaves its width to the column", () => {
         expect(defaultColumnChoice(authorColumn)).toEqual({
             shown: false,
             widthPx: undefined,
@@ -377,7 +377,8 @@ describe("columnStyle", () => {
         expect(columnStyle(commitTableColumns[0], {})).toEqual({
             flexGrow: 1,
             flexShrink: 1,
-            flexBasis: "0",
+            flexBasis: "auto",
+            width: "120px",
             minWidth: "120px",
         });
     });

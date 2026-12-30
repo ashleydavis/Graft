@@ -23,7 +23,7 @@ import { changeKey, changeKeyPath } from "../../../lib/repo-explorer";
 import { isSearchApplied, matchingFiles } from "../../../lib/search";
 import { TreeGuide } from "../../../lib/tree-rows";
 import { changedFileCount, IWorkingChanges, IWorkingFile } from "../../../lib/working-changes";
-import { changesTableColumns, columnById, columnStyle, isColumnShown, ITableColumnChoices, shownColumns } from "../../../lib/table-columns";
+import { changesTableColumns, columnById, columnStyle, isColumnShown, TableColumnChoices, shownColumns } from "../../../lib/table-columns";
 import { activePaneClass } from "./active-pane-style";
 import { ChangesPaneOptions } from "./changes-pane-options";
 import { DataTable } from "./data-table";
@@ -117,9 +117,9 @@ export interface IChangesPaneProps {
     onChangeView(view: FileListView): void;
 
     // What the file lists' columns are set to: which show and how wide each was dragged.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
-    // Called when a column's switch in the options drop-down is flipped, with the column's id and
+    // Called when a column's switch in the config drop-down is flipped, with the column's id and
     // whether it shows.
     onChangeColumn(columnId: string, shown: boolean): void;
 
@@ -127,7 +127,7 @@ export interface IChangesPaneProps {
     // resize handle in a list's header row.
     onResizeColumn(columnId: string, widthPx: number): void;
 
-    // Called when the user clicks "Reset columns" in the options drop-down.
+    // Called when the user clicks "Reset columns" in the config drop-down.
     onResetColumns(): void;
 }
 
@@ -280,7 +280,7 @@ export interface IChangesContentProps {
     view: FileListView;
 
     // What the file lists' columns are set to: which show and how wide each was dragged.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
     // Called with a column's id and its new width after a drag or a key press on the column's
     // resize handle in a list's header row.
@@ -357,7 +357,7 @@ export interface IChangeListProps {
     view: FileListView;
 
     // What the file lists' columns are set to: which show and how wide each was dragged.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
     // Called with a column's id and its new width after a drag or a key press on the column's
     // resize handle in the list's header row.
@@ -365,14 +365,24 @@ export interface IChangeListProps {
 }
 
 //
+// The Tailwind classes of the room a file row leaves beside its columns. At the left that is the
+// row's own inset, --space-3, the stage button's width and the gap after it. At the right it is the
+// gap, the file path menu's --space-8 and the row's inset. The table's header and borders leave the
+// same room, so they line up with the rows' cells.
+//
+export const changeColumnsInsetClasses = "pl-[calc(var(--space-3)*2+var(--icon-md)*0.85+var(--space-2))] pr-[calc(var(--space-3)*2+var(--space-8))]";
+
+//
 // Shows one list in a bordered box with a raised heading bar naming it and counting its files, then
-// a header row naming the columns that show with a resize handle at the right of each, then its
-// rows, scrolling on its own when they do not fit, or what it shows when it is empty, as the style
-// guide's Staged and Unstaged panels are drawn. Both lists draw their columns through the same
-// common table component, and take their widths from the same choices, so a column dragged in one
-// list is the same width in the other.
+// a header row naming the columns that show, with a border after each column that runs the height
+// of the list and resizes the column, then its rows, scrolling on its own when they do not fit, or
+// what it shows when it is empty, as the style guide's Staged and Unstaged panels are drawn. Both
+// lists draw their columns through the same common table component, and take their widths from the
+// same choices, so a column dragged in one list is the same width in the other. The tree has no
+// columns, so its rows scroll under the heading bar with no header row and no borders.
 //
 export function ChangeList({ repoPath, title, files, isStaged, emptyText, selectedKey, openKey, onSelectChange, onToggleStaged, view, choices, onResizeColumn }: IChangeListProps): JSX.Element {
+    const scrollRef = useRef<HTMLDivElement>(null);
     const listId = title.toLowerCase();
     const selectedPath = changeKeyPath(selectedKey, isStaged);
     const openPath = changeKeyPath(openKey, isStaged);
@@ -429,10 +439,8 @@ export function ChangeList({ repoPath, title, files, isStaged, emptyText, select
                 </div>
             )}
             {view !== "tree" && (
-                <DataTable dataId={`changes-${listId}`} columns={shownColumns(changesTableColumns, choices)} choices={choices} onResizeColumn={onResizeColumn}>
-                    <div data-id={`changes-${listId}-scroll`} className="min-h-0 flex-1 overflow-auto">
-                        {rows}
-                    </div>
+                <DataTable dataId={`changes-${listId}`} columns={shownColumns(changesTableColumns, choices)} choices={choices} insetClass={changeColumnsInsetClasses} scrollRef={scrollRef} onResizeColumn={onResizeColumn}>
+                    {rows}
                 </DataTable>
             )}
         </section>
@@ -471,9 +479,9 @@ export interface IChangeRowProps {
     // for the row in the full paths and columns views.
     guides: TreeGuide[] | undefined;
 
-    // What the file lists' columns are set to, which the row's cells take their widths from, so they
-    // line up with the names in the header row above them.
-    choices: ITableColumnChoices;
+    // What the file lists' columns are set to, which the row's cells take their widths from, so
+    // they line up with the names in the header row above them.
+    choices: TableColumnChoices;
 }
 
 //
@@ -485,13 +493,15 @@ export const fileStatusClasses = "font-[family-name:var(--font-mono)] text-[leng
 //
 // Shows one changed file as the style guide's file rows do: the stage or unstage button at its
 // left, then, while the status column shows, the file's git status, then the file's icon and its
-// path in the file column, with the full path in a tooltip because a long path is cut short, and its
-// file path menu. Each cell takes its width from the column it is in, so the row lines up with the
-// header row above it whatever width the resize handles set. The row is a MaterialUI ListItemButton,
-// so a selected file shows the selected background. Its data-id holds the list and the path, because
-// a file with staged and unstaged changes has a row in each list. When the row becomes selected it
-// scrolls its list by the least amount that shows it, so the highlighted file stays visible as the
-// keys move through a list longer than its box.
+// path in the file column, with the full path in a tooltip because a long path is cut short, and
+// its file path menu, which keeps one width so every row's columns end at the same place. Each cell
+// takes its width from the column it is in, so the row lines up with the header row above it
+// whatever width the resize handles set. The row is a MaterialUI ListItemButton, so a selected file
+// shows the selected background. Its data-id holds the list and the path, because a file with
+// staged and unstaged changes has a row in each list. When the row becomes selected it scrolls its
+// list by the least amount that shows it, so the highlighted file stays visible as the keys move
+// through a list longer than its box. In the tree the row has its tree lines before the icon and the
+// file's name alone, with no status, because the tree has no columns.
 //
 export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSelect, onToggleStaged, view, guides, choices }: IChangeRowProps): JSX.Element {
     const rowRef = useRef<HTMLLIElement>(null);
@@ -509,6 +519,13 @@ export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSele
     let current: "true" | undefined = undefined;
     if (isOpen) {
         current = "true";
+    }
+
+    // A table's cells sit as far apart as the header's names do. A tree's row has no columns to
+    // line up with.
+    let gapClass = "gap-3";
+    if (view === "tree") {
+        gapClass = "gap-2";
     }
     const pathCell = (
         <>
@@ -531,7 +548,7 @@ export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSele
             selected={isSelected}
             aria-current={current}
             onClick={onSelect}
-            className={`flex items-center gap-2 px-2 text-[length:var(--text-sm)] ${openRowClass(isOpen)}`}
+            className={`flex items-center ${gapClass} px-2 text-[length:var(--text-sm)] ${openRowClass(isOpen)}`}
             sx={filePathMenuRowStyle}
         >
             <StageButton path={file.path} isStaged={isStaged} onClick={() => onToggleStaged(file, isStaged)} />
@@ -547,7 +564,9 @@ export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSele
                     {pathCell}
                 </span>
             )}
-            <FilePathMenu repoPath={repoPath} path={file.path} dataId={`change-${listName}-menu-${file.path}`} />
+            <span className="flex w-[var(--space-8)] flex-none justify-center">
+                <FilePathMenu repoPath={repoPath} path={file.path} dataId={`change-${listName}-menu-${file.path}`} />
+            </span>
         </ListItemButton>
     );
 }

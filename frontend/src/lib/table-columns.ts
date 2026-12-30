@@ -55,7 +55,7 @@ export interface ITableColumnChoice {
 //
 // What every column of one table is set to, keyed by the column's id.
 //
-export type ITableColumnChoices = Record<string, ITableColumnChoice>;
+export type TableColumnChoices = Record<string, ITableColumnChoice>;
 
 //
 // The columns of the commit list, in the order they show in a row and the order the commit pane's
@@ -114,7 +114,7 @@ export const commitTableColumns: ITableColumn[] = [
 // The columns of the changes pane's file lists, in the order they show in a row and the order the
 // pane's options drop-down lists their switches in. The file takes the room the status leaves, so
 // a long path is cut short rather than pushing the menu off the row. The stage button and the file
-// path menu sit beside the columns as the row's own controls, as they do today.
+// path menu sit beside the columns as the row's own controls.
 //
 export const changesTableColumns: ITableColumn[] = [
     {
@@ -147,8 +147,7 @@ export const COLUMN_RESIZE_KEY_STEP = 8;
 //
 // Builds the key path in Graft's state file of whether one column of a table shows, such as
 // commits.columns.badges, so useSavedTableColumns reads and saves each column's choice at a key of
-// its own. The commit list's keys are the ones its columns were saved at before the columns became
-// common to every table.
+// its own.
 //
 export function tableColumnChoicesKey(tableId: TableId, columnId: string): string {
     return `${tableId}.columns.${columnId}`;
@@ -178,8 +177,8 @@ export function defaultColumnChoice(column: ITableColumn): ITableColumnChoice {
 // Makes what every column of a table starts as with no saved choice, keyed by the column's id, so a
 // table with nothing saved in Graft's state file still lays its columns out.
 //
-export function defaultColumnChoices(columns: ITableColumn[]): ITableColumnChoices {
-    const choices: ITableColumnChoices = {};
+export function defaultColumnChoices(columns: ITableColumn[]): TableColumnChoices {
+    const choices: TableColumnChoices = {};
     for (const column of columns) {
         choices[column.id] = defaultColumnChoice(column);
     }
@@ -191,7 +190,7 @@ export function defaultColumnChoices(columns: ITableColumn[]): ITableColumnChoic
 // and the column's own default when it does not, so a column added after a run of Graft, or one
 // whose key was never written, still shows at the width it starts at.
 //
-export function columnChoice(choices: ITableColumnChoices, column: ITableColumn): ITableColumnChoice {
+export function columnChoice(choices: TableColumnChoices, column: ITableColumn): ITableColumnChoice {
     const choice = choices[column.id];
     if (choice === undefined) {
         return defaultColumnChoice(column);
@@ -259,7 +258,7 @@ export function savedColumnWidth(value: IJsonValue | undefined, column: ITableCo
 // Picks the columns of a table that show, in the order the table lists them, so the header row and
 // every row lay their cells out over the same columns.
 //
-export function shownColumns(columns: ITableColumn[], choices: ITableColumnChoices): ITableColumn[] {
+export function shownColumns(columns: ITableColumn[], choices: TableColumnChoices): ITableColumn[] {
     return columns.filter(column => columnChoice(choices, column).shown);
 }
 
@@ -268,14 +267,14 @@ export function shownColumns(columns: ITableColumn[], choices: ITableColumnChoic
 // holding the whole list of columns that show. The choices always hold every column of the table,
 // because a table's choices start from its own defaults, so the column is always there to read.
 //
-export function isColumnShown(choices: ITableColumnChoices, columnId: string): boolean {
+export function isColumnShown(choices: TableColumnChoices, columnId: string): boolean {
     return choices[columnId].shown;
 }
 
 //
 // Picks one of a table's columns by its id, so a row or a call that names a column can take its
 // width and its limits from the column itself. A table has no column it was not given, so a call
-// for one it does not have is a fault in the caller rather than a column that silently does nothing.
+// for one it does not have is a fault in the caller, which it reports by throwing.
 //
 export function columnById(columns: ITableColumn[], columnId: string): ITableColumn {
     const column = columns.find(tableColumn => tableColumn.id === columnId);
@@ -289,7 +288,7 @@ export function columnById(columns: ITableColumn[], columnId: string): ITableCol
 // Works out the width to lay a column out at: the width its resize handle set, else the width its
 // own definition gives it, or undefined for the column that takes the room the other columns leave.
 //
-export function columnWidthPx(column: ITableColumn, choices: ITableColumnChoices): number | undefined {
+export function columnWidthPx(column: ITableColumn, choices: TableColumnChoices): number | undefined {
     const choice = columnChoice(choices, column);
     if (choice.widthPx !== undefined) {
         return choice.widthPx;
@@ -300,15 +299,17 @@ export function columnWidthPx(column: ITableColumn, choices: ITableColumnChoices
 //
 // Makes the style that gives a header cell or a row's cell the column's width, so a row's cells
 // line up with the names above them whatever width the resize handles set. A column that takes the
-// room the other columns leave grows to fill it and never goes below its own limit.
+// room the other columns leave grows from its own least width to fill it, so a table laid out as
+// wide as its columns counts that least width in every web view.
 //
-export function columnStyle(column: ITableColumn, choices: ITableColumnChoices): CSSProperties {
+export function columnStyle(column: ITableColumn, choices: TableColumnChoices): CSSProperties {
     const widthPx = columnWidthPx(column, choices);
     if (widthPx === undefined) {
         return {
             flexGrow: 1,
             flexShrink: 1,
-            flexBasis: "0",
+            flexBasis: "auto",
+            width: `${column.minWidthPx}px`,
             minWidth: `${column.minWidthPx}px`,
         };
     }

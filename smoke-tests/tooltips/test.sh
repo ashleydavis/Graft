@@ -3,13 +3,13 @@
 #
 # Creates a test repo of the smoke test's own with one more commit, which adds src/graph/lanes.ts,
 # starts the real app with remote control on and opens that repo with the welcome page's Open repo
-# button. It turns the Hash column on in the commit pane's options drop-down, because the
-# column starts hidden, and checks a commit's short hash shows its full hash in a tooltip. It checks a changed
-# file's tooltip stays open when pinned with P after the pointer leaves, and that Escape goes to
-# the page and closes the commit details pane while the tooltip shows. It
-# checks the file pane's title shows the file's change type and full path in a tooltip. It then
-# stages a change to the file, opens it in the changes pane's file pane and checks its title's
-# tooltip shows the full path and that the diff is the staged change. See test.md.
+# button. It turns the Hash column on in the commit pane's options drop-down, because the column
+# starts hidden, and checks a commit's short hash shows its full hash in a tooltip. It checks a
+# changed file's tooltip stays open when pinned with P after the pointer leaves, and that Escape
+# goes to the page and closes the commit details pane while the tooltip shows. It checks the file
+# pane's title shows the file's change type and full path in a tooltip. It then stages a change to
+# the file, opens it in the changes pane's file pane and checks its title's tooltip shows the full
+# path and that the diff is the staged change. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"

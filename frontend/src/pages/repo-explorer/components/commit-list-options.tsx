@@ -9,7 +9,7 @@ import { Button, IconButton, ListItemButton, Popover, Switch } from "@mui/materi
 import { JSX, useState } from "react";
 import { DetailTooltip } from "../../../components/tooltip";
 import { branchName, canHideBranch, IBranchVisibility, isBranchVisible, selectBranch, showAllBranches, showOnlySelectedBranch, toggleBranchVisible } from "../../../lib/branch-visibility";
-import { isColumnShown, ITableColumn, ITableColumnChoices } from "../../../lib/table-columns";
+import { isColumnShown, ITableColumn, TableColumnChoices } from "../../../lib/table-columns";
 
 //
 // What the options drop-down lists and what it reports.
@@ -29,7 +29,7 @@ export interface ICommitListOptionsProps {
     columns: ITableColumn[];
 
     // What the commit list's columns are set to: which show and how wide each was dragged.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
     // Called when the drop-down opens, so the branches are read afresh.
     onOpen(): void;
@@ -52,11 +52,10 @@ export interface ICommitListOptionsProps {
 // that shows or hides it. Clicking a row selects the branch for "Show only this branch", which is
 // disabled while no row is selected. "Show all branches" shows every branch. The toggle of the
 // only visible branch is disabled, so the list always reads at least one branch. Under a "Columns"
-// heading it lists every column of the commit list, each with its name,
-// a line saying what the column shows and a switch, and a "Reset columns" button under them that
-// puts every column back to the choice and width it starts at. The groups sit
-// in a column, so another group of options can go under the branches. Escape or a click outside
-// closes it.
+// heading it lists every column of the commit list, each with its name, a line saying what the
+// column shows and a switch, and a "Reset columns" button under them that puts every column back to
+// the choice and width it starts at. The groups sit in a column, so another group of options can go
+// under the branches. Escape or a click outside closes it.
 //
 export function CommitListOptions({ refNames, error, visibility, columns, choices, onOpen, onChangeVisibility, onChangeColumn, onResetColumns }: ICommitListOptionsProps): JSX.Element {
     const [anchor, setAnchor] = useState<HTMLElement | undefined>(undefined);

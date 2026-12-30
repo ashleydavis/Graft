@@ -14,7 +14,7 @@ import { recordPerfMark } from "../../../lib/perf-marks";
 import { ICommit } from "../../../lib/commits";
 import { formatDate, formatDateTime, formatIsoDate, IDateFormatOptions } from "../../../lib/date-format";
 import { matchesSearch } from "../../../lib/search";
-import { columnById, columnStyle, commitTableColumns, ITableColumnChoices, isColumnShown, shownColumns } from "../../../lib/table-columns";
+import { columnById, columnStyle, commitTableColumns, TableColumnChoices, isColumnShown, shownColumns } from "../../../lib/table-columns";
 import { DataTable } from "./data-table";
 import { refBadge, RefBadges } from "./ref-badges";
 
@@ -54,7 +54,7 @@ export interface ICommitListProps {
 
     // What the commit list's columns are set to: which show and how wide each was dragged, as the
     // options drop-down's column switches and the header's resize handles set them.
-    choices: ITableColumnChoices;
+    choices: TableColumnChoices;
 
     // Called with a column's id and its new width after a drag or a key press on its resize handle.
     onResizeColumn(columnId: string, widthPx: number): void;
@@ -174,13 +174,12 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 // Lists the commits in a virtual list built with TanStack Virtual, which draws only the rows in
 // view and a few either side, so a repo with any number of commits scrolls smoothly. Each row shows
 // the commit's message and, as its column shows, its refs, author, date and short hash, each cell
-// taking the width its column is set to. Each row is a MaterialUI
-// ListItemButton,
-// so the selected commit shows the selected background, and the open commit's row has a bar at its
-// left edge and a bold title, as in the style guide's commit list. The refs keep a column of
-// their own after the message, which shows only the badges that fit, and the author, date and hash
-// line up from row to row. As in the style guide's commit list,
-// the title, author, date and short hash each show a pinnable tooltip of fields to copy. The
+// taking the width its column is set to. Each row is a MaterialUI ListItemButton, so the selected
+// commit shows the selected background, and the open commit's row has a bar at its left edge and a
+// bold title, as in the style guide's commit list. The refs keep a column of their own after the
+// message, which shows only the badges that fit, and the author, date and hash line up from row to
+// row. As in the style guide's commit list, the title, author, date and short hash each show a
+// pinnable tooltip of fields to copy. The
 // title's holds the title and description. The author's holds the name and email. The date's holds
 // the long date and the ISO 8601 date. The short hash's holds the full and short hash. Clicking a
 // commit calls onSelectCommit with its hash. The list is marked busy for assistive technology while
@@ -191,12 +190,13 @@ export function listEndRow(commitCount: number, isSearching: boolean, isLoading:
 // When the selected commit changes, it scrolls the least amount that brings the commit's row into
 // view, so the selected row stays in sight as the arrow keys move it. Above the scrolling area the
 // common table component draws the header row naming the columns that show, each lined up with its
-// column in the rows and each with a resize handle at its right edge, so it stays in view as the
-// list scrolls and the user can make a column narrower or wider. In test mode it records the
-// performance marks the performance tests time: commit-list:rows-shown when its first rows are on
-// the page, commit-list:page-loaded each time a page of commits is added, commit-list:all-loaded
-// once the last page has been read and drawn, and commit-list:selection-shown once the selected
-// commit's row is drawn. Clicking a row records commit-list:commit-clicked.
+// column in the rows, so it stays in view as the list scrolls, and the borders between the columns,
+// which run the height of the list and which the user drags to make a column narrower or wider. In
+// test mode it records the performance marks the performance tests time: commit-list:rows-shown when
+// its first rows are on the page, commit-list:page-loaded each time a page of commits is added,
+// commit-list:all-loaded once the last page has been read and drawn, and
+// commit-list:selection-shown once the selected commit's row is drawn. Clicking a row records
+// commit-list:commit-clicked.
 //
 export function CommitList({ commits, isSearching, isLoading, error, hasReadLastPage, selectedHash, openHash, dateFormat, choices, onResizeColumn, onSelectCommit, onNearEnd }: ICommitListProps): JSX.Element {
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -269,62 +269,60 @@ export function CommitList({ commits, isSearching, isLoading, error, hasReadLast
     }, [selectedHash]);
 
     return (
-        <DataTable dataId="commit-list" columns={shownColumns(commitTableColumns, choices)} choices={choices} onResizeColumn={onResizeColumn}>
-            <div ref={scrollRef} data-id="commit-list-scroll" className="min-h-0 flex-1 overflow-auto [scrollbar-gutter:stable]">
-                <List data-id="commit-list" aria-busy={isLoading} disablePadding={true} className="relative w-full" style={{
-                    height: `${virtualizer.getTotalSize()}px`,
-                }}>
-                    {rows.map(row => {
-                        const commit = commits[row.index];
-                        const isOpen = commit.hash === openHash;
-                        return (
-                            <ListItemButton
-                                key={row.key}
-                                component="li"
-                                data-id={`commit-${commit.hash}`}
-                                selected={commit.hash === selectedHash}
-                                aria-current={isOpen ? "true" : undefined}
-                                onClick={() => {
-                                    recordPerfMark("commit-list:commit-clicked");
-                                    onSelectCommit(commit.hash);
-                                }}
-                                className={`absolute left-0 top-0 flex h-[calc(var(--space-8)+var(--space-1))] w-full items-center gap-3 rounded-none px-3 py-0 ${openRowClass(isOpen)}`}
-                                style={{
-                                    transform: `translateY(${row.start}px)`,
-                                }}
-                            >
-                                {isColumnShown(choices, "message") && (
-                                    <PinnableTooltip dataId={`commit-title-${commit.hash}-tip`} enterDelayMs={500} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={titleFields(commit)} action={pinButton} />}>
-                                        <span data-id={`commit-title-${commit.hash}`} style={columnStyle(columnById(commitTableColumns, "message"), choices)} className={`min-w-0 truncate text-[var(--color-text)] ${titleWeightClass(isOpen)}`}>{commit.title}</span>
-                                    </PinnableTooltip>
-                                )}
-                                {isColumnShown(choices, "badges") && <RefBadges hash={commit.hash} refs={commit.refs} style={columnStyle(columnById(commitTableColumns, "badges"), choices)} />}
-                                {isColumnShown(choices, "author") && (
-                                    <PinnableTooltip dataId={`commit-author-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Author", commit.authorName), codeField("Email", commit.authorEmail)]} action={pinButton} />}>
-                                        <span style={columnStyle(columnById(commitTableColumns, "author"), choices)} className="min-w-0 truncate text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.authorName}</span>
-                                    </PinnableTooltip>
-                                )}
-                                {isColumnShown(choices, "date") && (
-                                    <PinnableTooltip dataId={`commit-date-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Written", formatDateTime(commit.authorDate, dateFormat)), codeField("ISO 8601", formatIsoDate(commit.authorDate, dateFormat))]} action={pinButton} />}>
-                                        <span style={columnStyle(columnById(commitTableColumns, "date"), choices)} className="min-w-0 truncate text-right text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{formatDate(commit.authorDate, dateFormat)}</span>
-                                    </PinnableTooltip>
-                                )}
-                                {isColumnShown(choices, "hash") && (
-                                    <PinnableTooltip dataId={`commit-hash-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={[codeField("Commit hash", commit.hash), codeField("Short hash", commit.hash.slice(0, 7))]} action={pinButton} />}>
-                                        <code data-id={`commit-hash-${commit.hash}`} style={columnStyle(columnById(commitTableColumns, "hash"), choices)} className={`${shortHashClasses} min-w-0 truncate text-[var(--color-text-muted)]`}>{commit.hash.slice(0, 7)}</code>
-                                    </PinnableTooltip>
-                                )}
-                            </ListItemButton>
-                        );
-                    })}
-                </List>
-                {error !== undefined && (
-                    <p data-id="commits-error" className="m-3 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[var(--color-text)]">{error}</p>
-                )}
-                {endRow !== undefined && (
-                    <p data-id={endRow.dataId} aria-live="polite" className="m-0 min-h-[var(--space-8)] px-[var(--space-4)] py-[var(--space-2)] text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{endRow.text}</p>
-                )}
-            </div>
+        <DataTable dataId="commit-list" columns={shownColumns(commitTableColumns, choices)} choices={choices} insetClass="px-3" scrollRef={scrollRef} onResizeColumn={onResizeColumn}>
+            <List data-id="commit-list" aria-busy={isLoading} disablePadding={true} className="relative w-full" style={{
+                height: `${virtualizer.getTotalSize()}px`,
+            }}>
+                {rows.map(row => {
+                    const commit = commits[row.index];
+                    const isOpen = commit.hash === openHash;
+                    return (
+                        <ListItemButton
+                            key={row.key}
+                            component="li"
+                            data-id={`commit-${commit.hash}`}
+                            selected={commit.hash === selectedHash}
+                            aria-current={isOpen ? "true" : undefined}
+                            onClick={() => {
+                                recordPerfMark("commit-list:commit-clicked");
+                                onSelectCommit(commit.hash);
+                            }}
+                            className={`absolute left-0 top-0 flex h-[calc(var(--space-8)+var(--space-1))] w-full items-center gap-3 rounded-none px-3 py-0 ${openRowClass(isOpen)}`}
+                            style={{
+                                transform: `translateY(${row.start}px)`,
+                            }}
+                        >
+                            {isColumnShown(choices, "message") && (
+                                <PinnableTooltip dataId={`commit-title-${commit.hash}-tip`} enterDelayMs={500} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={titleFields(commit)} action={pinButton} />}>
+                                    <span data-id={`commit-title-${commit.hash}`} style={columnStyle(columnById(commitTableColumns, "message"), choices)} className={`min-w-0 truncate text-[var(--color-text)] ${titleWeightClass(isOpen)}`}>{commit.title}</span>
+                                </PinnableTooltip>
+                            )}
+                            {isColumnShown(choices, "badges") && <RefBadges hash={commit.hash} refs={commit.refs} style={columnStyle(columnById(commitTableColumns, "badges"), choices)} />}
+                            {isColumnShown(choices, "author") && (
+                                <PinnableTooltip dataId={`commit-author-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Author", commit.authorName), codeField("Email", commit.authorEmail)]} action={pinButton} />}>
+                                    <span style={columnStyle(columnById(commitTableColumns, "author"), choices)} className="min-w-0 truncate text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{commit.authorName}</span>
+                                </PinnableTooltip>
+                            )}
+                            {isColumnShown(choices, "date") && (
+                                <PinnableTooltip dataId={`commit-date-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 12)" tip={pinButton => <CopyTip fields={[textField("Written", formatDateTime(commit.authorDate, dateFormat)), codeField("ISO 8601", formatIsoDate(commit.authorDate, dateFormat))]} action={pinButton} />}>
+                                    <span style={columnStyle(columnById(commitTableColumns, "date"), choices)} className="min-w-0 truncate text-right text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{formatDate(commit.authorDate, dateFormat)}</span>
+                                </PinnableTooltip>
+                            )}
+                            {isColumnShown(choices, "hash") && (
+                                <PinnableTooltip dataId={`commit-hash-${commit.hash}-tip`} enterDelayMs={400} maxWidth="calc(var(--space-8) * 16)" tip={pinButton => <CopyTip fields={[codeField("Commit hash", commit.hash), codeField("Short hash", commit.hash.slice(0, 7))]} action={pinButton} />}>
+                                    <code data-id={`commit-hash-${commit.hash}`} style={columnStyle(columnById(commitTableColumns, "hash"), choices)} className={`${shortHashClasses} min-w-0 truncate text-[var(--color-text-muted)]`}>{commit.hash.slice(0, 7)}</code>
+                                </PinnableTooltip>
+                            )}
+                        </ListItemButton>
+                    );
+                })}
+            </List>
+            {error !== undefined && (
+                <p data-id="commits-error" className="m-3 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[var(--color-text)]">{error}</p>
+            )}
+            {endRow !== undefined && (
+                <p data-id={endRow.dataId} aria-live="polite" className="m-0 min-h-[var(--space-8)] px-[var(--space-4)] py-[var(--space-2)] text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{endRow.text}</p>
+            )}
         </DataTable>
     );
 }

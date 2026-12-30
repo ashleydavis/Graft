@@ -21,11 +21,11 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { FileListView } from "../../../../lib/file-list-view";
 import { changeKey } from "../../../../lib/repo-explorer";
-import { changesTableColumns, ITableColumnChoices } from "../../../../lib/table-columns";
+import { changesTableColumns, TableColumnChoices } from "../../../../lib/table-columns";
 import { IWorkingChanges } from "../../../../lib/working-changes";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
-import { changeRowCount, ChangesPane, changesSummary, fileStatusClasses, matchingChanges, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
+import { changeColumnsInsetClasses, changeRowCount, ChangesPane, changesSummary, fileStatusClasses, matchingChanges, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { fakeSearchMode } from "../../../fake-search-mode";
 import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
@@ -85,15 +85,15 @@ interface IRenderOptions {
     onChangeView?: jest.Mock;
     onChangeColumn?: jest.Mock;
     onResetColumns?: jest.Mock;
-    choices?: ITableColumnChoices;
+    choices?: TableColumnChoices;
 }
 
 //
 // Makes what the file lists' columns are set to with the columns named shown and every width left
 // to the column's own.
 //
-function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
-    const choices: ITableColumnChoices = {};
+function choicesWith(shownColumnIds: string[]): TableColumnChoices {
+    const choices: TableColumnChoices = {};
     for (const column of changesTableColumns) {
         choices[column.id] = {
             shown: shownColumnIds.includes(column.id),
@@ -691,19 +691,22 @@ describe("changeRowCount", () => {
 });
 
 describe("ChangesPane columns", () => {
-    test("gives each list a header row naming the columns that show, with a resize handle at the right of each", () => {
+    test("gives each list a header row naming the columns that show, and a border with a resize handle after each", () => {
         renderPane({
             changes,
             choices: choicesWith(["status", "file"]),
         });
         const header = elementWithDataId("changes-unstaged-header");
-        expect(header.children[0].getAttribute("data-id")).toBe("changes-unstaged-header-status");
-        expect(header.children[0].textContent).toContain("Status");
-        expect(header.children[1].getAttribute("data-id")).toBe("changes-unstaged-header-file");
-        expect(header.children[1].textContent).toContain("File");
-        expect(header.querySelector("[data-id=\"changes-unstaged-resize-status\"]")).not.toBeNull();
-        expect(header.querySelector("[data-id=\"changes-unstaged-resize-file\"]")).not.toBeNull();
-        expect(elementWithDataId("changes-staged-header").children.length).toBe(2);
+        expect(header.firstElementChild?.children[0].getAttribute("data-id")).toBe("changes-unstaged-header-status");
+        expect(header.firstElementChild?.children[0].textContent).toContain("Status");
+        expect(header.firstElementChild?.children[1].getAttribute("data-id")).toBe("changes-unstaged-header-file");
+        expect(header.firstElementChild?.children[1].textContent).toContain("File");
+        const borders = elementWithDataId("changes-unstaged-borders");
+        expect(borders.querySelector("[data-id=\"changes-unstaged-resize-status\"]")).not.toBeNull();
+        expect(borders.querySelector("[data-id=\"changes-unstaged-resize-file\"]")).not.toBeNull();
+        expect(header.firstElementChild?.className).toContain(changeColumnsInsetClasses);
+        expect(borders.firstElementChild?.className).toContain(changeColumnsInsetClasses);
+        expect(elementWithDataId("changes-staged-header").firstElementChild?.children.length).toBe(2);
     });
 
     test("shows a row's git status in the status column at the column's width", () => {

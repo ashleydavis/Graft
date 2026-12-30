@@ -20,7 +20,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { ICommit } from "../../../../lib/commits";
-import { commitTableColumns, defaultColumnChoices, ITableColumnChoices } from "../../../../lib/table-columns";
+import { commitTableColumns, defaultColumnChoices, TableColumnChoices } from "../../../../lib/table-columns";
 import { formatDate } from "../../../../lib/date-format";
 import { COMMIT_LIST_PADDING_PX, COMMIT_ROW_HEIGHT_PX, CommitList, shortHashClasses, lastRowIndex, listEndRow, matchingCommits, openRowClass, openRowClasses, titleFields, titleWeightClass } from "../../../../pages/repo-explorer/components/commit-list";
 import { FAKE_LIST_HEIGHT_PX, IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
@@ -66,8 +66,8 @@ function styleOf(element: Element | undefined): string {
 // Makes what the table's columns are set to with the columns named shown and every width left to
 // the column's own, so a test can name the columns it wants without spelling out the others.
 //
-function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
-    const choices: ITableColumnChoices = {};
+function choicesWith(shownColumnIds: string[]): TableColumnChoices {
+    const choices: TableColumnChoices = {};
     for (const column of commitTableColumns) {
         choices[column.id] = {
             shown: shownColumnIds.includes(column.id),
@@ -80,7 +80,7 @@ function choicesWith(shownColumnIds: string[]): ITableColumnChoices {
 //
 // Every column showing, so the rows show every part of a commit as the list always could.
 //
-const allChoices: ITableColumnChoices = choicesWith(["message", "badges", "author", "date", "hash"]);
+const allChoices: TableColumnChoices = choicesWith(["message", "badges", "author", "date", "hash"]);
 
 //
 // Renders the list of both commits with the selected commit, the open commit and the callback, in
@@ -158,6 +158,17 @@ afterEach(() => {
     layout.uninstall();
 });
 
+//
+// Checks the scrolling area holds only the common table component's empty strip after the list, so
+// a page being read adds no rows of its own under the commits.
+//
+function expectOnlyTableStripAfter(list: Element | null): void {
+    const strip = list?.nextElementSibling;
+    expect(strip?.className).toContain("h-px");
+    expect(strip?.textContent).toBe("");
+    expect(strip?.nextElementSibling).toBeNull();
+}
+
 describe("CommitList", () => {
     test("shows each commit's title, then its refs' column, author, date and short hash", () => {
         const container = renderList(undefined, undefined, jest.fn());
@@ -175,21 +186,22 @@ describe("CommitList", () => {
         const container = renderList(undefined, undefined, jest.fn());
         const header = container.querySelector("[data-id=\"commit-list-header\"]");
         expect(header?.nextElementSibling?.getAttribute("data-id")).toBe("commit-list-scroll");
-        expect(header?.children[0].getAttribute("data-id")).toBe("commit-list-header-message");
-        expect(header?.children[0].textContent).toBe("Message");
-        expect(header?.children[1].getAttribute("data-id")).toBe("commit-list-header-badges");
-        expect(header?.children[2].getAttribute("data-id")).toBe("commit-list-header-author");
-        expect(header?.children[2].textContent).toBe("Author");
-        expect(header?.children[3].getAttribute("data-id")).toBe("commit-list-header-date");
-        expect(header?.children[3].textContent).toBe("Date");
-        expect(header?.children[4].getAttribute("data-id")).toBe("commit-list-header-hash");
-        expect(header?.children[4].textContent).toBe("Hash");
+        expect(header?.firstElementChild?.children[0].getAttribute("data-id")).toBe("commit-list-header-message");
+        expect(header?.firstElementChild?.children[0].textContent).toBe("Message");
+        expect(header?.firstElementChild?.children[1].getAttribute("data-id")).toBe("commit-list-header-badges");
+        expect(header?.firstElementChild?.children[2].getAttribute("data-id")).toBe("commit-list-header-author");
+        expect(header?.firstElementChild?.children[2].textContent).toBe("Author");
+        expect(header?.firstElementChild?.children[3].getAttribute("data-id")).toBe("commit-list-header-date");
+        expect(header?.firstElementChild?.children[3].textContent).toBe("Date");
+        expect(header?.firstElementChild?.children[4].getAttribute("data-id")).toBe("commit-list-header-hash");
+        expect(header?.firstElementChild?.children[4].textContent).toBe("Hash");
         const row = container.querySelector(`[data-id="commit-${commit.hash}"]`);
-        expect(header?.children[1].querySelector("[data-id^=\"commit-list-resize-\"]")?.getAttribute("data-id")).toBe("commit-list-resize-badges");
-        expect(header?.children[4].querySelector("[data-id^=\"commit-list-resize-\"]")?.getAttribute("data-id")).toBe("commit-list-resize-hash");
-        expect(styleOf(header?.children[2])).toContain("width: 80px");
+        const borders = container.querySelector("[data-id=\"commit-list-borders\"]");
+        expect(borders?.firstElementChild?.children[1].querySelector("[data-id^=\"commit-list-resize-\"]")?.getAttribute("data-id")).toBe("commit-list-resize-badges");
+        expect(borders?.firstElementChild?.children[4].querySelector("[data-id^=\"commit-list-resize-\"]")?.getAttribute("data-id")).toBe("commit-list-resize-hash");
+        expect(styleOf(header?.firstElementChild?.children[2])).toContain("width: 80px");
         expect(styleOf(row?.children[2])).toContain("width: 80px");
-        expect(styleOf(header?.children[3])).toContain("width: 52px");
+        expect(styleOf(header?.firstElementChild?.children[3])).toContain("width: 52px");
         expect(styleOf(row?.children[3])).toContain("width: 52px");
         expect(row?.children[4].className).toContain(shortHashClasses);
     });
@@ -230,7 +242,7 @@ describe("CommitList", () => {
         const list = container.querySelector("[data-id=\"commit-list\"]");
         expect(list?.getAttribute("aria-busy")).toBe("true");
         expect(list?.children.length).toBe(1);
-        expect(list?.nextElementSibling).toBeNull();
+        expectOnlyTableStripAfter(list);
         expect(container.querySelector(".MuiSkeleton-root")).toBeNull();
     });
 
@@ -242,7 +254,7 @@ describe("CommitList", () => {
         const list = container.querySelector("[data-id=\"commit-list\"]");
         expect(list?.getAttribute("aria-busy")).toBe("true");
         expect(list?.children.length).toBe(0);
-        expect(list?.nextElementSibling).toBeNull();
+        expectOnlyTableStripAfter(list);
         expect(container.querySelector("[data-id=\"commit-list-scroll\"]")?.textContent).toBe("");
         expect(container.querySelector(".MuiSkeleton-root")).toBeNull();
     });
@@ -666,7 +678,7 @@ describe("CommitList columns", () => {
         expect(container.querySelector(`[data-id="commit-date-${commit.hash}-tip"]`)).toBeNull();
         expect(container.querySelector(`[data-id="commit-hash-${commit.hash}"]`)).toBeNull();
         const header = container.querySelector("[data-id=\"commit-list-header\"]");
-        expect(header?.children.length).toBe(2);
+        expect(header?.firstElementChild?.children.length).toBe(2);
         expect(container.querySelector("[data-id=\"commit-list-header-author\"]")).toBeNull();
         expect(container.querySelector("[data-id=\"commit-list-header-date\"]")).toBeNull();
         expect(container.querySelector("[data-id=\"commit-list-header-hash\"]")).toBeNull();
@@ -683,7 +695,7 @@ describe("CommitList columns", () => {
         expect(row?.children[1].textContent).toBe("Ada Author");
         expect(styleOf(row?.children[1])).toContain("width: 80px");
         const header = container.querySelector("[data-id=\"commit-list-header\"]");
-        expect(header?.children.length).toBe(2);
-        expect(header?.children[1].getAttribute("data-id")).toBe("commit-list-header-author");
+        expect(header?.firstElementChild?.children.length).toBe(2);
+        expect(header?.firstElementChild?.children[1].getAttribute("data-id")).toBe("commit-list-header-author");
     });
 });

@@ -1,11 +1,12 @@
 //
-// Tests the column resize handle: renders it in a header cell whose width the test sets, and checks
-// it is a vertical separator with the column's limits and a column resize pointer, that its line
-// marks the border between columns at the cell's right edge and shows in the accent colour under the
-// pointer, that a drag moves the column's right edge with the pointer, that Left and Right make the
-// column a step narrower or wider, that each stops at the column's limits, that a pointer moving
-// with no drag changes no width, that its tooltip names the column and says how to use the handle,
-// and the fault a handle in no header cell reports.
+// Tests the column resize handle: renders it in a column cell whose width the test sets, and checks
+// it is a vertical separator with the column's limits and a column resize pointer, that it fills
+// the gap after its cell from top to bottom, that its line marks the border between columns down
+// its middle and shows in the accent colour under the pointer, that a drag moves the column's right
+// edge with the pointer, that Left and Right make the column a step narrower or wider, that each
+// stops at the column's limits, that a pointer moving with no drag changes no width, that its
+// tooltip names the column and how to use the handle, and the fault a handle in no column cell
+// reports.
 //
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -74,7 +75,7 @@ interface IRenderedHandle {
 }
 
 //
-// Renders the handle for the author column in a header cell whose width on screen is the width
+// Renders the handle for the author column in a column cell whose width on screen is the width
 // given, because jsdom lays out no page and the handle reads the column's width from its cell.
 //
 function renderHandle(cellWidthPx: number): IRenderedHandle {
@@ -119,17 +120,22 @@ describe("ColumnResizeHandle", () => {
         expect(handle.tabIndex).toBe(0);
     });
 
-    test("is a strip down the right edge of its header cell, with the column resize pointer and a line at the cell's right edge that marks the border between columns and shows in the accent colour under the pointer", () => {
+    test("fills the gap after its cell from top to bottom, taking the pointer there with the column resize pointer, and has a line down its middle that marks the border between columns and shows in the accent colour under the pointer", () => {
         const { handle } = renderHandle(80);
         expect(handle.className).toContain("w-[var(--space-3)]");
         expect(handle.className).toContain("absolute");
-        expect(handle.className).toContain("right-0");
+        expect(handle.className).toContain("left-full");
+        expect(handle.className).toContain("top-0");
+        expect(handle.className).toContain("bottom-0");
+        expect(handle.className).toContain("pointer-events-auto");
         expect(handle.className).toContain("cursor-col-resize");
         const line = handle.firstElementChild;
         expect(line).not.toBeNull();
         expect(line?.getAttribute("aria-hidden")).toBe("true");
         expect(line?.className).toContain("absolute");
-        expect(line?.className).toContain("right-0");
+        expect(line?.className).toContain("left-[calc(50%-1px)]");
+        expect(line?.className).toContain("top-0");
+        expect(line?.className).toContain("bottom-0");
         expect(line?.className).toContain("w-[2px]");
         expect(line?.className).toContain("bg-[var(--color-border)]");
         expect(line?.className).toContain("group-hover:bg-[var(--color-select-pane)]");
@@ -221,7 +227,7 @@ describe("ColumnResizeHandle", () => {
         expect(onWidth).not.toHaveBeenCalled();
     });
 
-    test("its tooltip names the column and says how to use the handle", async () => {
+    test("its tooltip names the column and how to use the handle", async () => {
         const { handle } = renderHandle(80);
         fireEvent.mouseOver(handle);
         expect(await screen.findByText("Resize the Author column")).toBeTruthy();
@@ -230,7 +236,7 @@ describe("ColumnResizeHandle", () => {
 });
 
 describe("resizedColumnWidthPx", () => {
-    test("reads the width of the header cell the handle sits in", () => {
+    test("reads the width of the column cell the handle sits in", () => {
         const cell = document.createElement("div");
         const handle = document.createElement("div");
         cell.append(handle);
@@ -238,7 +244,7 @@ describe("resizedColumnWidthPx", () => {
         expect(resizedColumnWidthPx(handle)).toBe(123);
     });
 
-    test("throws for a handle in no header cell, naming the fault and what to do", () => {
-        expect(() => resizedColumnWidthPx(document.createElement("div"))).toThrow("A column resize handle was rendered outside a header cell, so there is no column width to read. Render the handle inside the header cell of its column.");
+    test("throws for a handle in no column cell, naming the fault and what to do", () => {
+        expect(() => resizedColumnWidthPx(document.createElement("div"))).toThrow("A column resize handle was rendered outside a column cell, so there is no column width to read. Render the handle inside the cell of its column.");
     });
 });

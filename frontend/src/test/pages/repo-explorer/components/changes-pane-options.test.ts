@@ -11,8 +11,8 @@ import { changesTableColumns, defaultColumnChoices } from "../../../../lib/table
 import { ChangesPaneOptions } from "../../../../pages/repo-explorer/components/changes-pane-options";
 
 //
-// Returns the element with the data-id, searching the whole page because the drop-down draws outside
-// the pane, and fails the test when there is none.
+// Returns the element with the data-id, searching the whole page because the drop-down draws
+// outside the pane, and fails the test when there is none.
 //
 function elementWithDataId(dataId: string): HTMLElement {
     const element = document.querySelector<HTMLElement>(`[data-id="${dataId}"]`);
@@ -24,14 +24,26 @@ function elementWithDataId(dataId: string): HTMLElement {
 }
 
 //
-// Renders the options with the choices given and returns the callbacks the drop-down reports to.
+// The mocks the options report to.
 //
-function renderOptions(choices = defaultColumnChoices(changesTableColumns)): { onChangeColumn: jest.Mock; onResetColumns: jest.Mock; } {
+interface IRenderedOptions {
+    // The mock called with a column's id and whether it shows.
+    onChangeColumn: jest.Mock;
+
+    // The mock called when the Reset columns button is clicked.
+    onResetColumns: jest.Mock;
+}
+
+//
+// Renders the options with the choices the columns start at and returns the mocks the options
+// report to.
+//
+function renderOptions(): IRenderedOptions {
     const onChangeColumn = jest.fn();
     const onResetColumns = jest.fn();
     render(createElement(ChangesPaneOptions, {
         columns: changesTableColumns,
-        choices,
+        choices: defaultColumnChoices(changesTableColumns),
         onChangeColumn,
         onResetColumns,
     }));
