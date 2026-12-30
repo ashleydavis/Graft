@@ -1,0 +1,610 @@
+mise-action-v2	Set up job	﻿2026-12-30T12:05:23.5729501Z Current runner version: '2.338.2'
+mise-action-v2	Set up job	2026-12-30T12:05:23.5791692Z ##[group]Runner Image Provisioner
+mise-action-v2	Set up job	2026-12-30T12:05:23.5792977Z Hosted Compute Agent
+mise-action-v2	Set up job	2026-12-30T12:05:23.5793807Z Version: 20261207.648
+mise-action-v2	Set up job	2026-12-30T12:05:23.5794935Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+mise-action-v2	Set up job	2026-12-30T12:05:23.5796101Z Build Date: 2026-12-07T12:11:09Z
+mise-action-v2	Set up job	2026-12-30T12:05:23.5797071Z Worker ID: {1cfc3f40-6572-4ec6-be83-5a97d006df23}
+mise-action-v2	Set up job	2026-12-30T12:05:23.5798175Z Region: eastus2
+mise-action-v2	Set up job	2026-12-30T12:05:23.5798895Z Cloud: Azure
+mise-action-v2	Set up job	2026-12-30T12:05:23.5799568Z ##[endgroup]
+mise-action-v2	Set up job	2026-12-30T12:05:23.5801753Z ##[group]Operating System
+mise-action-v2	Set up job	2026-12-30T12:05:23.5802646Z Microsoft Windows Server 2025
+mise-action-v2	Set up job	2026-12-30T12:05:23.5803506Z 10.0.26100
+mise-action-v2	Set up job	2026-12-30T12:05:23.5804221Z Datacenter
+mise-action-v2	Set up job	2026-12-30T12:05:23.5804896Z ##[endgroup]
+mise-action-v2	Set up job	2026-12-30T12:05:23.5805672Z ##[group]Runner Image
+mise-action-v2	Set up job	2026-12-30T12:05:23.5806739Z Image: windows-2025-vs2026
+mise-action-v2	Set up job	2026-12-30T12:05:23.5807688Z Version: 20261213.340.1
+mise-action-v2	Set up job	2026-12-30T12:05:23.5809438Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+mise-action-v2	Set up job	2026-12-30T12:05:23.5813241Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+mise-action-v2	Set up job	2026-12-30T12:05:23.5814677Z ##[endgroup]
+mise-action-v2	Set up job	2026-12-30T12:05:23.5816429Z ##[group]GITHUB_TOKEN Permissions
+mise-action-v2	Set up job	2026-12-30T12:05:23.5819232Z Contents: read
+mise-action-v2	Set up job	2026-12-30T12:05:23.5820069Z Metadata: read
+mise-action-v2	Set up job	2026-12-30T12:05:23.5820807Z Packages: read
+mise-action-v2	Set up job	2026-12-30T12:05:23.5821515Z ##[endgroup]
+mise-action-v2	Set up job	2026-12-30T12:05:23.5824250Z Secret source: Actions
+mise-action-v2	Set up job	2026-12-30T12:05:23.5825650Z Cache mode: write
+mise-action-v2	Set up job	2026-12-30T12:05:23.5827762Z Prepare workflow directory
+mise-action-v2	Set up job	2026-12-30T12:05:23.6261338Z Prepare all required actions
+mise-action-v2	Set up job	2026-12-30T12:05:23.6326580Z Getting action download info
+mise-action-v2	Set up job	2026-12-30T12:05:23.8922008Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+mise-action-v2	Set up job	2026-12-30T12:05:24.0125635Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+mise-action-v2	Set up job	2026-12-30T12:05:24.1769911Z Download action repository 'jdx/mise-action@v2' (SHA:c37c93293d6b742fc901e1406b8f764f6fb19dac)
+mise-action-v2	Set up job	2026-12-30T12:05:24.6266644Z Complete job name: mise-action-v2
+mise-action-v2	Run actions/checkout@v4	﻿2026-12-30T12:05:24.7642713Z ##[group]Run actions/checkout@v4
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7644000Z with:
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7644508Z   repository: ashleydavis/Graft
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7648307Z   token: ***
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7648751Z   ssh-strict: true
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7649246Z   ssh-user: git
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7649793Z   persist-credentials: true
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7650303Z   clean: true
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7650799Z   sparse-checkout-cone-mode: true
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7651358Z   fetch-depth: 1
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7651821Z   fetch-tags: false
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7652274Z   show-progress: true
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7652711Z   lfs: false
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7653182Z   submodules: false
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7653624Z   set-safe-directory: true
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7654146Z   allow-unsafe-pr-checkout: false
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.7654965Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.9264262Z Syncing repository: ashleydavis/Graft
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.9267140Z ##[group]Getting Git version info
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:24.9269375Z Working directory is 'D:\a\Graft\Graft'
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.0037040Z [command]"C:\Program Files\Git\bin\git.exe" version
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.3662048Z git version 2.56.1.windows.2
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.3709020Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.3730047Z Temporarily overriding HOME='D:\a\_temp\3f3ea377-1c89-4f2a-8def-d06f6596f48b' before making global git config changes
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.3733292Z Adding repository directory to the temporary git global config as a safe directory
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.3741751Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.4437882Z Deleting the contents of 'D:\a\Graft\Graft'
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.4445865Z ##[group]Initializing the repository
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.4455512Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Graft\Graft
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.5320713Z Initialized empty Git repository in D:/a/Graft/Graft/.git/
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6126880Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ashleydavis/Graft
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6134243Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6136772Z ##[group]Disabling automatic garbage collection
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6141367Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6532019Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6534062Z ##[group]Setting up auth
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6544979Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:25.6915475Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:27.1796420Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:27.2161217Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:27.7564254Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:27.7923874Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:28.3492443Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:28.3906452Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:28.3907545Z ##[group]Fetching the repository
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:28.3923684Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f4abe678768e2b91c199b7964b612ef5e90e1937:refs/remotes/origin/tmp-root-cause-windows-macos-perf
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.1107411Z From https://github.com/ashleydavis/Graft
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.1112452Z  * [new ref]         f4abe678768e2b91c199b7964b612ef5e90e1937 -> origin/tmp-root-cause-windows-macos-perf
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.1150564Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.1151432Z ##[group]Determining the checkout info
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.1152527Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.1162623Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.1674266Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.2027537Z ##[group]Checking out the ref
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.2036944Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B tmp-root-cause-windows-macos-perf refs/remotes/origin/tmp-root-cause-windows-macos-perf
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.5586284Z Switched to a new branch 'tmp-root-cause-windows-macos-perf'
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.5647473Z branch 'tmp-root-cause-windows-macos-perf' set up to track 'origin/tmp-root-cause-windows-macos-perf'.
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.5703104Z ##[endgroup]
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.6223714Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+mise-action-v2	Run actions/checkout@v4	2026-12-30T12:05:30.6561580Z f4abe678768e2b91c199b7964b612ef5e90e1937
+mise-action-v2	Run oven-sh/setup-bun@v2	﻿2026-12-30T12:05:30.7079457Z ##[group]Run oven-sh/setup-bun@v2
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.7079935Z with:
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.7080294Z   bun-version: 1.3.14
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.7080651Z   no-cache: false
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.7082974Z   token: ***
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.7083267Z ##[endgroup]
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.1540250Z Cache hit for: bun-xETSyylFWPAobx/lMzEMUmGLIN4=
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.5242585Z Received 36521310 of 36521310 (100.0%), 114.2 MBs/sec
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.5245563Z Cache Size: ~35 MB (36521310 B)
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.5311816Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/50e95702-7e75-47ca-8324-8258d7462a7c/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.8381683Z Cache restored successfully
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.8428316Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.3439622Z 1.3.14+0d9b296af
+mise-action-v2	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.3467211Z Using a cached version of Bun: 1.3.14+0d9b296af
+mise-action-v2	Run jdx/mise-action@v2	﻿2026-12-30T12:05:33.3877451Z ##[group]Run jdx/mise-action@v2
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3877960Z with:
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3878310Z   install_args: zig jq
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3878612Z   cache: false
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3878924Z   install: true
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3879296Z   cache_save: true
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3879613Z   cache_key_prefix: mise-v0
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3879986Z   experimental: false
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3880295Z   log_level: info
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3880654Z   reshim: false
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3883098Z   github_token: ***
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3883485Z   fetch_from_github: true
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.3883846Z ##[endgroup]
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.5308845Z ##[group]Setup mise
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.6421639Z [command]C:\Windows\system32\curl.exe -fsSL https://mise.jdx.dev/VERSION
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.8399364Z 2026.12.22
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:33.9129988Z [command]C:\Windows\system32\curl.exe -fsSL https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-windows-x64.zip --output C:\Users\RUNNER~1\AppData\Local\Temp\mise.zip
+mise-action-v2	Run jdx/mise-action@v2	2026-12-30T12:05:34.7895664Z ##[error]Unable to locate executable file: unzip. Please verify either the file path exists or the file can be found within a directory specified by the PATH environment variable. Also verify the file has a valid extension for an executable file.
+mise-action-v2	Post Run actions/checkout@v4	﻿2026-12-30T12:05:34.8258075Z Post job cleanup.
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:35.0117323Z [command]"C:\Program Files\Git\bin\git.exe" version
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:35.0464331Z git version 2.56.1.windows.2
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:35.0528372Z Temporarily overriding HOME='D:\a\_temp\cf3ab9b2-32dc-4416-9dce-f6623d8e7c8f' before making global git config changes
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:35.0529660Z Adding repository directory to the temporary git global config as a safe directory
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:35.0538778Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:35.1000442Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:35.1425861Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:36.1909119Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:36.2220081Z http.https://github.com/.extraheader
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:36.2270264Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:36.2642883Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:36.8137665Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+mise-action-v2	Post Run actions/checkout@v4	2026-12-30T12:05:36.8491948Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+mise-action-v2	Complete job	﻿2026-12-30T12:05:37.4161409Z Cleaning up orphan processes
+mise-action-v2	Complete job	2026-12-30T12:05:37.4258005Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, jdx/mise-action@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+cause-present	Set up job	﻿2026-12-30T12:05:23.6374713Z Current runner version: '2.338.2'
+cause-present	Set up job	2026-12-30T12:05:23.6437988Z ##[group]Runner Image Provisioner
+cause-present	Set up job	2026-12-30T12:05:23.6439523Z Hosted Compute Agent
+cause-present	Set up job	2026-12-30T12:05:23.6440500Z Version: 20261207.648
+cause-present	Set up job	2026-12-30T12:05:23.6442005Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+cause-present	Set up job	2026-12-30T12:05:23.6443344Z Build Date: 2026-12-07T12:11:09Z
+cause-present	Set up job	2026-12-30T12:05:23.6444430Z Worker ID: {2bd1a488-4b24-42e9-86dc-655b0f8dfd05}
+cause-present	Set up job	2026-12-30T12:05:23.6445259Z Region: eastus
+cause-present	Set up job	2026-12-30T12:05:23.6445792Z Cloud: Azure
+cause-present	Set up job	2026-12-30T12:05:23.6446298Z ##[endgroup]
+cause-present	Set up job	2026-12-30T12:05:23.6447761Z ##[group]Operating System
+cause-present	Set up job	2026-12-30T12:05:23.6448410Z Microsoft Windows Server 2025
+cause-present	Set up job	2026-12-30T12:05:23.6449047Z 10.0.26100
+cause-present	Set up job	2026-12-30T12:05:23.6449553Z Datacenter
+cause-present	Set up job	2026-12-30T12:05:23.6450019Z ##[endgroup]
+cause-present	Set up job	2026-12-30T12:05:23.6450540Z ##[group]Runner Image
+cause-present	Set up job	2026-12-30T12:05:23.6451123Z Image: windows-2025-vs2026
+cause-present	Set up job	2026-12-30T12:05:23.6451693Z Version: 20261213.340.1
+cause-present	Set up job	2026-12-30T12:05:23.6452804Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+cause-present	Set up job	2026-12-30T12:05:23.6454767Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+cause-present	Set up job	2026-12-30T12:05:23.6455769Z ##[endgroup]
+cause-present	Set up job	2026-12-30T12:05:23.6456973Z ##[group]GITHUB_TOKEN Permissions
+cause-present	Set up job	2026-12-30T12:05:23.6459078Z Contents: read
+cause-present	Set up job	2026-12-30T12:05:23.6459838Z Metadata: read
+cause-present	Set up job	2026-12-30T12:05:23.6460394Z Packages: read
+cause-present	Set up job	2026-12-30T12:05:23.6460889Z ##[endgroup]
+cause-present	Set up job	2026-12-30T12:05:23.6463005Z Secret source: Actions
+cause-present	Set up job	2026-12-30T12:05:23.6464038Z Cache mode: write
+cause-present	Set up job	2026-12-30T12:05:23.6464820Z Prepare workflow directory
+cause-present	Set up job	2026-12-30T12:05:23.6820108Z Prepare all required actions
+cause-present	Set up job	2026-12-30T12:05:23.6868175Z Getting action download info
+cause-present	Set up job	2026-12-30T12:05:23.9216633Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+cause-present	Set up job	2026-12-30T12:05:24.0489477Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+cause-present	Set up job	2026-12-30T12:05:24.2022544Z Download action repository 'jdx/mise-action@v5' (SHA:52c224d3fd1306f28093070a2459b5ad26d3fcf7)
+cause-present	Set up job	2026-12-30T12:05:24.6407191Z Complete job name: cause-present
+cause-present	Run actions/checkout@v4	﻿2026-12-30T12:05:24.7936133Z ##[group]Run actions/checkout@v4
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7937287Z with:
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7937759Z   repository: ashleydavis/Graft
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7942083Z   token: ***
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7942536Z   ssh-strict: true
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7942986Z   ssh-user: git
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7943903Z   persist-credentials: true
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7944416Z   clean: true
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7944858Z   sparse-checkout-cone-mode: true
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7945394Z   fetch-depth: 1
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7945832Z   fetch-tags: false
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7946276Z   show-progress: true
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7946737Z   lfs: false
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7947151Z   submodules: false
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7947621Z   set-safe-directory: true
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7948142Z   allow-unsafe-pr-checkout: false
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.7949093Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.9401727Z Syncing repository: ashleydavis/Graft
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.9403560Z ##[group]Getting Git version info
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:24.9404207Z Working directory is 'D:\a\Graft\Graft'
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.0370885Z [command]"C:\Program Files\Git\bin\git.exe" version
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.3762248Z git version 2.56.1.windows.2
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.3804775Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.3823706Z Temporarily overriding HOME='D:\a\_temp\0593a2b0-ab27-4d53-b0cd-9f2542397d64' before making global git config changes
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.3825594Z Adding repository directory to the temporary git global config as a safe directory
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.3834468Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.4465351Z Deleting the contents of 'D:\a\Graft\Graft'
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.4472979Z ##[group]Initializing the repository
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.4481729Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Graft\Graft
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.5216832Z Initialized empty Git repository in D:/a/Graft/Graft/.git/
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.5261473Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ashleydavis/Graft
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.6040894Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.6042553Z ##[group]Disabling automatic garbage collection
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.6049400Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.6449664Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.6451965Z ##[group]Setting up auth
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.6469580Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:25.7004981Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:27.1471169Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:27.1835316Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:27.7370480Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:27.7733527Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:28.3268417Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:28.3683400Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:28.3684215Z ##[group]Fetching the repository
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:28.3703041Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f4abe678768e2b91c199b7964b612ef5e90e1937:refs/remotes/origin/tmp-root-cause-windows-macos-perf
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:29.9183546Z From https://github.com/ashleydavis/Graft
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:29.9187979Z  * [new ref]         f4abe678768e2b91c199b7964b612ef5e90e1937 -> origin/tmp-root-cause-windows-macos-perf
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:29.9223767Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:29.9224340Z ##[group]Determining the checkout info
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:29.9227104Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:29.9237295Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:29.9764207Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:30.0129157Z ##[group]Checking out the ref
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:30.0142982Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B tmp-root-cause-windows-macos-perf refs/remotes/origin/tmp-root-cause-windows-macos-perf
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:30.4112533Z Switched to a new branch 'tmp-root-cause-windows-macos-perf'
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:30.4173819Z branch 'tmp-root-cause-windows-macos-perf' set up to track 'origin/tmp-root-cause-windows-macos-perf'.
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:30.4221900Z ##[endgroup]
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:30.4706486Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+cause-present	Run actions/checkout@v4	2026-12-30T12:05:30.5038336Z f4abe678768e2b91c199b7964b612ef5e90e1937
+cause-present	Run oven-sh/setup-bun@v2	﻿2026-12-30T12:05:30.5578249Z ##[group]Run oven-sh/setup-bun@v2
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.5578623Z with:
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.5579000Z   bun-version: 1.3.14
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.5579478Z   no-cache: false
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.5582072Z   token: ***
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:30.5582260Z ##[endgroup]
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.0117058Z Cache hit for: bun-xETSyylFWPAobx/lMzEMUmGLIN4=
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.4060768Z Received 36521310 of 36521310 (100.0%), 101.0 MBs/sec
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.4063329Z Cache Size: ~35 MB (36521310 B)
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.4136407Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/293026d9-51bf-496d-91c2-fb3920544c12/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.7326310Z Cache restored successfully
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:31.7358647Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.0470414Z 1.3.14+0d9b296af
+cause-present	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.0493388Z Using a cached version of Bun: 1.3.14+0d9b296af
+cause-present	Run jdx/mise-action@v5	﻿2026-12-30T12:05:33.0930488Z ##[group]Run jdx/mise-action@v5
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0930819Z with:
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0931003Z   install_args: zig jq
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0931197Z   cache: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0931373Z   auto_update: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0931567Z   minimum_release_age: 24h
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0931779Z   install: true
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0931952Z   monorepo: true
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0932126Z   bootstrap: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0932300Z   cache_save: true
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0932478Z   cache_save_post: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0932674Z   cache_tasks: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0932875Z   cache_tasks_save_on_pull_request: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0933152Z   cache_restore_retry_budget: 0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0933386Z   cache_save_retry_budget: 0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0933602Z   cache_key_prefix: mise-v1
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0933813Z   cache_max_age_days: 30
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0934013Z   experimental: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0934204Z   log_level: info
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0934374Z   reshim: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0934582Z   add_shims_to_path: true
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0937230Z   github_token: ***
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0940095Z   github_job_token: ***
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0940316Z   persist_github_token: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0940540Z   fetch_from_github: true
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0940736Z   env: true
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0940897Z   export_path: true
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0941105Z   wings_enabled: false
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.0941299Z ##[endgroup]
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.3174908Z Setting MISE_DATA_DIR=D:\mise
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.4543926Z Using curl to download mise
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.6511171Z Selected mise 2026.12.21, released 2026-12-28T11:33:57.000Z, with minimum_release_age=24h
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:33.6515234Z ##[group]Setup mise
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:34.8873052Z Verified mise-v2026.12.21-windows-x64.zip against the signed packslip
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.8502260Z ##[group]Setting env vars
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.8503246Z Setting MISE_LOG_LEVEL=info
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.8515519Z Setting MISE_TRUSTED_CONFIG_PATHS=D:\a\Graft\Graft
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.8518619Z Setting MISE_YES=1
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.8525254Z ##[group]Running mise --version
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.8556645Z [command]D:\mise\bin\mise.exe --version
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.9255356Z 2026.12.21 windows-x64 (2026-12-28)
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.9332954Z ##[endgroup]
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.9335070Z Adding D:\mise\shims to PATH
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.9340056Z Adding D:\mise\bin to PATH
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.9677724Z ##[group]Running mise install zig jq
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:41.9689386Z [command]D:\mise\bin\mise.exe install zig jq
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:42.0016100Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 2 tools
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:42.5587860Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mjq^[[0m@1.7.1    555ms  ^[[2mjq-windows-amd64.exe^[[0m
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:45.0030586Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/2 · 3.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:48.0036722Z   ^[[34mzig^[[0m@0.16.0  extracting  3.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:48.0037692Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/2 · 6.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:48.0038252Z   ^[[34mzig^[[0m@0.16.0  extracting  6.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:51.0050902Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/2 · 9.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:51.0051727Z   ^[[34mzig^[[0m@0.16.0  extracting  9.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:54.0087707Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/2 · 12.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:54.0088464Z   ^[[34mzig^[[0m@0.16.0  extracting  12.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:57.0226227Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/2 · 15.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:05:57.0227444Z   ^[[34mzig^[[0m@0.16.0  extracting  15.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:00.0238237Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/2 · 18.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:00.0239237Z   ^[[34mzig^[[0m@0.16.0  extracting  18.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.0305427Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 1/2 · 21.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.0306188Z   ^[[34mzig^[[0m@0.16.0  extracting  21.0s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.2752033Z ^[[2mmise^[[0m ^[[34mzig^[[0m@0.16.0 0.16.0
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.2904650Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mzig^[[0m@0.16.0  21.3s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.2910376Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 2/2 · installed 2 tools in 21.3s
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4168243Z ##[endgroup]
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4169364Z ##[group]Running mise ls
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4181432Z [command]D:\mise\bin\mise.exe ls
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4519873Z bun                              1.3.14 (missing)   D:\a\Graft\Graft\mise.toml  1.3.14
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4521237Z github:ashleydavis/what-changed  0.0.10 (missing)   D:\a\Graft\Graft\mise.toml  0.0.10
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4522042Z jq                               1.7.1              D:\a\Graft\Graft\mise.toml  1.7.1
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4522845Z node                             24.15.0 (missing)  D:\a\Graft\Graft\mise.toml  24.15.0
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4523526Z zig                              0.16.0             D:\a\Graft\Graft\mise.toml  0.16.0
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4574522Z ##[endgroup]
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.4985306Z ##[group]Exporting mise environment variables
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.6160981Z Masked 0 redacted values
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.6590349Z Exported 0 variables
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.6590829Z Adding D:\mise\installs\zig\0.16.0 to PATH
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.6593436Z Adding D:\mise\installs\jq\1.7.1 to PATH
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.6597011Z ##[endgroup]
+cause-present	Run jdx/mise-action@v5	2026-12-30T12:06:03.6597288Z Adding D:\mise\bin to PATH
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	﻿2026-12-30T12:06:03.6890591Z ##[group]Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6891042Z ^[[36;1mecho "C:/msys64/usr/bin" >> "$GITHUB_PATH"^[[0m
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6912624Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6913046Z env:
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6913217Z   MISE_DATA_DIR: D:\mise
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6913429Z   MISE_LOG_LEVEL: info
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6913647Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6913910Z   MISE_YES: 1
+cause-present	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:06:03.6914082Z ##[endgroup]
+cause-present	Run the smoke test script's last command after a tool that mise installs	﻿2026-12-30T12:06:03.8700400Z ##[group]Run command -v zig what-changed || true
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.8700851Z ^[[36;1mcommand -v zig what-changed || true^[[0m
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.8701138Z ^[[36;1mbun run test:smoke^[[0m
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.8701363Z ^[[36;1mcommand -v what-changed^[[0m
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.9035790Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.9036280Z env:
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.9036496Z   MISE_DATA_DIR: D:\mise
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.9036767Z   MISE_LOG_LEVEL: info
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.9037058Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.9037395Z   MISE_YES: 1
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:03.9037613Z ##[endgroup]
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:04.3697611Z /d/mise/installs/zig/0.16.0/zig
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:04.4250222Z $ zig version && jq --version && what-changed baseline capture test-smoke
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:04.4452085Z 0.16.0
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:04.4633858Z jq-1.7.1
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:04.4672900Z bun: command not found: what-changed
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:04.4683393Z error: script "test:smoke" exited with code 1
+cause-present	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:04.4758674Z ##[error]Process completed with exit code 1.
+cause-present	Post Run jdx/mise-action@v5	﻿2026-12-30T12:06:04.5030421Z Post job cleanup.
+cause-present	Post Run actions/checkout@v4	﻿2026-12-30T12:06:04.7744335Z Post job cleanup.
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:04.9992472Z [command]"C:\Program Files\Git\bin\git.exe" version
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.0359159Z git version 2.56.1.windows.2
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.0439218Z Temporarily overriding HOME='D:\a\_temp\a7c95398-72ba-4482-8cb7-21cfd0c75e8a' before making global git config changes
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.0440544Z Adding repository directory to the temporary git global config as a safe directory
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.0451006Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.0862842Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.1270260Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.7098627Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.7423211Z http.https://github.com/.extraheader
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.7466765Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:05.7900828Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:06.3356268Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+cause-present	Post Run actions/checkout@v4	2026-12-30T12:06:06.3721859Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+cause-present	Complete job	﻿2026-12-30T12:06:06.9338341Z Cleaning up orphan processes
+cause-present	Complete job	2026-12-30T12:06:06.9431133Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+cause-removed	Set up job	﻿2026-12-30T12:05:25.0689255Z Current runner version: '2.338.2'
+cause-removed	Set up job	2026-12-30T12:05:25.0904621Z ##[group]Runner Image Provisioner
+cause-removed	Set up job	2026-12-30T12:05:25.0905394Z Hosted Compute Agent
+cause-removed	Set up job	2026-12-30T12:05:25.0905916Z Version: 20261207.648
+cause-removed	Set up job	2026-12-30T12:05:25.0906490Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+cause-removed	Set up job	2026-12-30T12:05:25.0907049Z Build Date: 2026-12-07T12:11:09Z
+cause-removed	Set up job	2026-12-30T12:05:25.0907793Z Worker ID: {f72fccb3-3412-4c81-843e-69b50bfe2464}
+cause-removed	Set up job	2026-12-30T12:05:25.0908362Z Region: eastus
+cause-removed	Set up job	2026-12-30T12:05:25.0908770Z Cloud: Azure
+cause-removed	Set up job	2026-12-30T12:05:25.0909245Z ##[endgroup]
+cause-removed	Set up job	2026-12-30T12:05:25.0910336Z ##[group]Operating System
+cause-removed	Set up job	2026-12-30T12:05:25.0910853Z Microsoft Windows Server 2025
+cause-removed	Set up job	2026-12-30T12:05:25.0911374Z 10.0.26100
+cause-removed	Set up job	2026-12-30T12:05:25.0911761Z Datacenter
+cause-removed	Set up job	2026-12-30T12:05:25.0912188Z ##[endgroup]
+cause-removed	Set up job	2026-12-30T12:05:25.0912617Z ##[group]Runner Image
+cause-removed	Set up job	2026-12-30T12:05:25.0913120Z Image: windows-2025-vs2026
+cause-removed	Set up job	2026-12-30T12:05:25.0913646Z Version: 20261213.340.1
+cause-removed	Set up job	2026-12-30T12:05:25.0914560Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+cause-removed	Set up job	2026-12-30T12:05:25.0916401Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+cause-removed	Set up job	2026-12-30T12:05:25.0917171Z ##[endgroup]
+cause-removed	Set up job	2026-12-30T12:05:25.0918194Z ##[group]GITHUB_TOKEN Permissions
+cause-removed	Set up job	2026-12-30T12:05:25.0920520Z Contents: read
+cause-removed	Set up job	2026-12-30T12:05:25.0920975Z Metadata: read
+cause-removed	Set up job	2026-12-30T12:05:25.0921388Z Packages: read
+cause-removed	Set up job	2026-12-30T12:05:25.0921963Z ##[endgroup]
+cause-removed	Set up job	2026-12-30T12:05:25.0924055Z Secret source: Actions
+cause-removed	Set up job	2026-12-30T12:05:25.0924802Z Cache mode: write
+cause-removed	Set up job	2026-12-30T12:05:25.0925356Z Prepare workflow directory
+cause-removed	Set up job	2026-12-30T12:05:25.1743389Z Prepare all required actions
+cause-removed	Set up job	2026-12-30T12:05:25.1788362Z Getting action download info
+cause-removed	Set up job	2026-12-30T12:05:25.4348217Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+cause-removed	Set up job	2026-12-30T12:05:25.5672377Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+cause-removed	Set up job	2026-12-30T12:05:25.7554775Z Download action repository 'jdx/mise-action@v5' (SHA:52c224d3fd1306f28093070a2459b5ad26d3fcf7)
+cause-removed	Set up job	2026-12-30T12:05:26.4637585Z Complete job name: cause-removed
+cause-removed	Run actions/checkout@v4	﻿2026-12-30T12:05:27.0329614Z ##[group]Run actions/checkout@v4
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0331033Z with:
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0331564Z   repository: ashleydavis/Graft
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0335722Z   token: ***
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0336269Z   ssh-strict: true
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0336720Z   ssh-user: git
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0337271Z   persist-credentials: true
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0337844Z   clean: true
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0338284Z   sparse-checkout-cone-mode: true
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0338841Z   fetch-depth: 1
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0339277Z   fetch-tags: false
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0340088Z   show-progress: true
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0340652Z   lfs: false
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0341099Z   submodules: false
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0341636Z   set-safe-directory: true
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0342157Z   allow-unsafe-pr-checkout: false
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.0343125Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.2118763Z Syncing repository: ashleydavis/Graft
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.2120498Z ##[group]Getting Git version info
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.2121024Z Working directory is 'D:\a\Graft\Graft'
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.2787565Z [command]"C:\Program Files\Git\bin\git.exe" version
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.5574955Z git version 2.56.1.windows.2
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.5616919Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.5648639Z Temporarily overriding HOME='D:\a\_temp\6ef88539-0781-49bc-a30e-7cc984d86d13' before making global git config changes
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.5651427Z Adding repository directory to the temporary git global config as a safe directory
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.5653430Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.6200710Z Deleting the contents of 'D:\a\Graft\Graft'
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.6209465Z ##[group]Initializing the repository
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.6215955Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Graft\Graft
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.6885434Z Initialized empty Git repository in D:/a/Graft/Graft/.git/
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.6930107Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ashleydavis/Graft
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.7535570Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.7537050Z ##[group]Disabling automatic garbage collection
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.7546205Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.7843406Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.7844722Z ##[group]Setting up auth
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.7853493Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:27.8145660Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:29.0419380Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:29.0713065Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:29.5624179Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:29.5923722Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:30.0808040Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:30.1128466Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:30.1129302Z ##[group]Fetching the repository
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:30.1138798Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f4abe678768e2b91c199b7964b612ef5e90e1937:refs/remotes/origin/tmp-root-cause-windows-macos-perf
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.7476466Z From https://github.com/ashleydavis/Graft
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.7531309Z  * [new ref]         f4abe678768e2b91c199b7964b612ef5e90e1937 -> origin/tmp-root-cause-windows-macos-perf
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.7532632Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.7533044Z ##[group]Determining the checkout info
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.7533450Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.7533761Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.7948917Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.8235259Z ##[group]Checking out the ref
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:31.8241035Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B tmp-root-cause-windows-macos-perf refs/remotes/origin/tmp-root-cause-windows-macos-perf
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:32.3004697Z Switched to a new branch 'tmp-root-cause-windows-macos-perf'
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:32.3054545Z branch 'tmp-root-cause-windows-macos-perf' set up to track 'origin/tmp-root-cause-windows-macos-perf'.
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:32.3105905Z ##[endgroup]
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:32.3486091Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+cause-removed	Run actions/checkout@v4	2026-12-30T12:05:32.3736066Z f4abe678768e2b91c199b7964b612ef5e90e1937
+cause-removed	Run oven-sh/setup-bun@v2	﻿2026-12-30T12:05:32.6384260Z ##[group]Run oven-sh/setup-bun@v2
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:32.6384813Z with:
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:32.6385051Z   bun-version: 1.3.14
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:32.6385297Z   no-cache: false
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:32.6387253Z   token: ***
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:32.6387476Z ##[endgroup]
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.0128009Z Cache hit for: bun-xETSyylFWPAobx/lMzEMUmGLIN4=
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.3940702Z Received 36521310 of 36521310 (100.0%), 101.0 MBs/sec
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.3942964Z Cache Size: ~35 MB (36521310 B)
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:33.3998310Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/6c8896d6-e420-4984-8011-cddf82e45a0b/cache.tzst -P -C D:/a/Graft/Graft --force-local --use-compress-program "zstd -d"
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:34.7281594Z Cache restored successfully
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:34.7322260Z [command]C:\Users\runneradmin\.bun\bin\bun.exe --revision
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:35.7986685Z 1.3.14+0d9b296af
+cause-removed	Run oven-sh/setup-bun@v2	2026-12-30T12:05:35.8010624Z Using a cached version of Bun: 1.3.14+0d9b296af
+cause-removed	Run jdx/mise-action@v5	﻿2026-12-30T12:05:35.8434653Z ##[group]Run jdx/mise-action@v5
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8435031Z with:
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8435280Z   install_args: zig jq github:ashleydavis/what-changed
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8435496Z   cache: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8435675Z   auto_update: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8435864Z   minimum_release_age: 24h
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8436344Z   install: true
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8436643Z   monorepo: true
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8436885Z   bootstrap: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8437029Z   cache_save: true
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8437183Z   cache_save_post: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8437345Z   cache_tasks: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8437559Z   cache_tasks_save_on_pull_request: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8437848Z   cache_restore_retry_budget: 0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8438109Z   cache_save_retry_budget: 0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8438359Z   cache_key_prefix: mise-v1
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8438589Z   cache_max_age_days: 30
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8438811Z   experimental: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8439030Z   log_level: info
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8439348Z   reshim: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8439566Z   add_shims_to_path: true
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8441574Z   github_token: ***
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8443166Z   github_job_token: ***
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8443341Z   persist_github_token: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8443503Z   fetch_from_github: true
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8443661Z   env: true
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8443777Z   export_path: true
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8444016Z   wings_enabled: false
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:35.8444190Z ##[endgroup]
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:36.0329129Z Setting MISE_DATA_DIR=D:\mise
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:36.1614240Z Using curl to download mise
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:36.3759639Z Selected mise 2026.12.21, released 2026-12-28T11:33:57.000Z, with minimum_release_age=24h
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:36.3763173Z ##[group]Setup mise
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:37.7501689Z Verified mise-v2026.12.21-windows-x64.zip against the signed packslip
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.5514387Z ##[group]Setting env vars
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.5514800Z Setting MISE_LOG_LEVEL=info
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.5525355Z Setting MISE_TRUSTED_CONFIG_PATHS=D:\a\Graft\Graft
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.5527934Z Setting MISE_YES=1
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.5532153Z ##[group]Running mise --version
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.5552640Z [command]D:\mise\bin\mise.exe --version
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.5901863Z 2026.12.21 windows-x64 (2026-12-28)
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.6036204Z ##[endgroup]
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.6036585Z Adding D:\mise\shims to PATH
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.6039942Z Adding D:\mise\bin to PATH
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.6307076Z ##[group]Running mise install zig jq github:ashleydavis/what-changed
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.6314243Z [command]D:\mise\bin\mise.exe install zig jq github:ashleydavis/what-changed
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:43.6564036Z ^[[2mmise^[[0m ^[[2mby @jdx^[[0m – installing 3 tools
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:45.3355091Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mjq^[[0m@1.7.1                                1.7s  ^[[2mjq-windows-amd64.exe^[[0m
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:45.9525853Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mgithub:ashleydavis/what-changed^[[0m@0.0.10  2.3s  ^[[2mwhat-changed-windows-x64.zip^[[0m
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:46.6576732Z ^[[2mmise^[[0m ^[[36m██████████████^[[0m^[[31m^[[0m^[[2m░░^[[0m 2/3 · 3.0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:46.6577573Z   ^[[34mzig^[[0m@0.16.0                              mirror 1/16 zig-x86_64-windows-0.16.0.zip  3.0s  97.2/97.2 MB · 58.0 MB/s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:49.6582497Z ^[[2mmise^[[0m ^[[36m███████████████^[[0m^[[31m^[[0m^[[2m░^[[0m 2/3 · 6.0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:49.6583141Z   ^[[34mzig^[[0m@0.16.0                              extracting  6.0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:52.6871613Z ^[[2mmise^[[0m ^[[36m███████████████^[[0m^[[31m^[[0m^[[2m░^[[0m 2/3 · 9.0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:52.6872252Z   ^[[34mzig^[[0m@0.16.0                              extracting  9.0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:55.7020988Z ^[[2mmise^[[0m ^[[36m███████████████^[[0m^[[31m^[[0m^[[2m░^[[0m 2/3 · 12.0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:55.7021902Z   ^[[34mzig^[[0m@0.16.0                              extracting  12.0s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:58.7153706Z ^[[2mmise^[[0m ^[[36m███████████████^[[0m^[[31m^[[0m^[[2m░^[[0m 2/3 · 15.1s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:58.7155203Z   ^[[34mzig^[[0m@0.16.0                              zig version  15.1s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.1579632Z ^[[2mmise^[[0m ^[[34mzig^[[0m@0.16.0 0.16.0
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.1790822Z ^[[2mmise^[[0m ^[[38;5;10m✓^[[0m ^[[34mzig^[[0m@0.16.0                              15.5s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.1799000Z ^[[2mmise^[[0m ^[[36m████████████████^[[0m^[[31m^[[0m^[[2m^[[0m 3/3 · installed 3 tools in 15.5s
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.2816020Z ##[endgroup]
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.2817645Z ##[group]Running mise ls
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.2831311Z [command]D:\mise\bin\mise.exe ls
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.3113776Z bun                              1.3.14 (missing)   D:\a\Graft\Graft\mise.toml  1.3.14
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.3114851Z github:ashleydavis/what-changed  0.0.10             D:\a\Graft\Graft\mise.toml  0.0.10
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.3115397Z jq                               1.7.1              D:\a\Graft\Graft\mise.toml  1.7.1
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.3115802Z node                             24.15.0 (missing)  D:\a\Graft\Graft\mise.toml  24.15.0
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.3116193Z zig                              0.16.0             D:\a\Graft\Graft\mise.toml  0.16.0
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.3167677Z ##[endgroup]
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.3503912Z ##[group]Exporting mise environment variables
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.4407570Z Masked 0 redacted values
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.4739818Z Exported 0 variables
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.4740592Z Adding D:\mise\installs\github-ashleydavis-what-changed\0.0.10 to PATH
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.4742350Z Adding D:\mise\installs\zig\0.16.0 to PATH
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.4744648Z Adding D:\mise\installs\jq\1.7.1 to PATH
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.4747124Z ##[endgroup]
+cause-removed	Run jdx/mise-action@v5	2026-12-30T12:05:59.4747372Z Adding D:\mise\bin to PATH
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	﻿2026-12-30T12:05:59.5006233Z ##[group]Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5006657Z ^[[36;1mecho "C:/msys64/usr/bin" >> "$GITHUB_PATH"^[[0m
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5023637Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5023934Z env:
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5024075Z   MISE_DATA_DIR: D:\mise
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5024239Z   MISE_LOG_LEVEL: info
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5024421Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5024610Z   MISE_YES: 1
+cause-removed	Run echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"	2026-12-30T12:05:59.5024739Z ##[endgroup]
+cause-removed	Run the smoke test script's last command after a tool that mise installs	﻿2026-12-30T12:05:59.8948157Z ##[group]Run command -v zig what-changed || true
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.8948554Z ^[[36;1mcommand -v zig what-changed || true^[[0m
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.8948748Z ^[[36;1mbun run test:smoke^[[0m
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.8948915Z ^[[36;1mcommand -v what-changed^[[0m
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.9292872Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.9293178Z env:
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.9293330Z   MISE_DATA_DIR: D:\mise
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.9293487Z   MISE_LOG_LEVEL: info
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.9293653Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.9293836Z   MISE_YES: 1
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:05:59.9293957Z ##[endgroup]
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:00.9882994Z /d/mise/installs/zig/0.16.0/zig
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:00.9886774Z /d/mise/installs/github-ashleydavis-what-changed/0.0.10/what-changed
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:01.0242006Z $ zig version && jq --version && what-changed baseline capture test-smoke
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:01.0424952Z 0.16.0
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:01.0597963Z jq-1.7.1
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:01.3269984Z Captured the baseline for 1 target(s): test-smoke.
+cause-removed	Run the smoke test script's last command after a tool that mise installs	2026-12-30T12:06:01.3362976Z /d/mise/installs/github-ashleydavis-what-changed/0.0.10/what-changed
+cause-removed	Post Run jdx/mise-action@v5	﻿2026-12-30T12:06:01.3615500Z Post job cleanup.
+cause-removed	Post Run oven-sh/setup-bun@v2	﻿2026-12-30T12:06:01.5954641Z Post job cleanup.
+cause-removed	Post Run actions/checkout@v4	﻿2026-12-30T12:06:01.8281774Z Post job cleanup.
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.0035172Z [command]"C:\Program Files\Git\bin\git.exe" version
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.0331290Z git version 2.56.1.windows.2
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.0394974Z Temporarily overriding HOME='D:\a\_temp\9d32bcf2-3e44-4112-848e-87ec0bad1e0e' before making global git config changes
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.0395837Z Adding repository directory to the temporary git global config as a safe directory
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.0404751Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Graft\Graft
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.0728601Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.1039156Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.5787828Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.6061391Z http.https://github.com/.extraheader
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.6102968Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:02.6441826Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:03.1501000Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+cause-removed	Post Run actions/checkout@v4	2026-12-30T12:06:03.1816395Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+cause-removed	Complete job	﻿2026-12-30T12:06:03.6910765Z Cleaning up orphan processes
+cause-removed	Complete job	2026-12-30T12:06:03.7616505Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
