@@ -3,6 +3,7 @@ name: Experiment Linux
 on:
   push:
     branches: [tmp-root-cause-release-smoke-tests]
+    paths-ignore: ["root-cause/**"]
 jobs:
   breadcrumbs:
     timeout-minutes: 30
@@ -30,12 +31,40 @@ jobs:
           built="$(ls -d /tmp/ziggy-tests/graft-run-*/build | head -1)"
           test -f "$built/bin/graft"
           echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
-      - name: breadcrumb-collapse
-        id: collapse
+      - name: Cause present, breadcrumb-collapse
+        id: present-collapse
         continue-on-error: true
         run: bash smoke-tests/run.sh linux breadcrumb-collapse
-      - name: breadcrumb-trail
-        id: trail
+      - name: Cause present, breadcrumb-trail
+        id: present-trail
         continue-on-error: true
         run: bash smoke-tests/run.sh linux breadcrumb-trail
-      - run: echo "collapse=${{ steps.collapse.outcome }} trail=${{ steps.trail.outcome }}"
+      - name: The same build with FreeType 2.13.2, breadcrumb-collapse
+        id: freetype-collapse
+        continue-on-error: true
+        run: root-cause/test-text-libraries.sh breadcrumb-collapse libfreetype6_2.13.2+dfsg-1ubuntu0.2_amd64.deb
+      - name: The same build with FreeType 2.13.2, breadcrumb-trail
+        id: freetype-trail
+        continue-on-error: true
+        run: root-cause/test-text-libraries.sh breadcrumb-trail libfreetype6_2.13.2+dfsg-1ubuntu0.2_amd64.deb
+      - name: Build with the Pull and Push buttons taking no room in the top bar
+        run: |
+          sed -i 's/data-id="top-bar-middle" className="flex shrink-0 items-center"/data-id="top-bar-middle" className="hidden"/' frontend/src/components/top-bar.tsx
+          git diff --exit-code frontend && exit 1
+          first="$ZIGGY_SMOKE_BUILD"
+          ZIGGY_SMOKE_BUILD= bash smoke-tests/run.sh linux no-such-scenario || true
+          built="$(ls -d /tmp/ziggy-tests/graft-run-*/build | grep -vxF "$first" | head -1)"
+          test -f "$built/bin/graft"
+          echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
+      - name: Cause removed, breadcrumb-collapse
+        id: removed-collapse
+        continue-on-error: true
+        run: bash smoke-tests/run.sh linux breadcrumb-collapse
+      - name: Cause removed, breadcrumb-trail
+        id: removed-trail
+        continue-on-error: true
+        run: bash smoke-tests/run.sh linux breadcrumb-trail
+      - run: |
+          echo "RESULT present collapse=${{ steps.present-collapse.outcome }} trail=${{ steps.present-trail.outcome }}"
+          echo "RESULT freetype-2.13.2 collapse=${{ steps.freetype-collapse.outcome }} trail=${{ steps.freetype-trail.outcome }}"
+          echo "RESULT buttons-take-no-room collapse=${{ steps.removed-collapse.outcome }} trail=${{ steps.removed-trail.outcome }}"

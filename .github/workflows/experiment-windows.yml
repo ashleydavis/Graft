@@ -3,6 +3,7 @@ name: Experiment Windows
 on:
   push:
     branches: [tmp-root-cause-release-smoke-tests]
+    paths-ignore: ["root-cause/**"]
 jobs:
   cause-present:
     # The two steps exactly as the release workflow has them.
