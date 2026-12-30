@@ -1,0 +1,96 @@
+### waits for the commit: 0, slow git log, run 1
+Building the template for linux...
+--- search-changed-files
+Created the test repo at /tmp/ziggy-tests/graft-search-changed-files-Kf52tc/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+CLICK: 47 ms after the commit pane showed: {"ok":false,"error":"No element has the data-id commit-941c34a1003bd9ae620696008067d15294c04b59."}
+ROW: the commit's row showed 954 ms after the failed click
+FAILED: click commit-941c34a1003bd9ae620696008067d15294c04b59 failed: {"ok":false,"error":"No element has the data-id commit-941c34a1003bd9ae620696008067d15294c04b59."}
+FAILED: search-changed-files (exit 1). Its files are in /tmp/ziggy-tests/graft-search-changed-files-Kf52tc
+--- the end of app.log:
+SPLASH-EVENT started 1798632216984
+SPLASH-EVENT app-started 1798632217059
+The state file /tmp/ziggy-tests/graft-search-changed-files-Kf52tc/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798632217160
+SPLASH-EVENT frontend-ready-received 1798632217420
+SPLASH-EVENT app-web-view-visible 1798632217420
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:34155, the script on 127.0.0.1:43533.
+Passed 0, failed 1.
+Failed: search-changed-files
+### waits for the commit: 0, slow git log, run 2
+Building the template for linux...
+--- search-changed-files
+Created the test repo at /tmp/ziggy-tests/graft-search-changed-files-yQy30G/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+CLICK: 48 ms after the commit pane showed: {"ok":false,"error":"No element has the data-id commit-57266c451280b001015fda275120c8d9e8a2d301."}
+ROW: the commit's row showed 967 ms after the failed click
+FAILED: click commit-57266c451280b001015fda275120c8d9e8a2d301 failed: {"ok":false,"error":"No element has the data-id commit-57266c451280b001015fda275120c8d9e8a2d301."}
+FAILED: search-changed-files (exit 1). Its files are in /tmp/ziggy-tests/graft-search-changed-files-yQy30G
+--- the end of app.log:
+SPLASH-EVENT started 1798632220753
+SPLASH-EVENT app-started 1798632220828
+The state file /tmp/ziggy-tests/graft-search-changed-files-yQy30G/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798632220928
+SPLASH-EVENT frontend-ready-received 1798632221180
+SPLASH-EVENT app-web-view-visible 1798632221181
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:44687, the script on 127.0.0.1:42019.
+Passed 0, failed 1.
+Failed: search-changed-files
+### waits for the commit: 0, slow git log, run 3
+Building the template for linux...
+--- search-changed-files
+Created the test repo at /tmp/ziggy-tests/graft-search-changed-files-kb0bff/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+CLICK: 47 ms after the commit pane showed: {"ok":false,"error":"No element has the data-id commit-c70b03c951912f431a9b701988cc9907800b8174."}
+ROW: the commit's row showed 959 ms after the failed click
+FAILED: click commit-c70b03c951912f431a9b701988cc9907800b8174 failed: {"ok":false,"error":"No element has the data-id commit-c70b03c951912f431a9b701988cc9907800b8174."}
+FAILED: search-changed-files (exit 1). Its files are in /tmp/ziggy-tests/graft-search-changed-files-kb0bff
+--- the end of app.log:
+SPLASH-EVENT started 1798632224497
+SPLASH-EVENT app-started 1798632224576
+The state file /tmp/ziggy-tests/graft-search-changed-files-kb0bff/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798632224679
+SPLASH-EVENT frontend-ready-received 1798632224953
+SPLASH-EVENT app-web-view-visible 1798632224954
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:39775, the script on 127.0.0.1:37719.
+Passed 0, failed 1.
+Failed: search-changed-files
+### waits for the commit: 1, slow git log, run 1
+Building the template for linux...
+--- search-changed-files
+Created the test repo at /tmp/ziggy-tests/graft-search-changed-files-m91VFh/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+CLICK: 1098 ms after the commit pane showed: {"ok":true}
+PASSED: search-changed-files
+Passed 1, failed 0.
+### waits for the commit: 1, slow git log, run 2
+Building the template for linux...
+--- search-changed-files
+Created the test repo at /tmp/ziggy-tests/graft-search-changed-files-173LfQ/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+CLICK: 1100 ms after the commit pane showed: {"ok":true}
+PASSED: search-changed-files
+Passed 1, failed 0.
+### waits for the commit: 1, slow git log, run 3
+Building the template for linux...
+--- search-changed-files
+Created the test repo at /tmp/ziggy-tests/graft-search-changed-files-IKAOcS/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+CLICK: 1100 ms after the commit pane showed: {"ok":true}
+PASSED: search-changed-files
+Passed 1, failed 0.
