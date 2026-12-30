@@ -21,6 +21,9 @@
 
 ## Now
 
+- Files list: Full paths: The truncation is terrible. It cuts of the first and the last so that we can't tell anything about file except the something in the middle of it's file path! Truncation of file names needs a proper rule in the project to make sure it doesn't happen again and this instance and other instances of file truncation must be fixed.
+- Panes: Draging the divider between panes shows very odd behaviour and needs to be fixed.
+- Panes: maximise/restore/collape/expand of a pane (eg file diff) causes a scroll all the way to the left. You need to remove all uneecessary, frustrating and annoying scrolls to the left that make Graft hard to use!
 - Clean up how the repo explorer page decides to scroll a pane into view (`frontend/src/pages/repo-explorer/index.tsx`, the  `useEffect` that calls `scrollPaneIntoView`). It lists every pane name one by one, so a new pane that is left off the list won't scroll into view, and it has a special case for the changed file's pane, whose name changes when the file is staged or unstaged. Give that pane one fixed name in `openPaneIds()` (`frontend/src/lib/pane-animation.ts`), as the commit file's pane has, then replace the list with `[...Object.values(paneIds), explorer.activePaneIndex]`. 
   must still pass.
 - Use of JSON.stringify for React comparisons seems like an anti-pattern and should be removed.
