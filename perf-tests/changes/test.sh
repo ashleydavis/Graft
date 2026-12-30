@@ -17,7 +17,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/perf.sh"
 #
 CHANGED_FILE_COUNT=5000
 
-for size in small medium large; do
+for size in ${PERF_CHANGES_SIZES:-small medium large}; do
     repo="$PERF_REPOS_DIR/$size"
     [ -d "$repo/.git" ] || fail "there is no $size performance test repo at $repo"
     #
@@ -58,6 +58,8 @@ for size in small medium large; do
             record_run_resources
             record_long_tasks
         fi
+        # EXPERIMENT: keep every mark of the run, with its time from the stage click, and print the ones after the click.
+        echo "MARKS run $run: $(jq -sr --argjson click "$stage_clicked" 'sort_by(.epochMs)[] | "\((.epochMs - $click) | round)ms \(.name)"' "$PERF_MARKS_FILE" | tr '\n' ';')"
         stop_measured_app
     done
     write_results_line "$size"

@@ -344,6 +344,15 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     const shownRefNames = branchVisibility.shownRefNames;
     const isChangesOpen = explorer.openLink === CHANGES_LINK;
     const openTagName = tagNameOfLink(explorer.openLink);
+    // EXPERIMENT: record each time this page renders and which of its state changed since the last render.
+    const renderedState: Record<string, unknown> = { repoPath, syncCount, isBrowserActive, showsCommitsAtStart, pageRef, onBrowserActive, onMaximisedChange, onCloseRepo, commitPages, explorer, openCommit, changedFiles, changes, branches, tagNames, branchRefNames, commitSearch, fileSearch, changesSearch, fileList };
+    const lastRenderedStateRef = useRef<Record<string, unknown>>({});
+    const changedNames = Object.keys(renderedState).filter(name => renderedState[name] !== lastRenderedStateRef.current[name]);
+    recordPerfMark(`experiment:render-start(${changedNames.join("+")})`);
+    useLayoutEffect(() => {
+        lastRenderedStateRef.current = renderedState;
+        recordPerfMark("experiment:render-committed");
+    });
     const { setPaneSteps } = usePaneTrail();
     const { setActivePane } = useActivePane();
     const { showError } = useToasts();
