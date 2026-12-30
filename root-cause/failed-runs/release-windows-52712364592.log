@@ -1,0 +1,782 @@
+app-smoke-tests	Run the smoke tests	﻿2026-12-30T08:32:13.5246765Z ##[group]Run set -o pipefail
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5247017Z ^[[36;1mset -o pipefail^[[0m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5247353Z ^[[36;1mbun run test:smoke 2>&1 | tee smoke-tests.log^[[0m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5249235Z shell: C:/msys64/usr/bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5249449Z env:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5249562Z   BUN_VERSION: 1.3.14
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5249693Z   NODE_VERSION: 24.15.0
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5249828Z   RELEASE_PLATFORM: windows
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5249970Z   RELEASE_PLATFORM_NAME: Windows
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5250114Z   MISE_DATA_DIR: D:\mise
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5250246Z   MISE_LOG_LEVEL: info
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5250387Z   MISE_TRUSTED_CONFIG_PATHS: D:\a\Graft\Graft
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5250552Z   MISE_YES: 1
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5250669Z ##[endgroup]
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.5740204Z $ bash ./smoke-tests/run-desktop.sh && what-changed baseline capture test-smoke
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.8343207Z Building the template for windows...
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:13.8821624Z $ bash ./scripts/build-windows.sh --prefix "C:/msys64/tmp/ziggy-tests/graft-run-09HGro/build"
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.1033547Z $ bash ./scripts/bundle-ui.sh
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.5148265Z ^[[36mvite v5.4.21 ^[[32mbuilding for production...^[[36m^[[39m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.5625542Z transforming...
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.7202817Z node_modules/@tanstack/react-router/dist/esm/index.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/index.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.7991063Z node_modules/@tanstack/react-router/dist/esm/utils.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/utils.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.7992522Z node_modules/@tanstack/react-router/dist/esm/ClientOnly.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/ClientOnly.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.8015215Z node_modules/@tanstack/react-router/dist/esm/useNavigate.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useNavigate.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.8152350Z node_modules/@tanstack/react-router/dist/esm/RouterProvider.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/RouterProvider.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.8155095Z node_modules/@tanstack/react-router/dist/esm/useBlocker.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useBlocker.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.8156577Z node_modules/@tanstack/react-router/dist/esm/useRouterState.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouterState.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.8157434Z node_modules/@tanstack/react-router/dist/esm/useLocation.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useLocation.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.8158327Z node_modules/@tanstack/react-router/dist/esm/HeadContent.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/HeadContent.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.8471707Z node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.9412571Z node_modules/@mui/material/styles/styled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/styled.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.9413439Z node_modules/@mui/material/styles/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProvider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.9416477Z node_modules/@mui/material/styles/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useThemeProps.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:14.9879106Z node_modules/@tanstack/react-router/dist/esm/useRouter.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useRouter.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0101587Z node_modules/@tanstack/react-router/dist/esm/Match.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Match.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0103201Z node_modules/@tanstack/react-router/dist/esm/Asset.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Asset.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0118674Z node_modules/@tanstack/react-router/dist/esm/link.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/link.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0121467Z node_modules/@tanstack/react-router/dist/esm/Matches.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Matches.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0123355Z node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/GlobalStyles/GlobalStyles.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0125467Z node_modules/@tanstack/react-router/dist/esm/useMatch.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/useMatch.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0197537Z node_modules/@tanstack/react-router/dist/esm/routerContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/routerContext.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0832359Z node_modules/@mui/material/styles/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/useTheme.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.0833875Z node_modules/@mui/material/styles/ThemeProviderWithVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderWithVars.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.1458844Z node_modules/@mui/material/styles/adaptV4Theme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/adaptV4Theme.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.1929565Z node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.2112382Z node_modules/@mui/material/styles/defaultTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/defaultTheme.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.2113328Z node_modules/@mui/material/styles/ThemeProviderNoVars.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/styles/ThemeProviderNoVars.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.2867368Z node_modules/@tanstack/react-router/dist/esm/matchContext.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/matchContext.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.3024589Z node_modules/@mui/material/utils/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/index.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.3025731Z node_modules/@tanstack/react-router/dist/esm/Transitioner.js (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@tanstack/react-router/dist/esm/Transitioner.js" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.3818449Z node_modules/@mui/system/useThemeProps/useThemeProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeProps/useThemeProps.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4143267Z node_modules/@mui/material/FormControl/useFormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/useFormControl.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4331517Z node_modules/@mui/material/RadioGroup/useRadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/useRadioGroup.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4441746Z node_modules/@mui/material/usePagination/usePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/usePagination/usePagination.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4443538Z node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useScrollTrigger/useScrollTrigger.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4445037Z node_modules/@mui/styled-engine/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/index.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4446193Z node_modules/@mui/system/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/Stack.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4754777Z node_modules/@mui/material/utils/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEnhancedEffect.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4762133Z node_modules/@mui/material/utils/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useId.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4764067Z node_modules/@mui/material/utils/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useControlled.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4765786Z node_modules/@mui/material/utils/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useEventCallback.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.4823038Z node_modules/@mui/material/utils/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useForkRef.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.5395873Z node_modules/@mui/system/createBox/createBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/createBox/createBox.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.5396755Z node_modules/@mui/system/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useTheme/useTheme.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.5397744Z node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useThemeWithoutDefault/useThemeWithoutDefault.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.5398866Z node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/InitColorSchemeScript/InitColorSchemeScript.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6045238Z node_modules/@mui/system/RtlProvider/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/RtlProvider/index.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6046079Z node_modules/@mui/system/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/Grid.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6181430Z node_modules/@mui/system/Container/createContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/createContainer.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6183510Z node_modules/@mui/system/cssVars/createCssVarsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/createCssVarsProvider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6185232Z node_modules/@mui/material/ListSubheader/ListSubheader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListSubheader/ListSubheader.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6194766Z node_modules/@mui/material/ListItemText/ListItemText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemText/ListItemText.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6225939Z node_modules/@mui/material/CardContent/CardContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardContent/CardContent.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6226877Z node_modules/@mui/material/Backdrop/Backdrop.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Backdrop/Backdrop.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6494564Z node_modules/@mui/material/SvgIcon/SvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/SvgIcon.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6495547Z node_modules/@mui/material/ListItemButton/ListItemButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemButton/ListItemButton.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6496323Z node_modules/@mui/material/Table/Table.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Table.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6497122Z node_modules/@mui/material/ImageListItem/ImageListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItem/ImageListItem.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6497874Z node_modules/@mui/material/Tab/Tab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tab/Tab.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6498595Z node_modules/@mui/material/TableBody/TableBody.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableBody/TableBody.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6499354Z node_modules/@mui/material/ListItem/ListItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItem/ListItem.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6500172Z node_modules/@mui/material/TableContainer/TableContainer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableContainer/TableContainer.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6501050Z node_modules/@mui/material/StepContent/StepContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepContent/StepContent.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6501919Z node_modules/@mui/material/TableCell/TableCell.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableCell/TableCell.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6502756Z node_modules/@mui/material/TableHead/TableHead.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableHead/TableHead.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6503736Z node_modules/@mui/material/NoSsr/NoSsr.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NoSsr/NoSsr.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6505550Z node_modules/@mui/material/TableFooter/TableFooter.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableFooter/TableFooter.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6506653Z node_modules/@mui/material/NativeSelect/NativeSelect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelect.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6517308Z node_modules/@mui/material/Menu/Menu.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Menu/Menu.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6653206Z node_modules/@mui/material/Modal/Modal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/Modal.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6655198Z node_modules/@mui/material/MobileStepper/MobileStepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MobileStepper/MobileStepper.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6656999Z node_modules/@mui/material/Pagination/Pagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Pagination/Pagination.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6658617Z node_modules/@mui/material/Grid/Grid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grid/Grid.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.6660185Z node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/OutlinedInput.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7280381Z node_modules/@mui/material/AlertTitle/AlertTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AlertTitle/AlertTitle.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7281672Z node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionDetails/AccordionDetails.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7282624Z node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionSummary/AccordionSummary.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7283435Z node_modules/@mui/material/MenuItem/MenuItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuItem/MenuItem.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7284189Z node_modules/@mui/material/InputLabel/InputLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputLabel/InputLabel.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7284970Z node_modules/@mui/material/CardHeader/CardHeader.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardHeader/CardHeader.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7285704Z node_modules/@mui/material/Paper/Paper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Paper/Paper.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7286488Z node_modules/@mui/material/PaginationItem/PaginationItem.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/PaginationItem/PaginationItem.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7287338Z node_modules/@mui/material/FormHelperText/FormHelperText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormHelperText/FormHelperText.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7288140Z node_modules/@mui/material/FormControl/FormControl.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControl.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7299837Z node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageListItemBar/ImageListItemBar.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7439684Z node_modules/@mui/material/Input/Input.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Input/Input.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7440531Z node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemIcon/ListItemIcon.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7441285Z node_modules/@mui/material/Portal/Portal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Portal/Portal.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7442020Z node_modules/@mui/material/ButtonBase/ButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/ButtonBase.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7442828Z node_modules/@mui/material/FilledInput/FilledInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FilledInput/FilledInput.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7443599Z node_modules/@mui/material/Popper/Popper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/Popper.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7444266Z node_modules/@mui/material/Fade/Fade.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fade/Fade.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7444923Z node_modules/@mui/material/Badge/Badge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/Badge.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7445641Z node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroup.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7446380Z node_modules/@mui/material/Slider/Slider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/Slider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7447160Z node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SnackbarContent/SnackbarContent.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7598520Z node_modules/@mui/material/RadioGroup/RadioGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroup.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7599658Z node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ScopedCssBaseline/ScopedCssBaseline.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7600853Z node_modules/@mui/material/SpeedDial/SpeedDial.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDial/SpeedDial.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7601736Z node_modules/@mui/material/Rating/Rating.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Rating/Rating.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7602628Z node_modules/@mui/material/LinearProgress/LinearProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/LinearProgress/LinearProgress.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7603556Z node_modules/@mui/material/SvgIcon/createSvgIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SvgIcon/createSvgIcon.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7617663Z node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupButtonContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7620499Z node_modules/@mui/material/Skeleton/Skeleton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Skeleton/Skeleton.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7621899Z node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialAction/SpeedDialAction.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7623064Z node_modules/@mui/material/Accordion/Accordion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/Accordion.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7623926Z node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonGroup/ButtonGroupContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7624791Z node_modules/@mui/material/Stack/Stack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stack/Stack.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7625668Z node_modules/@mui/material/CircularProgress/CircularProgress.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CircularProgress/CircularProgress.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7626566Z node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SpeedDialIcon/SpeedDialIcon.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7627488Z node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControlLabel/FormControlLabel.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7628415Z node_modules/@mui/material/StepButton/StepButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepButton/StepButton.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7635643Z node_modules/@mui/material/List/List.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/List.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7756195Z node_modules/@mui/material/TableRow/TableRow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableRow/TableRow.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7757382Z node_modules/@mui/material/StepConnector/StepConnector.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepConnector/StepConnector.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7758303Z node_modules/@mui/material/StepIcon/StepIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepIcon/StepIcon.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7759121Z node_modules/@mui/material/Card/Card.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Card/Card.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7760034Z node_modules/@mui/material/DialogContent/DialogContent.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContent/DialogContent.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7760989Z node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemAvatar/ListItemAvatar.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7762005Z node_modules/@mui/material/StepLabel/StepLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/StepLabel/StepLabel.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7762940Z node_modules/@mui/material/Step/StepContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/StepContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7764170Z node_modules/@mui/material/Avatar/Avatar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Avatar/Avatar.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7765120Z node_modules/@mui/material/TablePagination/TablePagination.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePagination/TablePagination.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7766096Z node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/ThemeProvider/ThemeProvider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7775842Z node_modules/@mui/material/Collapse/Collapse.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Collapse/Collapse.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7915228Z node_modules/@mui/system/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Container/Container.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7916220Z node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/GlobalStyles/GlobalStyles.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7916985Z node_modules/@mui/material/Toolbar/Toolbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Toolbar/Toolbar.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7917675Z node_modules/@mui/material/Step/Step.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Step/Step.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7918465Z node_modules/@mui/system/Grid/createGrid.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Grid/createGrid.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7919546Z node_modules/@mui/system/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Box/Box.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7920511Z node_modules/@mui/material/Container/Container.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Container/Container.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7921244Z node_modules/@mui/system/Stack/createStack.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/Stack/createStack.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7922011Z node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/useMediaQuery/useMediaQuery.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7922858Z node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TableSortLabel/TableSortLabel.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7923638Z node_modules/@mui/material/Switch/Switch.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Switch/Switch.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7924322Z node_modules/@mui/material/Box/Box.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Box/Box.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.7934350Z node_modules/@mui/material/TextField/TextField.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextField/TextField.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8073862Z node_modules/@mui/material/CssBaseline/CssBaseline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CssBaseline/CssBaseline.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8074935Z node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/Breadcrumbs.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8076254Z node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TextareaAutosize/TextareaAutosize.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8077207Z node_modules/@mui/material/DialogActions/DialogActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogActions/DialogActions.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8078130Z node_modules/@mui/material/Typography/Typography.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Typography/Typography.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8079196Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8080159Z node_modules/@mui/material/Popover/Popover.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popover/Popover.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8081001Z node_modules/@mui/material/Tooltip/Tooltip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tooltip/Tooltip.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8081986Z node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ListItemSecondaryAction/ListItemSecondaryAction.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8083014Z node_modules/@mui/material/CardActionArea/CardActionArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActionArea/CardActionArea.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8083877Z node_modules/@mui/material/Slide/Slide.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slide/Slide.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8084638Z node_modules/@mui/material/Icon/Icon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Icon/Icon.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8085480Z node_modules/@mui/material/CardMedia/CardMedia.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardMedia/CardMedia.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8241854Z node_modules/@mui/material/ImageList/ImageList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageList.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8243081Z node_modules/@mui/material/Drawer/Drawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Drawer/Drawer.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8244238Z node_modules/@mui/material/MenuList/MenuList.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuList.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8245459Z node_modules/@mui/material/DialogTitle/DialogTitle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogTitle/DialogTitle.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8390643Z node_modules/@mui/material/Zoom/Zoom.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Zoom/Zoom.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8391920Z node_modules/@mui/material/Snackbar/Snackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/Snackbar.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8393322Z node_modules/@mui/material/AccordionActions/AccordionActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AccordionActions/AccordionActions.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8396495Z node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AvatarGroup/AvatarGroup.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8397683Z node_modules/@mui/material/Link/Link.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Link/Link.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8398861Z node_modules/@mui/material/Select/Select.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/Select.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8400285Z node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/useAutocomplete.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8401614Z node_modules/@mui/material/Fab/Fab.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Fab/Fab.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8402994Z node_modules/@mui/material/InputAdornment/InputAdornment.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputAdornment/InputAdornment.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8547415Z node_modules/@mui/material/Chip/Chip.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Chip/Chip.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8548615Z node_modules/@mui/material/Grow/Grow.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Grow/Grow.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8549820Z node_modules/@mui/material/AppBar/AppBar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/AppBar/AppBar.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8551083Z node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Unstable_TrapFocus/FocusTrap.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8552442Z node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ClickAwayListener/ClickAwayListener.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8553435Z node_modules/@mui/material/Dialog/Dialog.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/Dialog.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8554108Z node_modules/@mui/material/Button/Button.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Button/Button.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8554787Z node_modules/@mui/material/Divider/Divider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Divider/Divider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8555510Z node_modules/@mui/material/InputBase/InputBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/InputBase/InputBase.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8556312Z node_modules/@mui/material/DialogContentText/DialogContentText.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DialogContentText/DialogContentText.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8557091Z node_modules/@mui/material/Stepper/Stepper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/Stepper.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8557791Z node_modules/@mui/material/Checkbox/Checkbox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Checkbox/Checkbox.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8566407Z node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigationAction/BottomNavigationAction.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8704191Z node_modules/@mui/material/Autocomplete/Autocomplete.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Autocomplete/Autocomplete.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8705699Z node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeableDrawer.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8706993Z node_modules/@mui/material/FormLabel/FormLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormLabel/FormLabel.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8708599Z node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TablePaginationActions/TablePaginationActions.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8710353Z node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/BottomNavigation/BottomNavigation.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8711909Z node_modules/@mui/material/CardActions/CardActions.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/CardActions/CardActions.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8713419Z node_modules/@mui/material/ToggleButton/ToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/ToggleButton.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8714907Z node_modules/@mui/material/Stepper/StepperContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Stepper/StepperContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8716378Z node_modules/@mui/material/Radio/Radio.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/Radio.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8717681Z node_modules/@mui/material/Alert/Alert.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Alert/Alert.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8863938Z node_modules/@mui/material/FormGroup/FormGroup.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormGroup/FormGroup.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8865074Z node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/TabScrollButton/TabScrollButton.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8865977Z node_modules/@mui/material/IconButton/IconButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/IconButton/IconButton.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8866759Z node_modules/@mui/material/Tabs/Tabs.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/Tabs.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8867598Z node_modules/@mui/material/FormControl/FormControlContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/FormControl/FormControlContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8868548Z node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/RadioGroup/RadioGroupContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.8869507Z node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/utils/SelectFocusSourceContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9024223Z node_modules/@mui/material/utils/useSlot.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useSlot.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9026692Z node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/cssVars/useCurrentColorScheme.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9173341Z node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDropDown.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9174827Z node_modules/@mui/material/Modal/useModal.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Modal/useModal.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9176250Z node_modules/@mui/material/List/ListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/List/ListContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9436537Z node_modules/@mui/utils/useId/useId.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useId/useId.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9437916Z node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEnhancedEffect/useEnhancedEffect.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9439275Z node_modules/@mui/utils/useEventCallback/useEventCallback.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useEventCallback/useEventCallback.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9441205Z node_modules/@mui/utils/useForkRef/useForkRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForkRef/useForkRef.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9513180Z node_modules/@mui/material/utils/focusWithVisible.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/focusWithVisible.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9646903Z node_modules/@mui/material/internal/svg-icons/FirstPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/FirstPage.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9648501Z node_modules/@mui/material/internal/svg-icons/LastPage.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/LastPage.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9649494Z node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateBefore.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9650425Z node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/NavigateNext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9651247Z node_modules/@mui/material/useLazyRipple/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/index.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9652440Z node_modules/@mui/material/transitions/useReducedMotion.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/transitions/useReducedMotion.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9653205Z node_modules/@mui/material/Badge/useBadge.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Badge/useBadge.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9653979Z node_modules/@mui/material/internal/svg-icons/StarBorder.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/StarBorder.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9655146Z node_modules/@mui/material/internal/svg-icons/Star.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Star.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9655909Z node_modules/@mui/material/internal/svg-icons/Add.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Add.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9656709Z node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckCircle.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9657519Z node_modules/@mui/material/internal/svg-icons/Warning.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Warning.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9658461Z node_modules/@mui/material/internal/svg-icons/Person.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Person.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9659314Z node_modules/@mui/material/Slider/useSlider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/useSlider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9665496Z node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ArrowDownward.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9805088Z node_modules/@mui/material/Snackbar/useSnackbar.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Snackbar/useSnackbar.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9806605Z node_modules/@mui/material/internal/svg-icons/Cancel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Cancel.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9807533Z node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBoxOutlineBlank.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9808504Z node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/IndeterminateCheckBox.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9809405Z node_modules/@mui/material/internal/svg-icons/CheckBox.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/CheckBox.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9810225Z node_modules/@mui/material/internal/svg-icons/Close.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/Close.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9811193Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowLeft.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9812119Z node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/KeyboardArrowRight.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9813013Z node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButton/RovingToggleButton.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9813901Z node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/SuccessOutlined.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9815087Z node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ErrorOutline.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9816080Z node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/ReportProblemOutlined.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9816992Z node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/InfoOutlined.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9818293Z node_modules/@mui/material/Table/Tablelvl2Context.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/Tablelvl2Context.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9819249Z node_modules/@mui/material/ImageList/ImageListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ImageList/ImageListContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9821253Z node_modules/@mui/material/Table/TableContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Table/TableContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9823049Z node_modules/@mui/utils/useControlled/useControlled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useControlled/useControlled.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9824368Z node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/GlobalStyles/GlobalStyles.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9825711Z node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/NativeSelect/NativeSelectInput.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9827089Z node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/OutlinedInput/NotchedOutline.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9828566Z node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/styled-engine/StyledEngineProvider/StyledEngineProvider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9959707Z node_modules/@mui/material/MenuList/MenuListContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/MenuList/MenuListContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9962025Z node_modules/@mui/material/Dialog/DialogContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Dialog/DialogContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9963425Z node_modules/@mui/material/Slider/SliderValueLabel.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Slider/SliderValueLabel.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9964985Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9966466Z node_modules/@mui/material/Radio/RadioButtonIcon.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Radio/RadioButtonIcon.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9967732Z node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/SwipeableDrawer/SwipeArea.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9969444Z node_modules/@mui/material/Tabs/ScrollbarSize.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Tabs/ScrollbarSize.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9970836Z node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9972228Z node_modules/@mui/material/internal/SwitchBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/SwitchBase.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9973725Z node_modules/@mui/material/ButtonBase/useButtonBase.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/useButtonBase.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9974991Z node_modules/@mui/material/internal/Transition.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/Transition.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9976257Z node_modules/@mui/material/Accordion/AccordionContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Accordion/AccordionContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9977702Z node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useAutocomplete/utils/useOptionValue.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9979147Z node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Breadcrumbs/BreadcrumbCollapsed.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9980754Z node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:15.9982254Z node_modules/@mui/material/ButtonBase/TouchRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/TouchRipple.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0103628Z node_modules/@mui/material/Select/SelectInput.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Select/SelectInput.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0105002Z node_modules/@mui/material/Popper/BasePopper.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/Popper/BasePopper.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0105807Z node_modules/@mui/utils/useSlotProps/useSlotProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useSlotProps/useSlotProps.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0106841Z node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/usePreviousProps/usePreviousProps.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0107779Z node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/useLazyRipple/useLazyRipple.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0263164Z node_modules/@mui/utils/useTimeout/useTimeout.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useTimeout/useTimeout.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0264180Z node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useForcedRerendering/useForcedRerendering.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0265799Z node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/useRovingTabIndex.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0266730Z node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonUnchecked.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0267720Z node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/RadioButtonChecked.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0268670Z node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/utils/useFocusableWhenDisabled.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0269591Z node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/internal/svg-icons/MoreHoriz.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0419507Z node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useRovingTabIndex/RovingTabIndexContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0421079Z node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/system/DefaultPropsProvider/DefaultPropsProvider.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0422955Z node_modules/@mui/private-theming/useTheme/useTheme.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/useTheme.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0425426Z node_modules/@mui/material/ButtonBase/Ripple.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/material/ButtonBase/Ripple.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0427310Z node_modules/@mui/utils/useLazyRef/useLazyRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useLazyRef/useLazyRef.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0428773Z node_modules/@mui/utils/useOnMount/useOnMount.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useOnMount/useOnMount.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0430150Z node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/utils/useValueAsRef/useValueAsRef.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:16.0731977Z node_modules/@mui/private-theming/useTheme/ThemeContext.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/@mui/private-theming/useTheme/ThemeContext.mjs" was ignored.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.1491107Z ^[[32m✓^[[39m 1157 modules transformed.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.6661876Z rendering chunks...
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.6662534Z computing gzip size...
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7139027Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32mindex.html                                             ^[[39m^[[1m^[[2m    0.84 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.48 kB^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7139962Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-D5uyRgRh.woff2  ^[[39m^[[1m^[[2m    4.40 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7140571Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-Bnau2CLm.woff2  ^[[39m^[[1m^[[2m    4.41 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7141165Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-H15QO8_e.woff2  ^[[39m^[[1m^[[2m    4.42 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7141748Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-vietnamese-400-normal-CqhFJi2d.woff   ^[[39m^[[1m^[[2m    6.10 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7142735Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-vietnamese-500-normal-CEBkARC3.woff   ^[[39m^[[1m^[[2m    6.11 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7143307Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-vietnamese-600-normal-CSUGlkn-.woff   ^[[39m^[[1m^[[2m    6.12 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7143865Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-BwhSUGox.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7144428Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-BQP2yqCw.woff2   ^[[39m^[[1m^[[2m    8.88 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7144993Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-Cxyf1Dy_.woff2   ^[[39m^[[1m^[[2m    8.90 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7145551Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-ext-400-normal-CDNMqcO0.woff    ^[[39m^[[1m^[[2m   11.72 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7146113Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-ext-500-normal-C8wyNoyf.woff    ^[[39m^[[1m^[[2m   11.73 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7146675Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-ext-600-normal-zG757KrV.woff    ^[[39m^[[1m^[[2m   11.74 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7147260Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-600-normal-D3kMOEdx.woff2       ^[[39m^[[1m^[[2m   20.82 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7147827Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-400-normal-CwTt76Nb.woff2       ^[[39m^[[1m^[[2m   20.94 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7148389Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-500-normal-D4gjcAEH.woff2       ^[[39m^[[1m^[[2m   20.96 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7148972Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-600-normal-DrhsX45A.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7149540Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-400-normal-DbL9V62D.woff        ^[[39m^[[1m^[[2m   26.16 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7150110Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/mona-sans-latin-500-normal-B6hf8f-Q.woff        ^[[39m^[[1m^[[2m   26.20 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7150677Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/monaspace-neon-latin-400-normal-BZtV1wRa.woff2  ^[[39m^[[1m^[[2m   44.48 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7151254Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/monaspace-neon-latin-600-normal-BVZIHbcX.woff2  ^[[39m^[[1m^[[2m   44.63 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7151825Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/monaspace-neon-latin-600-normal-De8kyBBo.woff   ^[[39m^[[1m^[[2m   49.12 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7152408Z ^[[2m../dist-build.OHjKJC/^[[22m^[[32massets/monaspace-neon-latin-400-normal-DVFelWsN.woff   ^[[39m^[[1m^[[2m   49.36 kB^[[22m^[[1m^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7152983Z ^[[2m../dist-build.OHjKJC/^[[22m^[[36massets/main.js                                         ^[[39m^[[1m^[[33m2,336.98 kB^[[39m^[[22m^[[2m │ gzip: 454.17 kB^[[22m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:32:17.7153381Z ^[[32m✓ built in 3.18s^[[39m
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:32.2599583Z Built into C:/msys64/tmp/ziggy-tests/graft-run-09HGro/build/graft
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:32.4792461Z --- about-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:44.0792591Z PASSED: about-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:44.1429521Z --- active-pane-in-view
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:44.6769578Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-active-pane-in-view-L7F9UZ/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:44.7085194Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:44.7085580Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:44.7085780Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:51.6317602Z PASSED: active-pane-in-view
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:51.6949611Z --- backend-timings
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:52.2154899Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-backend-timings-GD4HQb/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:52.2472621Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:52.2473047Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:52.2474654Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:56.9141492Z PASSED: backend-timings
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:56.9931244Z --- breadcrumb-collapse
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:57.4806466Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-breadcrumb-collapse-Eit1GV/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:57.5122490Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:57.5122846Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:33:57.5123024Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:06.4175696Z PASSED: breadcrumb-collapse
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:06.4965091Z --- breadcrumb-drop-downs
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:07.0179464Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-breadcrumb-drop-downs-8nK3WO/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:07.0498887Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:07.0499485Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:07.0499750Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:16.9299335Z PASSED: breadcrumb-drop-downs
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:16.9928939Z --- breadcrumb-trail
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:17.4659527Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-breadcrumb-trail-eP1OP8/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:17.4977729Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:17.4978181Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:17.4978478Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:27.3361240Z PASSED: breadcrumb-trail
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:27.3994456Z --- changes-commit
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:27.9208031Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-changes-commit-2QnZms/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:27.9523547Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:27.9523998Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:27.9524230Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:41.1331138Z PASSED: changes-commit
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:41.2123891Z --- changes-commit-cancel
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:41.7173563Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-changes-commit-cancel-KPvEeA/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:41.7487949Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:41.7488379Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:41.7488569Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:56.3520872Z PASSED: changes-commit-cancel
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:56.4311790Z --- changes-stage
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:57.0011856Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-changes-stage-4duWG1/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:57.0330381Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:57.0330866Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:34:57.0331146Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:11.0559950Z PASSED: changes-stage
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:11.1200886Z --- command-palette
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:11.6392827Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-command-palette-oyiIX5/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:11.6716709Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:11.6717167Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:11.6717435Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.0866482Z PASSED: command-palette
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.1346403Z --- commit-author-row
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.6567024Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-author-row-yzE7QM/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.6883526Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.6883977Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.6884237Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.7358408Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:24.8776417Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:30.6960950Z PASSED: commit-author-row
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:30.7593908Z --- commit-badges
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:31.2943026Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-badges-0lGKKO/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:31.3266004Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:31.3266519Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:31.3266703Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:38.3999636Z PASSED: commit-badges
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:38.4629829Z --- commit-branch-options
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:38.9858756Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-branch-options-4PT1Q6/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:39.0175249Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:39.0175698Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:39.0175949Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:50.2434794Z PASSED: commit-branch-options
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:50.3223473Z --- commit-branches
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:50.8261426Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-branches-AKZ0lC/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:50.8439772Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:50.8440184Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:50.8440426Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:51.3784425Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:57.2223524Z PASSED: commit-branches
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:57.2852491Z --- commit-column-visibility
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:57.7903821Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-column-visibility-gIf2uN/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:57.8219368Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:57.8219869Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:35:57.8220143Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:06.8649849Z PASSED: commit-column-visibility
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:06.9283020Z --- commit-columns
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:07.4507410Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-columns-Sv9cVK/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:07.4824246Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:07.4824768Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:07.4825099Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:15.6303142Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-columns-Sv9cVK/long-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:15.6621853Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:15.6622299Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:15.6622556Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:20.5199695Z PASSED: commit-columns
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:20.5832635Z --- commit-columns-close
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:21.1036890Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-columns-close-GpOYk7/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:21.1353524Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:21.1354000Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:21.1354280Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:30.2868429Z PASSED: commit-columns-close
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:30.3502155Z --- commit-file-in-view
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:30.8864867Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-file-in-view-SPv33P/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:30.9181843Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:30.9182173Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:30.9182361Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:52.4595216Z PASSED: commit-file-in-view
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:52.5066688Z --- commit-file-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:52.9961287Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-file-keys-0VZgVa/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:53.0276263Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:53.0276827Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:53.0277152Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:53.0595619Z warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:36:53.0596476Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:05.0182926Z PASSED: commit-file-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:05.0818696Z --- commit-file-literal-path
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:05.5709695Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-file-literal-path-yFeg8g/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:05.6024820Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:05.6025288Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:05.6025589Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:12.3950472Z PASSED: commit-file-literal-path
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:12.4469304Z --- commit-hash-file
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:13.0113443Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-hash-file-8jasqk/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:13.0432024Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:13.0432605Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:13.0432959Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:21.1275638Z PASSED: commit-hash-file
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:21.1901294Z --- commit-info-copy
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:21.6953432Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-info-copy-YcPiIH/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:21.7428424Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:21.7428961Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:21.7429263Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:32.3659903Z PASSED: commit-info-copy
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:32.4135223Z --- commit-info-pane
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:32.8877287Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-info-pane-mVv9hF/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:32.9192535Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:32.9193065Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:32.9193408Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:39.3776896Z PASSED: commit-info-pane
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:39.4567790Z --- commit-info-refs
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:39.8982980Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-info-refs-GJXwzE/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:39.9300116Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:39.9300535Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:39.9300766Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:47.8438048Z PASSED: commit-info-refs
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:47.9070632Z --- commit-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:48.3822603Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-keys-cIoc9p/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:48.4139863Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:48.4140302Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:37:48.4140537Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:04.8190241Z PASSED: commit-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:04.8828744Z --- commit-list-empty
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:09.2016434Z PASSED: commit-list-empty
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:09.2650585Z --- commit-pages
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:09.6928035Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-pages-Krmu8O/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:09.7379311Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:09.7379796Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:09.7380317Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:32.8806557Z PASSED: commit-pages
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:32.9438789Z --- commit-pages-merge
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:33.3696444Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-pages-merge-ipE3xm/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:33.3853699Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:33.3854335Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:33.3854622Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:56.9288018Z PASSED: commit-pages-merge
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:56.9765153Z --- commit-pane-stays-open
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:57.4497930Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-commit-pane-stays-open-ISV4Tg/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:57.4677186Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:57.4677601Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:57.4677887Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:57.5129942Z warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:38:57.5152283Z warning: in the working copy of 'notes.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:15.0073436Z PASSED: commit-pane-stays-open
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:15.0704369Z --- commits-error-toast
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:19.2058141Z PASSED: commits-error-toast
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:19.2689365Z --- copy-key
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:20.1497075Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-copy-key-q31lRG/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:20.1656814Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:20.1657495Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:20.1657994Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:20.2128623Z warning: in the working copy of 'docs/new.txt', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:37.0166154Z PASSED: copy-key
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:37.0665667Z --- directory-browser
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:37.5526164Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-directory-browser-SxRMSR/browse/test-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:37.5842936Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:37.5843459Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:37.5843761Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:52.8140524Z PASSED: directory-browser
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:52.8773249Z --- directory-browser-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:54.1688943Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-directory-browser-keys-O3wYpK/browse/b-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:54.2000699Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:54.2001372Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:39:54.2001886Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:04.1899905Z PASSED: directory-browser-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:04.2532507Z --- error-toast-copy
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:05.4174619Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-error-toast-copy-4VWTMY/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:05.4488244Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:05.4488752Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:05.4489051Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:26.6003734Z PASSED: error-toast-copy
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:26.6633900Z --- file-list-views
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:27.1374252Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-file-list-views-eZVJZs/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:27.1554017Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:27.1554528Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:27.1554823Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:27.2160773Z warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:27.2161683Z warning: in the working copy of 'docs/guide.md', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:27.2316925Z warning: in the working copy of 'src/lib/app.ts', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:37.9923328Z PASSED: file-list-views
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:38.0557596Z --- file-pane-width
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:38.5455709Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-file-pane-width-upCdsk/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:38.5769663Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:38.5770102Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:38.5770365Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:45.4685755Z PASSED: file-pane-width
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:45.5320300Z --- file-path-menu
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:46.0542467Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-file-path-menu-M4dGY9/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:46.0858412Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:46.0858945Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:46.0859298Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:54.2619724Z PASSED: file-path-menu
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:54.3252424Z --- git-commands
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:54.7835177Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-git-commands-QOjlup/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:54.8142508Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:54.8142924Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:54.8143181Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:58.3225814Z Running the shown command: cd 'C:\msys64\tmp\ziggy-tests\graft-git-commands-QOjlup\repo'; git for-each-ref --sort=refname '--format=%(HEAD) %(refname)' refs/heads/
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:58.5247316Z Running the shown command: cd 'C:\msys64\tmp\ziggy-tests\graft-git-commands-QOjlup\repo'; git for-each-ref --sort=refname '--format=%(refname:strip=2)' refs/tags
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:58.7227409Z Running the shown command: cd 'C:\msys64\tmp\ziggy-tests\graft-git-commands-QOjlup\repo'; git rev-parse --show-toplevel
+app-smoke-tests	Run the smoke tests	2026-12-30T08:40:59.3534657Z Running the shown command: cd 'C:\msys64\tmp\ziggy-tests\graft-git-commands-QOjlup\repo'; git log --no-show-signature --max-count=50 --branches --remotes HEAD --
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:02.0495748Z Running the shown command: cd 'C:\msys64\tmp\ziggy-tests\graft-git-commands-QOjlup\repo'; git diff-tree -r --root --no-commit-id --numstat 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:02.2867908Z Running the shown command: cd 'C:\msys64\tmp\ziggy-tests\graft-git-commands-QOjlup\repo'; git diff-tree -r --root --no-commit-id --name-status 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b --
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:03.8269305Z Running the shown command: cd 'C:\msys64\tmp\ziggy-tests\graft-git-commands-QOjlup\repo'; git diff-tree -r -p --root --no-commit-id 3c4f50ffc764bc7fc122d0f5c7844145b7e4509b -- notes.txt
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:06.2905040Z PASSED: git-commands
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:06.3534195Z --- git-not-on-path
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:06.8098370Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-git-not-on-path-yv4mrO/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:06.8409122Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:06.8409493Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:06.8409736Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:10.7868035Z PASSED: git-not-on-path
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:10.8499848Z --- help-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:11.3863454Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-help-page-8PDoKM/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:11.4020787Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:11.4021576Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:11.4021952Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:18.1982438Z PASSED: help-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:18.2614509Z --- help-pane
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:18.7814502Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-help-pane-KFUp1H/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:18.7995407Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:18.7995950Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:18.7996249Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:26.8139236Z PASSED: help-pane
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:26.8771355Z --- left-sidebar
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:27.3831292Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-left-sidebar-Kb8hJe/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:27.4142914Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:27.4143461Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:27.4143852Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:33.4560195Z PASSED: left-sidebar
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:33.5191358Z --- list-home-end
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:34.0405979Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-list-home-end-iFZEjM/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:34.0720953Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:34.0721387Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:34.0721657Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:48.3466370Z PASSED: list-home-end
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:48.3939539Z --- new-window
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:53.4640020Z PASSED: new-window
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:53.5272770Z --- open-repo
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.0017488Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-open-repo-eHKm2S/first-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.0174645Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.0174996Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.0175579Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.4116613Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-open-repo-eHKm2S/second-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.4435441Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.4437383Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:41:54.4437784Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:02.1271279Z PASSED: open-repo
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:02.2039913Z --- open-repo-inside
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:02.6466195Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-open-repo-inside-mPqGIh/my repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:02.6778654Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:02.6779037Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:02.6779250Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:10.2971454Z PASSED: open-repo-inside
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:10.3626146Z --- open-repo-shortcut
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:10.8016140Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-open-repo-shortcut-IejIp5/shortcut-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:10.8335441Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:10.8336045Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:10.8336437Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:14.2765543Z PASSED: open-repo-shortcut
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:14.3241718Z --- page-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:14.7809881Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-page-keys-idvGNG/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:14.8124161Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:14.8124772Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:14.8125012Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:26.9257515Z A page of the commit list is 15 rows.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:27.6347870Z Page Down moved the selection to row 60, on the second page of commits.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:28.9636316Z Zoomed in, a page of the commit list is 11 rows.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:31.7271255Z A page of the changed files is 16 rows.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:36.7475945Z PASSED: page-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:36.7971013Z --- page-links
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:37.2822254Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-page-links-MkF7zq/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:37.3000590Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:37.3001137Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:37.3001482Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:44.3064119Z PASSED: page-links
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:44.3696056Z --- pane-click
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:44.8584265Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-pane-click-c0gd47/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:44.8895312Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:44.8895717Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:44.8895970Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:51.4362164Z PASSED: pane-click
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:51.5131457Z --- pane-collapse
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:52.0019294Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-pane-collapse-YCIwaJ/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:52.0335815Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:52.0336393Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:52.0336787Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:55.8206529Z PASSED: pane-collapse
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:55.8843467Z --- pane-follows-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.3738278Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-pane-follows-keys-mPU2gX/browse/a-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.4048599Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.4048992Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.4049230Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.8155751Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-pane-follows-keys-mPU2gX/browse/c-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.8471632Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.8472012Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:42:56.8472257Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:05.0536962Z PASSED: pane-follows-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:05.1168239Z --- pane-maximise
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:05.5751415Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-pane-maximise-8V68aQ/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:05.6068225Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:05.6068782Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:05.6069134Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:12.7500612Z PASSED: pane-maximise
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:12.7975228Z --- pane-resize
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:13.3028839Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-pane-resize-HqabuB/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:13.3227323Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:13.3227821Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:13.3228148Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:21.5751387Z PASSED: pane-resize
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:21.6541286Z --- refused-task-data
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:25.8688545Z PASSED: refused-task-data
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:25.9318407Z --- repo-details-branches
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:26.4060212Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-repo-details-branches-MaSXdM/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:26.4374420Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:26.4374960Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:26.4375301Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:30.5340635Z PASSED: repo-details-branches
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:30.5812544Z --- repo-details-tags
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:31.0551847Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-repo-details-tags-g88kbE/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:31.0867203Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:31.0867719Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:31.0868043Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:36.7012234Z PASSED: repo-details-tags
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:36.7936897Z --- repo-explorer-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:37.2528437Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-repo-explorer-page-Ew3ZNx/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:37.2824525Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:37.2824996Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:37.2825336Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:42.2259689Z PASSED: repo-explorer-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:42.2890617Z --- right-sidebar
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:45.3319239Z PASSED: right-sidebar
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:45.3793066Z --- search-changed-files
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:45.8686810Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-search-changed-files-0H6rUE/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:45.9008432Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:45.9008989Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:45.9009312Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:55.2811541Z PASSED: search-changed-files
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:55.3285574Z --- search-changes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:55.8029215Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-search-changes-EeCkw9/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:55.8337140Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:55.8337545Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:43:55.8337774Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:04.2810484Z PASSED: search-changes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:04.3443689Z --- search-commit-list
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:04.8171991Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-search-commit-list-qVH1Pj/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:04.8488874Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:04.8489441Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:04.8489778Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:15.3291486Z PASSED: search-commit-list
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:15.4079905Z --- search-trees
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:15.8497682Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-search-trees-waCkAx/browse/test-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:15.8652111Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:15.8652478Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:15.8652707Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:22.4529128Z PASSED: search-trees
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:22.5003459Z --- shortcuts-overlay
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:22.9425891Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-shortcuts-overlay-gGmILk/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:22.9742719Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:22.9743260Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:22.9743563Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:42.9525848Z PASSED: shortcuts-overlay
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:43.0157144Z --- shortcuts-overlay-panes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:43.4740739Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-shortcuts-overlay-panes-0Xpmkm/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:43.5057618Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:43.5058124Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:43.5058469Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:52.9980921Z PASSED: shortcuts-overlay-panes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:44:53.0612700Z --- sidebar-state
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:00.0752569Z PASSED: sidebar-state
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:00.1242226Z --- signed-commits
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:00.5615948Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-signed-commits-Ame147/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:00.5932444Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:00.5932917Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:00.5933247Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:01.1240631Z error: gpg.ssh.allowedSignersFile needs to be configured and exist for ssh signature verification
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:06.7905050Z PASSED: signed-commits
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:06.8518565Z --- table-columns
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:07.2927020Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-table-columns-YKlhEn/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:07.3079329Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:07.3080031Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:07.3080310Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:33.0449632Z PASSED: table-columns
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:33.1083326Z --- theme-menu
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:40.0044694Z PASSED: theme-menu
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:40.0520956Z --- toolbar-errors
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:40.4940951Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-toolbar-errors-ok13Yr/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:40.5259836Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:40.5260230Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:40.5260529Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:47.2643604Z PASSED: toolbar-errors
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:47.3272487Z --- toolbar-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:47.7856558Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-toolbar-keys-o2ghEr/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:47.8172627Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:47.8173189Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:47.8173499Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:59.7623214Z PASSED: toolbar-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:45:59.8396798Z --- toolbar-pull-push
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:00.2980309Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-toolbar-pull-push-QkBqeS/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:00.3158515Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:00.3159015Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:00.3159332Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:07.5587080Z PASSED: toolbar-pull-push
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:07.6218143Z --- tooltips
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:08.0484417Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-tooltips-urpiOk/repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:08.0800810Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:08.0801325Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:08.0801641Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:08.1270575Z warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:08.2531441Z warning: in the working copy of 'src/graph/lanes.ts', LF will be replaced by CRLF the next time Git touches it
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:28.6829934Z PASSED: tooltips
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:28.7303541Z --- welcome-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:29.8441593Z Created the test repo at C:/msys64/tmp/ziggy-tests/graft-welcome-page-oJovmM/welcome-repo:
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:29.8754015Z 3c4f50f (HEAD -> main) Change the note
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:29.8754521Z eef13fb (tag: v1.0) Add the notes
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:29.8754858Z 45fd1d6 Add the readme
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:37.6980190Z PASSED: welcome-page
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:37.7612638Z --- zoom-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:43.3559154Z PASSED: zoom-keys
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:43.4198817Z --- zoom-saved
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:49.8550861Z PASSED: zoom-saved
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:49.8709421Z Passed 76, failed 0.
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:53.9508443Z bun: command not found: what-changed
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:53.9508897Z error: script "test:smoke" exited with code 1
+app-smoke-tests	Run the smoke tests	2026-12-30T08:46:53.9555068Z ##[error]Process completed with exit code 1.
