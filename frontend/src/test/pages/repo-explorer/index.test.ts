@@ -2573,6 +2573,47 @@ describe("RepoExplorerPage changes pane", () => {
         expect(scrolledPanes()).toEqual([]);
     });
 
+    test("keeps the file pane in place when the open file is staged", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        fireEvent.click(elementWithDataId("change-unstaged-notes.txt"));
+        const filePane = elementWithDataId("file-pane");
+        fireEvent.click(elementWithDataId("stage-notes.txt"));
+        completeTaskAt(ziggy, 2, {
+            path: "notes.txt",
+        });
+        completeTaskAt(ziggy, 3, {
+            unstaged: [],
+            staged: [{
+                status: "M",
+                path: "notes.txt",
+            }],
+        });
+        expect(await screen.findByText("Staged (1)")).not.toBeNull();
+        expect(elementWithDataId("file-pane") === filePane).toBe(true);
+    });
+
+    test("keeps the file pane in place when the open file is unstaged", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        fireEvent.click(elementWithDataId("change-staged-old.txt"));
+        const filePane = elementWithDataId("file-pane");
+        fireEvent.click(elementWithDataId("unstage-old.txt"));
+        completeTaskAt(ziggy, 2, {
+            path: "old.txt",
+        });
+        completeTaskAt(ziggy, 3, {
+            unstaged: [{
+                status: "D",
+                path: "old.txt",
+            }],
+            staged: [],
+        });
+        expect(await screen.findByText("Unstaged (1)")).not.toBeNull();
+        expect(await screen.findByText("Staged (0)")).not.toBeNull();
+        expect(elementWithDataId("file-pane") === filePane).toBe(true);
+    });
+
     test("unstages a file and closes no pane when another file was open", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);

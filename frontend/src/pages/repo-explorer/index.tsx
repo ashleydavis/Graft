@@ -35,7 +35,7 @@ import { readBranchRefs } from "../../lib/branch-refs";
 import { allBranchesVisible, branchVisibilityOfLink, IBranchVisibility, ILinkBranchVisibility, initialBranchVisibility } from "../../lib/branch-visibility";
 import { ICommit, ICommitPageStart, readCommitPage } from "../../lib/commits";
 import { filesInViewOrder } from "../../lib/file-list-view";
-import { openPaneIds } from "../../lib/pane-animation";
+import { FILE_PANE_ID, openPaneIds } from "../../lib/pane-animation";
 import { IHorizontalEdges, panesShown, PanesShown, paneScrollTarget } from "../../lib/pane-scroll";
 import { PANE_LIMITS } from "../../lib/pane-widths";
 import { recordPerfMark } from "../../lib/perf-marks";
@@ -265,8 +265,8 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 // the whole new pane, the one the user wants to read next, and as much of the active pane as fits.
 // It keeps the state it last scrolled for, so panesShown can tell these changes apart. It reads the
 // working tree's changes when the Changes link opens the changes pane and
-// again after each stage and unstage, so the lists show what git holds. The changed file's pane is
-// keyed by the number of reads, so its diff is read afresh with the lists. The Commit button
+// again after each stage and unstage, so the lists show what git holds. The changed file's pane
+// stays drawn and reads its diff afresh with the lists, so the page does not move. The Commit button
 // commits the staged files with the summary and the description in the commit section, then clears
 // both and reads the changes again, so the staged list empties. The commit pane shows the new
 // commit because it reads the commits afresh each time it opens. It reads the commits afresh each
@@ -320,7 +320,6 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     }, [openCommit, changedFiles, fileSearch.query, fileList.view]);
     const [changes, setChanges] = useState<IWorkingChanges | undefined>(undefined);
     const [changesError, setChangesError] = useState<string | undefined>(undefined);
-    const [changesReadCount, setChangesReadCount] = useState(0);
     const [commitSummary, setCommitSummary] = useState("");
     const [commitDescription, setCommitDescription] = useState("");
     const [isCommitting, setIsCommitting] = useState(false);
@@ -491,7 +490,6 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                 return;
             }
             setChanges(result.value);
-            setChangesReadCount(count => count + 1);
             setExplorer(state => keepListedChanges(stateAfterRead(state), changeKeysOf(result.value, fileList.view)));
         });
     }
@@ -1034,9 +1032,9 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                     </>
                 )}
             </AnimatedPane>
-            <AnimatedPane openId={paneIds.workingFilePane} isHidden={isPaneHidden(2)} isMaximised={explorer.maximisedPaneIndex === 2} isGrowing={true}>
+            <AnimatedPane openId={paneIds.workingFilePane && FILE_PANE_ID} isHidden={isPaneHidden(2)} isMaximised={explorer.maximisedPaneIndex === 2} isGrowing={true}>
                 {isChangesOpen && openChange && (
-                    <WorkingFilePane key={`${explorer.openChange} ${changesReadCount}`} repoPath={repoPath} file={openChange.file} isStaged={openChange.isStaged} isActive={!isBrowserActive && explorer.activePaneIndex === 2} isMaximised={explorer.maximisedPaneIndex === 2} onToggleMaximise={() => onToggleMaximise(2)} isCollapsed={isPaneCollapsed(explorer, 2)} onToggleCollapse={() => onToggleCollapse(2)} onClose={() => setExplorer(closeChangeFilePane)} />
+                    <WorkingFilePane repoPath={repoPath} file={openChange.file} isStaged={openChange.isStaged} isActive={!isBrowserActive && explorer.activePaneIndex === 2} isMaximised={explorer.maximisedPaneIndex === 2} onToggleMaximise={() => onToggleMaximise(2)} isCollapsed={isPaneCollapsed(explorer, 2)} onToggleCollapse={() => onToggleCollapse(2)} onClose={() => setExplorer(closeChangeFilePane)} />
                 )}
             </AnimatedPane>
             <AnimatedPane openId={paneIds.tagPane} isHidden={isPaneHidden(1)} isMaximised={explorer.maximisedPaneIndex === 1} isGrowing={false}>

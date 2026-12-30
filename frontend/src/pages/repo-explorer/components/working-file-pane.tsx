@@ -48,9 +48,10 @@ export interface IWorkingFilePaneProps {
 
 //
 // Reads the file's staged or unstaged diff with the working file diff task and shows it in the
-// file diff card. The repo explorer page keys the pane by the file's row and each read of the
-// changes, so the diff is read afresh after every stage and unstage. When it could not be read,
-// the card shows why and an error toast shows it as well.
+// file diff card. Each read of the changes gives it a new file object, so it stays drawn and reads
+// the diff afresh after every stage and unstage. It drops the result of the read it started before,
+// so only the diff it shows now lands. When it could not be read, the card shows why and an error
+// toast shows it as well.
 //
 export function WorkingFilePane({ repoPath, file, isStaged, isActive, isMaximised, onToggleMaximise, isCollapsed, onToggleCollapse, onClose }: IWorkingFilePaneProps): JSX.Element {
     const [diff, setDiff] = useState<string | undefined>(undefined);
@@ -58,6 +59,9 @@ export function WorkingFilePane({ repoPath, file, isStaged, isActive, isMaximise
     const { showError } = useToasts();
 
     useEffect(() => {
+        let isCurrent = true;
+        setDiff(undefined);
+        setError(undefined);
         readWorkingFileDiff({
             taskId: `working-file-diff-${Date.now()}-${Math.random()}`,
             repoPath,
@@ -65,6 +69,9 @@ export function WorkingFilePane({ repoPath, file, isStaged, isActive, isMaximise
             isStaged,
             status: file.status,
         }, result => {
+            if (!isCurrent) {
+                return;
+            }
             if (result.ok) {
                 setDiff(result.value);
             }
@@ -73,7 +80,10 @@ export function WorkingFilePane({ repoPath, file, isStaged, isActive, isMaximise
                 showError(result.error.message);
             }
         });
-    }, [repoPath, file.path, file.status, isStaged]);
+        return () => {
+            isCurrent = false;
+        };
+    }, [repoPath, file, isStaged]);
 
     return <FileDiffCard repoPath={repoPath} path={file.path} tip={pinButton => <WorkingFileTip file={file} isStaged={isStaged} pinButton={pinButton} />} diff={diff} error={error} isActive={isActive} isMaximised={isMaximised} onToggleMaximise={onToggleMaximise} isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} onClose={onClose} />;
 }

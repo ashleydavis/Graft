@@ -104,6 +104,40 @@ describe("WorkingFilePane", () => {
         expect(document.querySelector("[data-id=\"error-toast-text\"]")?.textContent).toBe("Running git diff failed.");
     });
 
+    test("stays drawn when the file is staged and drops the unstaged diff it was still reading", () => {
+        const ziggy = installFakeTaskZiggy();
+        const props = {
+            repoPath: "/repo",
+            file: {
+                status: "M",
+                path: "notes.txt",
+            },
+            isStaged: false,
+            isActive: true,
+            isMaximised: false,
+            onToggleMaximise: jest.fn(),
+            isCollapsed: false,
+            onToggleCollapse: jest.fn(),
+            onClose: jest.fn(),
+        };
+        const { rerender } = render(createElement(WorkingFilePane, props));
+        rerender(createElement(WorkingFilePane, {
+            ...props,
+            isStaged: true,
+        }));
+        expect(ziggy.addTask).toHaveBeenCalledTimes(2);
+        completeTask(ziggy, {
+            taskId: "",
+            status: "succeeded",
+            outputs: {
+                diff: "@@ -0,0 +1 @@\n+The unstaged note.\n",
+            },
+            type: "working-file-diff",
+            inputs: null,
+        });
+        expect(screen.getByText("Loading the diff.").getAttribute("data-id")).toBe("file-diff-loading");
+    });
+
     test("reports a click on its close button", () => {
         installFakeTaskZiggy();
         const onClose = jest.fn();
