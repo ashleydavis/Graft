@@ -104,7 +104,7 @@ process_start_epoch_ms() {
     local start_ticks
     start_ticks="$(printf '%s' "${stat##*) }" | cut -d ' ' -f 20)"
     local now_ms
-    now_ms="$(date +%s%3N)"
+    now_ms="$((${EPOCHREALTIME//[!0-9]/} / 1000))"
     local uptime_seconds
     uptime_seconds="$(cut -d ' ' -f 1 /proc/uptime)"
     local ticks_per_second
