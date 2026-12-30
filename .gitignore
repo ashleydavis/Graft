@@ -14,6 +14,7 @@ webview2-sdk/
 wix/
 native/windows/package/
 .what-changed/
+perf-tests/results.jsonl
 
 # Git worktrees made inside the checkout, which hold other branches of this repo.
 worktrees/

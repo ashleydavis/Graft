@@ -57,7 +57,7 @@ scripts/             The scripts to set up, build, run, package, clean and check
 .githooks/           The Git pre-commit hook, which scripts/install-hooks.sh installs.
 smoke-tests/         The smoke tests: one directory per test, each with a test.sh. The helpers are in lib/.
 perf-tests/          The performance tests: one directory per scenario, each with a test.sh, and their results and budgets. The benchmarks of the slow backend operations live in perf-tests/benchmarks/, with the runner script that captures their git output.
-.github/workflows/   The CI workflow and one release workflow per platform.
+.github/workflows/   The CI workflow, the Performance Tests workflow and one release workflow per platform.
 .claude/commands/    The /ziggy: Claude Code commands that came with the template.
 what-changed.yaml    The files each check watches, for scripts/test-everything.sh.
 docs/                Setup, development, performance testing, architecture, the user guide, the spec, the testing manual and the rules.

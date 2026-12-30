@@ -110,9 +110,9 @@ pub fn milliseconds_to_one_decimal(nanoseconds: u64) f64 {
 }
 
 //
-// What a benchmark's results line reports: when the run was made and where, and the benchmark's
+// What a benchmark's results line reports: when the run was made, and the benchmark's
 // summary under the benchmark's name. The time is the ISO UTC text the runner script gives, the
-// commit and the machine are the hashes perf-tests/run.sh records, and every benchmark runs on the
+// commit is the hash perf-tests/run.sh records, and every benchmark runs on the
 // large repo, so the repo size is always large.
 //
 pub const ResultsLine = struct {
@@ -125,11 +125,6 @@ pub const ResultsLine = struct {
     // The hash of the commit checked out, which the runner script reads from git.
     //
     commit: []const u8,
-
-    //
-    // The id of the machine the run was made on, which the runner script reads from its script.
-    //
-    machine: []const u8,
 
     //
     // The benchmark's name in the results, such as "parse-log-page".
@@ -145,7 +140,7 @@ pub const ResultsLine = struct {
 //
 // Checks whether text holds no character JSON would escape, so a results line built from the texts
 // needs no escaping: a quote, a backslash or a control character below a space. The ISO times, the
-// commit hashes, the machine ids and the benchmark names all hold none, and a line carrying one
+// commit hashes and the benchmark names all hold none, and a line carrying one
 // would be broken JSON in results.jsonl, so results_line asserts it of every text it writes.
 //
 pub fn has_no_json_escaped_characters(text: []const u8) bool {
@@ -165,32 +160,28 @@ pub fn has_no_json_escaped_characters(text: []const u8) bool {
 
 //
 // Builds the results line one benchmark appends to perf-tests/results.jsonl, in the fields and the
-// order perf-tests/lib/perf.sh writes them, with the machine's id under both machine and where. The
-// texts in the line are the run's own, an ISO time, a commit hash, a machine id and a benchmark
+// order perf-tests/lib/perf.sh writes them. The
+// texts in the line are the run's own, an ISO time, a commit hash and a benchmark
 // name, each holding no character JSON would escape, so the line needs no escaping. Returns the
 // line owned by the allocator, without its ending newline, which bench.zig writes with it.
 //
 pub fn results_line(allocator: std.mem.Allocator, line: ResultsLine) ![]const u8 {
     assert(line.time.len > 0);
     assert(line.commit.len > 0);
-    assert(line.machine.len > 0);
     assert(line.scenario.len > 0);
     assert(has_no_json_escaped_characters(line.time));
     assert(has_no_json_escaped_characters(line.commit));
-    assert(has_no_json_escaped_characters(line.machine));
     assert(has_no_json_escaped_characters(line.scenario));
 
     return std.fmt.allocPrint(
         allocator,
-        "{{\"time\":\"{s}\",\"commit\":\"{s}\",\"machine\":\"{s}\",\"where\":\"{s}\"," ++
+        "{{\"time\":\"{s}\",\"commit\":\"{s}\"," ++
             "\"scenario\":\"{s}\",\"repoSize\":\"large\",\"timings\":{{\"{s}\":{{" ++
             "\"medianMs\":{d}," ++
             "\"p95Ms\":{d},\"coldMs\":{d}}}}}}}",
         .{
             line.time,
             line.commit,
-            line.machine,
-            line.machine,
             line.scenario,
             line.scenario,
             line.summary.median_ms,

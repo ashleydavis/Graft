@@ -13,11 +13,10 @@ const bench = @import("../bench.zig");
 const io = std.testing.io;
 
 //
-// The commit hash and the machine id of the test's run, which run_benchmarks_on passes to the
-// benchmark program and the results lines record. They hold no character JSON would escape.
+// The commit hash of the test's run, which run_benchmarks_on passes to the
+// benchmark program and the results lines record. It holds no character JSON would escape.
 //
 const test_commit = "0000000000000000000000000000000000000000";
-const test_machine = "test-machine";
 
 //
 // The ISO UTC time text of the test's run, which run_benchmarks_on passes and the results lines
@@ -26,12 +25,11 @@ const test_machine = "test-machine";
 const test_time = "2026-12-20T00:00:00Z";
 
 //
-// The prefix every results line of the test's run starts with: the run's time, commit and machine
-// id, up to the scenario name that follows.
+// The prefix every results line of the test's run starts with: the run's time and commit,
+// up to the scenario name that follows.
 //
 const results_line_prefix =
     "{\"time\":\"" ++ test_time ++ "\",\"commit\":\"" ++ test_commit ++
-    "\",\"machine\":\"" ++ test_machine ++ "\",\"where\":\"" ++ test_machine ++
     "\",\"scenario\":\"";
 
 //
@@ -40,7 +38,6 @@ const results_line_prefix =
 //
 const earlier_line =
     "{\"time\":\"2026-12-19T00:00:00Z\",\"commit\":\"" ++ test_commit ++
-    "\",\"machine\":\"" ++ test_machine ++ "\",\"where\":\"" ++ test_machine ++
     "\",\"scenario\":\"startup\",\"repoSize\":\"large\",\"timings\":{" ++
     "\"startup\":{\"medianMs\":1,\"p95Ms\":1,\"coldMs\":1}}}\n";
 
@@ -86,7 +83,7 @@ fn duplicate_with_sentinel(allocator: std.mem.Allocator, text: []const u8) ![*:0
 // the way perf-tests/benchmarks/run.sh runs them, and returns the code the program exits with. The
 // summaries print to a file of the test's own in the temporary directory, never to the process's
 // stdout, because the build's test mode reads test results from the process's stdout. The run's
-// time, commit and machine id are the test's own.
+// time and commit are the test's own.
 //
 fn run_benchmarks_on(
     tmp_dir: std.testing.TmpDir,
@@ -107,7 +104,6 @@ fn run_benchmarks_on(
         results_arg,
         test_time,
         test_commit,
-        test_machine,
     };
     var environ_map: std.process.Environ.Map = .{
         .array_hash_map = .empty,
@@ -164,7 +160,7 @@ fn write_captures(tmp_dir: std.testing.TmpDir) !void {
 
 //
 // Checks the results lines a run left in the results file: exactly `expected_count` lines, in the
-// order the program runs the benchmarks, each starting with the run's time, commit and machine id
+// order the program runs the benchmarks, each starting with the run's time and commit
 // and naming the benchmark under its own name.
 //
 fn check_results_lines(lines: []const u8, expected_count: usize) !void {

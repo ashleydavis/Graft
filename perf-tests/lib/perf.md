@@ -18,4 +18,4 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/perf.sh"
 
 ## Arguments
 
-It takes no arguments. `perf-tests/run.sh` gives it the repos' directory (`PERF_REPOS_DIR`), the results file (`PERF_RESULTS_FILE`), the commit (`PERF_COMMIT`), the machine's id (`PERF_MACHINE`) and what `common.sh` needs through the environment.
+It takes no arguments. `perf-tests/run.sh` gives it the repos' directory (`PERF_REPOS_DIR`), the results file (`PERF_RESULTS_FILE`), the commit (`PERF_COMMIT`) and what `common.sh` needs through the environment.

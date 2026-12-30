@@ -110,12 +110,11 @@ fi
 git -C "$STATUS_REPO" status --porcelain=v1 -z --untracked-files=all --no-renames > "$CAPTURES_DIR/status.z"
 
 #
-# What each results line records: the time of the run, the commit checked out and the machine's id,
-# the same three perf-tests/run.sh records, read or made the same way.
+# What each results line records: the time of the run and the commit checked out,
+# the same two perf-tests/run.sh records, read or made the same way.
 #
 RUN_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 COMMIT="$(git -C "$APP_DIR" rev-parse HEAD)"
-MACHINE="$("$APP_DIR/scripts/test/perf-machine-id.sh")"
 
 #
 # The benchmark program, built in the release mode the app ships in, then run on the captures and
@@ -126,10 +125,10 @@ echo "Building the benchmarks in release mode."
 (cd "$APP_DIR" && zig build bench -Doptimize=ReleaseSafe)
 
 echo "Running the benchmarks."
-"$APP_DIR/zig-out/bin/graft-benchmarks" "$CAPTURES_DIR" "$LISTED_DIRECTORY" "$APP_DIR/perf-tests/results.jsonl" "$RUN_TIME" "$COMMIT" "$MACHINE"
+"$APP_DIR/zig-out/bin/graft-benchmarks" "$CAPTURES_DIR" "$LISTED_DIRECTORY" "$APP_DIR/perf-tests/results.jsonl" "$RUN_TIME" "$COMMIT"
 
 #
-# Keeps the results file within the cap the results module sets, so the committed file stops growing
+# Keeps the results file within the cap the results module sets, so the file stops growing
 # by one line per benchmark per run. It runs after the program has appended its lines, so the cap
 # covers them. The script's set -e stops the run if the file could not be kept within it.
 #

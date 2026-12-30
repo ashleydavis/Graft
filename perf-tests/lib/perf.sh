@@ -515,7 +515,7 @@ write_results_line() {
     [ -s "$PERF_TIMINGS_FILE" ] || fail_perf_assertion "no timings were recorded for $SCENARIO_NAME"
     [ -n "$PERF_RESULTS_FILE" ] || fail_perf_assertion "PERF_RESULTS_FILE is empty"
     local args
-    args=(line --scenario "$SCENARIO_NAME" --repo-size "$1" --commit "$PERF_COMMIT" --machine "$PERF_MACHINE" --run-count "$PERF_RUN_COUNT" --timings-file "$PERF_TIMINGS_FILE")
+    args=(line --scenario "$SCENARIO_NAME" --repo-size "$1" --commit "$PERF_COMMIT" --run-count "$PERF_RUN_COUNT" --timings-file "$PERF_TIMINGS_FILE")
     if [ -s "$PERF_BACKEND_TIMINGS_RECORD_FILE" ]; then
         args+=(--backend-timings-file "$PERF_BACKEND_TIMINGS_RECORD_FILE")
     fi

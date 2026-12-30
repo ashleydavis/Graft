@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 #
-# Prints the latest performance test results for one machine or workflow in a few short lines:
+# Prints the latest performance test results in a few short lines:
 # each timing's median and a note marking whether it is over budget, slower than the last run, has
 # no budget or is ok, so the developer sees at a glance how Graft performs. See
 # show-perf-results.md.
@@ -12,7 +12,7 @@ set -o pipefail
 
 #
 # The project's perf-tests/ directory, two levels above this script, where the performance tests
-# write their results and keep their budgets.
+# keep their budgets.
 #
 PERF_TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/perf-tests"
 
@@ -30,9 +30,9 @@ print_usage() {
         echo "Assertion failed in show-perf-results.sh: print_usage takes no arguments." >&2
         exit 3
     fi
-    echo "Usage: show-perf-results.sh <machine-or-workflow> [results-file] [budgets-file]"
-    echo "Prints the latest performance test results for the machine id or workflow name given."
-    echo "The files default to $PERF_TESTS_DIR/results.jsonl and $PERF_TESTS_DIR/budgets.json."
+    echo "Usage: show-perf-results.sh <results-file> [budgets-file]"
+    echo "Prints the latest performance test results from the results file given."
+    echo "The budgets file defaults to $PERF_TESTS_DIR/budgets.json."
 }
 
 if [ "$#" -eq 0 ]; then
@@ -40,27 +40,16 @@ if [ "$#" -eq 0 ]; then
     exit 2
 fi
 
-if [ "$#" -gt 3 ]; then
+if [ "$#" -gt 2 ]; then
     print_usage >&2
     exit 2
 fi
 
 #
-# The machine id or workflow name whose results are shown, from the first argument.
+# The results file and the budgets file, from the first and second arguments.
 #
-WHERE="$1"
-
-if [ -z "$WHERE" ]; then
-    echo "The machine id or workflow name is empty. Give the name the results were recorded under." >&2
-    print_usage >&2
-    exit 2
-fi
-
-#
-# The results file and the budgets file, from the second and third arguments.
-#
-RESULTS_FILE="${2:-$PERF_TESTS_DIR/results.jsonl}"
-BUDGETS_FILE="${3:-$PERF_TESTS_DIR/budgets.json}"
+RESULTS_FILE="$1"
+BUDGETS_FILE="${2:-$PERF_TESTS_DIR/budgets.json}"
 
 if [ ! -f "$RESULTS_FILE" ]; then
     echo "There is no results file at $RESULTS_FILE. Run bun run test:perf to write one, or give the path of a results file." >&2
@@ -244,14 +233,12 @@ def note($budget; $previousMedian):
     | assert(type == "string"; "a note is a \(type)");
 
 ($results
-    | map(require("time") | require("commit") | require("where") | require("scenario") | require("timings"))
-    | map(select(.where == $where))) as $lines
+    | map(require("time") | require("commit") | require("scenario") | require("timings"))) as $lines
 | if ($lines | length) == 0 then
-    error("\($resultsFile) has no results for \"\($where)\". Give the machine id or workflow name the results were recorded under.")
+    error("\($resultsFile) holds no results. Run bun run test:perf to record some.")
   else
     .
   end
-| ($budgets[$where] // {}) as $whereBudgets
 | [$lines
     | group_by([.scenario, size_key])[]
     | .[-1] as $latest
@@ -264,7 +251,7 @@ def note($budget; $previousMedian):
             | to_entries[]
             | .key as $timing
             | .value.medianMs as $median
-            | $whereBudgets[$latest.scenario][$latest | size_key][$timing] as $budget
+            | $budgets[$latest.scenario][$latest | size_key][$timing] as $budget
             | {
                 label: ($timing | timing_words),
                 median: ($median | milliseconds),
@@ -279,7 +266,7 @@ def note($budget; $previousMedian):
 | ([$notes[] | select(startswith("SLOWER"))] | length) as $slowerCount
 | ([$groups[].rows[] | select(.hasBudget | not)] | length) as $noBudgetCount
 | ($lines | max_by(.time)) as $lastLine
-| "Graft performance on \($where)",
+| "Graft performance",
   "Latest run: commit \($lastLine.commit[0:7]) at \($lastLine.time)",
   "",
   problems_line($overCount; $slowerCount),
@@ -303,43 +290,38 @@ fail_assertion() {
 }
 
 #
-# Prints the report for the machine id or workflow name in $1 from the results file in $2 and the
-# budgets file in $3. The results file holds one JSON object per line, so it is read as a stream of
+# Prints the report from the results file in $1 and the budgets file in $2. The results file holds one JSON object per line, so it is read as a stream of
 # values. The budgets file holds one JSON object.
-# Usage: print_report <machine-or-workflow> <results-file> <budgets-file>
+# Usage: print_report <results-file> <budgets-file>
 #
 print_report() {
-    if [ "$#" -ne 3 ]; then
-        fail_assertion "print_report takes 3 arguments and was given $#"
+    if [ "$#" -ne 2 ]; then
+        fail_assertion "print_report takes 2 arguments and was given $#"
     fi
-    if [ -z "$1" ]; then
-        fail_assertion "the machine id or workflow name is empty"
+    if [ ! -r "$1" ]; then
+        fail_assertion "the results file $1 cannot be read"
     fi
     if [ ! -r "$2" ]; then
-        fail_assertion "the results file $2 cannot be read"
-    fi
-    if [ ! -r "$3" ]; then
-        fail_assertion "the budgets file $3 cannot be read"
+        fail_assertion "the budgets file $2 cannot be read"
     fi
     local BUDGETS
-    if ! BUDGETS="$(jq --compact-output '.' "$3")"; then
-        echo "$3 is not valid JSON. Fix the file and run the script again." >&2
+    if ! BUDGETS="$(jq --compact-output '.' "$2")"; then
+        echo "$2 is not valid JSON. Fix the file and run the script again." >&2
         exit 1
     fi
     if [ "${BUDGETS:0:1}" != "{" ]; then
-        echo "$3 holds no JSON object. It must hold one object keyed by machine id or workflow name." >&2
+        echo "$2 holds no JSON object. It must hold one object keyed by scenario." >&2
         exit 1
     fi
     jq --null-input --raw-output \
-        --arg where "$1" \
-        --arg resultsFile "$2" \
+        --arg resultsFile "$1" \
         --argjson slowerRatio "$SLOWER_RATIO" \
         --argjson budgets "$BUDGETS" \
-        --slurpfile results "$2" \
+        --slurpfile results "$1" \
         "$REPORT_PROGRAM" || {
-        echo "No report was printed for $1. Fix the problem jq reported above and run the script again." >&2
+        echo "No report was printed from $1. Fix the problem jq reported above and run the script again." >&2
         exit 1
     }
 }
 
-print_report "$WHERE" "$RESULTS_FILE" "$BUDGETS_FILE"
+print_report "$RESULTS_FILE" "$BUDGETS_FILE"

@@ -22,7 +22,7 @@ pub fn main(init: std.process.Init) !u8 {
 
 //
 // What every results line of one run records besides the benchmark's own timing: the results file
-// the lines are appended to, and the run's time text, commit hash and machine id, which the runner
+// the lines are appended to, and the run's time text and commit hash, which the runner
 // script reads or makes the same way perf-tests/run.sh records them for the performance tests. The
 // fields are named, so no call can pass them in the wrong order.
 //
@@ -41,29 +41,24 @@ const RunRecord = struct {
     // The hash of the commit checked out.
     //
     commit: []const u8,
-
-    //
-    // The id of the machine the run was made on.
-    //
-    machine: []const u8,
 };
 
 //
 // Runs the benchmarks on the output perf-tests/benchmarks/run.sh captured into the captures
 // directory and on the directory it names to list, and appends the results to the results file. The
 // arguments name the captures directory, the directory the list-directory benchmark lists, the
-// results file, the time of the run in ISO UTC text, the commit checked out and the machine's id,
+// results file, the time of the run in ISO UTC text and the commit checked out,
 // each the runner script reads or makes. The summaries print to `out` and the usage to `err`,
 // passed in so a unit test can run them on files of its own instead of the process's streams.
 //
 pub fn run_benchmarks(init: std.process.Init, out: std.Io.File, err: std.Io.File) !u8 {
     const args = try init.minimal.args.toSlice(init.arena.allocator());
-    if (args.len != 7) {
+    if (args.len != 6) {
         try print_line(
             err,
             init.io,
             "Usage: graft-benchmarks <captures directory> <directory to list> " ++
-            "<results file> <time> <commit> <machine>",
+            "<results file> <time> <commit>",
         );
         return 2;
     }
@@ -78,7 +73,6 @@ pub fn run_benchmarks(init: std.process.Init, out: std.Io.File, err: std.Io.File
     const results_path = args[3];
     const time_text = args[4];
     const commit = args[5];
-    const machine = args[6];
     assert(captures_dir.len > 0);
     assert(listed_directory.len > 0);
     assert(results_path.len > 0);
@@ -87,7 +81,6 @@ pub fn run_benchmarks(init: std.process.Init, out: std.Io.File, err: std.Io.File
         .results_path = results_path,
         .time_text = time_text,
         .commit = commit,
-        .machine = machine,
     };
 
     const log_page_output = try read_capture(init.io, arena, captures_dir, "log-page.z");
@@ -168,7 +161,6 @@ fn report_benchmark(
     const line = try bench_stats.results_line(arena, .{
         .time = run.time_text,
         .commit = run.commit,
-        .machine = run.machine,
         .scenario = scenario,
         .summary = summary,
     });

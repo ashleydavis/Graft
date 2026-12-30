@@ -100,9 +100,9 @@ fi
 
 #
 # The results file the scenarios append their lines to. A run on GitHub Actions writes its own
-# results file under the project's tmp/, which the job uploads as its artifact, so the results a CI
-# runner made are never added to the committed perf-tests/results.jsonl. Every other run appends to
-# the committed file, which is this machine's record of its own results.
+# results file under the project's tmp/, which the job uploads as its artifact. Every other run
+# appends to perf-tests/results.jsonl, which Git ignores: it is this machine's record of its own
+# results, which the next run is compared with.
 #
 if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
     export PERF_RESULTS_FILE="$APP_DIR/tmp/perf-test-results/results.jsonl"
@@ -115,16 +115,8 @@ else
 fi
 
 #
-# What every scenario records in its results lines: this machine's id and the commit checked out.
-# The id is a hash, not the host name, because the results file is committed and a host name can
-# hold the developer's name. The results module keeps the run's results and budgets under the
-# workflow's name in CI and under this id everywhere else.
+# The commit checked out, which every scenario records in its results lines.
 #
-export PERF_MACHINE
-PERF_MACHINE="$("$APP_DIR/scripts/test/perf-machine-id.sh")" || {
-    echo "FAILED: could not work out this machine's id." >&2
-    exit 1
-}
 export PERF_COMMIT
 PERF_COMMIT="$(git -C "$APP_DIR" rev-parse HEAD)" || {
     echo "FAILED: could not read the commit checked out in $APP_DIR." >&2
@@ -240,14 +232,14 @@ fi
 #
 if [ "$failed" -eq 0 ]; then
     echo "--- budgets"
-    if ! bun "$PERF_DIR/lib/check-results.ts" check --machine "$PERF_MACHINE" --results-file "$PERF_RESULTS_FILE" --budgets-file "$PERF_DIR/budgets.json" --scenarios "$ran_names"; then
+    if ! bun "$PERF_DIR/lib/check-results.ts" check --results-file "$PERF_RESULTS_FILE" --budgets-file "$PERF_DIR/budgets.json" --scenarios "$ran_names"; then
         echo "FAILED: a median is over its budget, or the results could not be checked. See the messages above." >&2
         failed=$((failed + 1))
     fi
 fi
 
 #
-# Keeps the results file within the cap the results module sets, so the committed file stops growing
+# Keeps the results file within the cap the results module sets, so the file stops growing
 # by one line per scenario per run. It runs whatever happened to the scenarios, because a run that
 # recorded anything still leaves those lines behind. It runs before the results are printed, so what
 # the developer sees is the file the run leaves.
@@ -258,23 +250,15 @@ if ! bun "$PERF_DIR/lib/check-results.ts" trim --results-file "$PERF_RESULTS_FIL
 fi
 
 #
-# Prints the results at a glance, for the workflow's name on GitHub Actions and for this machine
-# elsewhere, from the results file the run wrote. A report that cannot be printed fails the run,
+# Prints the results at a glance from the results file the run wrote. A report that cannot be printed fails the run,
 # because a run that shows no results has not shown its numbers to anyone.
 #
 if [ "$passed" -gt 0 ]; then
     echo
-    if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
-        "$APP_DIR/scripts/test/show-perf-results.sh" "${GITHUB_WORKFLOW:-}" "$PERF_RESULTS_FILE" || {
-            echo "FAILED: could not print the results at a glance. See the messages above." >&2
-            failed=$((failed + 1))
-        }
-    else
-        "$APP_DIR/scripts/test/show-perf-results.sh" "$PERF_MACHINE" || {
-            echo "FAILED: could not print the results at a glance. See the messages above." >&2
-            failed=$((failed + 1))
-        }
-    fi
+    "$APP_DIR/scripts/test/show-perf-results.sh" "$PERF_RESULTS_FILE" || {
+        echo "FAILED: could not print the results at a glance. See the messages above." >&2
+        failed=$((failed + 1))
+    }
 fi
 
 echo "Passed $passed, failed $failed."

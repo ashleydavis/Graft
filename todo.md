@@ -1,5 +1,10 @@
 # Todo
 
+## Immediate
+
+- Convert smoke tests to smoke so they run in parallel:
+    - https://github.com/ashleydavis/smoker
+
 ## Issue
 
 - Can't view diffs for for stage todo.md in Graft's project/ dir. 
@@ -16,6 +21,7 @@
 
 ## Now
 
+- Changing between Commits panes seems to flicker. I think it's because you close one pane then leave it blank while the other pane loads showing nothing for a significant time. It's less noticable with other panes, but I'd like it fixed for all panes by only closing the previous pane when the new one has been fully loaded over the top of it.
 - Reduce merge conflicts again. infra-1 halved them (about one per two approved tickets on 2026-11-23, from about one per ticket before), but they still happen. The causes are in `docs/reducing-conflicts.md` under "Session of 2026-11-23".
 - Repo pane: show one "Branches" entry, not a list of every branch. Clicking it opens a Branches pane to its right that lists the branches. Opening a branch there shows its commit log.
 - Branches: moving through the branches with Up and Down updates the Branch Commits pane to show the newly selected branch's commits.

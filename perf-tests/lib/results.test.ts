@@ -1,15 +1,14 @@
 //
 // Tests the performance results module on a fake of its outside world: the timings are summed into
 // the median, the 95th percentile and the cold start, the results line is built with and without a
-// repo size, the resources and the idle memory, the name results are kept under is the workflow's
-// name in CI and the machine's id elsewhere, the budget check fails on a median over its budget
+// repo size, the resources and the idle memory, the budget check fails on a median over its budget
 // and gives the budget 125% of the median would set for a timing with none, the slowdown warning is
 // printed for a median more than 10% slower than the run before it and left out in CI, the results
-// file is trimmed to the newest lines of each where, scenario and repo size. The command line
+// file is trimmed to the newest lines of each scenario and repo size. The command line
 // parses its flags and reports bad files and bad flags.
 //
 
-import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, keptResultLinePositions, lineHeading, proposeBudget, resolveWhere, resultGroupKey, runCheckCommand, runLineCommand, runTrimCommand, sizeKey, slownessWarnings, summariseBackendTimings, summariseTimings, toBackendTimingRecord, toBackendTimingRecords, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
+import { budgetProposals, budgetViolations, buildResultsLine, cliMain, findBudget, flagValue, isObject, keptResultLinePositions, lineHeading, proposeBudget, resultGroupKey, runCheckCommand, runLineCommand, runTrimCommand, sizeKey, slownessWarnings, summariseBackendTimings, summariseTimings, toBackendTimingRecord, toBackendTimingRecords, toResultsLine, toTimingRecord, toTimingRecords } from "./results";
 import type { IBackendTimingRecord, IResultsLine, ITimingRecord } from "./results";
 
 //
@@ -96,12 +95,10 @@ function withFlag(args: string[], name: string, value: string): string[] {
 //
 // Builds one results line for the checks, with one timing's median.
 //
-function line(scenario: string, repoSize: string | undefined, medianMs: number, where: string = "machine1"): IResultsLine {
+function line(scenario: string, repoSize: string | undefined, medianMs: number): IResultsLine {
     const built: IResultsLine = {
         time: new Date("2026-12-19T00:00:00Z"),
         commit: "abc123",
-        machine: where,
-        where: where,
         scenario: scenario,
         timings: {
             "welcome:shown": {
@@ -118,7 +115,7 @@ function line(scenario: string, repoSize: string | undefined, medianMs: number, 
 }
 
 //
-// Builds the text of a results file whose startup lines on machine1 are more than the cap keeps,
+// Builds the text of a results file whose startup lines are more than the cap keeps,
 // with one open-repo line on the large repo beside them, so a trim of it drops the oldest startup
 // lines and leaves the open-repo line.
 //
@@ -150,12 +147,10 @@ describe("summariseTimings", () => {
 });
 
 describe("buildResultsLine", () => {
-    test("holds the commit, the machine, the scenario and the timings in the order they were first recorded", () => {
+    test("holds the commit, the scenario and the timings in the order they were first recorded", () => {
         const built = buildResultsLine({
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
-            machine: "machine1",
-            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records: [
@@ -183,7 +178,6 @@ describe("buildResultsLine", () => {
             "welcome:shown",
         ]);
         expect(built.backendTimings).toBeUndefined();
-        expect(built.where).toBe("machine1");
         expect(built.repoSize).toBeUndefined();
         expect(built.timings["splash:shown"].medianMs).toBe(320);
     });
@@ -192,8 +186,6 @@ describe("buildResultsLine", () => {
         const built = buildResultsLine({
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
-            machine: "machine1",
-            where: "machine1",
             scenario: "open-repo",
             repoSize: "large",
             records: [
@@ -227,8 +219,6 @@ describe("buildResultsLine", () => {
         const built = buildResultsLine({
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
-            machine: "machine1",
-            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records: [
@@ -260,8 +250,6 @@ describe("buildResultsLine", () => {
         const withCount = buildResultsLine({
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
-            machine: "machine1",
-            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records,
@@ -275,8 +263,6 @@ describe("buildResultsLine", () => {
         const withoutCount = buildResultsLine({
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
-            machine: "machine1",
-            where: "machine1",
             scenario: "startup",
             repoSize: "",
             records,
@@ -293,8 +279,6 @@ describe("buildResultsLine", () => {
         const built = buildResultsLine({
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
-            machine: "machine1",
-            where: "machine1",
             scenario: "open-repo",
             repoSize: "small",
             records: [
@@ -330,8 +314,6 @@ describe("buildResultsLine", () => {
         const built = buildResultsLine({
             time: new Date("2026-12-19T00:00:00Z"),
             commit: "abc123",
-            machine: "machine1",
-            where: "machine1",
             scenario: "open-repo",
             repoSize: "small",
             records: [
@@ -375,34 +357,6 @@ describe("summariseBackendTimings", () => {
     });
 });
 
-describe("resolveWhere", () => {
-    test("returns the workflow's name when the run is on GitHub Actions", () => {
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "true",
-            GITHUB_WORKFLOW: "Release Linux",
-        }, "machine1")).toBe("Release Linux");
-    });
-
-    test("returns the machine's id when the run is not on GitHub Actions", () => {
-        expect(resolveWhere({}, "machine1")).toBe("machine1");
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "false",
-            GITHUB_WORKFLOW: "Release Linux",
-        }, "machine1")).toBe("machine1");
-    });
-
-    test("returns undefined when GitHub Actions gives no workflow name and when there is no machine id", () => {
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "true",
-        }, "machine1")).toBeUndefined();
-        expect(resolveWhere({
-            GITHUB_ACTIONS: "true",
-            GITHUB_WORKFLOW: "",
-        }, "machine1")).toBeUndefined();
-        expect(resolveWhere({}, "")).toBeUndefined();
-    });
-});
-
 describe("proposeBudget", () => {
     test("is 125% of the median, rounded up to a whole millisecond", () => {
         expect(proposeBudget(400)).toBe(500);
@@ -418,14 +372,14 @@ describe("sizeKey", () => {
 });
 
 describe("resultGroupKey", () => {
-    test("holds the where, the scenario and the repo size, so each machine's and each workflow's lines are capped on their own", () => {
-        expect(resultGroupKey(line("startup", undefined, 100))).toBe("machine1 startup none");
-        expect(resultGroupKey(line("open-repo", "large", 100, "machine2"))).toBe("machine2 open-repo large");
+    test("holds the scenario and the repo size, so each is capped on its own", () => {
+        expect(resultGroupKey(line("startup", undefined, 100))).toBe("startup none");
+        expect(resultGroupKey(line("open-repo", "large", 100))).toBe("open-repo large");
     });
 });
 
 describe("keptResultLinePositions", () => {
-    test("keeps every line while each where, scenario and repo size holds no more lines than the cap", () => {
+    test("keeps every line while each scenario and repo size holds no more lines than the cap", () => {
         const lines = [
             line("startup", undefined, 100),
             line("startup", undefined, 101),
@@ -440,7 +394,7 @@ describe("keptResultLinePositions", () => {
             lines.push(line("startup", undefined, 100 + run));
         }
         lines.push(line("open-repo", "large", 200));
-        lines.push(line("startup", undefined, 300, "machine2"));
+        lines.push(line("startup", "small", 300));
         expect([...keptResultLinePositions(lines)]).toEqual([2, 3, 4, 5, 6, 7, 8]);
     });
 
@@ -451,31 +405,27 @@ describe("keptResultLinePositions", () => {
 
 describe("findBudget", () => {
     const budgets = {
-        machine1: {
-            startup: {
-                none: {
-                    "welcome:shown": 500,
-                },
+        startup: {
+            none: {
+                "welcome:shown": 500,
             },
         },
     };
 
-    test("returns the budget when the where, the scenario, the repo size and the timing all have one", () => {
-        expect(findBudget(budgets, "machine1", line("startup", undefined, 100), "welcome:shown")).toBe(500);
+    test("returns the budget when the scenario, the repo size and the timing all have one", () => {
+        expect(findBudget(budgets, line("startup", undefined, 100), "welcome:shown")).toBe(500);
     });
 
     test("returns undefined at the first level that has no budget", () => {
-        expect(findBudget(budgets, "machine2", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
-        expect(findBudget(budgets, "machine1", line("open-repo", "large", 100), "welcome:shown")).toBeUndefined();
-        expect(findBudget(budgets, "machine1", line("startup", "large", 100), "welcome:shown")).toBeUndefined();
-        expect(findBudget(budgets, "machine1", line("startup", undefined, 100), "splash:shown")).toBeUndefined();
+        expect(findBudget(budgets, line("open-repo", "large", 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget(budgets, line("startup", "large", 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget(budgets, line("startup", undefined, 100), "splash:shown")).toBeUndefined();
     });
 
     test("returns undefined at the first level that holds something other than a plain object or a number", () => {
-        expect(findBudget({ machine1: "text" }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
-        expect(findBudget({ machine1: { startup: "text" } }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
-        expect(findBudget({ machine1: { startup: { none: "text" } } }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
-        expect(findBudget({ machine1: { startup: { none: { "welcome:shown": "500" } } } }, "machine1", line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget({ startup: "text" }, line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget({ startup: { none: "text" } }, line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
+        expect(findBudget({ startup: { none: { "welcome:shown": "500" } } }, line("startup", undefined, 100), "welcome:shown")).toBeUndefined();
     });
 });
 
@@ -488,48 +438,44 @@ describe("lineHeading", () => {
 
 describe("budgetViolations", () => {
     const budgets = {
-        machine1: {
-            startup: {
-                none: {
-                    "welcome:shown": 500,
-                },
+        startup: {
+            none: {
+                "welcome:shown": 500,
             },
         },
     };
 
     test("returns one message naming the scenario, the repo size, the timing, the median and the budget for a median over its budget", () => {
-        const violations = budgetViolations([line("startup", undefined, 600)], budgets, "machine1");
+        const violations = budgetViolations([line("startup", undefined, 600)], budgets);
         expect(violations).toEqual([
             "startup, no repo welcome:shown: the median 600 ms is over its budget of 500 ms.",
         ]);
     });
 
     test("returns nothing for a median under its budget or a timing with no budget", () => {
-        expect(budgetViolations([line("startup", undefined, 500)], budgets, "machine1")).toEqual([]);
-        expect(budgetViolations([line("open-repo", "large", 900)], budgets, "machine1")).toEqual([]);
+        expect(budgetViolations([line("startup", undefined, 500)], budgets)).toEqual([]);
+        expect(budgetViolations([line("open-repo", "large", 900)], budgets)).toEqual([]);
     });
 });
 
 describe("budgetProposals", () => {
     const budgets = {
-        machine1: {
-            startup: {
-                none: {
-                    "welcome:shown": 500,
-                },
+        startup: {
+            none: {
+                "welcome:shown": 500,
             },
         },
     };
 
     test("gives the budget 125% of the median would set for a timing with no budget", () => {
-        const proposals = budgetProposals([line("open-repo", "large", 400)], budgets, "machine1");
+        const proposals = budgetProposals([line("open-repo", "large", 400)], budgets);
         expect(proposals).toEqual([
             "open-repo, large repo welcome:shown has no budget; 125% of its median 400 ms would be 500 ms.",
         ]);
     });
 
     test("returns nothing for a timing that has a budget", () => {
-        expect(budgetProposals([line("startup", undefined, 400)], budgets, "machine1")).toEqual([]);
+        expect(budgetProposals([line("startup", undefined, 400)], budgets)).toEqual([]);
     });
 });
 
@@ -699,8 +645,6 @@ describe("toResultsLine", () => {
     const valid = {
         time: "2026-12-19T00:00:00.000Z",
         commit: "abc123",
-        machine: "machine1",
-        where: "machine1",
         scenario: "startup",
         timings: {
             "welcome:shown": {
@@ -897,7 +841,6 @@ describe("runLineCommand", () => {
         "line",
         "--scenario", "startup",
         "--commit", "abc123",
-        "--machine", "machine1",
         "--run-count", "5",
         "--timings-file", "timings.jsonl",
     ];
@@ -985,41 +928,6 @@ describe("runLineCommand", () => {
         ], badBackend)).toBe(1);
     });
 
-    test("records the machine's id as where off GitHub Actions and the workflow's name on it", async () => {
-        const local = makeIo({
-            "timings.jsonl": timings,
-        });
-        expect(await runLineCommand(baseArgs.slice(1), local)).toBe(0);
-        expect((JSON.parse(local.lines[0]) as IResultsLine).where).toBe("machine1");
-
-        const inCi = makeIo({
-            "timings.jsonl": timings,
-        }, {
-            GITHUB_ACTIONS: "true",
-            GITHUB_WORKFLOW: "Release Linux",
-        });
-        expect(await runLineCommand(baseArgs.slice(1), inCi)).toBe(0);
-        const printed = JSON.parse(inCi.lines[0]) as IResultsLine;
-        expect(printed.where).toBe("Release Linux");
-        expect(printed.machine).toBe("machine1");
-    });
-
-    test("exits with 2 when the run has no name to record where it was made under", async () => {
-        const inCi = makeIo({
-            "timings.jsonl": timings,
-        }, {
-            GITHUB_ACTIONS: "true",
-        });
-        expect(await runLineCommand(baseArgs.slice(1), inCi)).toBe(2);
-        expect(inCi.lines[0]).toContain("cannot work out where the run was made");
-
-        const noMachine = makeIo({
-            "timings.jsonl": timings,
-        });
-        expect(await runLineCommand(withFlag(baseArgs.slice(1), "machine", ""), noMachine)).toBe(2);
-        expect(noMachine.lines[0]).toContain("cannot work out where the run was made");
-    });
-
     test("exits with 2 for missing flags, a bad run count, bad resources, a bad idle memory and a bad long task count", async () => {
         const missing = makeIo({});
         expect(await runLineCommand(["line", "--scenario", "startup"], missing)).toBe(2);
@@ -1088,13 +996,6 @@ describe("runCheckCommand", () => {
     ].join("\n");
     const baseArgs = [
         "check",
-        "--where", "machine1",
-        "--results-file", "results.jsonl",
-        "--budgets-file", "budgets.json",
-        "--scenarios", "startup,open-repo",
-    ];
-    const baseArgsWithoutWhere = [
-        "check",
         "--results-file", "results.jsonl",
         "--budgets-file", "budgets.json",
         "--scenarios", "startup,open-repo",
@@ -1115,11 +1016,9 @@ describe("runCheckCommand", () => {
         const io = makeIo({
             "results.jsonl": results,
             "budgets.json": JSON.stringify({
-                machine1: {
-                    startup: {
-                        none: {
-                            "welcome:shown": 300,
-                        },
+                startup: {
+                    none: {
+                        "welcome:shown": 300,
                     },
                 },
             }),
@@ -1135,11 +1034,9 @@ describe("runCheckCommand", () => {
             JSON.stringify(line("startup", undefined, 500)),
         ].join("\n");
         const budgets = JSON.stringify({
-            machine1: {
-                startup: {
-                    none: {
-                        "welcome:shown": 600,
-                    },
+            startup: {
+                none: {
+                    "welcome:shown": 600,
                 },
             },
         });
@@ -1162,48 +1059,6 @@ describe("runCheckCommand", () => {
         expect(inCi.lines).toEqual([]);
     });
 
-    test("works out where the run was made from the machine's id off GitHub Actions and from the workflow's name on it, when no --where is given", async () => {
-        const resultsOneLine = JSON.stringify(line("startup", undefined, 400));
-        const budgets = JSON.stringify({
-            machine1: {
-                startup: {
-                    none: {
-                        "welcome:shown": 300,
-                    },
-                },
-            },
-            "Release Linux": {
-                startup: {
-                    none: {
-                        "welcome:shown": 600,
-                    },
-                },
-            },
-        });
-        const local = makeIo({
-            "results.jsonl": resultsOneLine,
-            "budgets.json": budgets,
-        });
-        expect(await runCheckCommand([...baseArgsWithoutWhere.slice(1), "--machine", "machine1"], local)).toBe(1);
-        expect(local.lines).toContain("startup, no repo welcome:shown: the median 400 ms is over its budget of 300 ms.");
-
-        const inCi = makeIo({
-            "results.jsonl": JSON.stringify(line("startup", undefined, 400, "Release Linux")),
-            "budgets.json": budgets,
-        }, {
-            GITHUB_ACTIONS: "true",
-            GITHUB_WORKFLOW: "Release Linux",
-        });
-        expect(await runCheckCommand([...baseArgsWithoutWhere.slice(1), "--machine", "machine1"], inCi)).toBe(0);
-        expect(inCi.lines).toEqual([]);
-    });
-
-    test("exits with 2 when no --where is given and the run has no name to be checked under", async () => {
-        const io = makeIo({});
-        expect(await runCheckCommand(baseArgsWithoutWhere.slice(1), io)).toBe(2);
-        expect(io.lines[0]).toContain("cannot work out where the run was made");
-    });
-
     test("exits with 2 for missing flags and for no scenario names", async () => {
         const missing = makeIo({});
         expect(await runCheckCommand(["check"], missing)).toBe(2);
@@ -1213,7 +1068,7 @@ describe("runCheckCommand", () => {
         expect(await runCheckCommand(withFlag(baseArgs.slice(1), "scenarios", ""), noScenarios)).toBe(2);
     });
 
-    test("exits with 1 for unreadable or broken files and for no line where the run was made", async () => {
+    test("exits with 1 for unreadable or broken files and for no line of the scenarios that ran", async () => {
         const unreadable = makeIo({});
         expect(await runCheckCommand(baseArgs.slice(1), unreadable)).toBe(1);
 
@@ -1247,12 +1102,12 @@ describe("runCheckCommand", () => {
         });
         expect(await runCheckCommand(baseArgs.slice(1), brokenResultLine)).toBe(1);
 
-        const otherWhere = makeIo({
-            "results.jsonl": JSON.stringify(line("startup", undefined, 400, "machine2")),
+        const otherScenario = makeIo({
+            "results.jsonl": JSON.stringify(line("scroll", "large", 400)),
             "budgets.json": "{}",
         });
-        expect(await runCheckCommand(baseArgs.slice(1), otherWhere)).toBe(1);
-        expect(otherWhere.lines[0]).toContain("holds no line for machine1");
+        expect(await runCheckCommand(baseArgs.slice(1), otherScenario)).toBe(1);
+        expect(otherScenario.lines[0]).toContain("holds no line for the scenarios startup, open-repo");
     });
 });
 
@@ -1335,7 +1190,6 @@ describe("cliMain", () => {
             "line",
             "--scenario", "startup",
             "--commit", "abc123",
-            "--machine", "machine1",
             "--run-count", "5",
             "--timings-file", "timings.jsonl",
         ], io)).toBe(0);
@@ -1347,7 +1201,6 @@ describe("cliMain", () => {
         const checkIo = makeIo(files);
         expect(await cliMain([
             "check",
-            "--where", "machine1",
             "--results-file", "results.jsonl",
             "--budgets-file", "budgets.json",
             "--scenarios", "startup",

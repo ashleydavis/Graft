@@ -18,12 +18,12 @@ const PROPOSED_BUDGET_FACTOR = 1.25;
 const SLOWDOWN_RATIO = 1.1;
 
 //
-// How many result lines of one where, scenario and repo size the results file keeps. Every reader
+// How many result lines of one scenario and repo size the results file keeps. Every reader
 // of the file needs the newest line of a group and the one before it, the at-a-glance view's last
-// run and the budget check's compare against the previous same-machine line, so a handful of each
+// run and the budget check's compare against the previous line, so a handful of each
 // group is enough. It is a handful rather than two because a run whose numbers look wrong is worth
-// checking against the runs around it. Every run appends one line per scenario and repo size to a
-// file that is committed, so capping each group is what stops the file growing open endedly.
+// checking against the runs around it. Every run appends one line per scenario and repo size to
+// the file, so capping each group is what stops the file growing open endedly.
 //
 const RESULT_LINES_PER_GROUP = 5;
 
@@ -94,8 +94,6 @@ export interface IResources {
 export interface IResultsLine {
     time: Date;
     commit: string;
-    machine: string;
-    where: string;
     scenario: string;
     repoSize?: string;
     timings: Record<string, ITimingSummary>;
@@ -110,7 +108,7 @@ export interface IResultsLine {
 
 //
 // The outside world the command line runs on: the files it reads, the file the trim command writes
-// back, the lines it prints and the environment it reads for CI and the workflow's name.
+// back, the lines it prints and the environment it reads to tell whether it runs in CI.
 //
 export interface ICliIo {
     readFile(path: string): Promise<string>;
@@ -126,8 +124,6 @@ export interface ICliIo {
 export interface IResultsLineInput {
     time: Date;
     commit: string;
-    machine: string;
-    where: string;
     scenario: string;
     repoSize: string;
     records: ITimingRecord[];
@@ -193,27 +189,6 @@ export function summariseBackendTimings(records: IBackendTimingRecord[]): IBacke
 }
 
 //
-// Returns the name a run's results and budgets are kept under, from the environment the run has:
-// the workflow's name on GitHub Actions, where every run of that workflow shares the name whatever
-// runner it lands on, and the machine's id everywhere else. Returns undefined when the run has no
-// name to use: on GitHub Actions with no GITHUB_WORKFLOW workflow name, or off it with no machine
-// id, so the caller can report why instead of recording the run under an empty name.
-//
-export function resolveWhere(env: Record<string, string | undefined>, machineId: string): string | undefined {
-    if (env["GITHUB_ACTIONS"] === "true") {
-        const workflowName = env["GITHUB_WORKFLOW"];
-        if (!workflowName) {
-            return undefined;
-        }
-        return workflowName;
-    }
-    if (!machineId) {
-        return undefined;
-    }
-    return machineId;
-}
-
-//
 // Builds the results line for one scenario and repo size from its timing records and the backend
 // timings the runs recorded, with the timings in the order they were first recorded, so the report
 // lists them in the order a user meets them. The backend timings are left out when the runs recorded
@@ -234,8 +209,6 @@ export function buildResultsLine(input: IResultsLineInput): IResultsLine {
     const line: IResultsLine = {
         time: input.time,
         commit: input.commit,
-        machine: input.machine,
-        where: input.where,
         scenario: input.scenario,
         timings: timings,
     };
@@ -292,19 +265,18 @@ export function sizeKey(line: IResultsLine): string {
 }
 
 //
-// Returns the key a results line is capped under: the machine or workflow it was recorded under,
-// then the scenario, then the repo size. The at-a-glance view and the budget check both read a
-// group one where at a time, so each machine's and each workflow's lines are capped on their own
-// and one busy machine cannot push another's history out of the file.
+// Returns the key a results line is capped under: the scenario, then the repo size. The at-a-glance
+// view and the budget check both read the file one scenario and repo size at a time, so each is
+// capped on its own.
 //
 export function resultGroupKey(line: IResultsLine): string {
     console.assert(line.scenario !== "", "A results line with no scenario reached resultGroupKey.");
-    return `${line.where} ${line.scenario} ${sizeKey(line)}`;
+    return `${line.scenario} ${sizeKey(line)}`;
 }
 
 //
 // Returns the positions in the results file's lines of the lines the cap keeps: the newest
-// RESULT_LINES_PER_GROUP of each where, scenario and repo size, with no other line kept. They are
+// RESULT_LINES_PER_GROUP of each scenario and repo size, with no other line kept. They are
 // positions: the trim command writes back the text of the lines it keeps as it read them, so
 // trimming a file changes only the lines the cap drops.
 //
@@ -333,19 +305,14 @@ export function keptResultLinePositions(lines: IResultsLine[]): Set<number> {
 }
 
 //
-// Returns the budget a timing has for where the run was made, or undefined when it has none. The
-// budgets are keyed by where (the machine's id locally, a workflow's name in CI), then by scenario,
+// Returns the budget a timing has, or undefined when it has none. The budgets are keyed by scenario,
 // then by repo size ("none" for a scenario that opens no repo), then by timing, each a budget in
 // milliseconds. Every level is read as a plain object and the budget as a number, so a budgets file
 // holding something else at any level reads as no budget.
 //
-export function findBudget(budgets: Record<string, unknown>, where: string, line: IResultsLine, timing: string): number | undefined {
+export function findBudget(budgets: Record<string, unknown>, line: IResultsLine, timing: string): number | undefined {
     console.assert(timing !== "", "A timing with no name reached findBudget.");
-    const whereBudgets = budgets[where];
-    if (!isObject(whereBudgets)) {
-        return undefined;
-    }
-    const scenarioBudgets = whereBudgets[line.scenario];
+    const scenarioBudgets = budgets[line.scenario];
     if (!isObject(scenarioBudgets)) {
         return undefined;
     }
@@ -372,14 +339,14 @@ export function lineHeading(line: IResultsLine): string {
 }
 
 //
-// Returns one message for every timing whose median is over its budget for where the run was made,
+// Returns one message for every timing whose median is over its budget,
 // naming the scenario, the repo size, the timing, the median and the budget.
 //
-export function budgetViolations(lines: IResultsLine[], budgets: Record<string, unknown>, where: string): string[] {
+export function budgetViolations(lines: IResultsLine[], budgets: Record<string, unknown>): string[] {
     const violations: string[] = [];
     for (const line of lines) {
         for (const [timing, summary] of Object.entries(line.timings)) {
-            const budget = findBudget(budgets, where, line, timing);
+            const budget = findBudget(budgets, line, timing);
             if (budget !== undefined) {
                 if (summary.medianMs > budget) {
                     violations.push(`${lineHeading(line)} ${timing}: the median ${summary.medianMs} ms is over its budget of ${budget} ms.`);
@@ -391,14 +358,14 @@ export function budgetViolations(lines: IResultsLine[], budgets: Record<string, 
 }
 
 //
-// Returns one message for every timing with no budget for where the run was made, giving the
+// Returns one message for every timing with no budget, giving the
 // budget 125% of its median would set, for the developer to approve.
 //
-export function budgetProposals(lines: IResultsLine[], budgets: Record<string, unknown>, where: string): string[] {
+export function budgetProposals(lines: IResultsLine[], budgets: Record<string, unknown>): string[] {
     const proposals: string[] = [];
     for (const line of lines) {
         for (const [timing, summary] of Object.entries(line.timings)) {
-            const budget = findBudget(budgets, where, line, timing);
+            const budget = findBudget(budgets, line, timing);
             if (budget === undefined) {
                 const proposed = proposeBudget(summary.medianMs);
                 proposals.push(`${lineHeading(line)} ${timing} has no budget; 125% of its median ${summary.medianMs} ms would be ${proposed} ms.`);
@@ -534,7 +501,7 @@ export function toResultsLine(value: unknown): IResultsLine | undefined {
     if (typeof value.time !== "string" || Number.isNaN(Date.parse(value.time))) {
         return undefined;
     }
-    if (typeof value.commit !== "string" || typeof value.machine !== "string" || typeof value.where !== "string" || typeof value.scenario !== "string") {
+    if (typeof value.commit !== "string" || typeof value.scenario !== "string") {
         return undefined;
     }
     if (value.repoSize !== undefined && typeof value.repoSize !== "string") {
@@ -575,8 +542,6 @@ export function toResultsLine(value: unknown): IResultsLine | undefined {
     const line: IResultsLine = {
         time: new Date(value.time),
         commit: value.commit,
-        machine: value.machine,
-        where: value.where,
         scenario: value.scenario,
         timings: timings,
     };
@@ -616,7 +581,7 @@ export function toResultsLine(value: unknown): IResultsLine | undefined {
 // results line as JSON, for the scenario to append to the results file.
 //
 export async function runLineCommand(args: string[], io: ICliIo): Promise<number> {
-    const names = ["scenario", "commit", "machine", "run-count", "timings-file"];
+    const names = ["scenario", "commit", "run-count", "timings-file"];
     const flags: Record<string, string> = {};
     const missing: string[] = [];
     for (const name of names) {
@@ -679,11 +644,6 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
         }
         longTasks = parsed;
     }
-    const where = resolveWhere(io.env, flags["machine"]);
-    if (where === undefined) {
-        io.writeLine("The line command cannot work out where the run was made: it needs a machine id from --machine off GitHub Actions, and GitHub Actions runs need their GITHUB_WORKFLOW workflow name.");
-        return 2;
-    }
     const timingsFile = flags["timings-file"];
     let timingsText: string;
     try {
@@ -722,8 +682,6 @@ export async function runLineCommand(args: string[], io: ICliIo): Promise<number
     const line = buildResultsLine({
         time: new Date(),
         commit: flags["commit"],
-        machine: flags["machine"],
-        where: where,
         scenario: flags["scenario"],
         repoSize: flagValue(args, "repo-size") ?? "",
         records: records,
@@ -797,12 +755,10 @@ export function toBackendTimingRecords(text: string, path: string, io: ICliIo): 
 
 //
 // Runs the check command: reads the results and budgets files, and for the latest line of each
-// scenario and repo size made where the run was made, fails on every median over its budget, gives
+// scenario and repo size, fails on every median over its budget, gives
 // the budget 125% of the median would set for every timing with none, and warns about every median
 // more than 10% slower than the run before it. The slowdown warning is left out in CI, which has
-// no earlier result of its own to compare with. The name the results are checked under comes from
-// --where when it is given, and from the environment otherwise: the workflow's name on GitHub
-// Actions, the machine's id from --machine everywhere else.
+// no earlier result of its own to compare with.
 //
 export async function runCheckCommand(args: string[], io: ICliIo): Promise<number> {
     const names = ["results-file", "budgets-file", "scenarios"];
@@ -820,19 +776,6 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
     if (missing.length > 0) {
         io.writeLine(`The check command is missing the flags ${missing.join(", ")}.`);
         return 2;
-    }
-    const whereFlag = flagValue(args, "where");
-    let where: string;
-    if (whereFlag !== undefined) {
-        where = whereFlag;
-    }
-    else {
-        const resolved = resolveWhere(io.env, flagValue(args, "machine") ?? "");
-        if (resolved === undefined) {
-            io.writeLine("The check command cannot work out where the run was made: give --where <id>, or --machine <id> off GitHub Actions, and GitHub Actions runs need their GITHUB_WORKFLOW workflow name.");
-            return 2;
-        }
-        where = resolved;
     }
     const resultsFile = flags["results-file"];
     const budgetsFile = flags["budgets-file"];
@@ -885,12 +828,12 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
             io.writeLine(`Line ${index + 1} of the results file ${resultsFile} is not a results line.`);
             return 1;
         }
-        if (line.where === where && scenarios.includes(line.scenario)) {
+        if (scenarios.includes(line.scenario)) {
             lines.push(line);
         }
     }
     if (lines.length === 0) {
-        io.writeLine(`The results file ${resultsFile} holds no line for ${where} and the scenarios ${scenarios.join(", ")}.`);
+        io.writeLine(`The results file ${resultsFile} holds no line for the scenarios ${scenarios.join(", ")}.`);
         return 1;
     }
     const latestByGroup = new Map<string, IResultsLine>();
@@ -898,11 +841,11 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
         latestByGroup.set(`${line.scenario} ${sizeKey(line)}`, line);
     }
     const latest = [...latestByGroup.values()];
-    const violations = budgetViolations(latest, parsedBudgets, where);
+    const violations = budgetViolations(latest, parsedBudgets);
     for (const violation of violations) {
         io.writeLine(violation);
     }
-    for (const proposal of budgetProposals(latest, parsedBudgets, where)) {
+    for (const proposal of budgetProposals(latest, parsedBudgets)) {
         io.writeLine(proposal);
     }
     if (io.env["GITHUB_ACTIONS"] !== "true") {
@@ -918,7 +861,7 @@ export async function runCheckCommand(args: string[], io: ICliIo): Promise<numbe
 
 //
 // Runs the trim command: reads the results file, drops every line the cap does not keep and writes
-// the rest back as the text it was read as, so a run leaves the committed file within its bound
+// the rest back as the text it was read as, so a run leaves the file within its bound
 // whatever it recorded. It prints nothing when the file is already within the cap, because there is
 // then nothing that changed and nothing for a reader of the run to act on.
 //
@@ -984,8 +927,8 @@ export async function runTrimCommand(args: string[], io: ICliIo): Promise<number
 //
 export async function cliMain(argv: string[], io: ICliIo): Promise<number> {
     if (argv.length === 0) {
-        io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --machine <id> --run-count <count> --timings-file <path> [--backend-timings-file <path>] [--resources <json>] [--idle-memory-kb <kb>] [--long-tasks <count>]");
-        io.writeLine("       check-results.ts check [--where <id>] [--machine <id>] --results-file <path> --budgets-file <path> --scenarios <names>");
+        io.writeLine("Usage: check-results.ts line --scenario <name> [--repo-size <size>] --commit <commit> --run-count <count> --timings-file <path> [--backend-timings-file <path>] [--resources <json>] [--idle-memory-kb <kb>] [--long-tasks <count>]");
+        io.writeLine("       check-results.ts check --results-file <path> --budgets-file <path> --scenarios <names>");
         io.writeLine("       check-results.ts trim --results-file <path>");
         return 2;
     }

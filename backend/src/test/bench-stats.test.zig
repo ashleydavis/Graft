@@ -77,7 +77,7 @@ test "milliseconds_to_one_decimal rounds like the performance tests' jq" {
     try std.testing.expectEqual(@as(f64, 31), bench_stats.milliseconds_to_one_decimal(31_000_000));
 }
 
-test "results_line holds the fields and the order perf.sh writes, under the machine's id" {
+test "results_line holds the fields and the order perf.sh writes" {
     const summary: bench_stats.BenchmarkSummary = .{
         .median_ms = 31,
         .p95_ms = 43.5,
@@ -86,7 +86,6 @@ test "results_line holds the fields and the order perf.sh writes, under the mach
     const line = try bench_stats.results_line(std.testing.allocator, .{
         .time = "2026-12-19T09:00:00Z",
         .commit = "d2ff0f1c743672990993776594f656227bd32d6f",
-        .machine = "ce4a31dd7838",
         .scenario = "parse-log-page",
         .summary = summary,
     });
@@ -94,8 +93,7 @@ test "results_line holds the fields and the order perf.sh writes, under the mach
 
     try std.testing.expectEqualStrings(
         "{\"time\":\"2026-12-19T09:00:00Z\",\"commit\":" ++
-            "\"d2ff0f1c743672990993776594f656227bd32d6f\",\"machine\":" ++
-            "\"ce4a31dd7838\",\"where\":\"ce4a31dd7838\",\"scenario\":" ++
+            "\"d2ff0f1c743672990993776594f656227bd32d6f\",\"scenario\":" ++
             "\"parse-log-page\",\"repoSize\":\"large\",\"timings\":{" ++
             "\"parse-log-page\":{\"medianMs\":31,\"p95Ms\":43.5,\"coldMs\":96.3}}}",
         line,
@@ -106,7 +104,6 @@ test "results_line frees cleanly when every allocation can fail" {
     const report = bench_stats.ResultsLine{
         .time = "2026-12-19T09:00:00Z",
         .commit = "d2ff0f1c743672990993776594f656227bd32d6f",
-        .machine = "ce4a31dd7838",
         .scenario = "parse-log-page",
         .summary = .{
             .median_ms = 1,
