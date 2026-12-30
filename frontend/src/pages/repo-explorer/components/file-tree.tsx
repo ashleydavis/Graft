@@ -10,6 +10,7 @@ import { JSX, useState } from "react";
 import { TreeRow } from "../../../components/tree-row";
 import { fileTreeEntries, IFileTreeFile } from "../../../lib/file-list-view";
 import { TreeGuide } from "../../../lib/tree-rows";
+import { DIRECTORY_ROW_HEIGHT_PX, FILE_ROW_HEIGHT_PX, FileRows, IFileRowsList } from "./file-rows";
 
 //
 // What one of the list's file rows shows and reports, as the list draws it.
@@ -39,6 +40,9 @@ export interface IFileTreeProps<File extends IFileTreeFile> {
     // so a page with several trees can tell them apart.
     dataId: string;
 
+    // The list the tree's rows are drawn in.
+    list: IFileRowsList;
+
     // The files the tree lists, in the order the list shows them.
     files: File[];
 
@@ -63,8 +67,9 @@ export interface IFileTreeProps<File extends IFileTreeFile> {
 // rows of its items, with the tree's guide lines and toggles. Every directory starts open, as a
 // list of changed files does. A file's row is drawn by the list that shows it, which gives the
 // file's icon, its name, its tooltip and its menu, and marks the selected file and the open one.
+// Only the rows in view are drawn.
 //
-export function FileTree<File extends IFileTreeFile>({ dataId, files, selectedPath, openPath, onSelectFile, renderFileRow }: IFileTreeProps<File>): JSX.Element {
+export function FileTree<File extends IFileTreeFile>({ dataId, list, files, selectedPath, openPath, onSelectFile, renderFileRow }: IFileTreeProps<File>): JSX.Element {
     const [collapsedDirectories, setCollapsedDirectories] = useState<ReadonlySet<string>>(new Set());
     const entries = fileTreeEntries(files, collapsedDirectories);
 
@@ -83,8 +88,18 @@ export function FileTree<File extends IFileTreeFile>({ dataId, files, selectedPa
     }
 
     return (
-        <>
-            {entries.map(entry => {
+        <FileRows
+            list={list}
+            rows={entries}
+            selectedIndex={entries.findIndex(entry => entry.file !== undefined && entry.file.path === selectedPath)}
+            rowKey={entry => entry.row.path}
+            rowHeightPx={entry => {
+                if (entry.file) {
+                    return FILE_ROW_HEIGHT_PX;
+                }
+                return DIRECTORY_ROW_HEIGHT_PX;
+            }}
+            renderRow={entry => {
                 if (!entry.file) {
                     return (
                         <TreeRow
@@ -96,6 +111,7 @@ export function FileTree<File extends IFileTreeFile>({ dataId, files, selectedPa
                             isSelected={false}
                             icon={undefined}
                             actions={undefined}
+                            heightPx={DIRECTORY_ROW_HEIGHT_PX}
                             onSelect={() => toggleDirectory(entry.row.path)}
                             onToggle={() => toggleDirectory(entry.row.path)}
                         />
@@ -109,7 +125,7 @@ export function FileTree<File extends IFileTreeFile>({ dataId, files, selectedPa
                     isOpen: file.path === openPath,
                     onSelect: () => onSelectFile(file.path),
                 });
-            })}
-        </>
+            }}
+        />
     );
 }

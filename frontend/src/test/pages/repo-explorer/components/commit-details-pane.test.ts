@@ -26,40 +26,59 @@ import { ICommitJson } from "../../../../lib/commits";
 import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components/pane-width";
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { COMMIT_DETAILS_PATH } from "../../../../lib/repo-explorer";
-import { commitChangedFiles, CommitDetailsPane, FileTip, ICommitDetailsPaneProps, lineCountsText, IVerticalEdges, scrollRowIntoView, scrollTopShowingRow, statusColorClass, statusTip } from "../../../../pages/repo-explorer/components/commit-details-pane";
+import { commitChangedFiles, CommitDetailsPane, FileTip, ICommitDetailsPaneProps, lineCountsText, scrollRowIntoView, statusColorClass, statusTip } from "../../../../pages/repo-explorer/components/commit-details-pane";
+import { IVerticalEdges } from "../../../../lib/row-scroll";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
 import { FakeTaskZiggy, installFakeTaskZiggy } from "../../../fake-ziggy";
 import { ToastProvider } from "../../../../components/toasts";
+import { IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
 import { fakeSearchMode } from "../../../fake-search-mode";
 import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
 
 //
-// Where the tests place the pane's scrolling area and each changed file's row, by data-id, in
-// pixels from the top of the window: the area runs from 100 to 400, notes.txt sits below it and
-// logo.png above it. jsdom lays out no page, so getBoundingClientRect is mocked to return these.
+// The fake layout each test runs with, so the lists of files have a height to draw rows in.
+//
+let layout: IFakeListLayout;
+
+beforeEach(() => {
+    layout = installFakeListLayout();
+});
+
+afterEach(() => {
+    layout.uninstall();
+});
+
+//
+// Where the tests place the pane's scrolling area, the "Commit details" row and the list of changed
+// files, by data-id, in pixels from the top of the window: the area runs from 100 to 400 and
+// notes.txt, the list's first row, ends 20 pixels below it. jsdom lays out no page, so
+// getBoundingClientRect is mocked to return these. placeListAt moves the list.
 //
 const placedEdges: Record<string, IVerticalEdges> = {
     "commit-details-scroll": {
         top: 100,
         bottom: 400,
     },
-    "changed-file-notes.txt": {
-        top: 380,
-        bottom: 420,
-    },
-    "changed-file-docs/new.md": {
-        top: 200,
-        bottom: 240,
-    },
-    "changed-file-logo.png": {
-        top: 50,
-        bottom: 90,
+    "changed-files": {
+        top: 386,
+        bottom: 496,
     },
     "commit-details-row": {
         top: 20,
         bottom: 60,
     },
 };
+
+//
+// Places the list of changed files with its top edge at the distance from the top of the window, as
+// scrolling the area does in a browser.
+//
+function placeListAt(topPx: number): void {
+    placedEdges["changed-files"] = {
+        top: topPx,
+        bottom: topPx + 110,
+    };
+}
 
 //
 // Makes the bounds the mock reports for an element with the edges, zero wide. jsdom has no
@@ -82,6 +101,7 @@ function rectWithEdges(edges: IVerticalEdges): DOMRect {
 }
 
 beforeEach(() => {
+    placeListAt(386);
     jest.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function placedRect(this: Element): DOMRect {
         const edges = placedEdges[this.getAttribute("data-id") ?? ""];
         if (edges) {
@@ -416,8 +436,13 @@ describe("CommitDetailsPane", () => {
         const area = scrollAreaAt(500);
         completeTask(ziggy, succeededResult([], ""));
         expect(area.scrollTop).toBe(520);
+        // logo.png is the third row, so it starts 68 pixels down the list, 50 pixels above the area.
+        placeListAt(-18);
         rerender(paneElement("logo.png", jest.fn(), jest.fn(), true, jest.fn()));
         expect(area.scrollTop).toBe(470);
+
+        // docs/new.md is in view.
+        placeListAt(166);
         rerender(paneElement("docs/new.md", jest.fn(), jest.fn(), true, jest.fn()));
         expect(area.scrollTop).toBe(470);
     });
@@ -543,38 +568,6 @@ describe("scrollRowIntoView", () => {
         scrollRowIntoView(row, "commit-details-scroll");
         expect(document.body.scrollTop).toBe(scrollTop);
         row.remove();
-    });
-});
-
-describe("scrollTopShowingRow", () => {
-    test("scrolls up by as much as the row sits above the area", () => {
-        expect(scrollTopShowingRow(300, {
-            top: 80,
-            bottom: 120,
-        }, {
-            top: 100,
-            bottom: 400,
-        })).toBe(280);
-    });
-
-    test("scrolls down by as much as the row sits below the area", () => {
-        expect(scrollTopShowingRow(300, {
-            top: 390,
-            bottom: 430,
-        }, {
-            top: 100,
-            bottom: 400,
-        })).toBe(330);
-    });
-
-    test("leaves the scroll as it is when the row is in view, including on the area's edges", () => {
-        expect(scrollTopShowingRow(300, {
-            top: 100,
-            bottom: 400,
-        }, {
-            top: 100,
-            bottom: 400,
-        })).toBe(300);
     });
 });
 

@@ -774,7 +774,8 @@ export const COMMIT_LIST_SELECTORS: IPageListSelectors = {
 // Picks the selectors of the scrolling area and its rows that make up the list Up and Down move
 // through in the active pane, so measurePageRowCount can measure how many rows fit in it: the
 // commit list, the commit details pane's changed files, or the list in the changes pane that holds
-// the selected row, the Unstaged list before a row is selected. For the repo details pane and the
+// the selected row, the Unstaged list before a row is selected. A list of files is measured by a
+// file's row, because a directory's row in the tree is shorter. For the repo details pane and the
 // file pane it returns undefined.
 //
 export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors | undefined {
@@ -789,7 +790,7 @@ export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors
             }
             return {
                 areaSelector: `[data-id="changes-${listName}-scroll"]`,
-                rowSelector: "li",
+                rowSelector: `li[data-id^="change-"]`,
             };
         }
         return undefined;
@@ -800,7 +801,7 @@ export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors
     if (state.activePaneIndex === 2) {
         return {
             areaSelector: `[data-id="commit-details-scroll"]`,
-            rowSelector: `[data-id="changed-files"] > li`,
+            rowSelector: `li[data-id^="changed-file-"]`,
         };
     }
     return undefined;
@@ -809,8 +810,8 @@ export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors
 //
 // Measures how many whole rows fit in the scrolling area of the list the keys move through in the
 // active pane, when Page Up or Page Down is pressed, so a page follows the pane's size as the
-// window is resized or zoomed. The commit list is a virtual list that draws the rows in view, so a
-// drawn row gives the height of every row. It counts one row when the pane has no list, its list
+// window is resized or zoomed. The lists are virtual lists that draw the rows in view, so a
+// drawn row gives the height of every row the selection moves through. It counts one row when the pane has no list, its list
 // has no rows drawn or the page is not drawn yet, so a key still moves the selection.
 //
 export function measurePageRowCount(page: Element | null, state: IRepoExplorerState): number {

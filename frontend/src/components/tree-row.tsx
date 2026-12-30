@@ -39,6 +39,10 @@ export interface ITreeRowProps {
     // undefined for nothing.
     actions: ReactNode | undefined;
 
+    // The height the row is given in pixels, for a virtual list that has to know it, or undefined
+    // for the height of what the row shows.
+    heightPx: number | undefined;
+
     // Called when the user clicks the row.
     onSelect(): void;
 
@@ -53,7 +57,7 @@ export interface ITreeRowProps {
 // actions show at the row's end. The icon's data-id names the icon and the row's path, so a smoke
 // test can tell which icon a row shows.
 //
-export function TreeRow({ dataId, row, guides, isOpen, isSelected, icon: givenIcon, actions, onSelect, onToggle }: ITreeRowProps): JSX.Element {
+export function TreeRow({ dataId, row, guides, isOpen, isSelected, icon: givenIcon, actions, heightPx, onSelect, onToggle }: ITreeRowProps): JSX.Element {
     let directory: ITreeDirectory | undefined = undefined;
     let icon = faFile;
     let label = row.path;
@@ -87,6 +91,9 @@ export function TreeRow({ dataId, row, guides, isOpen, isSelected, icon: givenIc
             tabIndex={-1}
             onClick={onSelect}
             className={`flex items-center gap-2 px-2 text-[length:var(--text-sm)] ${colour}`}
+            style={{
+                height: heightPx,
+            }}
         >
             <TreeGuides guides={guides} directory={directory} />
             <FontAwesomeIcon icon={icon} data-id={`${dataId}-icon-${icon.iconName}-${row.path}`} className="flex-none text-[length:var(--icon-sm)]" />

@@ -1,17 +1,23 @@
 //
-// Gives the commit list's scrolling area a height in jsdom, which lays out no page and so reports
-// every element as 0 pixels tall, so the virtual list draws the rows a window of that height shows
+// Gives the scrolling areas of the commit list and of the lists of files a height in jsdom, which
+// lays out no page and so reports every element as 0 pixels tall, so the virtual list draws the rows a window of that height shows
 // and a test can check which rows it draws, when it reads the next page and where it scrolls.
 //
 
 //
-// The height in pixels the commit list's scrolling area reports: room for ten 36 pixel rows.
+// The height in pixels each scrolling area reports: room for ten 36 pixel rows of the commit list.
 //
 export const FAKE_LIST_HEIGHT_PX = 360;
 
 //
-// Makes every element with the data-id commit-list-scroll report FAKE_LIST_HEIGHT_PX as its
-// clientHeight and the height of the list in it as its scrollHeight, and puts a Jest mock on every
+// The data-ids of the scrolling areas that report the height: each one a virtual list draws its rows
+// in.
+//
+export const FAKE_SCROLL_AREA_DATA_IDS = ["commit-list-scroll", "changes-unstaged-scroll", "changes-staged-scroll", "commit-details-scroll"];
+
+//
+// Makes every element whose data-id is in FAKE_SCROLL_AREA_DATA_IDS report FAKE_LIST_HEIGHT_PX as
+// its clientHeight and the commit list's report the height of the list in it as its scrollHeight, and puts a Jest mock on every
 // element's scrollTo, which jsdom leaves undefined, that sets scrollTop and sends the scroll event
 // a browser sends. Returns the scrollTo mock and a function that puts them back as jsdom had them.
 //
@@ -23,7 +29,7 @@ export function installFakeListLayout(): IFakeListLayout {
     Object.defineProperty(HTMLElement.prototype, "clientHeight", {
         configurable: true,
         get(this: HTMLElement): number {
-            if (this.getAttribute("data-id") === "commit-list-scroll") {
+            if (FAKE_SCROLL_AREA_DATA_IDS.includes(this.getAttribute("data-id") ?? "")) {
                 return FAKE_LIST_HEIGHT_PX;
             }
             return 0;

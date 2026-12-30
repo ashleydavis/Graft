@@ -19,11 +19,13 @@ import { paneWidthStyle } from "../../../lib/pane-widths";
 import { recordPerfMark } from "../../../lib/perf-marks";
 import { COMMIT_DETAILS_PATH } from "../../../lib/repo-explorer";
 import { isSearchApplied, matchingFiles } from "../../../lib/search";
+import { scrollTopShowingRow } from "../../../lib/row-scroll";
 import { TreeGuide } from "../../../lib/tree-rows";
 import { activePaneClass } from "./active-pane-style";
 import { CollapsedStrip } from "./collapse";
 import { openRowClass } from "./commit-list";
 import { FileIcon } from "./file-icon";
+import { FILE_ROW_HEIGHT_PX, FileRows, IFileRowsList } from "./file-rows";
 import { FileName, FilePath, FilePathColumns } from "./file-path";
 import { FilePathMenu, filePathMenuRowStyle } from "./file-path-menu";
 import { FileTree } from "./file-tree";
@@ -32,8 +34,8 @@ import { CloseButton, collapseHandler, MaximiseButton, PaneHeader } from "./pane
 import { paneWidthClass } from "./pane-width";
 
 //
-// The data-id of the pane's scrolling area, which a selected file's row finds and scrolls and the
-// smoke tests check a row is in view of.
+// The data-id of the pane's scrolling area, which the selected "Commit details" row finds and scrolls
+// and the smoke tests check a row is in view of.
 //
 const SCROLL_AREA_DATA_ID = "commit-details-scroll";
 
@@ -216,11 +218,17 @@ export interface ICommitDetailsContentProps {
 }
 
 //
+// The room below the last changed file, in pixels: --space-2.
+//
+export const CHANGED_FILES_PADDING_BOTTOM_PX = 8;
+
+//
 // Shows the "Commit details" row, which opens the commit's message and facts, then lists the files
 // the commit changed under a "Files changed" heading, as the style guide's commit details pane
 // does, or shows that the commit is loading or why it could not be read. While a search is applied
 // it lists only the files whose path holds it and hides the "Commit details" row, because the
-// search looks through files, and it shows a message when no file matches.
+// search looks through files, and it shows a message when no file matches. Only the files in view
+// are drawn, so a commit that changed thousands of files shows as quickly as a small one.
 //
 export function CommitDetailsContent({ repoPath, details, error, selectedPath, openPath, onSelectFile, query, view }: ICommitDetailsContentProps): JSX.Element {
     if (error !== undefined) {
@@ -230,6 +238,13 @@ export function CommitDetailsContent({ repoPath, details, error, selectedPath, o
         return <p data-id="commit-details-loading" className="px-4 py-2 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">Loading the commit.</p>;
     }
     const files = matchingFiles(details.changedFiles, query);
+    const list: IFileRowsList = {
+        dataId: "changed-files",
+        ariaLabel: undefined,
+        paddingTopPx: 0,
+        paddingBottomPx: CHANGED_FILES_PADDING_BOTTOM_PX,
+        scrollAreaDataId: SCROLL_AREA_DATA_ID,
+    };
     return (
         <div data-id="commit-details">
             {!isSearchApplied(query) && (
@@ -246,29 +261,36 @@ export function CommitDetailsContent({ repoPath, details, error, selectedPath, o
             {details.changedFiles.length > 0 && files.length === 0 && (
                 <p data-id="changed-files-no-matches" className="px-4 py-1 text-[length:var(--text-sm)] text-[var(--color-text-muted)]">No changed file matches the search.</p>
             )}
-            <List data-id="changed-files" disablePadding={true} className="px-1 pb-2">
-                {view === "tree" ? (
-                    <FileTree
-                        dataId="commit-details-files"
-                        files={files}
-                        selectedPath={selectedPath}
-                        openPath={openPath}
-                        onSelectFile={onSelectFile}
-                        renderFileRow={row => (
-                            <ChangedFileRow
-                                key={row.file.path}
-                                repoPath={repoPath}
-                                file={row.file}
-                                isSelected={row.isSelected}
-                                isOpen={row.isOpen}
-                                onSelectFile={onSelectFile}
-                                view={view}
-                                guides={row.guides}
-                            />
-                        )}
-                    />
-                ) : (
-                    files.map(file => (
+            {view === "tree" && (
+                <FileTree
+                    dataId="commit-details-files"
+                    list={list}
+                    files={files}
+                    selectedPath={selectedPath}
+                    openPath={openPath}
+                    onSelectFile={onSelectFile}
+                    renderFileRow={row => (
+                        <ChangedFileRow
+                            key={row.file.path}
+                            repoPath={repoPath}
+                            file={row.file}
+                            isSelected={row.isSelected}
+                            isOpen={row.isOpen}
+                            onSelectFile={onSelectFile}
+                            view={view}
+                            guides={row.guides}
+                        />
+                    )}
+                />
+            )}
+            {view !== "tree" && (
+                <FileRows
+                    list={list}
+                    rows={files}
+                    selectedIndex={files.findIndex(file => file.path === selectedPath)}
+                    rowKey={file => file.path}
+                    rowHeightPx={() => FILE_ROW_HEIGHT_PX}
+                    renderRow={file => (
                         <ChangedFileRow
                             key={file.path}
                             repoPath={repoPath}
@@ -279,9 +301,9 @@ export function CommitDetailsContent({ repoPath, details, error, selectedPath, o
                             view={view}
                             guides={undefined}
                         />
-                    ))
-                )}
-            </List>
+                    )}
+                />
+            )}
         </div>
     );
 }
@@ -304,7 +326,7 @@ export interface ICommitDetailsRowProps {
 // Shows the "Commit details" row as the style guide's commit details pane does: the message icon
 // and "Commit details" in medium weight. The row is a MaterialUI ListItemButton like the file rows,
 // so it has their hover and selected colours and their open bar. When it becomes selected it
-// scrolls itself into view, as a file row does.
+// scrolls itself into view, as the list does for a file's row.
 //
 export function CommitDetailsRow({ isSelected, isOpen, onSelectFile }: ICommitDetailsRowProps): JSX.Element {
     const rowRef = useRef<HTMLLIElement>(null);
@@ -463,22 +485,11 @@ export interface IChangedFileRowProps {
 //
 // Shows one changed file as the style guide's file rows do: its icon, its path and its file path
 // menu, with its change type and line counts in the pinnable file tooltip on the path. The row is a
-// MaterialUI ListItemButton, so a selected file shows the selected background. When the row becomes selected
-// it scrolls itself into view, so the highlighted file stays visible as Up and Down move through a
-// list longer than the pane.
+// MaterialUI ListItemButton, so a selected file shows the selected background.
 //
 export function ChangedFileRow({ repoPath, file, isSelected, isOpen, onSelectFile, view, guides }: IChangedFileRowProps): JSX.Element {
-    const rowRef = useRef<HTMLLIElement>(null);
-
-    useEffect(() => {
-        if (isSelected) {
-            scrollRowIntoView(rowRef.current, SCROLL_AREA_DATA_ID);
-        }
-    }, [isSelected]);
-
     return (
         <ListItemButton
-            ref={rowRef}
             component="li"
             data-id={`changed-file-${file.path}`}
             aria-label={file.path}
@@ -489,6 +500,9 @@ export function ChangedFileRow({ repoPath, file, isSelected, isOpen, onSelectFil
                 onSelectFile(file.path);
             }}
             className={`flex items-center gap-2 px-2 text-[length:var(--text-sm)] ${openRowClass(isOpen)}`}
+            style={{
+                height: FILE_ROW_HEIGHT_PX,
+            }}
             sx={filePathMenuRowStyle}
         >
             {guides && <TreeGuides guides={guides} directory={undefined} />}
@@ -507,8 +521,7 @@ export function ChangedFileRow({ repoPath, file, isSelected, isOpen, onSelectFil
 
 //
 // Scrolls the scrolling area with the data-id that holds the row up or down by the least amount
-// that shows the whole row, so the highlighted file stays inside the pane's visible part, in the
-// commit details pane and in the changes pane's lists. It sets the area's scrollTop, which moves
+// that shows the whole row, so the highlighted row stays inside the pane's visible part. It sets the area's scrollTop, which moves
 // only that area, so the page's own smooth sideways scroll that brings a newly opened pane into
 // view runs to its end. It scrolls at once, so the list keeps up with each press of Up, Down, Page
 // Up or Page Down. It returns at once when React has yet to draw the row or the row is drawn
@@ -523,32 +536,6 @@ export function scrollRowIntoView(row: HTMLElement | null, areaDataId: string): 
         return;
     }
     area.scrollTop = scrollTopShowingRow(area.scrollTop, row.getBoundingClientRect(), area.getBoundingClientRect());
-}
-
-//
-// Where an element's top and bottom edges are, in pixels from the top of the window.
-//
-export interface IVerticalEdges {
-    // The distance of the element's top edge from the window's top.
-    top: number;
-
-    // The distance of the element's bottom edge from the window's top.
-    bottom: number;
-}
-
-//
-// Works out the scrollTop that shows the whole row in the scrolling area, moving it from the
-// current scrollTop by the least amount: up by as much as the row sits above the area, or down by
-// as much as it sits below. A row already in view leaves scrollTop as it is.
-//
-export function scrollTopShowingRow(scrollTop: number, row: IVerticalEdges, area: IVerticalEdges): number {
-    if (row.top < area.top) {
-        return scrollTop - (area.top - row.top);
-    }
-    if (area.bottom < row.bottom) {
-        return scrollTop + (row.bottom - area.bottom);
-    }
-    return scrollTop;
 }
 
 //

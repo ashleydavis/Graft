@@ -27,8 +27,22 @@ import { maximisedPaneClasses } from "../../../../pages/repo-explorer/components
 import { activePaneClasses } from "../../../../pages/repo-explorer/components/active-pane-style";
 import { changeColumnsInsetClasses, changeRowCount, ChangesPane, changesSummary, fileStatusClasses, matchingChanges, stageButtonClasses, unstageButtonClasses } from "../../../../pages/repo-explorer/components/changes-pane";
 import { openRowClasses } from "../../../../pages/repo-explorer/components/commit-list";
+import { IFakeListLayout, installFakeListLayout } from "../../../fake-list-layout";
 import { fakeSearchMode } from "../../../fake-search-mode";
 import { installFakePerformance, leaveTestMode } from "../../../fake-performance";
+
+//
+// The fake layout each test runs with, so the lists of files have a height to draw rows in.
+//
+let layout: IFakeListLayout;
+
+beforeEach(() => {
+    layout = installFakeListLayout();
+});
+
+afterEach(() => {
+    layout.uninstall();
+});
 
 //
 // A working tree with a modified file and an untracked file unstaged, a deleted file staged, and
@@ -240,7 +254,10 @@ describe("ChangesPane", () => {
     test("scrolls the selected row's list by the least amount that shows the row", () => {
         const edges: Record<string, number[]> = {
             "changes-staged-scroll": [100, 200],
-            "change-staged-notes.txt": [210, 240],
+
+            // The rows start 4 pixels down the list, and notes.txt is the second, each 34 pixels tall,
+            // so it ends at 240.
+            "changes-staged-list": [168, 244],
         };
         const bounds = jest.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function placedRect(this: Element): DOMRect {
             const [top, bottom] = edges[this.getAttribute("data-id") ?? ""] ?? [0, 0];
@@ -261,8 +278,11 @@ describe("ChangesPane", () => {
             changes,
             selectedKey: changeKey(true, "notes.txt"),
         });
-        expect(scrollTop).toHaveBeenCalledWith(40);
-        expect(scrollTop.mock.contexts).toEqual([elementWithDataId("changes-staged-scroll")]);
+
+        // The virtual lists write 0 to both areas as they find them, so only the last write is the
+        // scroll to the row.
+        expect(scrollTop).toHaveBeenLastCalledWith(40);
+        expect(scrollTop.mock.contexts.at(-1)).toBe(elementWithDataId("changes-staged-scroll"));
         scrollTop.mockRestore();
         bounds.mockRestore();
     });

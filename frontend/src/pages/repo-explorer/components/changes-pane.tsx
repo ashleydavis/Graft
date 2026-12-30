@@ -10,7 +10,7 @@
 
 import { faAnglesLeft, faAnglesRight, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Button, CircularProgress, IconButton, List, ListItemButton, TextField } from "@mui/material";
+import { Button, CircularProgress, IconButton, ListItemButton, TextField } from "@mui/material";
 import { JSX, useEffect, useRef } from "react";
 import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { DetailTooltip, FullTextTooltip } from "../../../components/tooltip";
@@ -27,10 +27,10 @@ import { changesTableColumns, columnById, columnStyle, isColumnShown, TableColum
 import { activePaneClass } from "./active-pane-style";
 import { ChangesPaneOptions } from "./changes-pane-options";
 import { DataTable } from "./data-table";
-import { scrollRowIntoView } from "./commit-details-pane";
 import { CollapsedStrip } from "./collapse";
 import { openRowClass } from "./commit-list";
 import { FileIcon } from "./file-icon";
+import { FILE_ROW_HEIGHT_PX, FileRows, IFileRowsList } from "./file-rows";
 import { FileName, FilePath, FilePathColumns } from "./file-path";
 import { FilePathMenu, filePathMenuRowStyle } from "./file-path-menu";
 import { FileTree } from "./file-tree";
@@ -373,56 +373,74 @@ export interface IChangeListProps {
 export const changeColumnsInsetClasses = "pl-[calc(var(--space-3)*2+var(--icon-md)*0.85+var(--space-2))] pr-[calc(var(--space-3)*2+var(--space-8))]";
 
 //
+// The room above the first row and below the last, in pixels: --space-1, the room at the rows' sides.
+//
+export const CHANGE_LIST_PADDING_PX = 4;
+
+//
 // Shows one list in a bordered box with a raised heading bar naming it and counting its files, then
 // a header row naming the columns that show, with a border after each column that runs the height
 // of the list and resizes the column, then its rows, scrolling on its own when they do not fit, or
 // what it shows when it is empty, as the style guide's Staged and Unstaged panels are drawn. Both
 // lists draw their columns through the same common table component, and take their widths from the
 // same choices, so a column dragged in one list is the same width in the other. The tree has no
-// columns, so its rows scroll under the heading bar with no header row and no borders.
+// columns, so its rows scroll under the heading bar with no header row and no borders. Every view
+// draws only the rows in view, so thousands of changed files take no longer to draw than a few.
 //
 export function ChangeList({ repoPath, title, files, isStaged, emptyText, selectedKey, openKey, onSelectChange, onToggleStaged, view, choices, onResizeColumn }: IChangeListProps): JSX.Element {
     const scrollRef = useRef<HTMLDivElement>(null);
     const listId = title.toLowerCase();
     const selectedPath = changeKeyPath(selectedKey, isStaged);
     const openPath = changeKeyPath(openKey, isStaged);
+    const list: IFileRowsList = {
+        dataId: `changes-${listId}-list`,
+        ariaLabel: `${title} files`,
+        paddingTopPx: CHANGE_LIST_PADDING_PX,
+        paddingBottomPx: CHANGE_LIST_PADDING_PX,
+        scrollAreaDataId: `changes-${listId}-scroll`,
+    };
     const rows = (
         <>
             {files.length === 0 && (
                 <p data-id={`changes-${listId}-empty`} className="p-3 text-center text-[length:var(--text-sm)] text-[var(--color-text-muted)]">{emptyText}</p>
             )}
-            {files.length > 0 && (
-                <List data-id={`changes-${listId}-list`} aria-label={`${title} files`} disablePadding={true} className="p-1">
-                    {view === "tree" ? (
-                        <FileTree
-                            dataId={`changes-${listId}-files`}
-                            files={files}
-                            selectedPath={selectedPath}
-                            openPath={openPath}
-                            onSelectFile={path => onSelectChange(changeKey(isStaged, path))}
-                            renderFileRow={row => (
-                                <ChangeRow
-                                    key={row.file.path}
-                                    repoPath={repoPath}
-                                    file={row.file}
-                                    isStaged={isStaged}
-                                    isSelected={row.isSelected}
-                                    isOpen={row.isOpen}
-                                    onSelect={row.onSelect}
-                                    onToggleStaged={onToggleStaged}
-                                    view={view}
-                                    guides={row.guides}
-                                    choices={choices}
-                                />
-                            )}
+            {files.length > 0 && view === "tree" && (
+                <FileTree
+                    dataId={`changes-${listId}-files`}
+                    list={list}
+                    files={files}
+                    selectedPath={selectedPath}
+                    openPath={openPath}
+                    onSelectFile={path => onSelectChange(changeKey(isStaged, path))}
+                    renderFileRow={row => (
+                        <ChangeRow
+                            key={row.file.path}
+                            repoPath={repoPath}
+                            file={row.file}
+                            isStaged={isStaged}
+                            isSelected={row.isSelected}
+                            isOpen={row.isOpen}
+                            onSelect={row.onSelect}
+                            onToggleStaged={onToggleStaged}
+                            view={view}
+                            guides={row.guides}
+                            choices={choices}
                         />
-                    ) : (
-                        files.map(file => {
-                            const key = changeKey(isStaged, file.path);
-                            return <ChangeRow key={key} repoPath={repoPath} file={file} isStaged={isStaged} isSelected={key === selectedKey} isOpen={key === openKey} onSelect={() => onSelectChange(key)} onToggleStaged={onToggleStaged} view={view} guides={undefined} choices={choices} />;
-                        })
                     )}
-                </List>
+                />
+            )}
+            {files.length > 0 && view !== "tree" && (
+                <FileRows
+                    list={list}
+                    rows={files}
+                    selectedIndex={files.findIndex(file => file.path === selectedPath)}
+                    rowKey={file => file.path}
+                    rowHeightPx={() => FILE_ROW_HEIGHT_PX}
+                    renderRow={file => {
+                        const key = changeKey(isStaged, file.path);
+                        return <ChangeRow key={key} repoPath={repoPath} file={file} isStaged={isStaged} isSelected={key === selectedKey} isOpen={key === openKey} onSelect={() => onSelectChange(key)} onToggleStaged={onToggleStaged} view={view} guides={undefined} choices={choices} />;
+                    }}
+                />
             )}
         </>
     );
@@ -498,23 +516,14 @@ export const fileStatusClasses = "font-[family-name:var(--font-mono)] text-[leng
 // takes its width from the column it is in, so the row lines up with the header row above it
 // whatever width the resize handles set. The row is a MaterialUI ListItemButton, so a selected file
 // shows the selected background. Its data-id holds the list and the path, because a file with
-// staged and unstaged changes has a row in each list. When the row becomes selected it scrolls its
-// list by the least amount that shows it, so the highlighted file stays visible as the keys move
-// through a list longer than its box. In the tree the row has its tree lines before the icon and the
+// staged and unstaged changes has a row in each list. In the tree the row has its tree lines before the icon and the
 // file's name alone, with no status, because the tree has no columns.
 //
 export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSelect, onToggleStaged, view, guides, choices }: IChangeRowProps): JSX.Element {
-    const rowRef = useRef<HTMLLIElement>(null);
     let listName = "unstaged";
     if (isStaged) {
         listName = "staged";
     }
-
-    useEffect(() => {
-        if (isSelected) {
-            scrollRowIntoView(rowRef.current, `changes-${listName}-scroll`);
-        }
-    }, [isSelected]);
 
     let current: "true" | undefined = undefined;
     if (isOpen) {
@@ -541,7 +550,6 @@ export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSele
     );
     return (
         <ListItemButton
-            ref={rowRef}
             component="li"
             data-id={`change-${listName}-${file.path}`}
             aria-label={file.path}
@@ -549,6 +557,9 @@ export function ChangeRow({ repoPath, file, isStaged, isSelected, isOpen, onSele
             aria-current={current}
             onClick={onSelect}
             className={`flex items-center ${gapClass} px-2 text-[length:var(--text-sm)] ${openRowClass(isOpen)}`}
+            style={{
+                height: FILE_ROW_HEIGHT_PX,
+            }}
             sx={filePathMenuRowStyle}
         >
             <StageButton path={file.path} isStaged={isStaged} onClick={() => onToggleStaged(file, isStaged)} />

@@ -38,6 +38,7 @@ function renderRow(row: ITreeRow, isOpen: boolean, isSelected: boolean): IRowMoc
         isSelected,
         icon: undefined,
         actions: undefined,
+        heightPx: undefined,
         ...mocks,
     }));
     return mocks;
@@ -110,7 +111,7 @@ describe("TreeRow", () => {
         expect(elementWithDataId("files-row-goals.md").classList.contains("Mui-selected")).toBe(true);
     });
 
-    test("shows the icon given in place of the folder and the actions given at its end", () => {
+    test("shows the icon given in place of the folder and the actions given at its end, in the height given", () => {
         render(createElement(TreeRow, {
             dataId: "files",
             row: {
@@ -126,6 +127,7 @@ describe("TreeRow", () => {
             actions: createElement("span", {
                 "data-id": "row-actions",
             }, "Actions"),
+            heightPx: 27,
             onSelect: jest.fn(),
             onToggle: jest.fn(),
         }));
@@ -133,5 +135,6 @@ describe("TreeRow", () => {
         expect(row.querySelector("svg[data-icon=\"git-alt\"]")?.getAttribute("data-id")).toBe("files-icon-git-alt-graft");
         expect(row.querySelector("svg[data-icon=\"folder\"]")).toBeNull();
         expect(row.lastElementChild?.getAttribute("data-id")).toBe("row-actions");
+        expect(row.style.height).toBe("27px");
     });
 });

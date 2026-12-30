@@ -17,6 +17,7 @@ import { IFileTreeFile } from "../../../../lib/file-list-view";
 //
 function markerRow(row: IFileTreeRowProps<IFileTreeFile>): JSX.Element {
     return createElement("li", {
+        key: row.file.path,
         "data-id": `marker-${row.file.path}`,
         "data-guides": row.guides.join(","),
         "data-selected": String(row.isSelected),
@@ -33,6 +34,13 @@ function renderTree(selectedPath: string | undefined, openPath: string | undefin
     const onSelectFile = jest.fn();
     const { container } = render(createElement(FileTree, {
         dataId: "file-tree",
+        list: {
+            dataId: "file-list",
+            ariaLabel: "Files",
+            paddingTopPx: 0,
+            paddingBottomPx: 0,
+            scrollAreaDataId: "file-list-scroll",
+        },
         files: [
             {
                 path: "docs/guide.md",

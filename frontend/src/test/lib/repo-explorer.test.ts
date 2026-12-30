@@ -1380,14 +1380,14 @@ describe("pageListSelectors", () => {
     test("picks the changed files in the commit details pane, with no file open and while one is open", () => {
         expect(pageListSelectors(detailsOpen)).toEqual({
             areaSelector: "[data-id=\"commit-details-scroll\"]",
-            rowSelector: "[data-id=\"changed-files\"] > li",
+            rowSelector: "li[data-id^=\"changed-file-\"]",
         });
         expect(pageListSelectors({
             ...allOpen,
             activePaneIndex: 2,
         })).toEqual({
             areaSelector: "[data-id=\"commit-details-scroll\"]",
-            rowSelector: "[data-id=\"changed-files\"] > li",
+            rowSelector: "li[data-id^=\"changed-file-\"]",
         });
     });
 
@@ -1401,6 +1401,15 @@ describe("pageListSelectors", () => {
             ...changesOpen,
             selectedChange: changeKey(true, "notes.txt"),
         })?.areaSelector).toBe("[data-id=\"changes-staged-scroll\"]");
+    });
+
+    test("picks a file's row in the changes pane, because a directory's row is shorter", () => {
+        const row = document.createElement("li");
+        const rowSelector = pageListSelectors(changesOpen)?.rowSelector ?? "";
+        row.setAttribute("data-id", "changes-unstaged-files-row-docs");
+        expect(row.matches(rowSelector)).toBe(false);
+        row.setAttribute("data-id", "change-unstaged-docs/guide.md");
+        expect(row.matches(rowSelector)).toBe(true);
     });
 
     test("picks no list in the repo details pane or a file pane", () => {

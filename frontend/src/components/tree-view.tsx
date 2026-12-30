@@ -241,6 +241,7 @@ export function TreeView({ dataId, label, items, isOpenAtStart, onOpenDirectory,
                         isOpen={openDirectories.has(row.path)}
                         isSelected={row.path === selectedPath}
                         icon={rowIcon(row.path)}
+                        heightPx={undefined}
                         actions={rowActions(row.path)}
                         onSelect={() => {
                             setSelectedPath(row.path);
