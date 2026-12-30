@@ -59,6 +59,13 @@ export interface IFileTreeProps<File extends IFileTreeFile> {
 }
 
 //
+// EXPERIMENT: how many of the tree's rows are put on the page, from VITE_EXPERIMENT_DRAWN_ROWS in the build's environment.
+// Without it every row is, as in the real app. 50 is more than the list has room to show, as a list that draws only the rows in
+// view would. The whole tree is still worked out from every file.
+//
+const EXPERIMENT_DRAWN_ROWS = Number(import.meta.env.VITE_EXPERIMENT_DRAWN_ROWS || Infinity);
+
+//
 // Shows the files as a tree: one row per directory and per file, each directory's row before the
 // rows of its items, with the tree's guide lines and toggles. Every directory starts open, as a
 // list of changed files does. A file's row is drawn by the list that shows it, which gives the
@@ -84,7 +91,7 @@ export function FileTree<File extends IFileTreeFile>({ dataId, files, selectedPa
 
     return (
         <>
-            {entries.map(entry => {
+            {entries.slice(0, EXPERIMENT_DRAWN_ROWS).map(entry => {
                 if (!entry.file) {
                     return (
                         <TreeRow

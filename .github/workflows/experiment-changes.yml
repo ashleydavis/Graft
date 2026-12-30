@@ -1,4 +1,4 @@
-# Root cause experiment for the changes scenario of Performance Tests: with every redraw of the page drawing the rows again and with only the changed lists drawn.
+# Root cause experiment for the changes scenario of Performance Tests: with all 5000 rows on the page and with 50.
 name: Experiment changes redraws
 on:
   push:
@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-26.04
     env:
-      VITE_EXPERIMENT_FEWER_REDRAWS: "0"
+      VITE_EXPERIMENT_DRAWN_ROWS: ""
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -42,12 +42,12 @@ jobs:
       - name: The runner's own git
         if: always()
         shell: bash
-        run: bash root-cause/repeat-changes.sh cause-present-natural 8
+        run: bash root-cause/repeat-changes.sh cause-present-natural 5
   cause-removed:
     timeout-minutes: 60
     runs-on: ubuntu-26.04
     env:
-      VITE_EXPERIMENT_FEWER_REDRAWS: "1"
+      VITE_EXPERIMENT_DRAWN_ROWS: "50"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -80,4 +80,4 @@ jobs:
       - name: The runner's own git
         if: always()
         shell: bash
-        run: bash root-cause/repeat-changes.sh cause-removed-natural 8
+        run: bash root-cause/repeat-changes.sh cause-removed-natural 5
