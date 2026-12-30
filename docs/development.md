@@ -76,9 +76,12 @@ Type-checks the frontend with `tsc --noEmit`. `bun run compile:zig` builds the b
 ### Unit tests
 
 ```bash
-bun run test      # The frontend's Jest unit tests.
-bun run test:zig  # Builds the backend and runs its Zig unit tests.
+bun run test                    # The frontend's Jest unit tests.
+bun run test -- -t "test name"  # One frontend unit test, by its name.
+bun run test:zig                # Builds the backend and runs its Zig unit tests.
 ```
+
+A run of one test measures no coverage and records no pass with what-changed, because it covers only part of the code.
 
 ### Smoke tests
 

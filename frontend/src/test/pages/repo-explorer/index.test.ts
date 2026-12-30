@@ -2552,6 +2552,27 @@ describe("RepoExplorerPage changes pane", () => {
         });
     });
 
+    test("leaves the page where it is when the open file is staged", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await openChanges(ziggy);
+        fireEvent.click(elementWithDataId("change-unstaged-notes.txt"));
+        paneRow = layOutPanes(24);
+        scrollIntoView.mockClear();
+        fireEvent.click(elementWithDataId("stage-notes.txt"));
+        completeTaskAt(ziggy, 2, {
+            path: "notes.txt",
+        });
+        completeTaskAt(ziggy, 3, {
+            unstaged: [],
+            staged: [{
+                status: "M",
+                path: "notes.txt",
+            }],
+        });
+        expect(await screen.findByText("Staged (1)")).not.toBeNull();
+        expect(scrolledPanes()).toEqual([]);
+    });
+
     test("unstages a file and closes no pane when another file was open", async () => {
         const ziggy = installFakeTaskZiggy();
         await openChanges(ziggy);

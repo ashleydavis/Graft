@@ -894,9 +894,12 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
         setExplorer(state => toggleCollapsedPane(state, paneIndex));
     }
 
-    const openPanes = JSON.stringify(paneIds);
     const scrolledExplorer = useRef(explorer);
 
+    //
+    // The changed file's pane counts only as open or closed, because its name changes when the file
+    // is staged or unstaged, which must not scroll the page.
+    //
     useEffect(() => {
         const previous = scrolledExplorer.current;
         scrolledExplorer.current = explorer;
@@ -904,7 +907,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             scroller: pageRef.current?.parentElement,
             columns: columnsRef.current,
         }, explorer.activePaneIndex, panesShown(previous, explorer));
-    }, [openPanes, explorer.activePaneIndex]);
+    }, [paneIds.commitPane, paneIds.commitDetailsPane, paneIds.filePane, paneIds.changesPane, paneIds.workingFilePane !== undefined, paneIds.tagPane, explorer.activePaneIndex]);
 
     return (
         <div ref={columnsRef} data-id="repo-explorer-columns" onClickCapture={onColumnsClickCapture} className="flex min-h-0 flex-1 items-stretch gap-3 *:scroll-mx-6">

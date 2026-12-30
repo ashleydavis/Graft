@@ -2,9 +2,9 @@
 
 Graft has three kinds of test, laid out as in the Ziggy template:
 
-- **Frontend unit tests**: Jest with ts-jest, configured in `jest.config.js`. They live under `frontend/src/test/`, mirroring the path of the file they test. Their names end in `.test.ts`. Run them with `bun run test`.
+- **Frontend unit tests**: Jest with ts-jest, configured in `jest.config.js`. They live under `frontend/src/test/`, mirroring the path of the file they test. Their names end in `.test.ts`. Run them all with `bun run test` or one with `bun run test -- -t "test name"`.
 - **Backend unit tests**: Zig tests under `backend/src/test/`, named after the file they test (`git-log.test.zig`), found by the build's `addDirectoryTests`. They start the backend with Ziggy's fake native app and send it what the frontend would. Run them with `bun run test:zig`.
-- **Smoke tests**: one directory per test under `smoke-tests/`, each with a `test.sh`. Run them all with `bun run test:smoke` or one with `bash smoke-tests/run-desktop.sh <directory>`. Never pass arguments to a `bun run` check script: `bun run` adds them after its baseline capture.
+- **Smoke tests**: one directory per test under `smoke-tests/`, each with a `test.sh`. Run them all with `bun run test:smoke` or one with `bash smoke-tests/run-desktop.sh <directory>`. Never pass arguments to a `bun run` check script other than `bun run test`: `bun run` adds them after its baseline capture.
 
 Run all tests with `bash scripts/test-everything.sh`, which the Git pre-commit hook also runs. It runs each check whose watched files changed since that check last passed and skips the rest, so an unchanged check costs no time. Never run it with `--force`.
 

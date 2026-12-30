@@ -8,7 +8,7 @@
     "compile": "tsc --noEmit && what-changed baseline capture compile",
     "c": "bun run compile",
     "bundle:ui": "bash ./scripts/bundle-ui.sh",
-    "test": "jest && what-changed baseline capture test",
+    "test": "bash -c 'if [ $# -gt 0 ]; then jest --coverage=false \"$@\"; else jest && what-changed baseline capture test; fi' test",
     "t": "bun run test",
     "dev": "zig build graft-dev",
     "dev:ui": "vite",
