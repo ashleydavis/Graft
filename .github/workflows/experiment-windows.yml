@@ -1,0 +1,70 @@
+# Root cause experiment for "command not found: what-changed" in Release Windows. Each job changes one thing in how the tools are installed.
+name: Experiment Windows
+on:
+  push:
+    branches: [tmp-root-cause-windows-macos-perf]
+    paths: [".github/workflows/experiment-windows.yml"]
+jobs:
+  cause-present:
+    # The release workflow's step as it is: what-changed is left out of the install list.
+    timeout-minutes: 15
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: zig jq
+          cache: false
+      - shell: bash
+        run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+      - name: Run the smoke test script's last command after a tool that mise installs
+        shell: bash
+        run: |
+          command -v zig what-changed || true
+          bun run test:smoke
+          command -v what-changed
+  cause-removed:
+    # Only what-changed is added to the install list.
+    timeout-minutes: 15
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: zig jq github:ashleydavis/what-changed
+          cache: false
+      - shell: bash
+        run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+      - name: Run the smoke test script's last command after a tool that mise installs
+        shell: bash
+        run: |
+          command -v zig what-changed || true
+          bun run test:smoke
+          command -v what-changed
+  mise-action-v2:
+    # The install list as it is with the action version of the last green run, to show why it passed then.
+    timeout-minutes: 15
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - uses: jdx/mise-action@v2
+        with:
+          install_args: zig jq
+          cache: false
+      - shell: bash
+        run: echo "C:/msys64/usr/bin" >> "$GITHUB_PATH"
+      - name: Run the smoke test script's last command after a tool that mise installs
+        shell: bash
+        run: |
+          command -v zig what-changed || true
+          bun run test:smoke
+          command -v what-changed
