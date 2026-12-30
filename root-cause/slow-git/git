@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 #
-# Runs the real git, after a wait of SLOW_GIT_SECONDS when the command is `git log`, which Graft reads the commit list with.
+# Runs the real git, after a wait of SLOW_GIT_SECONDS when the git command is SLOW_GIT_COMMAND: log, which Graft reads the commit
+# list with, unless it is set to another, such as status, which Graft reads the changes with.
 #
 for argument in "$@"; do
-    if [ "$argument" = "log" ]; then
+    if [ "$argument" = "${SLOW_GIT_COMMAND:-log}" ]; then
         sleep "${SLOW_GIT_SECONDS:-1}"
         break
     fi

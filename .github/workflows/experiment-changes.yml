@@ -1,13 +1,15 @@
-# Root cause experiment for the changes scenario of Performance Tests: prints each redraw of the page after a file is staged.
+# Root cause experiment for the changes scenario of Performance Tests: with every redraw of the page drawing the rows again and with only the changed lists drawn.
 name: Experiment changes redraws
 on:
   push:
     branches: [tmp-root-cause-windows-macos-perf]
     paths: [".github/workflows/experiment-changes.yml"]
 jobs:
-  redraws:
-    timeout-minutes: 40
+  cause-present:
+    timeout-minutes: 60
     runs-on: ubuntu-26.04
+    env:
+      VITE_EXPERIMENT_FEWER_REDRAWS: "0"
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -32,6 +34,50 @@ jobs:
           built="$(ls -d /tmp/ziggy-tests/graft-run-*/build | head -1)"
           test -d "$built"
           echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
-      - name: The changes scenario on the medium repo
+      - name: The changes read half a second later, so each redraw of the same lists is on its own
         shell: bash
-        run: bash root-cause/repeat-changes.sh redraws 5
+        run: |
+          export REAL_GIT="$(command -v git)" SLOW_GIT_COMMAND=status SLOW_GIT_SECONDS=0.5
+          ZIGGY_APP_PATH="$PWD/root-cause/slow-git:$PATH" bash root-cause/repeat-changes.sh cause-present 3
+      - name: The runner's own git
+        if: always()
+        shell: bash
+        run: bash root-cause/repeat-changes.sh cause-present-natural 8
+  cause-removed:
+    timeout-minutes: 60
+    runs-on: ubuntu-26.04
+    env:
+      VITE_EXPERIMENT_FEWER_REDRAWS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: zig jq
+      - uses: ./.github/actions/install-apt-packages
+        with:
+          packages: libgtk-3-0 libwebkit2gtk-4.1-0 gstreamer1.0-plugins-good gstreamer1.0-libav xvfb x11-utils zip
+          verify: xvfb-run xwininfo zip
+      - run: bun install
+      - uses: actions/cache@v4
+        with:
+          path: tmp/perf-test-repos
+          key: ${{ runner.os }}-${{ runner.arch }}-graft-perf-test-repos-${{ hashFiles('scripts/test/generate-perf-test-repos.sh') }}
+      - name: Build
+        shell: bash
+        run: |
+          bash smoke-tests/run.sh linux no-such-scenario || true
+          built="$(ls -d /tmp/ziggy-tests/graft-run-*/build | head -1)"
+          test -d "$built"
+          echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
+      - name: The changes read half a second later, so each redraw of the same lists is on its own
+        shell: bash
+        run: |
+          export REAL_GIT="$(command -v git)" SLOW_GIT_COMMAND=status SLOW_GIT_SECONDS=0.5
+          ZIGGY_APP_PATH="$PWD/root-cause/slow-git:$PATH" bash root-cause/repeat-changes.sh cause-removed 3
+      - name: The runner's own git
+        if: always()
+        shell: bash
+        run: bash root-cause/repeat-changes.sh cause-removed-natural 8

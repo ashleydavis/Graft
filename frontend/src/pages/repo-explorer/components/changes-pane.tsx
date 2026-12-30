@@ -11,7 +11,7 @@
 import { faAnglesLeft, faAnglesRight, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button, CircularProgress, IconButton, List, ListItemButton, TextField } from "@mui/material";
-import { JSX, useEffect, useRef } from "react";
+import { JSX, memo, useEffect, useRef } from "react";
 import { ISearchMode, SearchBox, SearchButton } from "../../../components/search-box";
 import { DetailTooltip, FullTextTooltip } from "../../../components/tooltip";
 import { TreeGuides } from "../../../components/tree-guides";
@@ -196,7 +196,7 @@ export function ChangesPane({ repoPath, changes, error, selectedKey, openKey, is
             )} />
             <SearchBox search={search} what="the changed files" dataId="changes-search-box" matchCount={changeRowCount(matchingChanges(changes, search.query))} totalCount={changeRowCount(matchingChanges(changes, ""))} />
             <div className="flex min-h-0 flex-1 flex-col">
-                <ChangesContent repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} query={search.query} view={view} choices={choices} onResizeColumn={onResizeColumn} />
+                <ContentToDraw repoPath={repoPath} changes={changes} error={error} selectedKey={selectedKey} openKey={openKey} onSelectChange={onSelectChange} onToggleStaged={onToggleStaged} query={search.query} view={view} choices={choices} onResizeColumn={onResizeColumn} />
             </div>
             <CommitSection summary={commitSummary} description={commitDescription} stagedCount={stagedCount} isCommitting={isCommitting} onSummaryChange={onCommitSummaryChange} onDescriptionChange={onCommitDescriptionChange} onCommit={onCommit} onCancel={onCancelCommit} />
         </section>
@@ -321,6 +321,16 @@ export function ChangesContent({ repoPath, changes, error, selectedKey, openKey,
         </div>
     );
 }
+
+//
+// EXPERIMENT: with VITE_EXPERIMENT_FEWER_REDRAWS=1 in the build's environment the lists are drawn again only when something
+// they show has changed. Otherwise they are drawn again each time the page is, as in the real app.
+//
+const FewerRedrawsContent = memo(ChangesContent, (previous, next) =>
+    previous.repoPath === next.repoPath && previous.changes === next.changes && previous.error === next.error &&
+    previous.selectedKey === next.selectedKey && previous.openKey === next.openKey && previous.query === next.query &&
+    previous.view === next.view && previous.choices === next.choices);
+const ContentToDraw = import.meta.env.VITE_EXPERIMENT_FEWER_REDRAWS === "1" ? FewerRedrawsContent : ChangesContent;
 
 //
 // What one of the two lists shows and what it reports.
