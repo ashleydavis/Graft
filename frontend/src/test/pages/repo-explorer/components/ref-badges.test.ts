@@ -208,43 +208,47 @@ describe("refBadge", () => {
 });
 
 describe("RefBadge", () => {
-    test("draws the checked-out branch on the current variant with the branch icon", () => {
+    test("draws the checked-out branch as a filled chip in the primary colour with the branch icon", () => {
         const { container } = render(createElement(RefBadge, {
             gitRef: "HEAD -> main",
         }));
         const chip = container.firstElementChild;
         expect(chip?.textContent).toBe("main");
-        expect(chip?.className).toContain("MuiChip-current");
+        expect(chip?.className).toContain("MuiChip-filled");
+        expect(chip?.className).toContain("MuiChip-colorPrimary");
         expect(chip?.querySelector("svg")?.getAttribute("data-icon")).toBe("code-branch");
     });
 
-    test("draws a tag on the tag variant with the tag icon", () => {
+    test("draws a tag as an outlined chip in the warning colour with the tag icon", () => {
         const { container } = render(createElement(RefBadge, {
             gitRef: "tag: v1.0",
         }));
         const chip = container.firstElementChild;
         expect(chip?.textContent).toBe("v1.0");
-        expect(chip?.className).toContain("MuiChip-tag");
+        expect(chip?.className).toContain("MuiChip-outlined");
+        expect(chip?.className).toContain("MuiChip-colorWarning");
         expect(chip?.querySelector("svg")?.getAttribute("data-icon")).toBe("tag");
     });
 
-    test("draws a remote branch on the remote variant with the cloud icon", () => {
+    test("draws a remote branch as an outlined chip in the info colour with the cloud icon", () => {
         const { container } = render(createElement(RefBadge, {
             gitRef: "origin/main",
         }));
         const chip = container.firstElementChild;
         expect(chip?.textContent).toBe("origin/main");
-        expect(chip?.className).toContain("MuiChip-remote");
+        expect(chip?.className).toContain("MuiChip-outlined");
+        expect(chip?.className).toContain("MuiChip-colorInfo");
         expect(chip?.querySelector("svg")?.getAttribute("data-icon")).toBe("cloud");
     });
 
-    test("draws any other branch on the branch variant with the branch icon", () => {
+    test("draws any other branch as an outlined chip in the primary colour with the branch icon", () => {
         const { container } = render(createElement(RefBadge, {
             gitRef: "feature",
         }));
         const chip = container.firstElementChild;
         expect(chip?.textContent).toBe("feature");
-        expect(chip?.className).toContain("MuiChip-branch");
+        expect(chip?.className).toContain("MuiChip-outlined");
+        expect(chip?.className).toContain("MuiChip-colorPrimary");
         expect(chip?.querySelector("svg")?.getAttribute("data-icon")).toBe("code-branch");
     });
 });

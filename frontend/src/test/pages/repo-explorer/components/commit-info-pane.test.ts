@@ -394,11 +394,14 @@ describe("CommitInfoPane refs", () => {
         expect(refs.previousElementSibling?.textContent).toBe("Refs");
         const chips = Array.from(refs.querySelectorAll(".MuiChip-root"));
         expect(chips.map(chip => chip.textContent)).toEqual(["main", "origin/main", "feature"]);
-        expect(chips[0].className).toContain("MuiChip-current");
+        expect(chips[0].className).toContain("MuiChip-filled");
+        expect(chips[0].className).toContain("MuiChip-colorPrimary");
         expect(chips[0].querySelector("svg")?.getAttribute("data-icon")).toBe("code-branch");
-        expect(chips[1].className).toContain("MuiChip-remote");
+        expect(chips[1].className).toContain("MuiChip-outlined");
+        expect(chips[1].className).toContain("MuiChip-colorInfo");
         expect(chips[1].querySelector("svg")?.getAttribute("data-icon")).toBe("cloud");
-        expect(chips[2].className).toContain("MuiChip-branch");
+        expect(chips[2].className).toContain("MuiChip-outlined");
+        expect(chips[2].className).toContain("MuiChip-colorPrimary");
         expect(chips[2].querySelector("svg")?.getAttribute("data-icon")).toBe("code-branch");
     });
 
@@ -413,7 +416,8 @@ describe("CommitInfoPane refs", () => {
         expect(refs.previousElementSibling?.textContent).toBe("Ref");
         const chips = Array.from(refs.querySelectorAll(".MuiChip-root"));
         expect(chips.map(chip => chip.textContent)).toEqual(["v1.0"]);
-        expect(chips[0].className).toContain("MuiChip-tag");
+        expect(chips[0].className).toContain("MuiChip-outlined");
+        expect(chips[0].className).toContain("MuiChip-colorWarning");
         expect(chips[0].querySelector("svg")?.getAttribute("data-icon")).toBe("tag");
     });
 
@@ -428,10 +432,14 @@ describe("CommitInfoPane refs", () => {
         expect(refs.previousElementSibling?.textContent).toBe("Refs");
         const chips = Array.from(refs.querySelectorAll(".MuiChip-root"));
         expect(chips.map(chip => chip.textContent)).toEqual(["v1.0", "origin/main", "main", "v2.0"]);
-        expect(chips[0].className).toContain("MuiChip-tag");
-        expect(chips[1].className).toContain("MuiChip-remote");
-        expect(chips[2].className).toContain("MuiChip-branch");
-        expect(chips[3].className).toContain("MuiChip-tag");
+        expect(chips[0].className).toContain("MuiChip-outlined");
+        expect(chips[0].className).toContain("MuiChip-colorWarning");
+        expect(chips[1].className).toContain("MuiChip-outlined");
+        expect(chips[1].className).toContain("MuiChip-colorInfo");
+        expect(chips[2].className).toContain("MuiChip-outlined");
+        expect(chips[2].className).toContain("MuiChip-colorPrimary");
+        expect(chips[3].className).toContain("MuiChip-outlined");
+        expect(chips[3].className).toContain("MuiChip-colorWarning");
     });
 
     test("leaves out a detached HEAD from an otherwise ref-less commit's row", () => {

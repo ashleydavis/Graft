@@ -182,7 +182,7 @@ export function BranchList({ branches, error, selectedLink, openLink, onSelectLi
         <section data-id="repo-details-branches" aria-label="Branches" className="border-t border-[var(--color-border)] px-1 py-2">
             <div className="flex items-center gap-2 px-2 py-1">
                 <h3 data-id="repo-details-branches-heading" className="min-w-0 flex-1 truncate text-[length:var(--text-sm)] font-[var(--weight-bold)] text-[var(--color-text-muted)]">Branches</h3>
-                {branches && <Chip variant="count" data-id="repo-details-branches-count" label={branches.length} component="span" />}
+                {branches && <Chip variant="filled" data-id="repo-details-branches-count" label={branches.length} component="span" />}
             </div>
             {error !== undefined && (
                 <p data-id="repo-details-branches-error" className="m-2 rounded-[var(--radius-md)] bg-[var(--color-danger-subtle)] px-3 py-2 text-[length:var(--text-sm)] text-[var(--color-text)]">{error}</p>
@@ -244,7 +244,7 @@ export function BranchRow({ branch, selectedLink, openLink, onSelectLink }: IBra
                 <FontAwesomeIcon icon={faCodeBranch} fixedWidth={true} />
             </span>
             <span className="min-w-0 flex-1 truncate font-[family-name:var(--font-mono)] text-[length:var(--text-sm)] text-[var(--color-text)]">{branch.name}</span>
-            {branch.isCheckedOut && <Chip variant="current" size="small" data-id="repo-details-branch-checked-out" label="HEAD" component="span" />}
+            {branch.isCheckedOut && <Chip variant="filled" color="primary" size="small" data-id="repo-details-branch-checked-out" label="HEAD" component="span" />}
         </ListItemButton>
     );
 }

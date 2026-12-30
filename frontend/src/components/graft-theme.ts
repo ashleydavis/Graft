@@ -21,37 +21,19 @@ declare module "@mui/material/Paper" {
 }
 
 //
-// Adds the style guide's Chip variants: "count", a number beside a label, and one variant per kind
-// of Git ref, each marked with its own colour.
+// The MaterialUI colour names the outlined chips use, one per kind of Git ref: primary for a local
+// branch, info for a remote branch and warning for a tag.
 //
-declare module "@mui/material/Chip" {
-    interface ChipPropsVariantOverrides {
-        count: true;
-        current: true;
-        branch: true;
-        remote: true;
-        tag: true;
-    }
-}
+type RefChipColour = "primary" | "info" | "warning";
 
 //
-// A kind of Git ref that its chip outlines in the ref's own colour.
+// The colour token each MaterialUI colour name shows as on an outlined chip, as the style guide's
+// badges page has them. They are set here because MaterialUI's palette cannot hold CSS variables.
 //
-export type RefChipKind = "branch" | "remote" | "tag";
-
-//
-// The kinds of Git ref whose chips are outlined, one Chip variant each.
-//
-export const refChipKinds: RefChipKind[] = ["branch", "remote", "tag"];
-
-//
-// The colour token that marks each kind of Git ref on its chip's outline, as the style guide's
-// badges page has them.
-//
-export const refChipColours: Record<RefChipKind, string> = {
-    branch: "var(--color-accent)",
-    remote: "var(--color-info)",
-    tag: "var(--color-warning)",
+const refChipColours: Record<RefChipColour, string> = {
+    primary: "var(--color-accent)",
+    info: "var(--color-info)",
+    warning: "var(--color-warning)",
 };
 
 //
@@ -607,9 +589,13 @@ export const graftComponents: Components<Omit<Theme, "components">> = {
     },
     MuiChip: {
         variants: [
+            //
+            // A chip with no colour named is a count beside a label.
+            //
             {
                 props: {
-                    variant: "count",
+                    variant: "filled",
+                    color: "default",
                 },
                 style: {
                     fontFamily: "var(--font-sans)",
@@ -618,32 +604,38 @@ export const graftComponents: Components<Omit<Theme, "components">> = {
                     color: "var(--color-text-muted)",
                 },
             },
+            //
+            // The checked-out branch. Its border has its fill colour, so it is the same size as the
+            // outlined badges beside it.
+            //
             {
                 props: {
-                    variant: "current",
+                    variant: "filled",
+                    color: "primary",
                 },
                 style: {
                     backgroundColor: "var(--color-accent)",
+                    border: "1px solid var(--color-accent)",
                     color: "var(--color-on-accent)",
                     "& .MuiChip-icon": {
                         color: "var(--color-on-accent)",
                     },
                 },
             },
-            ...refChipKinds.map(kind => ({
+            //
+            // Every other ref: MaterialUI's own outline and icon in the colour of the ref's kind,
+            // with the name in the main text colour.
+            //
+            ...(Object.keys(refChipColours) as RefChipColour[]).map(colour => ({
                 props: {
-                    variant: kind,
+                    variant: "outlined" as const,
+                    color: colour,
                 },
-                //
-                // Each kind of ref is outlined in its colour, with no fill, and its icon takes the
-                // same colour.
-                //
                 style: {
-                    backgroundColor: "transparent",
-                    boxShadow: `inset 0 0 0 1px ${refChipColours[kind]}`,
+                    borderColor: refChipColours[colour],
                     color: "var(--color-text)",
                     "& .MuiChip-icon": {
-                        color: refChipColours[kind],
+                        color: refChipColours[colour],
                     },
                 },
             })),

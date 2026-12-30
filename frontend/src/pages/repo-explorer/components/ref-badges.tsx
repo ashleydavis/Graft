@@ -5,13 +5,13 @@
 
 import { faCloud, faCodeBranch, faEllipsis, faTag, IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Chip, IconButton, Popover } from "@mui/material";
+import { Chip, ChipProps, IconButton, Popover } from "@mui/material";
 import { CSSProperties, JSX, useLayoutEffect, useRef, useState } from "react";
 import { shownBadgeCount } from "../../../lib/ref-badge-count";
 import { LabelTooltip } from "../../../components/tooltip";
 
 //
-// The kinds of ref a badge marks, one Chip variant each.
+// The kinds of ref a badge marks.
 //
 export type RefBadgeKind = "current" | "branch" | "remote" | "tag";
 
@@ -34,6 +34,29 @@ export const refIcons: Record<RefBadgeKind, IconDefinition> = {
     branch: faCodeBranch,
     remote: faCloud,
     tag: faTag,
+};
+
+//
+// The MaterialUI Chip variant and colour of each kind of ref: the checked-out branch is filled and
+// the others are outlined, each in the colour the theme gives its kind.
+//
+const refChipProps: Record<RefBadgeKind, Pick<ChipProps, "variant" | "color">> = {
+    current: {
+        variant: "filled",
+        color: "primary",
+    },
+    branch: {
+        variant: "outlined",
+        color: "primary",
+    },
+    remote: {
+        variant: "outlined",
+        color: "info",
+    },
+    tag: {
+        variant: "outlined",
+        color: "warning",
+    },
 };
 
 //
@@ -75,13 +98,13 @@ export interface IRefBadgeProps {
 }
 
 //
-// Shows one ref as a badge in the style guide's ref badge look (graft-theme.ts's Chip variants):
+// Shows one ref as a badge in the style guide's ref badge look (MaterialUI's Chip with graft-theme.ts's colours):
 // the checked-out branch filled in the accent colour, every other ref outlined in the colour of its
 // kind, each with its kind's icon before its name.
 //
 export function RefBadge({ gitRef }: IRefBadgeProps): JSX.Element {
     const badge = refBadge(gitRef);
-    return <Chip variant={badge.kind} icon={<FontAwesomeIcon icon={refIcons[badge.kind]} />} label={badge.name} />;
+    return <Chip {...refChipProps[badge.kind]} icon={<FontAwesomeIcon icon={refIcons[badge.kind]} />} label={badge.name} />;
 }
 
 //
