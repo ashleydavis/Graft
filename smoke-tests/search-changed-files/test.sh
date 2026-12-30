@@ -51,6 +51,7 @@ search_for_docs() {
 start_app_on_start_page
 open_repo_with_button "$repo"
 open_commit_pane
+wait_for_element "commit-$head_hash" 30
 click "commit-$head_hash"
 wait_for_commit_heading "${head_hash:0:7}"
 wait_for_every_file
