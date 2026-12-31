@@ -1,13 +1,13 @@
-# Root cause experiment for copy-key in Release macOS arm64. Runs the test many times as it is, and as many times
-# with only a wait added for each copy to take effect. It changes nothing outside the run. Runs on a push to this branch.
+# Root cause experiment for copy-key in Release macOS arm64. Runs the test as it is and with only a wait added for each copy to take
+# effect, in turn on one runner. It changes nothing outside the run. Runs on a push to this branch.
 name: Experiment macOS copy-key
 on:
   push:
     branches: [tmp-root-cause-breadcrumb-copy-key]
     paths: [".github/workflows/experiment-macos.yml"]
 jobs:
-  # The test as it is: it sends its next command as soon as press_key replies.
-  cause-present:
+  # Four busy processes per core slow the runner, as the slower runner of the failed runs was.
+  busy-runner:
     timeout-minutes: 45
     runs-on: macos-26
     steps:
@@ -29,12 +29,21 @@ jobs:
           echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
           echo "TMPDIR=$TMPDIR" >> "$GITHUB_ENV"
           echo "REAL_GIT=$(command -v git)" >> "$GITHUB_ENV"
-      - name: The whole copy-key test, a fresh app each time
+      - name: Copy held back by 300 ms, the test as it is
+        if: always()
         shell: bash
-        run: bash root-cause/repeat-smoke-test.sh cause-present macos copy-key 60
+        run: EXPERIMENT_COPY_DELAY_MS=300 bash root-cause/repeat-smoke-test.sh held-back-cause-present macos copy-key 5
+      - name: Copy held back by 300 ms, only the wait added
+        if: always()
+        shell: bash
+        run: EXPERIMENT_COPY_DELAY_MS=300 EXPERIMENT_WAIT_FOR_COPY=1 bash root-cause/repeat-smoke-test.sh held-back-cause-removed macos copy-key 5
+      - name: Both sides in turn, nothing held back
+        if: always()
+        shell: bash
+        run: bash root-cause/alternate-copy-key.sh macos 40 4
 
-  # Only the wait for each copy to take effect is added.
-  cause-removed:
+  # The runner as it is.
+  idle-runner:
     timeout-minutes: 45
     runs-on: macos-26
     steps:
@@ -56,33 +65,7 @@ jobs:
           echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
           echo "TMPDIR=$TMPDIR" >> "$GITHUB_ENV"
           echo "REAL_GIT=$(command -v git)" >> "$GITHUB_ENV"
-      - name: The whole copy-key test, a fresh app each time
+      - name: Both sides in turn, nothing held back
+        if: always()
         shell: bash
-        run: EXPERIMENT_WAIT_FOR_COPY=1 bash root-cause/repeat-smoke-test.sh cause-removed macos copy-key 60
-
-  # The same as cause-removed, on a runner of its own, for twice as many runs.
-  cause-removed-again:
-    timeout-minutes: 45
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: "1.3.14"
-      - uses: jdx/mise-action@v5
-        with:
-          install_args: zig jq
-      - run: bun install
-      - name: Build
-        shell: bash
-        run: |
-          export TMPDIR="$(cd "$TMPDIR" && pwd -P)"
-          bash smoke-tests/run.sh macos no-such-scenario || true
-          built="$(ls -d "$TMPDIR"/ziggy-tests/graft-run-*/build | head -1)"
-          test -d "$built"
-          echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
-          echo "TMPDIR=$TMPDIR" >> "$GITHUB_ENV"
-          echo "REAL_GIT=$(command -v git)" >> "$GITHUB_ENV"
-      - name: The whole copy-key test, a fresh app each time
-        shell: bash
-        run: EXPERIMENT_WAIT_FOR_COPY=1 bash root-cause/repeat-smoke-test.sh cause-removed-again macos copy-key 60
+        run: bash root-cause/alternate-copy-key.sh macos 40 0
