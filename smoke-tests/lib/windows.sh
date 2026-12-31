@@ -136,11 +136,14 @@ windows_webview_pids() {
 # after 30 seconds. Usage: windows_wait_for_pids_exit <pids>
 #
 windows_wait_for_pids_exit() {
+    # PowerShell exits with 1 when its last command failed, as Get-Process does for a process that has already ended, so the text
+    # ends with exit 0.
     powershell -NoProfile -Command "
         foreach (\$id in $1) {
             \$process = Get-Process -Id \$id -ErrorAction SilentlyContinue
             if (\$process -and -not \$process.WaitForExit(30000)) { exit 1 }
         }
+        exit 0
     "
 }
 
