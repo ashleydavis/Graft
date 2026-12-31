@@ -76,6 +76,33 @@ expect_clipboard() {
     wait_for_missing_element shortcuts-overlay 30
 }
 
+#
+# Root cause experiment: presses the copy key. With EXPERIMENT_WAIT_FOR_COPY=1 it then waits until the page has recorded what the
+# key does, so the next command cannot overtake it. Without it, it only presses the key, as the test always did.
+# Usage: press_copy <what the page records when the key has done its work>
+#
+count_in_log() {
+    text_of experiment-log | tr ';' '\n' | grep -cF "ms $1" || true
+}
+press_copy() {
+    if [ "${EXPERIMENT_WAIT_FOR_COPY:-0}" != "1" ]; then
+        press_key CmdOrCtrl+C
+        return 0
+    fi
+    local before
+    before="$(count_in_log "$1")"
+    press_key CmdOrCtrl+C
+    local waited=0
+    while [ "$waited" -lt 200 ]; do
+        if [ "$(count_in_log "$1")" -gt "$before" ]; then
+            return 0
+        fi
+        sleep 0.05
+        waited=$((waited + 1))
+    done
+    fail "the page never recorded \"$1\" after the copy key"
+}
+
 start_app_on_start_page
 open_repo_with_button "$repo"
 
@@ -85,7 +112,7 @@ press_key Down
 press_key Enter
 wait_for_text commit-list "Change the note" 30
 press_key Down
-press_key CmdOrCtrl+C
+press_copy "writeText done"
 expect_clipboard "$head_hash"
 
 # Enter opens the commit's details with the commit details pane active and its one changed file,
@@ -93,7 +120,7 @@ expect_clipboard "$head_hash"
 press_key Enter
 wait_for_element changed-file-notes.txt 30
 wait_for_text changed-file-notes.txt "notes.txt" 30
-press_key CmdOrCtrl+C
+press_copy "writeText done"
 expect_clipboard "notes.txt"
 
 # Escape twice closes the commit details pane and the commit pane, then Down and Enter open the
@@ -108,24 +135,25 @@ press_key Enter
 wait_for_element "change-unstaged-README.md" 30
 wait_for_text "change-unstaged-README.md" "README.md" 30
 wait_for_text "change-staged-docs/new.txt" "new.txt" 30
-press_key CmdOrCtrl+C
+press_copy "key c"
 expect_clipboard "notes.txt"
 
 # Down selects the unstaged README.md and Ctrl+C copies its path, then Down selects the staged
 # docs/new.txt and Ctrl+C copies its path from the root of the repo.
 press_key Down
-press_key CmdOrCtrl+C
+press_copy "writeText done"
 expect_clipboard "README.md"
 press_key Down
-press_key CmdOrCtrl+C
+press_copy "writeText done"
 expect_clipboard "docs/new.txt"
 
 # In the Summary box, with docs/new.txt still selected in the changes pane, Ctrl+A and
 # Ctrl+C copy the text selected in the box. The test clears the box and Ctrl+V pastes the text back.
+type_text experiment-copy-delay "${EXPERIMENT_COPY_DELAY_MS:-0}"
 type_text commit-summary "Fix the copy key"
 focus_element commit-summary
 press_key CmdOrCtrl+A
-press_key CmdOrCtrl+C
+press_copy "copy in=commit-summary"
 type_text commit-summary ""
 press_key CmdOrCtrl+V
 wait_for_value commit-summary "Fix the copy key"
