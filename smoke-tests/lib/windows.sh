@@ -117,12 +117,45 @@ windows_app_process_running() {
 }
 
 #
+# Prints the Windows pids of the WebView2 processes that use the scenario's user data folder, joined by commas, and an empty line
+# when there are none. Usage: windows_webview_pids <test_dir>
+#
+windows_webview_pids() {
+    # The PowerShell text holds no double quotes, which can be lost on the way from Git Bash to a native Windows program.
+    WEBVIEW_DATA_DIR="$(windows_native_path "$1/data")" powershell -NoProfile -Command "
+        \$ErrorActionPreference = 'Stop'
+        \$processes = Get-CimInstance Win32_Process | Where-Object { \$_.Name -eq 'msedgewebview2.exe' }
+        \$own = @(\$processes | Where-Object { ([string]\$_.CommandLine).Replace('\\', '/').Contains(\$env:WEBVIEW_DATA_DIR) })
+        (\$own | ForEach-Object { \$_.ProcessId }) -join ','
+    " | tr -d '\r'
+    return "${PIPESTATUS[0]}"
+}
+
+#
+# Waits until every process in the comma-separated list of Windows pids has ended, and returns non-zero when one is still running
+# after 30 seconds. Usage: windows_wait_for_pids_exit <pids>
+#
+windows_wait_for_pids_exit() {
+    powershell -NoProfile -Command "
+        foreach (\$id in $1) {
+            \$process = Get-Process -Id \$id -ErrorAction SilentlyContinue
+            if (\$process -and -not \$process.WaitForExit(30000)) { exit 1 }
+        }
+    "
+}
+
+#
 # Stops the app and everything it started. Signalling the process group ends the shell's view of the app at once, but the Windows
 # process goes on running, and so do the WebView2 processes it started, which hold the scenario's user data folder. So the app's
 # Windows process and its whole tree are ended by the Windows pid recorded when it was started, and the stop waits until it is gone.
+# It then waits for the WebView2 processes, which can outlive the app: smk fails a test that leaves a process running.
 #
 ziggy_platform_stop() {
     local test_dir="$1"
+    local webview_pids=""
+    if [ -s "$test_dir/$WINDOWS_WINPID_FILE_NAME" ]; then
+        webview_pids="$(windows_webview_pids "$test_dir")" || echo "Could not list the app's WebView2 processes, so the stop does not wait for them." >&2
+    fi
     if windows_app_process_running "$test_dir"; then
         local winpid
         winpid="$(cat "$test_dir/$WINDOWS_WINPID_FILE_NAME")"
@@ -143,6 +176,10 @@ ziggy_platform_stop() {
         sleep 0.5
         waited=$((waited + 1))
     done
+    if [ -n "$webview_pids" ] && ! windows_wait_for_pids_exit "$webview_pids"; then
+        echo "A WebView2 process of the app ($webview_pids) was still running 30 seconds after the app was ended." >&2
+        return 1
+    fi
 }
 
 ziggy_platform_data_dir() {
