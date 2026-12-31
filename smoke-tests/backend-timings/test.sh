@@ -17,7 +17,7 @@ head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test re
 
 start_app_on_start_page
 open_repo_with_button "$repo"
-wait_for_text repo-details-branches-heading "Branches" 30
+wait_for_text repo-details-branches "Branches" 30
 click repo-details-commits
 wait_for_element commit-pane 30
 wait_for_element "commit-$head_hash" 30

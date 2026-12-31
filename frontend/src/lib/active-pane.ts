@@ -4,7 +4,7 @@
 // reads the one value.
 //
 
-import { CHANGES_LINK, IRepoExplorerState, tagNameOfLink } from "./repo-explorer";
+import { CHANGES_LINK, IRepoExplorerState, isListPaneActive, linkPaneIndex, tagNameOfLink } from "./repo-explorer";
 
 //
 // The name of one of Graft's pages or one of the repo explorer's panes.
@@ -16,6 +16,7 @@ export type PaneOrPage =
     | "repo-explorer-page"
     | "directory-browser-pane"
     | "repo-details-pane"
+    | "branches-pane"
     | "commit-pane"
     | "commit-details-pane"
     | "file-pane"
@@ -35,6 +36,7 @@ export const PANE_OR_PAGE_NAMES: Record<PaneOrPage, string> = {
     "repo-explorer-page": "Repo explorer page",
     "directory-browser-pane": "Directory browser pane",
     "repo-details-pane": "Repo details pane",
+    "branches-pane": "Branches pane",
     "commit-pane": "Commit pane",
     "commit-details-pane": "Commit details pane",
     "file-pane": "File pane",
@@ -45,13 +47,16 @@ export const PANE_OR_PAGE_NAMES: Record<PaneOrPage, string> = {
 
 //
 // Works out the repo explorer's active pane from its state, so the repo explorer page can put it
-// in the layout's shared value. While the Changes link is open the changes pane and its file pane
-// follow the repo details pane, and otherwise the commit pane, the commit details pane and the file
-// pane do.
+// in the layout's shared value. The Branches pane follows the repo details pane while the Branches
+// link is open. While the Changes link is open the changes pane and its file pane come next and
+// otherwise the commit pane, the commit details pane and the file pane do.
 //
 export function repoExplorerActivePane(state: IRepoExplorerState): PaneOrPage {
     if (state.activePaneIndex === 0) {
         return "repo-details-pane";
+    }
+    if (isListPaneActive(state)) {
+        return "branches-pane";
     }
     if (tagNameOfLink(state.openLink) !== undefined) {
         return "tag-pane";
@@ -62,10 +67,11 @@ export function repoExplorerActivePane(state: IRepoExplorerState): PaneOrPage {
         }
         return "working-file-pane";
     }
-    if (state.activePaneIndex === 1) {
+    const paneIndex = linkPaneIndex(state);
+    if (state.activePaneIndex === paneIndex) {
         return "commit-pane";
     }
-    if (state.activePaneIndex === 2) {
+    if (state.activePaneIndex === paneIndex + 1) {
         return "commit-details-pane";
     }
     return "file-pane";

@@ -11,7 +11,7 @@ import type { IJsonValue } from "ziggy";
 // The panes a resize handle resizes: every pane that can have a pane to its right. The file pane
 // is always the last pane, so it has no handle.
 //
-export type ResizablePane = "repoDetails" | "commits" | "commitDetails" | "changes";
+export type ResizablePane = "repoDetails" | "branches" | "commits" | "commitDetails" | "changes";
 
 //
 // How narrow and how wide a pane may go, in pixels.
@@ -26,11 +26,16 @@ export interface IPaneLimits {
 
 //
 // Each pane's limits. The commit pane's and the commit details pane's are the style guide's for its
-// commit list and commit details panes. The style guide gives none for the repo details pane or the
-// changes pane, so they take the commit details pane's, the other narrow pane beside a wide one.
+// commit list and commit details panes. The style guide gives none for the repo details pane, the
+// Branches pane or the changes pane, so they take the commit details pane's, the other narrow pane
+// beside a wide one.
 //
 export const PANE_LIMITS: Record<ResizablePane, IPaneLimits> = {
     repoDetails: {
+        min: 300,
+        max: 800,
+    },
+    branches: {
         min: 300,
         max: 800,
     },

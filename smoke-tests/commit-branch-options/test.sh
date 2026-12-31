@@ -66,7 +66,9 @@ wait_for_text "commit-title-$other_hash" "Other branch commit" 30
 # lists only the other branch's commits, and "Show all branches" in its drop-down lists both.
 press_key Escape
 wait_for_missing_element commit-pane-options-menu 30
-click "repo-details-branch-other"
+click repo-details-branches
+wait_for_element branches-pane-row-other 30
+click branches-pane-row-other
 wait_for_text commit-pane-heading "Commits other" 30
 wait_for_missing_element "commit-$head_hash" 30
 wait_for_text "commit-title-$other_hash" "Other branch commit" 30

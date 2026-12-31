@@ -234,7 +234,7 @@ describe("overlayShortcuts", () => {
 //
 // Every pane, in the order PANE_KEYS lists them.
 //
-const everyPane: PaneOrPage[] = ["repo-details-pane", "commit-pane", "commit-details-pane", "file-pane", "changes-pane", "working-file-pane", "tag-pane"];
+const everyPane: PaneOrPage[] = ["repo-details-pane", "branches-pane", "commit-pane", "commit-details-pane", "file-pane", "changes-pane", "working-file-pane", "tag-pane"];
 
 describe("paneShortcuts", () => {
     test("makes no row for a page with no keys of its own", () => {
@@ -292,7 +292,7 @@ describe("shortcutGroups", () => {
 
     test("names the group of each pane", () => {
         const titles = everyPane.map(pane => shortcutGroups(pane, listedShortcuts)[0].title);
-        expect(titles).toEqual(["Repo details pane", "Commit pane", "Commit details pane", "File pane", "Changes pane", "File pane", "Tag pane"]);
+        expect(titles).toEqual(["Repo details pane", "Branches pane", "Commit pane", "Commit details pane", "File pane", "Changes pane", "File pane", "Tag pane"]);
     });
 });
 
@@ -313,8 +313,9 @@ describe("matchingGroups", () => {
                 ],
             },
         ]);
-        expect(matchingGroups(groups, "repo").map(group => group.shortcuts.map(shortcut => shortcut.name))).toEqual([
-            ["commit-pane-arrowleft"],
+        const branchesGroups = shortcutGroups("branches-pane", listedShortcuts);
+        expect(matchingGroups(branchesGroups, "repo").map(group => group.shortcuts.map(shortcut => shortcut.name))).toEqual([
+            ["branches-pane-arrowleft"],
             ["open-repo"],
         ]);
     });

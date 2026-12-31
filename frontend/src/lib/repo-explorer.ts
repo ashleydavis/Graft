@@ -12,25 +12,34 @@ import { IWorkingChanges, IWorkingFile } from "./working-changes";
 //
 // The repo explorer's panes, their selections, which are collapsed and which is maximised. The
 // open panes are the repo details pane, then the commit pane while the Commits link is open, then
-// the commit details pane while a commit is open, then the file pane while a file is open. While a
-// branch is open the branch pane takes the commit pane's place, listing only that branch's
-// commits, and the panes to its right are the same. While the Changes link is open the changes
-// pane follows the repo details pane in place of the commit pane, then the file pane while a
-// changed file is open. While a tag's link is open the tag pane alone follows the repo details
-// pane.
+// the commit details pane while a commit is open, then the file pane while a file is open. While
+// the Changes link is open the changes pane follows the repo details pane in place of the commit
+// pane, then the file pane while a changed file is open. While a tag's link is open the tag pane
+// alone follows the repo details pane. While the Branches link is open a list pane, the Branches
+// pane, follows the repo details pane and an item opened from it opens its own pane to the list
+// pane's right: a branch opens the branch pane, which is the commit pane listing only that branch's
+// commits, with the same panes to its right.
 //
 export interface IRepoExplorerState {
-    // The position of the active pane among the open panes: 0 for the repo details pane, 1 for
-    // the commit pane or the branch pane, 2 for the commit details pane and 3 for the file pane,
-    // or 1 for the changes pane and 2 for the file pane while the Changes link is open, or 1 for
-    // the tag pane while a tag's link is open. The keys act on this pane.
+    // The position of the active pane among the open panes, counted from 0 for the repo details
+    // pane. A list pane is at 1 while one is open. The open link's own pane is at the position
+    // linkPaneIndex gives and the panes opened from it follow in order. The keys act on this pane.
     activePaneIndex: number;
 
-    // The name of the selected row in the repo details pane, a link as in "commits" or a branch as
-    // branchLink names it, or undefined before one is selected.
+    // The name of the selected row in the repo details pane, a link as in "commits" or a tag as
+    // tagLink names it, or undefined before one is selected.
     selectedLink: string | undefined;
 
-    // The name of the link whose pane is open, or undefined while the repo details pane is alone.
+    // The name of the link whose list pane is open between the repo details pane and the pane of
+    // the item opened from the list, as in "branches", or undefined while no list pane is open.
+    openList: string | undefined;
+
+    // The name of the selected row in the list pane, a branch as branchLink names it, or undefined
+    // before one is selected.
+    selectedListItem: string | undefined;
+
+    // The name of the link or the list pane's item whose own pane is open, or undefined while
+    // neither has one open.
     openLink: string | undefined;
 
     // The hash of the selected commit in the commit pane, or undefined before one is selected.
@@ -69,9 +78,14 @@ export interface IRepoExplorerState {
 // What the panes list, which Up, Down, Home and End move through.
 //
 export interface IRepoExplorerItems {
-    // The names of the rows in the repo details pane, its links then its branches then its tags
-    // as branchLink and tagLink name them, in the order it lists them.
+    // The names of the rows in the repo details pane, its links then its tags as tagLink names
+    // them, in the order it lists them.
     links: string[];
+
+    // The names of the rows in the open list pane, the branches as branchLink names them in the
+    // Branches pane, in the order it lists them, or none until they are read or while no list pane
+    // is open.
+    listItems: string[];
 
     // The hashes of the commits in the commit pane, in the order it lists them.
     commitHashes: string[];
@@ -104,6 +118,21 @@ export const COMMITS_LINK = "commits";
 export const CHANGES_LINK = "changes";
 
 //
+// The name of the repo details pane's Branches link, which opens the Branches pane, used by the
+// page and the state as COMMITS_LINK is.
+//
+export const BRANCHES_LINK = "branches";
+
+//
+// Returns true when the link opens a list pane, whose items open panes of their own, so the state
+// records it as the open list. The other links open their own pane straight from the repo details
+// pane.
+//
+export function isListLink(link: string): boolean {
+    return link === BRANCHES_LINK;
+}
+
+//
 // The path that stands for the commit details pane's "Commit details" row, so the row is selected
 // and opened through selectedPath and openPath and Up and Down move through it and the changed
 // files alike. It is empty because every path git lists has at least one character, so no changed
@@ -112,22 +141,22 @@ export const CHANGES_LINK = "changes";
 export const COMMIT_DETAILS_PATH = "";
 
 //
-// What the name of a branch's row in the repo details pane starts with, before the branch's name.
+// What the name of a branch's row in the Branches pane starts with, before the branch's name.
 // Git refuses a branch name with a colon in it, so no branch's row has the name of a link.
 //
 export const BRANCH_LINK_PREFIX = "branch:";
 
 //
-// Makes the name the explorer's state records for the branch's row in the repo details pane, so a
-// branch is selected and opened as a link is, and its pane takes the commit pane's place.
+// Makes the name the explorer's state records for the branch's row in the Branches pane, so an open
+// branch is recorded as an open link is, and its pane takes the commit pane's place.
 //
 export function branchLink(branchName: string): string {
     return `${BRANCH_LINK_PREFIX}${branchName}`;
 }
 
 //
-// Reads the branch's name from the name of a row in the repo details pane, so the page knows which
-// branch's commits to read and the branch pane's title. A link's name, or no name, names no branch.
+// Reads the branch's name from the name of the open link, so the page knows which branch's commits
+// to read and the branch pane's title. A link's name, or no name, names no branch.
 //
 export function linkBranch(link: string | undefined): string | undefined {
     if (link === undefined) {
@@ -213,6 +242,8 @@ export function changeKeyPath(key: string | undefined, isStaged: boolean): strin
 export const initialRepoExplorerState: IRepoExplorerState = {
     activePaneIndex: 0,
     selectedLink: undefined,
+    openList: undefined,
+    selectedListItem: undefined,
     openLink: undefined,
     selectedHash: undefined,
     openHash: undefined,
@@ -354,25 +385,61 @@ export function keepOpenPanesCollapsed(state: IRepoExplorerState): IRepoExplorer
 }
 
 //
+// Works out the position among the open panes of the open link's own pane, such as the commit pane,
+// which is also the number of panes to its left: 1 after the repo details pane, or 2 after the repo
+// details pane and a list pane. The panes opened from it follow at the next positions, so the rest
+// of the state and the page count on from here.
+//
+export function linkPaneIndex(state: IRepoExplorerState): number {
+    if (state.openList === undefined) {
+        return 1;
+    }
+    return 2;
+}
+
+//
+// Returns true when the active pane is the list pane, so the keys move through and open its items.
+//
+export function isListPaneActive(state: IRepoExplorerState): boolean {
+    if (state.openList === undefined) {
+        return false;
+    }
+    return state.activePaneIndex === 1;
+}
+
+//
+// Picks the name of the repo details pane's link whose pane is open to its right: the list pane's
+// link while a list pane is open and otherwise the open link, so the repo details pane marks that
+// row as open whichever item is open from the list.
+//
+export function openedRepoLink(state: IRepoExplorerState): string | undefined {
+    if (state.openList !== undefined) {
+        return state.openList;
+    }
+    return state.openLink;
+}
+
+//
 // Counts the open panes, so Right knows whether there is a pane to the right of the active one.
 //
 export function openPaneCount(state: IRepoExplorerState): number {
+    const paneIndex = linkPaneIndex(state);
     if (state.openLink === undefined) {
-        return 1;
+        return paneIndex;
     }
     if (state.openLink === CHANGES_LINK) {
         if (state.openChange === undefined) {
-            return 2;
+            return paneIndex + 1;
         }
-        return 3;
+        return paneIndex + 2;
     }
     if (state.openHash === undefined) {
-        return 2;
+        return paneIndex + 1;
     }
     if (state.openPath === undefined) {
-        return 3;
+        return paneIndex + 2;
     }
-    return 4;
+    return paneIndex + 3;
 }
 
 //
@@ -384,7 +451,7 @@ export function activePaneHasFileList(state: IRepoExplorerState): boolean {
     if (state.openLink === CHANGES_LINK) {
         return state.activePaneIndex === 1;
     }
-    return state.openHash !== undefined && state.activePaneIndex === 2;
+    return state.openHash !== undefined && state.activePaneIndex === linkPaneIndex(state) + 1;
 }
 
 //
@@ -407,15 +474,25 @@ export function itemAfterMove(items: string[], selected: string | undefined, ste
 }
 
 //
-// Selects the link and opens its pane, with the repo details pane active, as a click on the link
-// does. The pane opens afresh, with no commit or file open and no pane collapsed, so a click and
-// Enter both show it from the start.
+// Selects the link and opens its pane, with the repo details pane active. A list link opens its
+// list pane alone, with none of its items selected. The pane opens afresh, with no commit or file
+// open and no pane collapsed, so a click and Enter both show it from the start.
 //
 export function selectLink(link: string): IRepoExplorerState {
+    let openList: string | undefined = undefined;
+    let openLink: string | undefined = undefined;
+    if (isListLink(link)) {
+        openList = link;
+    }
+    else {
+        openLink = link;
+    }
     return {
         activePaneIndex: 0,
         selectedLink: link,
-        openLink: link,
+        openList,
+        selectedListItem: undefined,
+        openLink,
         selectedHash: undefined,
         openHash: undefined,
         selectedPath: undefined,
@@ -424,6 +501,45 @@ export function selectLink(link: string): IRepoExplorerState {
         openChange: undefined,
         maximisedPaneIndex: undefined,
         collapsedPanes: [],
+    };
+}
+
+//
+// Works out the explorer after a click on the link in the repo details pane. The link's pane opens
+// afresh. A list link's pane becomes active, so Up and Down move through its items at once and
+// every other link leaves the repo details pane active.
+//
+export function clickLink(link: string): IRepoExplorerState {
+    console.assert(link !== "", "A link with no name was clicked in the repo details pane.");
+    const opened = selectLink(link);
+    if (isListLink(link)) {
+        return {
+            ...opened,
+            activePaneIndex: 1,
+        };
+    }
+    return opened;
+}
+
+//
+// Selects the item in the list pane and opens its own pane to the list pane's right, with that pane
+// active, as a click on the item and Enter do. The pane opens afresh, with no commit open. The
+// panes the item before had open close. The repo details pane and the list pane stay collapsed when
+// they were.
+//
+export function selectListItem(state: IRepoExplorerState, item: string): IRepoExplorerState {
+    console.assert(state.openList !== undefined, `The item ${item} was selected in a list pane while none is open.`);
+    const paneIndex = linkPaneIndex(state);
+    return {
+        ...state,
+        activePaneIndex: paneIndex,
+        selectedListItem: item,
+        openLink: item,
+        selectedHash: undefined,
+        openHash: undefined,
+        selectedPath: undefined,
+        openPath: undefined,
+        collapsedPanes: state.collapsedPanes.filter(index => index < paneIndex),
     };
 }
 
@@ -503,7 +619,7 @@ export function keepListedChanges(state: IRepoExplorerState, changeKeys: string[
 export function selectCommit(state: IRepoExplorerState, hash: string): IRepoExplorerState {
     return keepOpenPanesCollapsed({
         ...state,
-        activePaneIndex: 1,
+        activePaneIndex: linkPaneIndex(state),
         selectedHash: hash,
         openHash: hash,
         selectedPath: undefined,
@@ -535,7 +651,7 @@ export function selectFirstFile(state: IRepoExplorerState, filePaths: string[]):
 export function selectFile(state: IRepoExplorerState, path: string): IRepoExplorerState {
     return {
         ...state,
-        activePaneIndex: 2,
+        activePaneIndex: linkPaneIndex(state) + 1,
         selectedPath: path,
         openPath: path,
     };
@@ -548,7 +664,7 @@ export function selectFile(state: IRepoExplorerState, path: string): IRepoExplor
 export function closeFilePane(state: IRepoExplorerState): IRepoExplorerState {
     return keepOpenPanesCollapsed({
         ...state,
-        activePaneIndex: Math.min(state.activePaneIndex, 2),
+        activePaneIndex: Math.min(state.activePaneIndex, linkPaneIndex(state) + 1),
         openPath: undefined,
     });
 }
@@ -560,7 +676,7 @@ export function closeFilePane(state: IRepoExplorerState): IRepoExplorerState {
 export function closeCommitDetailsPane(state: IRepoExplorerState): IRepoExplorerState {
     return keepOpenPanesCollapsed({
         ...state,
-        activePaneIndex: Math.min(state.activePaneIndex, 1),
+        activePaneIndex: Math.min(state.activePaneIndex, linkPaneIndex(state)),
         openHash: undefined,
         selectedPath: undefined,
         openPath: undefined,
@@ -570,14 +686,15 @@ export function closeCommitDetailsPane(state: IRepoExplorerState): IRepoExplorer
 //
 // Closes the pane the open link or branch opened, the commit pane, the branch pane, the changes
 // pane or the tag pane, and every pane to its right, as Escape and the close buttons of the commit
-// pane and the changes pane do, and makes the repo details pane active. The link stays selected,
-// and its pane opens afresh when it opens again. Only the repo details pane stays collapsed, when
-// it was.
+// pane and the changes pane do, and makes the pane to its left active when one of them was: the
+// list pane while one is open and otherwise the repo details pane. The link or the list pane's
+// item stays selected, and its pane opens afresh when it opens again. Only the panes left open stay
+// collapsed, when they were.
 //
 export function closeLinkPane(state: IRepoExplorerState): IRepoExplorerState {
     return keepOpenPanesCollapsed({
         ...state,
-        activePaneIndex: 0,
+        activePaneIndex: Math.min(state.activePaneIndex, linkPaneIndex(state) - 1),
         openLink: undefined,
         selectedHash: undefined,
         openHash: undefined,
@@ -585,6 +702,21 @@ export function closeLinkPane(state: IRepoExplorerState): IRepoExplorerState {
         openPath: undefined,
         selectedChange: undefined,
         openChange: undefined,
+    });
+}
+
+//
+// Closes the list pane and every pane to its right and makes the repo details pane active, as its
+// close button and Escape do. The list's link stays selected and its pane opens afresh, with
+// none of its items selected, when it opens again.
+//
+export function closeListPane(state: IRepoExplorerState): IRepoExplorerState {
+    console.assert(state.openList !== undefined, "A list pane was closed while none is open.");
+    return keepOpenPanesCollapsed({
+        ...closeLinkPane(state),
+        activePaneIndex: 0,
+        openList: undefined,
+        selectedListItem: undefined,
     });
 }
 
@@ -655,6 +787,9 @@ export function moveSelection(state: IRepoExplorerState, items: IRepoExplorerIte
     if (state.activePaneIndex === 0) {
         return moveLinkSelection(state, items.links, step);
     }
+    if (isListPaneActive(state)) {
+        return moveListSelection(state, items.listItems, step);
+    }
     if (tagNameOfLink(state.openLink) !== undefined) {
         return state;
     }
@@ -672,10 +807,11 @@ export function moveSelection(state: IRepoExplorerState, items: IRepoExplorerIte
         }
         return state;
     }
-    if (state.activePaneIndex === 1) {
+    const paneIndex = linkPaneIndex(state);
+    if (state.activePaneIndex === paneIndex) {
         return moveCommitSelection(state, items.commitHashes, step);
     }
-    if (state.activePaneIndex === 2) {
+    if (state.activePaneIndex === paneIndex + 1) {
         const selectedPath = itemAfterMove(items.filePaths, state.selectedPath, step);
         if (selectedPath === undefined) {
             return state;
@@ -691,12 +827,12 @@ export function moveSelection(state: IRepoExplorerState, items: IRepoExplorerIte
 
 //
 // Moves the selected row of the repo details pane one step, as moveSelection does, and opens its
-// pane at once, the commit pane for the Commits link, the changes pane for the Changes link, a
-// branch's branch pane or the tag pane, with the repo details pane still active. The pane opens
-// afresh, as Enter opens it, so the panes the link before had open to its right close. The link
-// whose pane is open already, as at the first or last link, stays as it is. A collapsed repo
-// details pane stays collapsed and a maximised one stays maximised, because it is still the pane
-// the keys act on.
+// pane at once, the commit pane for the Commits link, the changes pane for the Changes link, the
+// Branches pane for the Branches link or the tag pane, with the repo details pane still active. The
+// pane opens afresh, as Enter opens it, so the panes the link before had open to its right close.
+// The link whose pane is open already, as at the first or last link, stays as it is. A collapsed
+// repo details pane stays collapsed and a maximised one stays maximised, because it is still the
+// pane the keys act on.
 //
 export function moveLinkSelection(state: IRepoExplorerState, links: string[], step: number): IRepoExplorerState {
     console.assert(state.activePaneIndex === 0, `The links are the repo details pane's, so moving through them with pane ${state.activePaneIndex} active is a bug.`);
@@ -705,7 +841,7 @@ export function moveLinkSelection(state: IRepoExplorerState, links: string[], st
         return state;
     }
     console.assert(links.includes(selectedLink), `The link ${selectedLink} the selection moved to is not one of the repo details pane's links.`);
-    if (selectedLink === state.openLink) {
+    if (selectedLink === openedRepoLink(state)) {
         return {
             ...state,
             selectedLink,
@@ -715,6 +851,27 @@ export function moveLinkSelection(state: IRepoExplorerState, links: string[], st
         ...selectLink(selectedLink),
         maximisedPaneIndex: state.maximisedPaneIndex,
         collapsedPanes: state.collapsedPanes.filter(index => index === 0),
+    };
+}
+
+//
+// Moves the selected item of the list pane one step, as moveSelection does. It opens the item's own
+// pane at once, a branch its branch pane, with the list pane still active. The pane opens afresh,
+// so the panes the item before had open to its right close. The item whose pane is open already, as
+// at the first or last item, stays as it is.
+//
+export function moveListSelection(state: IRepoExplorerState, listItems: string[], step: number): IRepoExplorerState {
+    console.assert(isListPaneActive(state), `The items are the list pane's, so moving through them with pane ${state.activePaneIndex} active is a bug.`);
+    const selectedListItem = itemAfterMove(listItems, state.selectedListItem, step);
+    if (selectedListItem === undefined) {
+        return state;
+    }
+    if (selectedListItem === state.openLink) {
+        return state;
+    }
+    return {
+        ...selectListItem(state, selectedListItem),
+        activePaneIndex: state.activePaneIndex,
     };
 }
 
@@ -740,10 +897,13 @@ export function moveSelectionByPage(state: IRepoExplorerState, items: IRepoExplo
 // undefined when nothing is selected there.
 //
 function activeSelection(state: IRepoExplorerState): string | undefined {
+    if (isListPaneActive(state)) {
+        return state.selectedListItem;
+    }
     if (state.openLink === CHANGES_LINK) {
         return state.selectedChange;
     }
-    if (state.activePaneIndex === 2) {
+    if (state.activePaneIndex === linkPaneIndex(state) + 1) {
         return state.selectedPath;
     }
     return state.selectedHash;
@@ -771,16 +931,28 @@ export const COMMIT_LIST_SELECTORS: IPageListSelectors = {
 };
 
 //
+// The data-id of a list pane's scrolling area, which every list pane draws its rows in, so the keys
+// measure a page of it and its selected row scrolls inside it.
+//
+export const LIST_PANE_SCROLL_DATA_ID = "list-pane-scroll";
+
+//
 // Picks the selectors of the scrolling area and its rows that make up the list Up and Down move
-// through in the active pane, so measurePageRowCount can measure how many rows fit in it: the
-// commit list, the commit details pane's changed files, or the list in the changes pane that holds
-// the selected row, the Unstaged list before a row is selected. A list of files is measured by a
-// file's row, because a directory's row in the tree is shorter. For the repo details pane and the
-// file pane it returns undefined.
+// through in the active pane, so measurePageRowCount can measure how many rows fit in it: the list
+// pane's list, the commit list, the commit details pane's changed files, or the list in the changes
+// pane that holds the selected row, the Unstaged list before a row is selected. A list of files is
+// measured by a file's row, because a directory's row in the tree is shorter. For the repo details
+// pane and the file pane it returns undefined.
 //
 export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors | undefined {
     if (state.activePaneIndex === 0) {
         return undefined;
+    }
+    if (isListPaneActive(state)) {
+        return {
+            areaSelector: `[data-id="${LIST_PANE_SCROLL_DATA_ID}"]`,
+            rowSelector: "li",
+        };
     }
     if (state.openLink === CHANGES_LINK) {
         if (state.activePaneIndex === 1) {
@@ -795,10 +967,11 @@ export function pageListSelectors(state: IRepoExplorerState): IPageListSelectors
         }
         return undefined;
     }
-    if (state.activePaneIndex === 1) {
+    const paneIndex = linkPaneIndex(state);
+    if (state.activePaneIndex === paneIndex) {
         return COMMIT_LIST_SELECTORS;
     }
-    if (state.activePaneIndex === 2) {
+    if (state.activePaneIndex === paneIndex + 1) {
         return {
             areaSelector: `[data-id="commit-details-scroll"]`,
             rowSelector: `li[data-id^="changed-file-"]`,
@@ -847,11 +1020,12 @@ export function pageRowCount(areaHeightPx: number, rowHeightPx: number): number 
 
 //
 // Opens the selected item of the active pane, as Enter does: the selected link opens its pane, the
-// selected commit opens its details pane and the selected file, in a commit or in the changes
-// pane, opens its file pane, and the new pane becomes active. An item whose pane Up or Down has
-// opened already keeps its pane as it is, with what is selected in it, and only that pane becomes
-// active. Enter on a link of the collapsed repo details pane leaves it collapsed. With no item
-// selected, or in the file pane, the state stays as it is.
+// selected item of a list pane opens its own pane, the selected commit opens its details pane and
+// the selected file, in a commit or in the changes pane, opens its file pane, and the new pane
+// becomes active. An item whose pane Up or Down has opened already keeps its pane as it is, with
+// what is selected in it, and only that pane becomes active. Enter on a link of the collapsed repo
+// details pane leaves it collapsed. With no item selected, or in the file pane, the state stays as
+// it is.
 //
 export function openSelection(state: IRepoExplorerState): IRepoExplorerState {
     if (isSelectionOpen(state)) {
@@ -870,6 +1044,12 @@ export function openSelection(state: IRepoExplorerState): IRepoExplorerState {
             collapsedPanes: state.collapsedPanes.filter(index => index === 0),
         };
     }
+    if (isListPaneActive(state)) {
+        if (state.selectedListItem === undefined) {
+            return state;
+        }
+        return selectListItem(state, state.selectedListItem);
+    }
     if (state.openLink === CHANGES_LINK) {
         if (state.activePaneIndex === 1) {
             if (state.selectedChange === undefined) {
@@ -882,22 +1062,23 @@ export function openSelection(state: IRepoExplorerState): IRepoExplorerState {
         }
         return state;
     }
-    if (state.activePaneIndex === 1) {
+    const paneIndex = linkPaneIndex(state);
+    if (state.activePaneIndex === paneIndex) {
         if (state.selectedHash === undefined) {
             return state;
         }
         return {
             ...selectCommit(state, state.selectedHash),
-            activePaneIndex: 2,
+            activePaneIndex: paneIndex + 1,
         };
     }
-    if (state.activePaneIndex === 2) {
+    if (state.activePaneIndex === paneIndex + 1) {
         if (state.selectedPath === undefined) {
             return state;
         }
         return {
             ...selectFile(state, state.selectedPath),
-            activePaneIndex: 3,
+            activePaneIndex: paneIndex + 2,
         };
     }
     return state;
@@ -914,7 +1095,13 @@ export function isSelectionOpen(state: IRepoExplorerState): boolean {
         if (state.selectedLink === undefined) {
             return false;
         }
-        return state.selectedLink === state.openLink;
+        return state.selectedLink === openedRepoLink(state);
+    }
+    if (isListPaneActive(state)) {
+        if (state.selectedListItem === undefined) {
+            return false;
+        }
+        return state.selectedListItem === state.openLink;
     }
     if (state.openLink === CHANGES_LINK) {
         if (state.activePaneIndex === 1) {
@@ -925,13 +1112,14 @@ export function isSelectionOpen(state: IRepoExplorerState): boolean {
         }
         return false;
     }
-    if (state.activePaneIndex === 1) {
+    const paneIndex = linkPaneIndex(state);
+    if (state.activePaneIndex === paneIndex) {
         if (state.selectedHash === undefined) {
             return false;
         }
         return state.selectedHash === state.openHash;
     }
-    if (state.activePaneIndex === 2) {
+    if (state.activePaneIndex === paneIndex + 1) {
         if (state.selectedPath === undefined) {
             return false;
         }
@@ -945,31 +1133,35 @@ export function isSelectionOpen(state: IRepoExplorerState): boolean {
 // repo details pane open nothing changes.
 //
 export function closeRightmostPane(state: IRepoExplorerState): IRepoExplorerState {
-    const paneCount = openPaneCount(state);
-    if (state.openLink === CHANGES_LINK) {
-        if (paneCount === 3) {
-            return {
-                ...closeChangeFilePane(state),
-                activePaneIndex: 1,
-            };
+    if (state.openLink === undefined) {
+        if (state.openList === undefined) {
+            return state;
         }
+        return closeListPane(state);
     }
-    if (paneCount === 4) {
+    const paneIndex = linkPaneIndex(state);
+    if (state.openChange !== undefined) {
+        return {
+            ...closeChangeFilePane(state),
+            activePaneIndex: paneIndex,
+        };
+    }
+    if (state.openPath !== undefined) {
         return {
             ...closeFilePane(state),
-            activePaneIndex: 2,
+            activePaneIndex: paneIndex + 1,
         };
     }
-    if (paneCount === 3) {
+    if (state.openHash !== undefined) {
         return {
             ...closeCommitDetailsPane(state),
-            activePaneIndex: 1,
+            activePaneIndex: paneIndex,
         };
     }
-    if (paneCount === 2) {
-        return closeLinkPane(state);
-    }
-    return state;
+    return {
+        ...closeLinkPane(state),
+        activePaneIndex: paneIndex - 1,
+    };
 }
 
 //
@@ -1085,7 +1277,7 @@ export function closeMaximisedPane(state: IRepoExplorerState): IRepoExplorerStat
     // Each pass closes one pane. The limit is the most panes openPaneCount returns, so the loop
     // ends once every pane to the right of the maximised pane has closed.
     //
-    for (let pass = 0; pass < 4; pass++) {
+    for (let pass = 0; pass < 5; pass++) {
         if (openPaneCount(next) <= paneIndex) {
             break;
         }
@@ -1209,8 +1401,9 @@ export function isFileViewKey(press: IKeyPress): boolean {
 // Picks the text the copy key copies from the active pane: the full hash of the selected commit in
 // the commit pane, and the path from the root of the repo of the selected file in the commit
 // details pane or the changes pane, because those are what a user pastes into a terminal or a
-// message. It returns undefined for the repo details pane's links, the "Commit details" row, the
-// file pane and a pane with no item selected, so the copy key leaves the clipboard as it is.
+// message. It returns undefined for the repo details pane's links, the Branches pane's branches,
+// the "Commit details" row, the file pane and a pane with no item selected, so the copy key leaves
+// the clipboard as it is.
 //
 export function selectedItemText(state: IRepoExplorerState, changes: IWorkingChanges | undefined): string | undefined {
     if (state.openLink === COMMITS_LINK) {

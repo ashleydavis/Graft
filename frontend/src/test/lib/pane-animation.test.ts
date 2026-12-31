@@ -4,7 +4,7 @@
 //
 
 import { COMMIT_DETAILS_PANE_ID, COMMIT_INFO_PANE_ID, FILE_PANE_ID, openPaneIds } from "../../lib/pane-animation";
-import { branchLink, changeKey, CHANGES_LINK, COMMIT_DETAILS_PATH, COMMITS_LINK, initialRepoExplorerState, IRepoExplorerState, tagLink } from "../../lib/repo-explorer";
+import { branchLink, BRANCHES_LINK, changeKey, CHANGES_LINK, COMMIT_DETAILS_PATH, COMMITS_LINK, initialRepoExplorerState, IRepoExplorerState, tagLink } from "../../lib/repo-explorer";
 
 describe("openPaneIds", () => {
     test("names no pane while the repo details pane is alone", () => {
@@ -52,6 +52,20 @@ describe("openPaneIds", () => {
             ...explorer,
             openLink: branchLink("main"),
         }, false).commitPane).toBe(branchLink("main"));
+    });
+
+    test("names the Branches pane's column the same whichever branch is open, so its list stays drawn", () => {
+        const explorer: IRepoExplorerState = {
+            ...initialRepoExplorerState,
+            openList: BRANCHES_LINK,
+        };
+        expect(openPaneIds(explorer, false).listPane).toBe(BRANCHES_LINK);
+        const ids = openPaneIds({
+            ...explorer,
+            openLink: branchLink("main"),
+        }, false);
+        expect(ids.listPane).toBe(BRANCHES_LINK);
+        expect(ids.commitPane).toBe(branchLink("main"));
     });
 
     test("names the file pane's column apart while the \"Commit details\" pane is open in it, so it opens afresh in a file pane's place", () => {

@@ -5,11 +5,11 @@
 # trail is "Welcome" with no repo step, opens a test repo of its own with the welcome page's Open
 # repo button, then goes to the About, repo explorer and Help pages and checks the trail in the top
 # bar on each starts with the repo's name and ends with the page's. On the repo explorer page it
-# opens the commit pane, a commit and its file, then the branch pane of feature/x, a commit and its
-# file, then the branch pane of a branch with a long name, whose whole name the step shows, then
-# the tag pane of v1.0, then the changes pane and a changed file, and checks the trail
-# gains and loses a step for each pane as it opens and closes. Last it goes to the welcome page and
-# checks its trail is "Welcome" alone with the repo open. See test.md.
+# opens the commit pane, a commit and its file, then the Branches pane, the branch pane of
+# feature/x, a commit and its file, then the branch pane of a branch with a long name, whose whole
+# name the step shows, then the tag pane of v1.0, then the changes pane and a changed file, and
+# checks the trail gains and loses a step for each pane as it opens and closes. Last it goes to the
+# welcome page and checks its trail is "Welcome" alone with the repo open. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -23,7 +23,7 @@ repo="$ZIGGY_TEST_DIR/repo"
 head_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test repo's newest commit"
 
 #
-# A branch at the newest commit, so the repo details pane lists a branch whose pane the test opens.
+# A branch at the newest commit, so the Branches pane lists a branch whose pane the test opens.
 #
 git -C "$repo" branch feature/x || fail "could not make the branch feature/x in the test repo"
 
@@ -36,12 +36,15 @@ git -C "$repo" branch "$long_branch" || fail "could not make the branch $long_br
 
 #
 # Checks the step with the first data-id ends left of where the step with the second starts, so
-# the trail shows them in that order. Usage: check_step_order <first data-id> <second data-id>
+# the trail shows them in that order. bounds_of runs in a subshell, where its fail ends only the
+# subshell, so each result is checked here. Usage: check_step_order <first data-id> <second data-id>
 #
 check_step_order() {
-    local first_left first_right second_left second_right
-    read -r first_left first_right <<< "$(bounds_of "$1")"
-    read -r second_left second_right <<< "$(bounds_of "$2")"
+    local first_bounds second_bounds first_left first_right second_left second_right
+    first_bounds="$(bounds_of "$1")" || fail "could not read where the step $1 is"
+    second_bounds="$(bounds_of "$2")" || fail "could not read where the step $2 is"
+    read -r first_left first_right <<< "$first_bounds"
+    read -r second_left second_right <<< "$second_bounds"
     if [ "$first_right" -gt "$second_left" ]; then
         fail "the step $1 ($first_left to $first_right) is not before the step $2 ($second_left to $second_right)"
     fi
@@ -88,11 +91,23 @@ click file-pane-close
 wait_for_missing_element breadcrumb-pane-file 30
 wait_for_element breadcrumb-pane-commit 5
 
-click repo-details-branch-feature/x
+click repo-details-branches
+wait_for_text breadcrumb-pane-branches "Branches" 30
+wait_for_in_view breadcrumb-pane-branches 30
+wait_for_missing_element breadcrumb-pane-branch 5
+wait_for_element branches-pane-row-feature/x 30
+click branches-pane-row-feature/x
 wait_for_text breadcrumb-pane-branch "feature/x" 30
 wait_for_in_view breadcrumb-pane-branch 30
 wait_for_missing_element breadcrumb-pane-commits 30
 wait_for_missing_element breadcrumb-pane-commit 30
+
+# The order of the first steps is checked here, because the trail collapses them once a commit and
+# its file add their steps.
+check_step_order breadcrumb-repo breadcrumb-page
+check_step_order breadcrumb-page breadcrumb-pane-repo-details
+check_step_order breadcrumb-pane-repo-details breadcrumb-pane-branches
+check_step_order breadcrumb-pane-branches breadcrumb-pane-branch
 wait_for_element "commit-$head_hash" 30
 click "commit-$head_hash"
 wait_for_text breadcrumb-pane-commit "${head_hash:0:7}" 30
@@ -102,8 +117,7 @@ click changed-file-notes.txt
 wait_for_text breadcrumb-pane-file "notes.txt" 30
 wait_for_in_view breadcrumb-pane-file 30
 wait_for_text breadcrumb-pane-branch "feature/x" 5
-check_step_order breadcrumb-repo breadcrumb-page
-check_step_order breadcrumb-page breadcrumb-pane-branch
+
 check_step_order breadcrumb-pane-branch breadcrumb-pane-commit
 check_step_order breadcrumb-pane-commit breadcrumb-pane-file
 press_key Escape
@@ -114,12 +128,15 @@ wait_for_missing_element breadcrumb-pane-commit 30
 wait_for_element breadcrumb-pane-branch 5
 press_key Escape
 wait_for_missing_element breadcrumb-pane-branch 30
+wait_for_element breadcrumb-pane-branches 5
 
-click "repo-details-branch-$long_branch"
+click "branches-pane-row-$long_branch"
 wait_for_text breadcrumb-pane-branch "$long_branch" 30
 wait_for_in_view breadcrumb-pane-branch 30
 press_key Escape
 wait_for_missing_element breadcrumb-pane-branch 30
+press_key Escape
+wait_for_missing_element breadcrumb-pane-branches 30
 
 click repo-details-tag-v1.0
 wait_for_text breadcrumb-pane-tag "v1.0" 30

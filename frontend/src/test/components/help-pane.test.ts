@@ -45,7 +45,7 @@ describe("HelpPane", () => {
         const keyRows = elementWithDataId(container, "help-pane-keys")?.children;
         expect(keyRows).toHaveLength(PANE_HELP["commit-pane"].keys.length);
         expect(elementWithDataId(container, "help-pane-key-0-text")?.textContent).toBe(PANE_HELP["commit-pane"].keys[0].text);
-        expect(elementWithDataId(container, "help-pane-key-1-text")?.textContent).toBe("Makes the repo details pane active.");
+        expect(elementWithDataId(container, "help-pane-key-1-text")?.textContent).toBe("Makes the pane to the left active: the Branches pane for a branch's commits and otherwise the repo details pane.");
         const clicks = elementWithDataId(container, "help-pane-clicks")?.querySelectorAll("li");
         expect(Array.from(clicks ?? []).map(click => click.textContent)).toEqual(PANE_HELP["commit-pane"].clicks);
         expect(elementWithDataId(container, "help-pane-click-0")?.textContent).toBe("Click a commit to open its details.");

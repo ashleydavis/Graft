@@ -31,6 +31,11 @@ export const COMMIT_INFO_PANE_ID = "commit-info";
 // the name appears, goes at once when the name goes and opens afresh when the name changes.
 //
 export interface IOpenPaneIds {
+    // The open list pane's link while a list pane is open, as in "branches" for the Branches pane.
+    // It stays the same when another of its items opens, so the list stays drawn and scrolled where
+    // it was.
+    listPane: string | undefined;
+
     // The commit pane's name while the Commits link is open, or the open branch's row name while
     // a branch is open, so another branch's pane opens afresh.
     commitPane: string | undefined;
@@ -64,6 +69,7 @@ export interface IOpenPaneIds {
 //
 export function openPaneIds(explorer: IRepoExplorerState, hasOpenChange: boolean): IOpenPaneIds {
     const ids: IOpenPaneIds = {
+        listPane: explorer.openList,
         commitPane: undefined,
         commitDetailsPane: undefined,
         filePane: undefined,

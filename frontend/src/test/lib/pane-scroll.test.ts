@@ -164,6 +164,13 @@ describe("panesShown", () => {
         })).toBe("last-then-active");
     });
 
+    test("shows the whole last pane when the Branches pane opens in place of the panes before it", () => {
+        expect(panesShown(filePaneOpen, {
+            ...initialRepoExplorerState,
+            openList: "branches",
+        })).toBe("last-then-active");
+    });
+
     test("shows the whole active pane and as much of the last pane as fits when panes only close", () => {
         expect(panesShown(filePaneOpen, {
             ...filePaneOpen,

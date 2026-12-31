@@ -104,8 +104,9 @@ const CLICK_TO_ACTIVATE = "Click anywhere in the pane to make it the active pane
 
 //
 // The help for each pane of the repo explorer: what it shows and the keys and clicks that do
-// something in it, as docs/spec/repo-explorer/keys/detail.md, columns/detail.md, changes/detail.md
-// and repo-details/detail.md describe. Each pane lists only the keys that do something in it.
+// something in it, as docs/spec/repo-explorer/keys/detail.md, columns/detail.md, changes/detail.md,
+// repo-details/detail.md and branches/detail.md describe. Each pane lists only the keys that do
+// something in it.
 //
 export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
     "directory-browser-pane": {
@@ -155,11 +156,11 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
     },
     "repo-details-pane": {
         name: "Repo details pane",
-        description: "The open repo's name and path, with the Commits link to its commits and the Commit link to the changes in its working tree.",
+        description: "The open repo's name and path, with the Commits link to its commits, the Changes link to the changes in its working tree, the Branches link to its local branches and a row for each tag.",
         keys: [
             {
                 keys: ["Up", "Down"],
-                text: "Selects the link, branch or tag above or below and opens its pane to the right, with this pane still active.",
+                text: "Selects the link or tag above or below and opens its pane to the right, with this pane still active.",
             },
             {
                 keys: ["Left"],
@@ -180,13 +181,50 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
         ],
         clicks: [
             "Click Commits to list the repo's commits in the commit pane.",
-            "Click Commit to open the changes pane.",
+            "Click Changes to open the changes pane.",
+            "Click Branches to list the repo's branches in the Branches pane.",
+            CLICK_TO_ACTIVATE,
+        ],
+    },
+    "branches-pane": {
+        name: "Branches pane",
+        description: "The repo's local branches in the order of their names. The checked-out branch has a HEAD badge.",
+        keys: [
+            {
+                keys: ["Up", "Down"],
+                text: "Selects the branch above or below and shows its commits to the right, with this pane still active.",
+            },
+            {
+                keys: ["Page Up", "Page Down"],
+                text: "Selects the branch a page above or below and shows its commits, with this pane still active.",
+            },
+            {
+                keys: ["Home", "End"],
+                text: "Selects the first or last branch and shows its commits, with this pane still active.",
+            },
+            {
+                keys: ["Left"],
+                text: "Makes the repo details pane active.",
+            },
+            {
+                keys: ["Right"],
+                text: "Makes the commit pane active, when it is open.",
+            },
+            {
+                keys: ["Enter"],
+                text: "Opens the selected branch's commits and makes the commit pane active.",
+            },
+            ESCAPE_HELP,
+        ],
+        clicks: [
+            "Click a branch to open its commits and make the commit pane active.",
+            "Click the close button to close this pane and the panes to its right.",
             CLICK_TO_ACTIVATE,
         ],
     },
     "commit-pane": {
         name: "Commit pane",
-        description: "The repo's commits, newest first, with each commit's title, refs, author, date and short hash. More commits are read as the list scrolls.",
+        description: "The repo's commits, or the open branch's, newest first, with each commit's title, refs, author, date and short hash. More commits are read as the list scrolls.",
         keys: [
             {
                 keys: ["Up", "Down"],
@@ -194,7 +232,7 @@ export const PANE_HELP: Record<ExplorerPane, IViewHelp> = {
             },
             {
                 keys: ["Left"],
-                text: "Makes the repo details pane active.",
+                text: "Makes the pane to the left active: the Branches pane for a branch's commits and otherwise the repo details pane.",
             },
             {
                 keys: ["Right"],

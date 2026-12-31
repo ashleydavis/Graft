@@ -160,6 +160,40 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         },
         ...PANE_SIZE_KEYS,
     ],
+    "branches-pane": [
+        {
+            eventKey: "ArrowUp",
+            keys: "Up",
+            label: "Open the branch above",
+        },
+        {
+            eventKey: "ArrowDown",
+            keys: "Down",
+            label: "Open the branch below",
+        },
+        ...listJumpKeys("Open the branch a page above", "Open the branch a page below", "Open the first branch", "Open the last branch"),
+        {
+            eventKey: "ArrowLeft",
+            keys: "Left",
+            label: "Make the repo details pane active",
+        },
+        {
+            eventKey: "ArrowRight",
+            keys: "Right",
+            label: "Make the commit pane active",
+        },
+        {
+            eventKey: "Enter",
+            keys: "Enter",
+            label: "Open the selected branch's commits",
+        },
+        {
+            eventKey: "Escape",
+            keys: "Escape",
+            label: "Close the rightmost pane",
+        },
+        ...PANE_SIZE_KEYS,
+    ],
     "commit-pane": [
         {
             eventKey: "ArrowUp",
@@ -175,7 +209,7 @@ export const PANE_KEYS: Partial<Record<PaneOrPage, IPaneKey[]>> = {
         {
             eventKey: "ArrowLeft",
             keys: "Left",
-            label: "Make the repo details pane active",
+            label: "Make the pane to the left active",
         },
         {
             eventKey: "ArrowRight",

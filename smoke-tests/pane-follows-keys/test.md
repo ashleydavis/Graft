@@ -11,7 +11,8 @@ It presses the keys as a user does, through the native app, and checks:
 - With the commit details pane active, Down opens the selected file's diff, Up the "Commit details" pane and Down the diff again.
 - Back in the repo details pane, Down opens the changes pane and closes the commit pane and the panes to its right.
 - With the changes pane active, Down opens the first unstaged file's diff and Down again the next one's.
-- Back in the repo details pane, Down opens the `main` branch's branch pane in place of the changes pane, Down again the tag pane for `v1.0` and Up the branch pane again.
+- Back in the repo details pane, Down opens the Branches pane alone in place of the changes pane, Down again the tag pane for `v1.0` and Up the Branches pane again.
+- With the Branches pane active, Down opens the `main` branch's branch pane.
 - With the branch pane active, Down opens the newest commit's details.
 
 Each check after a move is made by the next move: had the pane that opened become active, the next Up or Down would have moved through it instead.

@@ -7,17 +7,18 @@
 // there opens the file pane to its right, or its "Commit details" row the "Commit details" pane in
 // the file pane's place, like the column view of a file browser. Its Changes link opens the changes
 // pane in place of the commit pane, with the working tree's unstaged and staged files, and clicking
-// a file there opens its file pane. Clicking one of the repo's branches, listed in the repo details
-// pane, opens the branch pane in place of the commit pane: the same pane, with the same options,
-// showing only that branch's commits.
-// Clicking a tag under its Tags heading opens the tag pane in place of the other panes. The arrow
-// keys, Page Up, Page Down, Enter and Escape move through the panes as in the column view of macOS
-// Finder. Clicking anywhere in a pane makes it the active pane, and the page scrolls sideways to
-// bring the active pane into view. Each pane's maximise button, or M, makes the pane fill the page
-// with the other panes hidden, and restores them. Each pane's collapse button, or C, folds it into
-// a narrow strip with its title down it.
+// a file there opens its file pane. Its Branches link opens the Branches pane, which lists the
+// repo's branches. Clicking a branch there opens the branch pane to the right of the Branches
+// pane: the same pane as the commit pane, with the same options, showing only that branch's
+// commits. Clicking a tag under its Tags heading opens the tag pane in place of the other panes.
+// The arrow keys, Page Up, Page Down, Enter and Escape move through the panes as in the column view
+// of macOS Finder. Clicking anywhere in a pane makes it the active pane, and the page scrolls
+// sideways to bring the active pane into view. Each pane's maximise button, or M, makes the pane
+// fill the page with the other panes hidden, and restores them. Each pane's collapse button, or C,
+// folds it into a narrow strip with its title down it.
 //
 
+import { faCodeBranch } from "@fortawesome/free-solid-svg-icons";
 import { JSX, MouseEvent, RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useActivePane } from "../../components/active-pane";
 import { copyText } from "../../lib/clipboard";
@@ -41,7 +42,7 @@ import { PANE_LIMITS } from "../../lib/pane-widths";
 import { recordPerfMark } from "../../lib/perf-marks";
 import { browserKeyAction, explorerKeyAction } from "../../lib/browser-pane";
 import { openNewWindowOnRepo } from "../../lib/new-window";
-import { activePaneHasFileList, activatePane, branchLink, changeKey, changeKeysOf, closeChangeFilePane, closeCommitDetailsPane, closeFilePane, closeLinkPane, COMMIT_DETAILS_PATH, CHANGES_LINK, COMMITS_LINK, explorerStateAfterKey, findChange, followMovedChange, hasKeyModifier, hasSelectedText, initialRepoExplorerState, IRepoExplorerState, isCopyKey, isExplorerKey, isExplorerKeyTarget, isFileViewKey, isPaneCollapsed, isResizeHandleKey, keepListedChanges, keepMaximisedPaneShown, linkBranch, measurePageRowCount, selectChange, selectedItemText, selectFirstFile, selectCommit, selectFile, selectLink, tagLink, tagNameOfLink, targetPaneIndex, toggleCollapsedPane, toggleMaximise } from "../../lib/repo-explorer";
+import { activePaneHasFileList, activatePane, branchLink, BRANCHES_LINK, changeKey, changeKeysOf, clickLink, closeChangeFilePane, closeCommitDetailsPane, closeFilePane, closeLinkPane, closeListPane, COMMIT_DETAILS_PATH, CHANGES_LINK, COMMITS_LINK, explorerStateAfterKey, findChange, followMovedChange, hasKeyModifier, hasSelectedText, initialRepoExplorerState, IRepoExplorerState, isCopyKey, isExplorerKey, isExplorerKeyTarget, isFileViewKey, isPaneCollapsed, isResizeHandleKey, keepListedChanges, keepMaximisedPaneShown, linkBranch, linkPaneIndex, measurePageRowCount, openedRepoLink, openPaneCount, selectChange, selectedItemText, selectFirstFile, selectCommit, selectFile, selectLink, selectListItem, tagLink, tagNameOfLink, targetPaneIndex, toggleCollapsedPane, toggleMaximise } from "../../lib/repo-explorer";
 import { isSearchApplied, isSearchKey, matchingFiles, selectionInMatches } from "../../lib/search";
 import { toggleFileStaged } from "../../lib/stage-file";
 import { readTags } from "../../lib/tags";
@@ -58,6 +59,7 @@ import { DirectoryBrowserPane } from "./components/directory-browser-pane";
 import { useDirectoryBrowser } from "./components/directory-browser-state";
 import { useFileListView } from "./components/file-list-view-state";
 import { FilePane } from "./components/file-pane";
+import { IListPaneItem, ListPane } from "./components/list-pane";
 import { usePaneWidth } from "./components/pane-width-state";
 import { RepoDetailsPane } from "./components/repo-details-pane";
 import { ResizeHandle } from "./components/resize-handle";
@@ -230,6 +232,23 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 }
 
 //
+// Makes the Branches pane's item for the branch: its row's name in the explorer's state, the
+// branch's name and, for the checked-out branch, the "HEAD" badge.
+//
+export function branchListItem(branch: IBranch): IListPaneItem {
+    console.assert(branch.name !== "", "A branch with no name was read for the Branches pane.");
+    let badge: string | undefined = undefined;
+    if (branch.isCheckedOut) {
+        badge = "HEAD";
+    }
+    return {
+        link: branchLink(branch.name),
+        name: branch.name,
+        badge,
+    };
+}
+
+//
 // Shows the repo details pane, then the panes the user opens from it, starting at the top of the
 // page because the breadcrumb trail already names the page. It reads the first page of the repo's
 // commits, newest first, when the Commits link opens the commit pane, and reads them afresh each
@@ -285,19 +304,20 @@ export function startingExplorerState(showsCommitsAtStart: boolean): IRepoExplor
 // the page closes, so the command palette lists the active pane's commands first. Each pane with a
 // pane open to its right has a resize handle in the gap between them, which sets the pane's width
 // and saves it in Graft's state file, and the page leaves Left and Right to a focused handle. A
-// pane that is collapsed or maximised has no handle. It reads the repo's local branches for the
-// repo details pane when it opens. A branch opens the branch pane, which is the same commit pane
-// titled "Commits" and the branch's name, with its options showing only that branch: every page is
-// read from the visible branches, and it reads afresh each time another branch opens. It reads the
-// repo's tag names once, when it opens, for the repo details pane's Tags list, and the tag pane
-// reads the open tag's details. The commit pane, the commit details pane and the changes pane each
-// have a search mode, which the pane's search button or Ctrl+F (Cmd+F on macOS) while the pane is
-// active starts. Once a search is applied the pane lists only its matching rows, and Up, Down, Page
-// Up, Page Down, Home, End and Enter move through and open those rows only: a selected row the
-// search hides is unselected. While a commit search is applied no further page of commits is read,
-// so the search covers the commits read so far. Ending a search gives the keys back to the page
-// with the same pane active. Opening another link's pane ends the commit and changes searches, and
-// closing the commit details pane ends the file search.
+// pane that is collapsed or maximised has no handle. It reads the repo's local branches when it
+// opens, for the count in the repo details pane and for the Branches pane. A branch opens the
+// branch pane, which is the same commit pane titled "Commits" and the branch's name, with its
+// options showing only that branch: every page is read from the visible branches, and it reads
+// afresh each time another branch opens. It reads the repo's tag names once, when it opens, for the
+// repo details pane's Tags list, and the tag pane reads the open tag's details. The commit pane,
+// the commit details pane and the changes pane each have a search mode, which the pane's search
+// button or Ctrl+F (Cmd+F on macOS) while the pane is active starts. Once a search is applied the
+// pane lists only its matching rows, and Up, Down, Page Up, Page Down, Home, End and Enter move
+// through and open those rows only: a selected row the search hides is unselected. While a commit
+// search is applied no further page of commits is read, so the search covers the commits read so
+// far. Ending a search gives the keys back to the page with the same pane active. Opening another
+// link's pane ends the commit and changes searches, and closing the commit details pane ends the
+// file search.
 //
 export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowserActive, onBrowserActive, onMaximisedChange, onCloseRepo, syncCount }: IRepoExplorerProps): JSX.Element {
     const [commitPages, setCommitPages] = useState<ICommitPages>(noCommitPages);
@@ -344,10 +364,19 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     const shownRefNames = branchVisibility.shownRefNames;
     const isChangesOpen = explorer.openLink === CHANGES_LINK;
     const openTagName = tagNameOfLink(explorer.openLink);
+    const isBranchesOpen = explorer.openList === BRANCHES_LINK;
+
+    //
+    // The position of the open link's own pane, the commit pane, the changes pane or the tag pane,
+    // which the positions of the panes opened from it count on from.
+    //
+    const linkIndex = linkPaneIndex(explorer);
+    const branchItems = branches?.map(branchListItem);
     const { setPaneSteps } = usePaneTrail();
     const { setActivePane } = useActivePane();
     const { showError } = useToasts();
     const repoDetailsWidth = usePaneWidth("repoDetails");
+    const branchesWidth = usePaneWidth("branches");
     const commitsWidth = usePaneWidth("commits");
     const commitDetailsWidth = usePaneWidth("commitDetails");
     const changesWidth = usePaneWidth("changes");
@@ -438,8 +467,8 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     }
 
     //
-    // Reads the repo's local branches and shows them in the repo details pane, or shows why they
-    // could not be read.
+    // Reads the repo's local branches and shows them in the Branches pane and their number in the
+    // repo details pane, or shows in the Branches pane why they could not be read.
     //
     function readBranchList(): void {
         readBranches({
@@ -714,8 +743,13 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     }, [explorer.maximisedPaneIndex]);
 
     useLayoutEffect(() => {
+        let listItems: string[] = [];
+        if (isBranchesOpen) {
+            listItems = (branchItems ?? []).map(item => item.link);
+        }
         const items = {
-            links: [COMMITS_LINK, CHANGES_LINK, ...(branches ?? []).map(branch => branchLink(branch.name)), ...(tagNames ?? []).map(tagLink)],
+            links: [COMMITS_LINK, CHANGES_LINK, BRANCHES_LINK, ...(tagNames ?? []).map(tagLink)],
+            listItems,
             commitHashes: shownCommits.map(commit => commit.hash),
             filePaths,
             changeKeys: changeKeysOf(shownChanges, fileList.view),
@@ -863,7 +897,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
     useEffect(() => {
         setPaneSteps(explorerPaneSteps(explorer, changedFilePath));
         return () => setPaneSteps([]);
-    }, [explorer.openLink, explorer.openHash, explorer.openPath, changedFilePath]);
+    }, [explorer.openList, explorer.openLink, explorer.openHash, explorer.openPath, changedFilePath]);
 
     useEffect(() => {
         if (isBrowserActive) {
@@ -873,7 +907,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             setActivePane(repoExplorerActivePane(explorer));
         }
         return () => setActivePane(undefined);
-    }, [explorer.activePaneIndex, explorer.openLink, isBrowserActive]);
+    }, [explorer.activePaneIndex, explorer.openList, explorer.openLink, isBrowserActive]);
 
     useEffect(() => {
         onMaximisedChange(explorer.maximisedPaneIndex !== undefined);
@@ -905,17 +939,45 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
             scroller: pageRef.current?.parentElement,
             columns: columnsRef.current,
         }, explorer.activePaneIndex, panesShown(previous, explorer));
-    }, [paneIds.commitPane, paneIds.commitDetailsPane, paneIds.filePane, paneIds.changesPane, paneIds.workingFilePane !== undefined, paneIds.tagPane, explorer.activePaneIndex]);
+    }, [paneIds.listPane, paneIds.commitPane, paneIds.commitDetailsPane, paneIds.filePane, paneIds.changesPane, paneIds.workingFilePane !== undefined, paneIds.tagPane, explorer.activePaneIndex]);
 
     return (
         <div ref={columnsRef} data-id="repo-explorer-columns" onClickCapture={onColumnsClickCapture} className="flex min-h-0 flex-1 items-stretch gap-3 *:scroll-mx-6">
             <div className={`relative ${openColumnClass(isPaneHidden(0), explorer.maximisedPaneIndex === 0, false)}`}>
-                <RepoDetailsPane repoPath={repoPath} branches={branches} branchesError={branchesError} selectedLink={explorer.selectedLink} openLink={explorer.openLink} isActive={!isBrowserActive && explorer.activePaneIndex === 0} isMaximised={explorer.maximisedPaneIndex === 0} onToggleMaximise={() => onToggleMaximise(0)} isHidden={isPaneHidden(0)} isCollapsed={isPaneCollapsed(explorer, 0)} onToggleCollapse={() => onToggleCollapse(0)} tagNames={tagNames} tagsError={tagsError} onSelectLink={link => setExplorer(() => selectLink(link))} width={paneWidthOf(0, repoDetailsWidth.width)} onClose={onCloseRepo} />
-                {explorer.openLink !== undefined && hasResizeHandle(0) && (
+                <RepoDetailsPane repoPath={repoPath} branchCount={branches?.length} selectedLink={explorer.selectedLink} openLink={openedRepoLink(explorer)} isActive={!isBrowserActive && explorer.activePaneIndex === 0} isMaximised={explorer.maximisedPaneIndex === 0} onToggleMaximise={() => onToggleMaximise(0)} isHidden={isPaneHidden(0)} isCollapsed={isPaneCollapsed(explorer, 0)} onToggleCollapse={() => onToggleCollapse(0)} tagNames={tagNames} tagsError={tagsError} onSelectLink={link => setExplorer(() => clickLink(link))} width={paneWidthOf(0, repoDetailsWidth.width)} onClose={onCloseRepo} />
+                {openPaneCount(explorer) > 1 && hasResizeHandle(0) && (
                     <ResizeHandle label="repo details pane" dataId="repo-details-pane-resize-handle" limits={PANE_LIMITS.repoDetails} onWidth={repoDetailsWidth.changeWidth} onReset={repoDetailsWidth.resetWidth} />
                 )}
             </div>
-            <AnimatedPane openId={paneIds.commitPane} isHidden={isPaneHidden(1)} isMaximised={explorer.maximisedPaneIndex === 1} isGrowing={false}>
+            <AnimatedPane openId={paneIds.listPane} isHidden={isPaneHidden(1)} isMaximised={explorer.maximisedPaneIndex === 1} isGrowing={false}>
+                {isBranchesOpen && (
+                    <>
+                        <ListPane
+                            title="Branches"
+                            paneDataId="branches-pane"
+                            icon={faCodeBranch}
+                            items={branchItems}
+                            error={branchesError}
+                            loadingText="Loading the branches."
+                            emptyText="There are no branches."
+                            selectedItem={explorer.selectedListItem}
+                            openItem={explorer.openLink}
+                            isActive={!isBrowserActive && explorer.activePaneIndex === 1}
+                            isMaximised={explorer.maximisedPaneIndex === 1}
+                            onToggleMaximise={() => onToggleMaximise(1)}
+                            isCollapsed={isPaneCollapsed(explorer, 1)}
+                            onToggleCollapse={() => onToggleCollapse(1)}
+                            onSelectItem={item => setExplorer(state => selectListItem(state, item))}
+                            onClose={() => setExplorer(closeListPane)}
+                            width={paneWidthOf(1, branchesWidth.width)}
+                        />
+                        {explorer.openLink !== undefined && hasResizeHandle(1) && (
+                            <ResizeHandle label="Branches pane" dataId="branches-pane-resize-handle" limits={PANE_LIMITS.branches} onWidth={branchesWidth.changeWidth} onReset={branchesWidth.resetWidth} />
+                        )}
+                    </>
+                )}
+            </AnimatedPane>
+            <AnimatedPane openId={paneIds.commitPane} isHidden={isPaneHidden(linkIndex)} isMaximised={explorer.maximisedPaneIndex === linkIndex} isGrowing={false}>
                 {isCommitsOpen && (
                     <>
                         <CommitPane
@@ -928,16 +990,16 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             hasReadLastPage={commitPages.hasReadLastPage}
                             selectedHash={explorer.selectedHash}
                             openHash={explorer.openHash}
-                            isActive={!isBrowserActive && explorer.activePaneIndex === 1}
-                            isMaximised={explorer.maximisedPaneIndex === 1}
-                            onToggleMaximise={() => onToggleMaximise(1)}
-                            isCollapsed={isPaneCollapsed(explorer, 1)}
-                            onToggleCollapse={() => onToggleCollapse(1)}
+                            isActive={!isBrowserActive && explorer.activePaneIndex === linkIndex}
+                            isMaximised={explorer.maximisedPaneIndex === linkIndex}
+                            onToggleMaximise={() => onToggleMaximise(linkIndex)}
+                            isCollapsed={isPaneCollapsed(explorer, linkIndex)}
+                            onToggleCollapse={() => onToggleCollapse(linkIndex)}
                             dateFormat={dateFormat}
                             onSelectCommit={hash => setExplorer(state => selectCommit(state, hash))}
                             onNearEnd={readNextPage}
                             onClose={() => setExplorer(closeLinkPane)}
-                            width={paneWidthOf(1, commitsWidth.width)}
+                            width={paneWidthOf(linkIndex, commitsWidth.width)}
                             branchRefNames={branchRefNames}
                             branchRefsError={branchRefsError}
                             branchVisibility={branchVisibility}
@@ -948,13 +1010,13 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             onResizeColumn={savedCommitColumns.changeWidth}
                             onResetColumns={savedCommitColumns.resetColumns}
                         />
-                        {explorer.openHash !== undefined && hasResizeHandle(1) && (
+                        {explorer.openHash !== undefined && hasResizeHandle(linkIndex) && (
                             <ResizeHandle label="commit pane" dataId="commit-pane-resize-handle" limits={PANE_LIMITS.commits} onWidth={commitsWidth.changeWidth} onReset={commitsWidth.resetWidth} />
                         )}
                     </>
                 )}
             </AnimatedPane>
-            <AnimatedPane openId={paneIds.commitDetailsPane} isHidden={isPaneHidden(2)} isMaximised={explorer.maximisedPaneIndex === 2} isGrowing={false}>
+            <AnimatedPane openId={paneIds.commitDetailsPane} isHidden={isPaneHidden(linkIndex + 1)} isMaximised={explorer.maximisedPaneIndex === linkIndex + 1} isGrowing={false}>
                 {explorer.openHash !== undefined && (
                     <>
                         <CommitDetailsPane
@@ -962,11 +1024,11 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             hash={explorer.openHash}
                             selectedPath={explorer.selectedPath}
                             openPath={explorer.openPath}
-                            isActive={!isBrowserActive && explorer.activePaneIndex === 2}
-                            isMaximised={explorer.maximisedPaneIndex === 2}
-                            onToggleMaximise={() => onToggleMaximise(2)}
-                            isCollapsed={isPaneCollapsed(explorer, 2)}
-                            onToggleCollapse={() => onToggleCollapse(2)}
+                            isActive={!isBrowserActive && explorer.activePaneIndex === linkIndex + 1}
+                            isMaximised={explorer.maximisedPaneIndex === linkIndex + 1}
+                            onToggleMaximise={() => onToggleMaximise(linkIndex + 1)}
+                            isCollapsed={isPaneCollapsed(explorer, linkIndex + 1)}
+                            onToggleCollapse={() => onToggleCollapse(linkIndex + 1)}
                             onSelectFile={path => setExplorer(state => selectFile(state, path))}
                             onReadCommit={details => {
                                 setOpenCommit(details.commit);
@@ -974,26 +1036,26 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                                 setExplorer(state => selectFirstFile(state, filesInViewOrder(matchingFiles(details.changedFiles, fileSearch.query), fileList.view).map(file => file.path)));
                             }}
                             onClose={() => setExplorer(closeCommitDetailsPane)}
-                            width={paneWidthOf(2, commitDetailsWidth.width)}
+                            width={paneWidthOf(linkIndex + 1, commitDetailsWidth.width)}
                             search={fileSearch}
                             view={fileList.view}
                             onChangeView={fileList.setView}
                         />
-                        {explorer.openPath !== undefined && hasResizeHandle(2) && (
+                        {explorer.openPath !== undefined && hasResizeHandle(linkIndex + 1) && (
                             <ResizeHandle label="commit details pane" dataId="commit-details-pane-resize-handle" limits={PANE_LIMITS.commitDetails} onWidth={commitDetailsWidth.changeWidth} onReset={commitDetailsWidth.resetWidth} />
                         )}
                     </>
                 )}
             </AnimatedPane>
-            <AnimatedPane openId={paneIds.filePane} isHidden={isPaneHidden(3)} isMaximised={explorer.maximisedPaneIndex === 3} isGrowing={true}>
+            <AnimatedPane openId={paneIds.filePane} isHidden={isPaneHidden(linkIndex + 2)} isMaximised={explorer.maximisedPaneIndex === linkIndex + 2} isGrowing={true}>
                 {explorer.openPath === COMMIT_DETAILS_PATH && openCommit && (
-                    <CommitInfoPane commit={openCommit} isActive={!isBrowserActive && explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} dateFormat={dateFormat} onClose={() => setExplorer(closeFilePane)} />
+                    <CommitInfoPane commit={openCommit} isActive={!isBrowserActive && explorer.activePaneIndex === linkIndex + 2} isMaximised={explorer.maximisedPaneIndex === linkIndex + 2} onToggleMaximise={() => onToggleMaximise(linkIndex + 2)} isCollapsed={isPaneCollapsed(explorer, linkIndex + 2)} onToggleCollapse={() => onToggleCollapse(linkIndex + 2)} dateFormat={dateFormat} onClose={() => setExplorer(closeFilePane)} />
                 )}
                 {explorer.openHash !== undefined && openChangedFile !== undefined && (
-                    <FilePane repoPath={repoPath} hash={explorer.openHash} file={openChangedFile} isActive={!isBrowserActive && explorer.activePaneIndex === 3} isMaximised={explorer.maximisedPaneIndex === 3} onToggleMaximise={() => onToggleMaximise(3)} isCollapsed={isPaneCollapsed(explorer, 3)} onToggleCollapse={() => onToggleCollapse(3)} onClose={() => setExplorer(closeFilePane)} />
+                    <FilePane repoPath={repoPath} hash={explorer.openHash} file={openChangedFile} isActive={!isBrowserActive && explorer.activePaneIndex === linkIndex + 2} isMaximised={explorer.maximisedPaneIndex === linkIndex + 2} onToggleMaximise={() => onToggleMaximise(linkIndex + 2)} isCollapsed={isPaneCollapsed(explorer, linkIndex + 2)} onToggleCollapse={() => onToggleCollapse(linkIndex + 2)} onClose={() => setExplorer(closeFilePane)} />
                 )}
             </AnimatedPane>
-            <AnimatedPane openId={paneIds.changesPane} isHidden={isPaneHidden(1)} isMaximised={explorer.maximisedPaneIndex === 1} isGrowing={false}>
+            <AnimatedPane openId={paneIds.changesPane} isHidden={isPaneHidden(linkIndex)} isMaximised={explorer.maximisedPaneIndex === linkIndex} isGrowing={false}>
                 {isChangesOpen && (
                     <>
                         <ChangesPane
@@ -1002,11 +1064,11 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             error={changesError}
                             selectedKey={explorer.selectedChange}
                             openKey={explorer.openChange}
-                            isActive={!isBrowserActive && explorer.activePaneIndex === 1}
-                            isMaximised={explorer.maximisedPaneIndex === 1}
-                            onToggleMaximise={() => onToggleMaximise(1)}
-                            isCollapsed={isPaneCollapsed(explorer, 1)}
-                            onToggleCollapse={() => onToggleCollapse(1)}
+                            isActive={!isBrowserActive && explorer.activePaneIndex === linkIndex}
+                            isMaximised={explorer.maximisedPaneIndex === linkIndex}
+                            onToggleMaximise={() => onToggleMaximise(linkIndex)}
+                            isCollapsed={isPaneCollapsed(explorer, linkIndex)}
+                            onToggleCollapse={() => onToggleCollapse(linkIndex)}
                             onSelectChange={key => setExplorer(state => selectChange(state, key))}
                             onToggleStaged={onToggleStaged}
                             commitSummary={commitSummary}
@@ -1017,7 +1079,7 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             onCommit={onCommit}
                             onClose={() => setExplorer(closeLinkPane)}
                             onCancelCommit={cancelCommit}
-                            width={paneWidthOf(1, changesWidth.width)}
+                            width={paneWidthOf(linkIndex, changesWidth.width)}
                             search={changesSearch}
                             view={fileList.view}
                             onChangeView={fileList.setView}
@@ -1026,20 +1088,20 @@ export function RepoExplorer({ repoPath, showsCommitsAtStart, pageRef, isBrowser
                             onResizeColumn={savedChangesColumns.changeWidth}
                             onResetColumns={savedChangesColumns.resetColumns}
                         />
-                        {openChange !== undefined && hasResizeHandle(1) && (
+                        {openChange !== undefined && hasResizeHandle(linkIndex) && (
                             <ResizeHandle label="changes pane" dataId="changes-pane-resize-handle" limits={PANE_LIMITS.changes} onWidth={changesWidth.changeWidth} onReset={changesWidth.resetWidth} />
                         )}
                     </>
                 )}
             </AnimatedPane>
-            <AnimatedPane openId={paneIds.workingFilePane && FILE_PANE_ID} isHidden={isPaneHidden(2)} isMaximised={explorer.maximisedPaneIndex === 2} isGrowing={true}>
+            <AnimatedPane openId={paneIds.workingFilePane && FILE_PANE_ID} isHidden={isPaneHidden(linkIndex + 1)} isMaximised={explorer.maximisedPaneIndex === linkIndex + 1} isGrowing={true}>
                 {isChangesOpen && openChange && (
-                    <WorkingFilePane repoPath={repoPath} file={openChange.file} isStaged={openChange.isStaged} isActive={!isBrowserActive && explorer.activePaneIndex === 2} isMaximised={explorer.maximisedPaneIndex === 2} onToggleMaximise={() => onToggleMaximise(2)} isCollapsed={isPaneCollapsed(explorer, 2)} onToggleCollapse={() => onToggleCollapse(2)} onClose={() => setExplorer(closeChangeFilePane)} />
+                    <WorkingFilePane repoPath={repoPath} file={openChange.file} isStaged={openChange.isStaged} isActive={!isBrowserActive && explorer.activePaneIndex === linkIndex + 1} isMaximised={explorer.maximisedPaneIndex === linkIndex + 1} onToggleMaximise={() => onToggleMaximise(linkIndex + 1)} isCollapsed={isPaneCollapsed(explorer, linkIndex + 1)} onToggleCollapse={() => onToggleCollapse(linkIndex + 1)} onClose={() => setExplorer(closeChangeFilePane)} />
                 )}
             </AnimatedPane>
-            <AnimatedPane openId={paneIds.tagPane} isHidden={isPaneHidden(1)} isMaximised={explorer.maximisedPaneIndex === 1} isGrowing={false}>
+            <AnimatedPane openId={paneIds.tagPane} isHidden={isPaneHidden(linkIndex)} isMaximised={explorer.maximisedPaneIndex === linkIndex} isGrowing={false}>
                 {openTagName !== undefined && (
-                    <TagPane key={openTagName} repoPath={repoPath} tagName={openTagName} isActive={!isBrowserActive && explorer.activePaneIndex === 1} isMaximised={explorer.maximisedPaneIndex === 1} onToggleMaximise={() => onToggleMaximise(1)} isCollapsed={isPaneCollapsed(explorer, 1)} onToggleCollapse={() => onToggleCollapse(1)} dateFormat={dateFormat} onClose={() => setExplorer(closeLinkPane)} />
+                    <TagPane key={openTagName} repoPath={repoPath} tagName={openTagName} isActive={!isBrowserActive && explorer.activePaneIndex === linkIndex} isMaximised={explorer.maximisedPaneIndex === linkIndex} onToggleMaximise={() => onToggleMaximise(linkIndex)} isCollapsed={isPaneCollapsed(explorer, linkIndex)} onToggleCollapse={() => onToggleCollapse(linkIndex)} dateFormat={dateFormat} onClose={() => setExplorer(closeLinkPane)} />
                 )}
             </AnimatedPane>
         </div>

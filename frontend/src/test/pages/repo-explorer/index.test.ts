@@ -46,10 +46,11 @@
 // active pane's border, Up and Down still act on it, a pane that closes while collapsed opens again
 // in full and C is left to a text box and to Shift, Ctrl, Alt and Cmd. The collapse button is hidden
 // while a pane is maximised.
-// It checks the page reads the repo's branches as it opens, lists them in the repo details pane, and
-// that a branch opens the same commit pane, titled "Commits" and the branch, reading its first page
-// from the branch alone, with the keys moving through the branch rows and Escape closing the branch
-// pane.
+// It checks the page reads the repo's branches as it opens and shows their number on the repo
+// details pane's Branches link, that the link opens the Branches pane listing them, or showing that
+// they load, why they could not be read or that there are none and that a branch opens the same
+// commit pane to its right, titled "Commits" and the branch, reading its first page from the branch
+// alone, with the keys moving through the branches and Escape closing the panes one at a time.
 // The page lists the repo's tags in the repo details pane from lib/tags, which Jest mocks here so the
 // other tests see only the tasks their panes queue: it checks the page reads the tags when it opens,
 // that a click, or Down and Enter, on a tag opens the tag pane in place of any other pane, that the
@@ -3554,17 +3555,27 @@ const twoBranchesResult: ITaskCompletedEvent["result"] = {
 };
 
 //
-// Shows the repo explorer page for /repo and ends its branches task with feature/x and main.
+// Shows the repo explorer page for /repo and clicks its Branches link, which opens the Branches
+// pane.
+//
+async function openBranchesPane(): Promise<void> {
+    renderRepoExplorerPage("/repo");
+    fireEvent.click(await screen.findByText("Branches"));
+}
+
+//
+// Shows the repo explorer page for /repo, opens its Branches pane and ends its branches task with
+// feature/x and main.
 //
 async function listTwoBranches(ziggy: FakeTaskZiggy): Promise<void> {
-    renderRepoExplorerPage("/repo");
+    await openBranchesPane();
     await screen.findByText("Loading the branches.");
     completeBranchesTask(ziggy, 0, twoBranchesResult);
     await screen.findByText("feature/x");
 }
 
 describe("RepoExplorerPage branches", () => {
-    test("reads the repo's branches as it opens and lists them in the repo details pane", async () => {
+    test("reads the repo's branches as it opens, shows their number on the Branches link and lists them in the Branches pane", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
         const task: IAddTask = (ziggy.addTask as jest.Mock).mock.calls[branchesTaskIndexes(ziggy)[0]][0];
@@ -3572,13 +3583,13 @@ describe("RepoExplorerPage branches", () => {
             repoPath: "/repo",
         });
         expect(elementWithDataId("repo-details-branches-count").textContent).toBe("2");
-        expect(elementWithDataId("repo-details-branch-main").textContent).toBe("mainHEAD");
+        expect(elementWithDataId("branches-pane-row-main").textContent).toBe("mainHEAD");
         expect(paneTaskCount(ziggy)).toBe(0);
     });
 
     test("shows why the branches could not be read when the task failed", async () => {
         const ziggy = installFakeTaskZiggy();
-        renderRepoExplorerPage("/repo");
+        await openBranchesPane();
         await screen.findByText("Loading the branches.");
         completeBranchesTask(ziggy, 0, {
             taskId: "",
@@ -3587,12 +3598,12 @@ describe("RepoExplorerPage branches", () => {
             type: "branches",
             inputs: null,
         });
-        expect((await screen.findByText("Running git for-each-ref failed.")).getAttribute("data-id")).toBe("repo-details-branches-error");
+        expect((await screen.findByText("Running git for-each-ref failed.")).getAttribute("data-id")).toBe("branches-pane-error");
     });
 
-    test("shows the Branches heading with no rows and no error for a repo with no branches", async () => {
+    test("shows that there are no branches for a repo with none", async () => {
         const ziggy = installFakeTaskZiggy();
-        renderRepoExplorerPage("/repo");
+        await openBranchesPane();
         await screen.findByText("Loading the branches.");
         completeBranchesTask(ziggy, 0, {
             ...twoBranchesResult,
@@ -3600,15 +3611,63 @@ describe("RepoExplorerPage branches", () => {
                 branches: [],
             },
         });
-        expect((await screen.findByText("Branches")).getAttribute("data-id")).toBe("repo-details-branches-heading");
-        expect(elementWithDataId("repo-details-branch-list").children.length).toBe(0);
-        expect(document.querySelector("[data-id=\"repo-details-branches-error\"]")).toBeNull();
+        expect((await screen.findByText("There are no branches.")).getAttribute("data-id")).toBe("branches-pane-empty");
+        expect(elementWithDataId("repo-details-branches-count").textContent).toBe("0");
+        expect(document.querySelector("[data-id=\"branches-pane-error\"]")).toBeNull();
+    });
+
+    test("the Branches link opens the Branches pane alone and makes it active and its close button closes it", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoBranches(ziggy);
+        expect(paneElements().map(pane => pane.getAttribute("data-id"))).toEqual(["repo-details-pane", "branches-pane"]);
+        expect(activePaneIds()).toEqual(["branches-pane"]);
+        expect(isSelected("repo-details-branches")).toBe(true);
+        expect(elementWithDataId("repo-details-branches").className).toContain(openRowClasses);
+        expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-branches"]);
+        expect(document.querySelector("[data-id=\"branches-pane-resize-handle\"]")).toBeNull();
+        expect(paneTaskCount(ziggy)).toBe(0);
+        fireEvent.click(elementWithDataId("branches-pane-close"));
+        expect(document.querySelector("[data-id=\"branches-pane\"]")).toBeNull();
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+    });
+
+    test("Right on the Branches pane's handle widens the pane and saves its width and the Branches pane keeps its place", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoBranches(ziggy);
+        fireEvent.click(elementWithDataId("branches-pane-row-main"));
+        setColumnWidth("branches-pane", 360);
+        const handle = elementWithDataId("branches-pane-resize-handle");
+        expect(handle.getAttribute("aria-label")).toBe("Resize the Branches pane");
+        expect(handle.getAttribute("aria-valuemin")).toBe("300");
+        expect(handle.getAttribute("aria-valuemax")).toBe("800");
+        fireEvent.keyDown(handle, {
+            key: "ArrowRight",
+        });
+        expect(styleWidth("branches-pane")).toBe("376px");
+        expect(ziggy.setState).toHaveBeenCalledWith("paneWidths.branches", 376);
+        expect(activePaneIds()).toEqual(["commit-pane"]);
+    });
+
+    test("the Branches pane maximises and collapses as the other panes do", async () => {
+        const ziggy = installFakeTaskZiggy();
+        await listTwoBranches(ziggy);
+        fireEvent.click(elementWithDataId("branches-pane-row-main"));
+        expect(elementWithDataId("branches-pane-resize-handle")).not.toBeNull();
+        fireEvent.click(elementWithDataId("branches-pane-maximise"));
+        expect(elementWithDataId("branches-pane").className).toContain(maximisedPaneClasses);
+        fireEvent.click(elementWithDataId("branches-pane-maximise"));
+        expect(elementWithDataId("branches-pane").className).not.toContain(maximisedPaneClasses);
+        fireEvent.click(elementWithDataId("branches-pane-collapse"));
+        expect(document.querySelector("[data-id=\"branches-pane\"]")).toBeNull();
+        expect(document.querySelector("[data-id=\"branches-pane-resize-handle\"]")).toBeNull();
+        fireEvent.click(elementWithDataId("branches-pane-restore"));
+        expect(elementWithDataId("branches-pane")).not.toBeNull();
     });
 
     test("clicking a branch opens the same commit pane, titled Commits and its branch, and reads its first page from the branch alone", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
-        fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
+        fireEvent.click(elementWithDataId("branches-pane-row-feature/x"));
         await findBusyCommitList();
         expect(taskTypeAt(ziggy, 0)).toBe("commits");
         expect(taskDataAt(ziggy, 0)).toEqual({
@@ -3618,19 +3677,20 @@ describe("RepoExplorerPage branches", () => {
             refNames: ["refs/heads/feature/x"],
         });
         const paneIds = paneElements().map(pane => pane.getAttribute("data-id"));
-        expect(paneIds).toEqual(["repo-details-pane", "commit-pane"]);
+        expect(paneIds).toEqual(["repo-details-pane", "branches-pane", "commit-pane"]);
+        expect(activePaneIds()).toEqual(["commit-pane"]);
         expect(elementWithDataId("commit-pane-heading").textContent).toBe("Commits feature/x");
         expect(elementWithDataId("commit-pane").getAttribute("aria-label")).toBe("Commits feature/x");
-        expect(isSelected("repo-details-branch-feature/x")).toBe(true);
-        expect(elementWithDataId("repo-details-branch-feature/x").className).toContain(openRowClasses);
-        expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-branch"]);
+        expect(isSelected("branches-pane-row-feature/x")).toBe(true);
+        expect(elementWithDataId("branches-pane-row-feature/x").className).toContain(openRowClasses);
+        expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-branches", "breadcrumb-pane-branch"]);
         expect(paneTaskCount(ziggy)).toBe(1);
     });
 
     test("opening a commit in the branch pane opens the commit details pane and then the file pane", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
-        fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
+        fireEvent.click(elementWithDataId("branches-pane-row-feature/x"));
         completeTaskAt(ziggy, 0, {
             commits: [commitJson],
         });
@@ -3639,14 +3699,14 @@ describe("RepoExplorerPage branches", () => {
         completeCommitDetails(ziggy, 1);
         fireEvent.click(await screen.findByText("README.md"));
         const paneIds = paneElements().map(pane => pane.getAttribute("data-id"));
-        expect(paneIds).toEqual(["repo-details-pane", "commit-pane", "commit-details-pane", "file-pane"]);
-        expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-branch", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
+        expect(paneIds).toEqual(["repo-details-pane", "branches-pane", "commit-pane", "commit-details-pane", "file-pane"]);
+        expect(lastPaneStepIds()).toEqual(["breadcrumb-pane-branches", "breadcrumb-pane-branch", "breadcrumb-pane-commit", "breadcrumb-pane-file"]);
     });
 
     test("reads the branch pane's later pages with the branch and how many commits it has read", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
-        fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
+        fireEvent.click(elementWithDataId("branches-pane-row-feature/x"));
         completeTaskAt(ziggy, 0, {
             commits: commitPageJson(0, 50),
         });
@@ -3665,12 +3725,12 @@ describe("RepoExplorerPage branches", () => {
     test("opening another branch reads its commits afresh and drops the other branch's", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
-        fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
+        fireEvent.click(elementWithDataId("branches-pane-row-feature/x"));
         completeTaskAt(ziggy, 0, {
             commits: [commitJson],
         });
         await screen.findByText("The first commit");
-        fireEvent.click(elementWithDataId("repo-details-branch-main"));
+        fireEvent.click(elementWithDataId("branches-pane-row-main"));
         expect(taskDataAt(ziggy, 1)).toMatchObject({
             refNames: ["refs/heads/main"],
         });
@@ -3679,16 +3739,14 @@ describe("RepoExplorerPage branches", () => {
         expect(elementWithDataId("commit-pane-heading").textContent).toBe("Commits main");
     });
 
-    test("Down moves past the links onto the branches, Enter opens the branch pane and Escape closes it", async () => {
+    test("Down moves through the branches with the Branches pane active, Enter makes the branch pane active and Escape closes the panes one at a time", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
         pressKey("ArrowDown");
+        expect(isSelected("branches-pane-row-feature/x")).toBe(true);
         pressKey("ArrowDown");
-        pressKey("ArrowDown");
-        expect(isSelected("repo-details-branch-feature/x")).toBe(true);
-        pressKey("ArrowDown");
-        expect(isSelected("repo-details-branch-main")).toBe(true);
-        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        expect(isSelected("branches-pane-row-main")).toBe(true);
+        expect(activePaneIds()).toEqual(["branches-pane"]);
         const mainTask = paneTaskPositionsOfType(ziggy, "commits").at(-1) ?? -1;
         expect(taskDataAt(ziggy, mainTask)).toMatchObject({
             refNames: ["refs/heads/main"],
@@ -3704,15 +3762,19 @@ describe("RepoExplorerPage branches", () => {
         expect(elementWithDataId("commit-details-pane")).not.toBeNull();
         expect(activePaneIds()).toEqual(["commit-pane"]);
         pressKey("ArrowLeft");
-        expect(activePaneIds()).toEqual(["repo-details-pane"]);
+        expect(activePaneIds()).toEqual(["branches-pane"]);
         pressKey("ArrowRight");
         expect(activePaneIds()).toEqual(["commit-pane"]);
         pressKey("Escape");
         expect(document.querySelector("[data-id=\"commit-details-pane\"]")).toBeNull();
         pressKey("Escape");
         expect(document.querySelector("[data-id=\"commit-pane\"]")).toBeNull();
+        expect(activePaneIds()).toEqual(["branches-pane"]);
+        expect(isSelected("branches-pane-row-main")).toBe(true);
+        pressKey("Escape");
+        expect(document.querySelector("[data-id=\"branches-pane\"]")).toBeNull();
         expect(activePaneIds()).toEqual(["repo-details-pane"]);
-        expect(isSelected("repo-details-branch-main")).toBe(true);
+        expect(isSelected("repo-details-branches")).toBe(true);
     });
 });
 
@@ -3786,6 +3848,10 @@ describe("RepoExplorerPage tags", () => {
         await screen.findByText("v1.0");
         pressKey("ArrowDown");
         pressKey("ArrowDown");
+        pressKey("ArrowDown");
+        expect(isSelected("repo-details-branches")).toBe(true);
+        expect(elementWithDataId("branches-pane")).not.toBeNull();
+        expect(activePaneIds()).toEqual(["repo-details-pane"]);
         pressKey("ArrowDown");
         expect(isSelected("repo-details-tag-v1.0")).toBe(true);
         expect(elementWithDataId("tag-pane")).not.toBeNull();
@@ -3959,7 +4025,7 @@ describe("RepoExplorerPage commit list options", () => {
     test("the branch pane has the commit pane's options button, showing only its branch, and Show all branches reads every branch", async () => {
         const ziggy = installFakeTaskZiggy();
         await listTwoBranches(ziggy);
-        fireEvent.click(elementWithDataId("repo-details-branch-feature/x"));
+        fireEvent.click(elementWithDataId("branches-pane-row-feature/x"));
         await findBusyCommitList();
         fireEvent.click(elementWithDataId("commit-pane-options"));
         expect(taskTypeAt(ziggy, 1)).toBe("branch-refs");
@@ -4000,7 +4066,8 @@ describe("RepoExplorerPage commit list options", () => {
             key: "Escape",
         });
         await waitFor(() => expect(document.querySelector("[data-id=\"commit-pane-options-menu\"]")).toBeNull());
-        fireEvent.click(elementWithDataId("repo-details-branch-main"));
+        fireEvent.click(elementWithDataId("repo-details-branches"));
+        fireEvent.click(elementWithDataId("branches-pane-row-main"));
         await waitFor(() => expect(paneTaskCount(ziggy)).toBe(4));
         expect(taskDataAt(ziggy, 3)).toEqual({
             repoPath: "/repo",

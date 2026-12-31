@@ -48,6 +48,7 @@ export const RELEVANT_ACTIONS: Record<PaneOrPage, string[]> = {
     "repo-explorer-page": ["open-repo"],
     "directory-browser-pane": ["open-repo", "new-window"],
     "repo-details-pane": ["open-repo", "new-window"],
+    "branches-pane": ["open-repo", "new-window"],
     "commit-pane": ["copy", "select-all"],
     "commit-details-pane": ["copy", "select-all"],
     "file-pane": ["copy", "select-all", "zoom-in-step", "zoom-out-step", "zoom-actual-size"],

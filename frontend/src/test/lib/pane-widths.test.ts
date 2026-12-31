@@ -19,8 +19,9 @@ describe("PANE_LIMITS", () => {
         });
     });
 
-    test("gives the repo details pane and the changes pane the commit details pane's limits", () => {
+    test("gives the repo details pane, the Branches pane and the changes pane the commit details pane's limits", () => {
         expect(PANE_LIMITS.repoDetails).toEqual(PANE_LIMITS.commitDetails);
+        expect(PANE_LIMITS.branches).toEqual(PANE_LIMITS.commitDetails);
         expect(PANE_LIMITS.changes).toEqual(PANE_LIMITS.commitDetails);
     });
 });

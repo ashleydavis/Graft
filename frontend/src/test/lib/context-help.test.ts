@@ -53,7 +53,7 @@ describe("isPageView", () => {
     });
 
     test("is false for each pane", () => {
-        const panes: ExplorerPane[] = ["repo-details-pane", "commit-pane", "commit-details-pane", "file-pane", "changes-pane", "working-file-pane"];
+        const panes: ExplorerPane[] = ["repo-details-pane", "branches-pane", "commit-pane", "commit-details-pane", "file-pane", "changes-pane", "working-file-pane"];
         for (const pane of panes) {
             expect(isPageView(pane)).toBe(false);
         }
@@ -75,6 +75,7 @@ describe("viewHelp", () => {
 
     test("gives each pane its own help", () => {
         expect(viewHelp("repo-details-pane")?.name).toBe("Repo details pane");
+        expect(viewHelp("branches-pane")?.name).toBe("Branches pane");
         expect(viewHelp("commit-pane")?.name).toBe("Commit pane");
         expect(viewHelp("commit-details-pane")?.name).toBe("Commit details pane");
         expect(viewHelp("file-pane")?.name).toBe("File pane");
@@ -86,6 +87,7 @@ describe("viewHelp", () => {
     test("lists only the keys each pane handles, as the keys spec describes", () => {
         expect(helpKeys(viewHelp("directory-browser-pane"))).toEqual(["Up", "Down", "Enter", "Backspace", "E", "Space", "F", "U", "A", "Right"]);
         expect(helpKeys(viewHelp("repo-details-pane"))).toEqual(["Up", "Down", "Left", "Right", "Enter", "Escape"]);
+        expect(helpKeys(viewHelp("branches-pane"))).toEqual(["Up", "Down", "Page Up", "Page Down", "Home", "End", "Left", "Right", "Enter", "Escape"]);
         expect(helpKeys(viewHelp("commit-pane"))).toEqual(["Up", "Down", "Left", "Right", "Enter", "Escape"]);
         expect(helpKeys(viewHelp("commit-details-pane"))).toEqual(["Up", "Down", "Left", "Right", "Enter", "Escape"]);
         expect(helpKeys(viewHelp("file-pane"))).toEqual(["Left", "Escape"]);

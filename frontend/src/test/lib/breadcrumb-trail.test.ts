@@ -8,7 +8,7 @@
 //
 
 import { BRANCH_STEP_DATA_ID, clipStepLabel, COLLAPSED_STEP_WIDTH_PX, collapsedStepCount, explorerPaneSteps, fileStep, ITrailOption, ITrailStep, ITrailWidths, pageTrail, repoName, searchMatches, trailFullWidthPx, trailMinWidthPx } from "../../lib/breadcrumb-trail";
-import { branchLink, COMMIT_DETAILS_PATH, initialRepoExplorerState, tagLink } from "../../lib/repo-explorer";
+import { branchLink, BRANCHES_LINK, COMMIT_DETAILS_PATH, initialRepoExplorerState, tagLink } from "../../lib/repo-explorer";
 
 //
 // The hash of the commit the pane step tests open, long like a real one so its step is cut short.
@@ -201,6 +201,26 @@ describe("explorerPaneSteps", () => {
             dataId: "breadcrumb-pane-branch",
             options: [],
         }]);
+    });
+
+    test("has the Branches step while the Branches pane is open, before the open branch's step", () => {
+        const branchesStep = {
+            label: "Branches",
+            tooltip: "Branches",
+            dataId: "breadcrumb-pane-branches",
+            options: [],
+        };
+        expect(explorerPaneSteps({
+            ...initialRepoExplorerState,
+            openList: BRANCHES_LINK,
+        }, undefined)).toEqual([branchesStep]);
+        const steps = explorerPaneSteps({
+            ...initialRepoExplorerState,
+            openList: BRANCHES_LINK,
+            openLink: branchLink("feature/x"),
+        }, undefined);
+        expect(steps[0]).toEqual(branchesStep);
+        expect(steps.map(step => step.dataId)).toEqual(["breadcrumb-pane-branches", "breadcrumb-pane-branch"]);
     });
 
     test("adds the commit's short hash after the branch's step while one of its commits is open", () => {

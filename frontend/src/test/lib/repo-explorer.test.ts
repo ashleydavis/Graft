@@ -9,8 +9,9 @@
 // being active.
 // It checks C and the collapsed panes: collapsing and restoring a pane, the panes that stay
 // collapsed as panes close and moving through a collapsed pane with the keys.
-// It checks a branch's row is selected, opened and closed as a link is, and that its branch pane
-// takes the commit pane's place.
+// It checks the Branches link opens the Branches pane and that a branch opened from it opens the
+// branch pane and the panes after it one place to the right: opening, moving, closing, maximising
+// and collapsing with the extra pane.
 // It checks that every key PANE_KEYS lists for a pane changes the state in that pane and every other
 // key leaves it as it is.
 //
@@ -22,6 +23,7 @@ import {
     activePaneHasFileList,
     activatePane,
     BRANCH_LINK_PREFIX,
+    BRANCHES_LINK,
     branchLink,
     changeKey,
     changeKeyPath,
@@ -29,7 +31,9 @@ import {
     closeChangeFilePane,
     closeCommitDetailsPane,
     closeFilePane,
+    clickLink,
     closeLinkPane,
+    closeListPane,
     closeRightmostPane,
     CHANGES_LINK,
     COMMIT_DETAILS_PATH,
@@ -49,19 +53,25 @@ import {
     isFileViewKey,
     isPaneCollapsed,
     isResizeHandleKey,
+    isListLink,
+    isListPaneActive,
     isSelectionOpen,
     itemAfterMove,
     keepOpenPanesCollapsed,
     moveCommitSelection,
     moveLinkSelection,
+    moveListSelection,
     moveSelection,
     moveSelectionByPage,
+    openedRepoLink,
     openPaneCount,
     pageListSelectors,
     pageRowCount,
     measurePageRowCount,
     keepListedChanges,
     linkBranch,
+    linkPaneIndex,
+    LIST_PANE_SCROLL_DATA_ID,
     openSelection,
     targetPaneIndex,
     selectChange,
@@ -69,6 +79,7 @@ import {
     selectFile,
     selectFirstFile,
     selectLink,
+    selectListItem,
     selectedItemText,
     closeMaximisedPane,
     hasKeyModifier,
@@ -87,6 +98,7 @@ import {
 //
 const items: IRepoExplorerItems = {
     links: [COMMITS_LINK, CHANGES_LINK],
+    listItems: [],
     commitHashes: ["aaa", "bbb", "ccc"],
     filePaths: ["README.md", "notes.txt"],
     changeKeys: [changeKey(false, "notes.txt"), changeKey(false, "new.txt"), changeKey(true, "notes.txt")],
@@ -100,6 +112,7 @@ const items: IRepoExplorerItems = {
 //
 const longItems: IRepoExplorerItems = {
     links: [COMMITS_LINK, CHANGES_LINK],
+    listItems: [],
     commitHashes: ["c1", "c2", "c3", "c4", "c5", "c6", "c7"],
     filePaths: ["f1", "f2", "f3", "f4", "f5"],
     changeKeys: [changeKey(false, "u1"), changeKey(false, "u2"), changeKey(false, "u3"), changeKey(true, "s1"), changeKey(true, "s2")],
@@ -112,6 +125,8 @@ const longItems: IRepoExplorerItems = {
 const commitsOpen: IRepoExplorerState = {
     activePaneIndex: 1,
     selectedLink: COMMITS_LINK,
+    openList: undefined,
+    selectedListItem: undefined,
     openLink: COMMITS_LINK,
     selectedHash: undefined,
     openHash: undefined,
@@ -170,6 +185,8 @@ describe("initialRepoExplorerState", () => {
         expect(initialRepoExplorerState).toEqual({
             activePaneIndex: 0,
             selectedLink: undefined,
+            openList: undefined,
+            selectedListItem: undefined,
             openLink: undefined,
             selectedHash: undefined,
             openHash: undefined,
@@ -2275,81 +2292,327 @@ describe("explorerStateAfterKey with C", () => {
 });
 
 //
-// The items the panes list with two branches after the links, feature/x then main.
+// The items the panes list with the Branches link in the repo details pane and three branches in
+// the Branches pane, with two rows to a page.
 //
 const branchItems: IRepoExplorerItems = {
     ...items,
-    links: [COMMITS_LINK, CHANGES_LINK, branchLink("feature/x"), branchLink("main")],
+    links: [COMMITS_LINK, CHANGES_LINK, BRANCHES_LINK, tagLink("v1.0")],
+    listItems: [branchLink("docs"), branchLink("feature/x"), branchLink("main")],
 };
 
-describe("branch rows", () => {
-    test("Down moves from the Commit link to the first branch and on to the last, where it stays", () => {
-        let state: IRepoExplorerState = {
-            ...initialRepoExplorerState,
-            selectedLink: CHANGES_LINK,
-        };
-        state = explorerStateAfterKey(state, "ArrowDown", branchItems);
-        expect(state.selectedLink).toBe(branchLink("feature/x"));
-        state = explorerStateAfterKey(state, "ArrowDown", branchItems);
-        expect(state.selectedLink).toBe(branchLink("main"));
-        state = explorerStateAfterKey(state, "ArrowDown", branchItems);
-        expect(state.selectedLink).toBe(branchLink("main"));
-        state = explorerStateAfterKey(state, "ArrowUp", branchItems);
-        expect(state.selectedLink).toBe(branchLink("feature/x"));
+//
+// The explorer with the Branches pane open alone and active, with no branch selected.
+//
+const branchesOpen: IRepoExplorerState = {
+    ...initialRepoExplorerState,
+    activePaneIndex: 1,
+    selectedLink: BRANCHES_LINK,
+    openList: BRANCHES_LINK,
+};
+
+//
+// The explorer with feature/x open from the Branches pane and its branch pane active.
+//
+const branchOpen: IRepoExplorerState = {
+    ...branchesOpen,
+    activePaneIndex: 2,
+    selectedListItem: branchLink("feature/x"),
+    openLink: branchLink("feature/x"),
+};
+
+//
+// The explorer with commit bbb and its file notes.txt open from feature/x, with the file pane
+// active.
+//
+const branchFileOpen: IRepoExplorerState = {
+    ...branchOpen,
+    activePaneIndex: 4,
+    selectedHash: "bbb",
+    openHash: "bbb",
+    selectedPath: "notes.txt",
+    openPath: "notes.txt",
+};
+
+describe("the Branches link", () => {
+    test("is a list link and the other links are not", () => {
+        expect(isListLink(BRANCHES_LINK)).toBe(true);
+        expect(isListLink(COMMITS_LINK)).toBe(false);
+        expect(isListLink(branchLink("branches"))).toBe(false);
     });
 
-    test("Enter on a branch opens its branch pane and makes it active, as a click opens it with the repo details pane active", () => {
-        const selected: IRepoExplorerState = {
-            ...initialRepoExplorerState,
-            selectedLink: branchLink("feature/x"),
-        };
-        const opened = explorerStateAfterKey(selected, "Enter", branchItems);
-        expect(opened.openLink).toBe(branchLink("feature/x"));
-        expect(opened.activePaneIndex).toBe(1);
-        expect(openPaneCount(opened)).toBe(2);
-        const clicked = selectLink(branchLink("feature/x"));
-        expect(clicked.openLink).toBe(branchLink("feature/x"));
-        expect(clicked.activePaneIndex).toBe(0);
+    test("opens the Branches pane and makes it active when it is clicked and any other link leaves the repo details pane active", () => {
+        expect(clickLink(BRANCHES_LINK)).toEqual(branchesOpen);
+        expect(clickLink(COMMITS_LINK)).toEqual(selectLink(COMMITS_LINK));
+        expect(clickLink(COMMITS_LINK).activePaneIndex).toBe(0);
     });
 
-    test("the branch pane's commits open the commit details pane and then the file pane, as the commit pane's do", () => {
-        let state = selectLink(branchLink("feature/x"));
-        state = explorerStateAfterKey(state, "ArrowRight", branchItems);
+    test("opens the Branches pane as Down reaches it, with the repo details pane still active and Down again opens the next link in its place", () => {
+        let state = selectLink(CHANGES_LINK);
+        state = explorerStateAfterKey(state, "ArrowDown", branchItems);
+        expect(state).toEqual({
+            ...branchesOpen,
+            activePaneIndex: 0,
+        });
+        state = explorerStateAfterKey(state, "ArrowDown", branchItems);
+        expect(state.openList).toBeUndefined();
+        expect(state.openLink).toBe(tagLink("v1.0"));
+    });
+
+    test("opens the Branches pane and makes it active on Enter and Enter on the open link only makes the pane active", () => {
+        expect(explorerStateAfterKey({
+            ...initialRepoExplorerState,
+            selectedLink: BRANCHES_LINK,
+        }, "Enter", branchItems)).toEqual(branchesOpen);
+        const inRepoPane: IRepoExplorerState = {
+            ...branchOpen,
+            activePaneIndex: 0,
+        };
+        expect(isSelectionOpen(inRepoPane)).toBe(true);
+        expect(explorerStateAfterKey(inRepoPane, "Enter", branchItems)).toEqual({
+            ...branchOpen,
+            activePaneIndex: 1,
+        });
+    });
+
+    test("is the repo details pane's open link whichever branch is open and otherwise the open link is", () => {
+        expect(openedRepoLink(branchesOpen)).toBe(BRANCHES_LINK);
+        expect(openedRepoLink(branchOpen)).toBe(BRANCHES_LINK);
+        expect(openedRepoLink(commitsOpen)).toBe(COMMITS_LINK);
+        expect(openedRepoLink(initialRepoExplorerState)).toBeUndefined();
+    });
+
+    test("keeps its panes open when Down stays on it at the end of the repo details pane", () => {
+        const inRepoPane: IRepoExplorerState = {
+            ...branchFileOpen,
+            activePaneIndex: 0,
+        };
+        const after = moveLinkSelection(inRepoPane, [COMMITS_LINK, BRANCHES_LINK], 1);
+        expect(after.openLink).toBe(branchLink("feature/x"));
+        expect(after.openHash).toBe("bbb");
+    });
+});
+
+describe("the positions of the panes with the Branches pane open", () => {
+    test("put the open link's pane after the Branches pane", () => {
+        expect(linkPaneIndex(initialRepoExplorerState)).toBe(1);
+        expect(linkPaneIndex(commitsOpen)).toBe(1);
+        expect(linkPaneIndex(branchesOpen)).toBe(2);
+    });
+
+    test("count the Branches pane among the open panes", () => {
+        expect(openPaneCount(branchesOpen)).toBe(2);
+        expect(openPaneCount(branchOpen)).toBe(3);
+        expect(openPaneCount(selectCommit(branchOpen, "aaa"))).toBe(4);
+        expect(openPaneCount(branchFileOpen)).toBe(5);
+    });
+
+    test("make the pane at 1 the Branches pane only while it is open", () => {
+        expect(isListPaneActive(branchesOpen)).toBe(true);
+        expect(isListPaneActive(branchOpen)).toBe(false);
+        expect(isListPaneActive(commitsOpen)).toBe(false);
+    });
+
+    test("give the file list keys the commit details pane after the branch pane", () => {
+        const details: IRepoExplorerState = {
+            ...branchFileOpen,
+            activePaneIndex: 3,
+        };
+        expect(activePaneHasFileList(details)).toBe(true);
+        expect(activePaneHasFileList(branchOpen)).toBe(false);
+    });
+});
+
+describe("selecting a branch in the Branches pane", () => {
+    test("opens its branch pane afresh and makes it active, closing the panes of the branch before", () => {
+        expect(selectListItem(branchesOpen, branchLink("feature/x"))).toEqual(branchOpen);
+        const other = selectListItem(branchFileOpen, branchLink("main"));
+        expect(other).toEqual({
+            ...branchOpen,
+            selectedListItem: branchLink("main"),
+            openLink: branchLink("main"),
+        });
+    });
+
+    test("keeps the repo details pane and the Branches pane collapsed and restores the panes to their right", () => {
+        const collapsed: IRepoExplorerState = {
+            ...branchFileOpen,
+            collapsedPanes: [0, 1, 2, 3],
+        };
+        expect(selectListItem(collapsed, branchLink("main")).collapsedPanes).toEqual([0, 1]);
+    });
+
+    test("Down and Up open each branch with the Branches pane still active and stay at the ends", () => {
+        let state = explorerStateAfterKey(branchesOpen, "ArrowDown", branchItems);
+        expect(state.openLink).toBe(branchLink("docs"));
+        expect(state.selectedListItem).toBe(branchLink("docs"));
         expect(state.activePaneIndex).toBe(1);
+        expect(explorerStateAfterKey(state, "ArrowUp", branchItems)).toEqual(state);
         state = explorerStateAfterKey(state, "ArrowDown", branchItems);
-        expect(state.selectedHash).toBe("aaa");
-        state = explorerStateAfterKey(state, "Enter", branchItems);
+        expect(state.openLink).toBe(branchLink("feature/x"));
+        expect(state.selectedLink).toBe(BRANCHES_LINK);
+        expect(state.activePaneIndex).toBe(1);
+    });
+
+    test("Page Down, End, Page Up and Home open the branch they reach with the Branches pane still active", () => {
+        let state: IRepoExplorerState = {
+            ...branchesOpen,
+            selectedListItem: branchLink("docs"),
+            openLink: branchLink("docs"),
+        };
+        state = explorerStateAfterKey(state, "PageDown", branchItems);
+        expect(state.openLink).toBe(branchLink("main"));
+        state = explorerStateAfterKey(state, "PageUp", branchItems);
+        expect(state.openLink).toBe(branchLink("docs"));
+        state = explorerStateAfterKey(state, "End", branchItems);
+        expect(state.openLink).toBe(branchLink("main"));
+        state = explorerStateAfterKey(state, "Home", branchItems);
+        expect(state.openLink).toBe(branchLink("docs"));
+        expect(state.activePaneIndex).toBe(1);
+    });
+
+    test("moving onto another branch closes the commit and the file open from the one before and staying on it keeps them", () => {
+        const inBranches: IRepoExplorerState = {
+            ...branchFileOpen,
+            activePaneIndex: 1,
+        };
+        const moved = explorerStateAfterKey(inBranches, "ArrowDown", branchItems);
+        expect(moved.openLink).toBe(branchLink("main"));
+        expect(moved.openHash).toBeUndefined();
+        expect(moved.openPath).toBeUndefined();
+        expect(moveListSelection(inBranches, [branchLink("feature/x")], 1)).toBe(inBranches);
+    });
+
+    test("moving changes nothing until the branches are read or in a repo with none", () => {
+        expect(explorerStateAfterKey(branchesOpen, "ArrowDown", items)).toEqual(branchesOpen);
+        expect(moveListSelection(branchesOpen, [], 1)).toBe(branchesOpen);
+    });
+
+    test("Enter makes the open branch's pane active and keeps its panes, opens a closed one and does nothing with no branch selected", () => {
+        const inBranches: IRepoExplorerState = {
+            ...branchFileOpen,
+            activePaneIndex: 1,
+        };
+        expect(isSelectionOpen(inBranches)).toBe(true);
+        expect(explorerStateAfterKey(inBranches, "Enter", branchItems)).toEqual({
+            ...branchFileOpen,
+            activePaneIndex: 2,
+        });
+        expect(explorerStateAfterKey({
+            ...branchesOpen,
+            selectedListItem: branchLink("feature/x"),
+        }, "Enter", branchItems)).toEqual(branchOpen);
+        expect(isSelectionOpen(branchesOpen)).toBe(false);
+        expect(explorerStateAfterKey(branchesOpen, "Enter", branchItems)).toEqual(branchesOpen);
+        expect(openSelection(branchesOpen)).toBe(branchesOpen);
+    });
+
+    test("measures a page of the Branches pane by its own list", () => {
+        expect(pageListSelectors(branchesOpen)).toEqual({
+            areaSelector: `[data-id="${LIST_PANE_SCROLL_DATA_ID}"]`,
+            rowSelector: "li",
+        });
+    });
+
+    test("measures the branch pane and the commit details pane after it by their own lists", () => {
+        expect(pageListSelectors(branchOpen)).toEqual(pageListSelectors(commitsOpen));
+        expect(pageListSelectors(selectFile(branchFileOpen, "notes.txt"))).toEqual(pageListSelectors(detailsOpen));
+        expect(pageListSelectors(branchFileOpen)).toEqual(pageListSelectors(allOpen));
+    });
+});
+
+describe("the panes to the right of the Branches pane", () => {
+    test("open a commit and then a file, one place further right than the commit pane's", () => {
+        let state = explorerStateAfterKey(branchOpen, "ArrowDown", branchItems);
         expect(state.openHash).toBe("aaa");
         expect(state.activePaneIndex).toBe(2);
-        state = selectFirstFile(state, branchItems.filePaths);
+
         state = explorerStateAfterKey(state, "Enter", branchItems);
-        expect(state.openPath).toBe("README.md");
         expect(state.activePaneIndex).toBe(3);
-        expect(openPaneCount(state)).toBe(4);
+        state = explorerStateAfterKey(selectFirstFile(state, branchItems.filePaths), "Enter", branchItems);
+        expect(state.openPath).toBe("README.md");
+        expect(state.activePaneIndex).toBe(4);
         state = explorerStateAfterKey(state, "ArrowLeft", branchItems);
-        expect(state.activePaneIndex).toBe(2);
+        expect(state.activePaneIndex).toBe(3);
+        expect(selectCommit(branchFileOpen, "aaa").activePaneIndex).toBe(2);
+        expect(selectFile(branchFileOpen, "README.md").activePaneIndex).toBe(3);
     });
 
-    test("Escape closes the panes right to left and then the branch pane, keeping the branch selected", () => {
-        let state = selectCommit(selectLink(branchLink("feature/x")), "aaa");
+    test("Enter opens the selected commit and the selected file when they are not open", () => {
+        const commitSelected: IRepoExplorerState = {
+            ...branchOpen,
+            selectedHash: "bbb",
+        };
+        const opened = explorerStateAfterKey(commitSelected, "Enter", branchItems);
+        expect(opened.openHash).toBe("bbb");
+        expect(opened.activePaneIndex).toBe(3);
+        const fileOpened = explorerStateAfterKey(selectFirstFile(opened, branchItems.filePaths), "Enter", branchItems);
+        expect(fileOpened.openPath).toBe("README.md");
+        expect(fileOpened.activePaneIndex).toBe(4);
+    });
+
+    test("Escape closes them right to left, then the Branches pane, one at a time", () => {
+        let state = explorerStateAfterKey(branchFileOpen, "Escape", branchItems);
+        expect(state.openPath).toBeUndefined();
+        expect(state.activePaneIndex).toBe(3);
         state = explorerStateAfterKey(state, "Escape", branchItems);
         expect(state.openHash).toBeUndefined();
-        expect(state.openLink).toBe(branchLink("feature/x"));
-        expect(state.activePaneIndex).toBe(1);
+        expect(state.activePaneIndex).toBe(2);
         state = explorerStateAfterKey(state, "Escape", branchItems);
         expect(state.openLink).toBeUndefined();
-        expect(state.selectedLink).toBe(branchLink("feature/x"));
+        expect(state.openList).toBe(BRANCHES_LINK);
+        expect(state.selectedListItem).toBe(branchLink("feature/x"));
+        expect(state.activePaneIndex).toBe(1);
+        state = explorerStateAfterKey(state, "Escape", branchItems);
+        expect(state.openList).toBeUndefined();
+        expect(state.selectedListItem).toBeUndefined();
+        expect(state.selectedLink).toBe(BRANCHES_LINK);
         expect(state.activePaneIndex).toBe(0);
-        expect(openPaneCount(state)).toBe(1);
+        expect(closeRightmostPane(state)).toEqual(state);
     });
 
-    test("opening another branch opens its pane afresh, with no commit open", () => {
-        const state = selectCommit(selectLink(branchLink("feature/x")), "aaa");
-        const other = selectLink(branchLink("main"));
-        expect(state.openHash).toBe("aaa");
-        expect(other.openLink).toBe(branchLink("main"));
-        expect(other.openHash).toBeUndefined();
-        expect(other.selectedHash).toBeUndefined();
+    test("the close buttons keep the panes to the left open, with the active pane kept when it is still open", () => {
+        expect(closeFilePane(branchFileOpen).activePaneIndex).toBe(3);
+        expect(closeCommitDetailsPane(branchFileOpen).activePaneIndex).toBe(2);
+        const branchClosed = closeLinkPane(branchFileOpen);
+        expect(branchClosed.activePaneIndex).toBe(1);
+        expect(branchClosed.openList).toBe(BRANCHES_LINK);
+        expect(openPaneCount(branchClosed)).toBe(2);
+        expect(closeLinkPane({
+            ...branchFileOpen,
+            activePaneIndex: 0,
+        }).activePaneIndex).toBe(0);
+        const listClosed = closeListPane({
+            ...branchFileOpen,
+            collapsedPanes: [0, 1, 3],
+        });
+        expect(listClosed).toEqual({
+            ...initialRepoExplorerState,
+            selectedLink: BRANCHES_LINK,
+            collapsedPanes: [0],
+        });
+    });
+
+    test("maximise and collapse with the Branches pane among them", () => {
+        const maximised = toggleMaximise(branchFileOpen, 4);
+        expect(maximised.maximisedPaneIndex).toBe(4);
+        expect(closeMaximisedPane(maximised).openPath).toBeUndefined();
+        const listMaximised = toggleMaximise({
+            ...branchFileOpen,
+            activePaneIndex: 1,
+        }, 1);
+        expect(listMaximised.maximisedPaneIndex).toBe(1);
+        const listClosed = closeMaximisedPane(listMaximised);
+        expect(listClosed.openList).toBeUndefined();
+        expect(listClosed.activePaneIndex).toBe(0);
+        expect(toggleCollapsedPane(branchFileOpen, 1).collapsedPanes).toEqual([1]);
+    });
+
+    test("moving through the branches with the Branches pane maximised keeps it maximised", () => {
+        const maximised = toggleMaximise(branchesOpen, 1);
+        const moved = explorerStateAfterKey(maximised, "ArrowDown", branchItems);
+        expect(moved.openLink).toBe(branchLink("docs"));
+        expect(moved.maximisedPaneIndex).toBe(1);
     });
 });
 
@@ -2379,6 +2642,7 @@ describe("the keys with a tag in the repo details pane", () => {
     //
     const tagItems: IRepoExplorerItems = {
         links: [COMMITS_LINK, CHANGES_LINK, tagLink("v1.0")],
+        listItems: [],
         commitHashes: [],
         filePaths: [],
         changeKeys: [],

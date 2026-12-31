@@ -7,7 +7,8 @@
 # that repo with the welcome page's Open repo button, opens the commit pane and checks the commits
 # of every branch are listed with their branches' badges and the stash's commit is left out. It
 # checks the right sidebar shows the git log that read them and that the command lists the same
-# commits in a terminal's shell. See test.md.
+# commits in a terminal's shell. Last it opens the Branches pane, checks it lists the local branches
+# and that each branch's pane lists that branch's commits alone. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -92,3 +93,19 @@ shown_hashes="$(cd "$ZIGGY_TEST_DIR" && GIT_PAGER=cat bash -c "$directory_comman
 expected_hashes="$(printf '%s\n' "$remote_hash" "$other_hash" "$head_hash" "$(git -C "$repo" rev-parse HEAD~1)" "$first_hash")"
 [ "$shown_hashes" = "$expected_hashes" ] || fail "the shown command listed $shown_hashes, not $expected_hashes"
 click right-sidebar-toggle
+
+# The Branches pane lists the local branches, main checked out and leaves out the remote-tracking
+# branch. The other branch's pane lists its own commit without main's newest and the empty branch's
+# pane lists the first commit alone.
+click repo-details-branches
+wait_for_text branches-pane-row-main "HEAD" 30
+wait_for_text repo-details-branches-count "3" 30
+wait_for_missing_element branches-pane-row-origin/remote-only 5
+click branches-pane-row-other
+wait_for_text commit-pane-heading "Commits other" 30
+wait_for_text "commit-title-$other_hash" "Other branch commit" 30
+wait_for_missing_element "commit-$head_hash" 30
+click branches-pane-row-empty
+wait_for_text commit-pane-heading "Commits empty" 30
+wait_for_text "commit-title-$first_hash" "Add the readme" 30
+wait_for_missing_element "commit-$other_hash" 30

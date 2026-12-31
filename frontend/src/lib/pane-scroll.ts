@@ -95,17 +95,17 @@ export type PanesShown = "active" | "active-then-last" | "last-then-active";
 
 //
 // Works out which panes the repo explorer page shows after its state changed from previous to
-// next, so scrollPaneIntoView knows which pane to show whole. A change that opens a pane, a link,
-// commit, file or changed file that is open in next and was not open in previous, shows the pane
-// that opened, the last open pane, because it is the one the user wants to read, with as much of
-// the active pane as fits. A change that only closes panes shows the whole active pane, the one the
-// keys act on, with as much of the last open pane as fits, so a click on a partly hidden pane that
-// closes the panes to its right shows all of the pane clicked. Any other change, such as Left or
-// Right, shows only the active pane.
+// next, so scrollPaneIntoView knows which pane to show whole. A change that opens a pane, a list,
+// link, commit, file or changed file that is open in next and was not open in previous, shows the
+// pane that opened, the last open pane, because it is the one the user wants to read, with as much
+// of the active pane as fits. A change that only closes panes shows the whole active pane, the one
+// the keys act on, with as much of the last open pane as fits, so a click on a partly hidden pane
+// that closes the panes to its right shows all of the pane clicked. Any other change, such as Left
+// or Right, shows only the active pane.
 //
 export function panesShown(previous: IRepoExplorerState, next: IRepoExplorerState): PanesShown {
-    const previousOpen = [previous.openLink, previous.openHash, previous.openPath, previous.openChange];
-    const nextOpen = [next.openLink, next.openHash, next.openPath, next.openChange];
+    const previousOpen = [previous.openList, previous.openLink, previous.openHash, previous.openPath, previous.openChange];
+    const nextOpen = [next.openList, next.openLink, next.openHash, next.openPath, next.openChange];
     let isPaneOpened = false;
     let isPaneClosed = false;
     for (let index = 0; index < nextOpen.length; index++) {

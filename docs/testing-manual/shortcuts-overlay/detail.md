@@ -42,10 +42,11 @@ bun run macos
 16. Press Down, then Enter, which open the commit pane and make it active. Press Ctrl+/. Check the first group is headed "Commit pane" and lists Up, Down, Left, Right, Enter and Escape. Type `enter` and check the General group is hidden and the Commit pane group lists Enter alone. Press Escape. Press each listed key in turn, closing what it opens, and check it does what the overlay said.
 17. Press Down, then Enter, which open the newest commit's details and make the commit details pane active. Press Ctrl+/ and check the first group is headed "Commit details pane" and lists Up, Down, Left, Right, Enter and Escape. Press Escape.
 18. Press Enter, which opens the first file's diff and makes the file pane active. Press Ctrl+/ and check the first group is headed "File pane" and lists Left and Escape only. Press Escape twice: once to close the overlay and once to close the file pane.
-19. Press Escape twice more, to close the commit details pane and the commit pane. Press Down, then Enter, which select the Commit link and open the changes pane. Press Ctrl+/ and check the first group is headed "Changes pane" and lists Up, Down, Left, Right, Enter and Escape. Press Escape.
+19. Press Escape twice more, to close the commit details pane and the commit pane. Press Down, then Enter, which select the Changes link and open the changes pane. Press Ctrl+/ and check the first group is headed "Changes pane" and lists Up, Down, Left, Right, Enter and Escape. Press Escape.
 20. In a terminal, run `printf 'A change.\n' >> /tmp/graft/test-repo/notes.txt`. In Graft, close the changes pane with Escape and open it again with Enter, then press Down and Enter, which open the changed file's diff and make its file pane active. Press Ctrl+/ and check the first group is headed "File pane" and lists Left and Escape only. Press Escape.
-21. Pick Dark from the theme menu, press Ctrl+/ and check the group headings show in dark colours. Press Escape, then open the Help page from the left sidebar, press Ctrl+/ and check the overlay lists the General group alone. Press Escape.
-22. Close the window.
+21. Press Escape twice, to close the file pane and the changes pane. Press Down, then Enter, which select the Branches link and open the Branches pane. Press Ctrl+/ and check the first group is headed "Branches pane" and lists Up, Down, Page Up, Page Down, Home, End, Left, Right, Enter and Escape. Press Escape.
+22. Pick Dark from the theme menu, press Ctrl+/ and check the group headings show in dark colours. Press Escape, then open the Help page from the left sidebar, press Ctrl+/ and check the overlay lists the General group alone. Press Escape.
+23. Close the window.
 
 ## Expected result
 

@@ -5,8 +5,9 @@
 # repo between them, keeps it in Graft's state file as the directory browsed to last, starts the
 # real app with remote control on and opens the repo explorer page with no repo open. It moves with
 # Down and Up through the directory browser pane, the repo details pane, the commit pane, the
-# commit details pane and the changes pane, and checks each move opens the selected item's pane to
-# the right at once while the next Up or Down still moves through the same pane. See test.md.
+# commit details pane, the changes pane and the Branches pane, and checks each move opens the
+# selected item's pane to the right at once while the next Up or Down still moves through the same
+# pane. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -109,22 +110,27 @@ wait_for_text file-pane-path "notes.txt" 30
 press_key Down
 wait_for_text file-pane-path "README.md" 30
 
-# Left makes the repo details pane active, with Changes selected. Down opens the main branch's
-# branch pane in place of the changes pane, Down again the tag pane for v1.0 and Up the branch pane
-# again, so the repo details pane kept the keys.
+# Left makes the repo details pane active, with Changes selected. Down opens the
+# Branches pane alone in place of the changes pane, Down again the tag pane for v1.0 and Up the
+# Branches pane again, so the repo details pane kept the keys.
 press_key Left
 press_key Down
-wait_for_text commit-pane-heading "Commits main" 30
+wait_for_element branches-pane-row-main 30
+wait_for_missing_element commit-pane 5
 wait_for_missing_element changes-pane 30
 press_key Down
 wait_for_element tag-pane 30
 wait_for_text tag-heading "v1.0" 30
-wait_for_missing_element commit-pane 30
+wait_for_missing_element branches-pane 30
 press_key Up
-wait_for_text commit-pane-heading "Commits main" 30
+wait_for_element branches-pane-row-main 30
 wait_for_missing_element tag-pane 30
 
-# Right makes the branch pane active. Down opens the newest commit's details.
+# Right makes the Branches pane active, where Down opens main's branch pane. Right makes the branch
+# pane active. Down opens the newest commit's details.
+press_key Right
+press_key Down
+wait_for_text commit-pane-heading "Commits main" 30
 press_key Right
 press_key Down
 wait_for_commit_heading "${head_hash:0:7}"

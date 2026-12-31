@@ -4,7 +4,7 @@
 //
 
 import { PANE_OR_PAGE_NAMES, repoExplorerActivePane, selectedPaneOrPage } from "../../lib/active-pane";
-import { CHANGES_LINK, COMMITS_LINK, initialRepoExplorerState, IRepoExplorerState } from "../../lib/repo-explorer";
+import { branchLink, BRANCHES_LINK, CHANGES_LINK, COMMITS_LINK, initialRepoExplorerState, IRepoExplorerState } from "../../lib/repo-explorer";
 
 //
 // Makes a repo explorer state with the link open and the pane at the index active.
@@ -32,6 +32,20 @@ describe("repoExplorerActivePane", () => {
     test("names the changes pane and its file pane while the Changes link is open", () => {
         expect(repoExplorerActivePane(explorerState(CHANGES_LINK, 1))).toBe("changes-pane");
         expect(repoExplorerActivePane(explorerState(CHANGES_LINK, 2))).toBe("working-file-pane");
+    });
+});
+
+describe("repoExplorerActivePane with the Branches pane open", () => {
+    test("names the Branches pane, then the panes opened from it one place further right", () => {
+        const branchesOpen: IRepoExplorerState = {
+            ...explorerState(branchLink("main"), 0),
+            openList: BRANCHES_LINK,
+        };
+        const paneNames = [0, 1, 2, 3, 4].map(activePaneIndex => repoExplorerActivePane({
+            ...branchesOpen,
+            activePaneIndex,
+        }));
+        expect(paneNames).toEqual(["repo-details-pane", "branches-pane", "commit-pane", "commit-details-pane", "file-pane"]);
     });
 });
 
