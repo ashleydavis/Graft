@@ -1,0 +1,113 @@
+### copy-natural run 1 of 1 2026-12-31T03:11:23Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-tHnPMf/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 ok
+    page log: 12345.0ms clipboard-set; 12439.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 12545.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 12595.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 12596.0ms copy in=commit-summary value="Fix the copy key" selected=0-16; 12644.0ms input in=commit-summary value="" selected=0-0; 12713.0ms key v in=commit-summary value="" selected=0-0; 12714.0ms paste in=commit-summary value="" selected=0-0; 12720.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 
+try 2 ok
+    page log: 13329.0ms clipboard-set; 13427.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 13526.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 13575.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 13576.0ms copy in=commit-summary value="Fix the copy key" selected=0-16; 13625.0ms input in=commit-summary value="" selected=0-0; 13691.0ms key v in=commit-summary value="" selected=0-0; 13693.0ms paste in=commit-summary value="" selected=0-0; 13701.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 
+try 3 ok
+try 4 ok
+try 5 ok
+try 6 ok
+try 7 ok
+try 8 ok
+try 9 ok
+try 10 ok
+try 11 ok
+try 12 ok
+try 13 ok
+try 14 ok
+try 15 ok
+try 16 ok
+try 17 ok
+try 18 ok
+try 19 ok
+try 20 ok
+try 21 ok
+try 22 ok
+try 23 ok
+try 24 ok
+try 25 ok
+try 26 ok
+try 27 ok
+try 28 ok
+try 29 ok
+try 30 ok
+try 31 ok
+try 32 ok
+try 33 ok
+try 34 ok
+try 35 ok
+try 36 ok
+try 37 ok
+try 38 ok
+try 39 ok
+try 40 ok
+try 41 ok
+try 42 ok
+try 43 ok
+try 44 ok
+try 45 ok
+try 46 ok
+try 47 ok
+try 48 ok
+try 49 ok
+try 50 ok
+try 51 ok
+try 52 ok
+try 53 ok
+try 54 ok
+try 55 ok
+try 56 ok
+try 57 ok
+try 58 ok
+try 59 ok
+try 60 ok
+try 61 ok
+try 62 ok
+try 63 ok
+try 64 ok
+try 65 ok
+try 66 ok
+try 67 ok
+try 68 ok
+try 69 ok
+try 70 ok
+try 71 ok
+try 72 ok
+try 73 ok
+try 74 ok
+try 75 ok
+try 76 ok
+try 77 ok
+try 78 ok
+try 79 ok
+try 80 ok
+try 81 ok
+try 82 ok
+try 83 ok
+try 84 ok
+try 85 ok
+try 86 ok
+try 87 ok
+try 88 ok
+try 89 ok
+try 90 ok
+try 91 ok
+try 92 ok
+try 93 ok
+try 94 ok
+try 95 ok
+try 96 ok
+try 97 ok
+try 98 ok
+try 99 ok
+try 100 ok
+TRIES: 0 of 100 failed
+PASSED: copy-key
+Passed 1, failed 0.
+RESULT copy-natural: 0 of 1 runs failed

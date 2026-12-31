@@ -1,0 +1,46 @@
+### breadcrumb-slow-wait run 1 of 5 2026-12-31T03:11:23Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-MYY1hF/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-trail
+Passed 1, failed 0.
+### breadcrumb-slow-wait run 2 of 5 2026-12-31T03:11:34Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-huvyxW/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-trail
+Passed 1, failed 0.
+### breadcrumb-slow-wait run 3 of 5 2026-12-31T03:11:46Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-fH5EqQ/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-trail
+Passed 1, failed 0.
+### breadcrumb-slow-wait run 4 of 5 2026-12-31T03:11:58Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-369gPr/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-trail
+Passed 1, failed 0.
+### breadcrumb-slow-wait run 5 of 5 2026-12-31T03:12:11Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-HEy0Fb/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+PASSED: breadcrumb-trail
+Passed 1, failed 0.
+RESULT breadcrumb-slow-wait: 0 of 5 runs failed

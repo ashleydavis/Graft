@@ -1,0 +1,57 @@
+# Root cause experiment for copy-key and breadcrumb-trail in Release macOS arm64. Builds once, then runs each test with the suspected
+# cause present and with only that cause removed. It changes nothing outside the run. Runs on a push to this branch.
+name: Experiment macOS copy-key and breadcrumb-trail
+on:
+  push:
+    branches: [tmp-root-cause-breadcrumb-copy-key]
+    paths: [".github/workflows/experiment-macos.yml"]
+jobs:
+  # One job, because every step uses the same build.
+  smoke-tests:
+    timeout-minutes: 45
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: zig jq
+      - run: bun install
+      - name: Build
+        shell: bash
+        run: |
+          export TMPDIR="$(cd "$TMPDIR" && pwd -P)"
+          bash smoke-tests/run.sh macos no-such-scenario || true
+          built="$(ls -d "$TMPDIR"/ziggy-tests/graft-run-*/build | head -1)"
+          test -d "$built"
+          echo "ZIGGY_SMOKE_BUILD=$built" >> "$GITHUB_ENV"
+          echo "TMPDIR=$TMPDIR" >> "$GITHUB_ENV"
+          echo "REAL_GIT=$(command -v git)" >> "$GITHUB_ENV"
+      - name: copy-key as it is, no wait for the copy
+        if: always()
+        shell: bash
+        run: EXPERIMENT_ITERATIONS=150 bash root-cause/repeat-smoke-test.sh copy-natural-no-wait macos copy-key 1
+      - name: copy-key on a busy runner, no wait for the copy
+        if: always()
+        shell: bash
+        run: |
+          for core in $(seq 1 "$(sysctl -n hw.ncpu)"); do yes > /dev/null & done
+          trap 'kill $(jobs -p)' EXIT
+          EXPERIMENT_ITERATIONS=150 bash root-cause/repeat-smoke-test.sh copy-busy-no-wait macos copy-key 1
+      - name: copy-key on a busy runner, the test waits for the copy
+        if: always()
+        shell: bash
+        run: |
+          for core in $(seq 1 "$(sysctl -n hw.ncpu)"); do yes > /dev/null & done
+          trap 'kill $(jobs -p)' EXIT
+          EXPERIMENT_WAIT_FOR_COPY=1 EXPERIMENT_ITERATIONS=150 bash root-cause/repeat-smoke-test.sh copy-busy-wait macos copy-key 1
+      - name: breadcrumb-trail with a slow git diff-tree, no wait for the file
+        if: always()
+        shell: bash
+        run: SLOW_GIT_COMMAND=diff-tree ZIGGY_APP_PATH="$PWD/root-cause/slow-git:$PATH" bash root-cause/repeat-smoke-test.sh breadcrumb-slow-no-wait macos breadcrumb-trail 3
+      - name: breadcrumb-trail with a slow git diff-tree, the test waits for the file
+        if: always()
+        shell: bash
+        run: EXPERIMENT_WAIT_FOR_FILE=1 SLOW_GIT_COMMAND=diff-tree ZIGGY_APP_PATH="$PWD/root-cause/slow-git:$PATH" bash root-cause/repeat-smoke-test.sh breadcrumb-slow-wait macos breadcrumb-trail 3

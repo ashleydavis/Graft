@@ -1,0 +1,61 @@
+### copy-delayed-wait run 1 of 5 2026-12-31T03:12:43Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-Lf7aE6/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 ok
+    page log: 9412.0ms clipboard-set; 9507.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 9612.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 9657.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9960.0ms copy in=commit-summary value="Fix the copy key" selected=0-16; 9987.0ms input in=commit-summary value="" selected=0-0; 10044.0ms key v in=commit-summary value="" selected=0-0; 10045.0ms paste in=commit-summary value="" selected=0-0; 10050.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 
+TRIES: 0 of 1 failed
+PASSED: copy-key
+Passed 1, failed 0.
+### copy-delayed-wait run 2 of 5 2026-12-31T03:12:57Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-nIwomT/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 ok
+    page log: 9313.0ms clipboard-set; 9408.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 9517.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 9562.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9864.0ms copy in=commit-summary value="Fix the copy key" selected=0-16; 9894.0ms input in=commit-summary value="" selected=0-0; 9951.0ms key v in=commit-summary value="" selected=0-0; 9951.0ms paste in=commit-summary value="" selected=0-0; 9955.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 
+TRIES: 0 of 1 failed
+PASSED: copy-key
+Passed 1, failed 0.
+### copy-delayed-wait run 3 of 5 2026-12-31T03:13:09Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-0lOZb7/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 ok
+    page log: 9263.0ms clipboard-set; 9359.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 9463.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 9509.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9811.0ms copy in=commit-summary value="Fix the copy key" selected=0-16; 9836.0ms input in=commit-summary value="" selected=0-0; 9895.0ms key v in=commit-summary value="" selected=0-0; 9895.0ms paste in=commit-summary value="" selected=0-0; 9899.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 
+TRIES: 0 of 1 failed
+PASSED: copy-key
+Passed 1, failed 0.
+### copy-delayed-wait run 4 of 5 2026-12-31T03:13:20Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-9UQ4bZ/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 ok
+    page log: 8626.0ms clipboard-set; 8722.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 8825.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 8872.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9173.0ms copy in=commit-summary value="Fix the copy key" selected=0-16; 9196.0ms input in=commit-summary value="" selected=0-0; 9249.0ms key v in=commit-summary value="" selected=0-0; 9249.0ms paste in=commit-summary value="" selected=0-0; 9254.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 
+TRIES: 0 of 1 failed
+PASSED: copy-key
+Passed 1, failed 0.
+### copy-delayed-wait run 5 of 5 2026-12-31T03:13:31Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-e7O5tt/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 ok
+    page log: 9191.0ms clipboard-set; 9289.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 9397.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 9444.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9745.0ms copy in=commit-summary value="Fix the copy key" selected=0-16; 9773.0ms input in=commit-summary value="" selected=0-0; 9830.0ms key v in=commit-summary value="" selected=0-0; 9830.0ms paste in=commit-summary value="" selected=0-0; 9835.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 
+TRIES: 0 of 1 failed
+PASSED: copy-key
+Passed 1, failed 0.
+RESULT copy-delayed-wait: 0 of 5 runs failed

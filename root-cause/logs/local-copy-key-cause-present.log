@@ -1,0 +1,116 @@
+### copy-delayed-no-wait run 1 of 5 2026-12-31T03:12:43Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-twS3WE/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 FAILED: commit-summary held "docs/new.txt", not "Fix the copy key"
+    page log: 8678.0ms clipboard-set; 8772.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 8879.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 8927.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 8972.0ms input in=commit-summary value="" selected=0-0; 9028.0ms key v in=commit-summary value="" selected=0-0; 9028.0ms paste in=commit-summary value="" selected=0-0; 9033.0ms input in=commit-summary value="docs/new.txt" selected=12-12; 9228.0ms copy in=commit-summary value="docs/new.txt" selected=12-12; 
+TRIES: 1 of 1 failed
+FAILED: 1 of 1 tries held the wrong text
+FAILED: copy-key (exit 1). Its files are in /tmp/ziggy-tests/graft-copy-key-twS3WE
+--- the end of app.log:
+SPLASH-EVENT started 1798686764130
+SPLASH-EVENT app-started 1798686764204
+The state file /tmp/ziggy-tests/graft-copy-key-twS3WE/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686764305
+SPLASH-EVENT frontend-ready-received 1798686764544
+SPLASH-EVENT app-web-view-visible 1798686764544
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:39877, the script on 127.0.0.1:38445.
+Passed 0, failed 1.
+Failed: copy-key
+### copy-delayed-no-wait run 2 of 5 2026-12-31T03:12:54Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-aYIgGG/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 FAILED: commit-summary held "docs/new.txt", not "Fix the copy key"
+    page log: 9279.0ms clipboard-set; 9379.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 9489.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 9535.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9582.0ms input in=commit-summary value="" selected=0-0; 9638.0ms key v in=commit-summary value="" selected=0-0; 9639.0ms paste in=commit-summary value="" selected=0-0; 9642.0ms input in=commit-summary value="docs/new.txt" selected=12-12; 9836.0ms copy in=commit-summary value="docs/new.txt" selected=12-12; 
+TRIES: 1 of 1 failed
+FAILED: 1 of 1 tries held the wrong text
+FAILED: copy-key (exit 1). Its files are in /tmp/ziggy-tests/graft-copy-key-aYIgGG
+--- the end of app.log:
+SPLASH-EVENT started 1798686774942
+SPLASH-EVENT app-started 1798686775024
+The state file /tmp/ziggy-tests/graft-copy-key-aYIgGG/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686775111
+SPLASH-EVENT frontend-ready-received 1798686775333
+SPLASH-EVENT app-web-view-visible 1798686775333
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:44171, the script on 127.0.0.1:43773.
+Passed 0, failed 1.
+Failed: copy-key
+### copy-delayed-no-wait run 3 of 5 2026-12-31T03:13:05Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-9xWY2Q/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 FAILED: commit-summary held "docs/new.txt", not "Fix the copy key"
+    page log: 9412.0ms clipboard-set; 9507.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 9608.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 9653.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9701.0ms input in=commit-summary value="" selected=0-0; 9757.0ms key v in=commit-summary value="" selected=0-0; 9758.0ms paste in=commit-summary value="" selected=0-0; 9761.0ms input in=commit-summary value="docs/new.txt" selected=12-12; 9958.0ms copy in=commit-summary value="docs/new.txt" selected=12-12; 
+TRIES: 1 of 1 failed
+FAILED: 1 of 1 tries held the wrong text
+FAILED: copy-key (exit 1). Its files are in /tmp/ziggy-tests/graft-copy-key-9xWY2Q
+--- the end of app.log:
+SPLASH-EVENT started 1798686786345
+SPLASH-EVENT app-started 1798686786432
+The state file /tmp/ziggy-tests/graft-copy-key-9xWY2Q/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686786512
+SPLASH-EVENT frontend-ready-received 1798686786748
+SPLASH-EVENT app-web-view-visible 1798686786748
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:39311, the script on 127.0.0.1:37829.
+Passed 0, failed 1.
+Failed: copy-key
+### copy-delayed-no-wait run 4 of 5 2026-12-31T03:13:17Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-ShC3Dd/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 FAILED: commit-summary held "docs/new.txt", not "Fix the copy key"
+    page log: 8738.0ms clipboard-set; 8831.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 8933.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 8979.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9025.0ms input in=commit-summary value="" selected=0-0; 9079.0ms key v in=commit-summary value="" selected=0-0; 9079.0ms paste in=commit-summary value="" selected=0-0; 9083.0ms input in=commit-summary value="docs/new.txt" selected=12-12; 9280.0ms copy in=commit-summary value="docs/new.txt" selected=12-12; 
+TRIES: 1 of 1 failed
+FAILED: 1 of 1 tries held the wrong text
+FAILED: copy-key (exit 1). Its files are in /tmp/ziggy-tests/graft-copy-key-ShC3Dd
+--- the end of app.log:
+SPLASH-EVENT started 1798686797705
+SPLASH-EVENT app-started 1798686797786
+The state file /tmp/ziggy-tests/graft-copy-key-ShC3Dd/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686797860
+SPLASH-EVENT frontend-ready-received 1798686798067
+SPLASH-EVENT app-web-view-visible 1798686798068
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:37965, the script on 127.0.0.1:36735.
+Passed 0, failed 1.
+Failed: copy-key
+### copy-delayed-no-wait run 5 of 5 2026-12-31T03:13:27Z
+Building the template for linux...
+--- copy-key
+Created the test repo at /tmp/ziggy-tests/graft-copy-key-o0epZe/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+try 1 FAILED: commit-summary held "docs/new.txt", not "Fix the copy key"
+    page log: 9195.0ms clipboard-set; 9290.0ms input in=commit-summary value="Fix the copy key" selected=16-16; 9395.0ms key a in=commit-summary value="Fix the copy key" selected=16-16; 9441.0ms key c in=commit-summary value="Fix the copy key" selected=0-16; 9491.0ms input in=commit-summary value="" selected=0-0; 9546.0ms key v in=commit-summary value="" selected=0-0; 9547.0ms paste in=commit-summary value="" selected=0-0; 9550.0ms input in=commit-summary value="docs/new.txt" selected=12-12; 9742.0ms copy in=commit-summary value="docs/new.txt" selected=12-12; 
+TRIES: 1 of 1 failed
+FAILED: 1 of 1 tries held the wrong text
+FAILED: copy-key (exit 1). Its files are in /tmp/ziggy-tests/graft-copy-key-o0epZe
+--- the end of app.log:
+SPLASH-EVENT started 1798686808250
+SPLASH-EVENT app-started 1798686808332
+The state file /tmp/ziggy-tests/graft-copy-key-o0epZe/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686808406
+SPLASH-EVENT frontend-ready-received 1798686808624
+SPLASH-EVENT app-web-view-visible 1798686808624
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:38027, the script on 127.0.0.1:45219.
+Passed 0, failed 1.
+Failed: copy-key
+RESULT copy-delayed-no-wait: 5 of 5 runs failed

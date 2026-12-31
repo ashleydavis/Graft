@@ -59,6 +59,10 @@ export function startExperimentLog(): void {
             if (event.target === clipboardInput) {
                 if (name === "input") {
                     log.textContent = "";
+                    if (clipboardInput.value === "") {
+                        record("clipboard-set", null);
+                        return;
+                    }
                     copyText(clipboardInput.value, () => record("clipboard-set", null));
                 }
                 return;

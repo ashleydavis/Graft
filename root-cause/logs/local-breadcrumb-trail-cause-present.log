@@ -1,0 +1,101 @@
+### breadcrumb-slow-no-wait run 1 of 5 2026-12-31T03:11:23Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-FHLIsw/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+FAILED: click changed-file-notes.txt failed: {"ok":false,"error":"No element has the data-id changed-file-notes.txt."}
+FAILED: breadcrumb-trail (exit 1). Its files are in /tmp/ziggy-tests/graft-breadcrumb-trail-FHLIsw
+--- the end of app.log:
+SPLASH-EVENT started 1798686683650
+SPLASH-EVENT app-started 1798686683735
+The state file /tmp/ziggy-tests/graft-breadcrumb-trail-FHLIsw/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686683864
+SPLASH-EVENT frontend-ready-received 1798686684904
+SPLASH-EVENT app-web-view-visible 1798686684905
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:44713, the script on 127.0.0.1:42493.
+Passed 0, failed 1.
+Failed: breadcrumb-trail
+### breadcrumb-slow-no-wait run 2 of 5 2026-12-31T03:11:28Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-oPU7oW/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+FAILED: click changed-file-notes.txt failed: {"ok":false,"error":"No element has the data-id changed-file-notes.txt."}
+FAILED: breadcrumb-trail (exit 1). Its files are in /tmp/ziggy-tests/graft-breadcrumb-trail-oPU7oW
+--- the end of app.log:
+SPLASH-EVENT started 1798686689190
+SPLASH-EVENT app-started 1798686689298
+The state file /tmp/ziggy-tests/graft-breadcrumb-trail-oPU7oW/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686689396
+SPLASH-EVENT frontend-ready-received 1798686689692
+SPLASH-EVENT app-web-view-visible 1798686689692
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:40317, the script on 127.0.0.1:35805.
+Passed 0, failed 1.
+Failed: breadcrumb-trail
+### breadcrumb-slow-no-wait run 3 of 5 2026-12-31T03:11:33Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-7UCgHu/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+FAILED: click changed-file-notes.txt failed: {"ok":false,"error":"No element has the data-id changed-file-notes.txt."}
+FAILED: breadcrumb-trail (exit 1). Its files are in /tmp/ziggy-tests/graft-breadcrumb-trail-7UCgHu
+--- the end of app.log:
+SPLASH-EVENT started 1798686694369
+SPLASH-EVENT app-started 1798686694458
+The state file /tmp/ziggy-tests/graft-breadcrumb-trail-7UCgHu/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686694647
+SPLASH-EVENT frontend-ready-received 1798686694923
+SPLASH-EVENT app-web-view-visible 1798686694923
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:39581, the script on 127.0.0.1:44335.
+Passed 0, failed 1.
+Failed: breadcrumb-trail
+### breadcrumb-slow-no-wait run 4 of 5 2026-12-31T03:11:38Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-DcB3L1/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+FAILED: click changed-file-notes.txt failed: {"ok":false,"error":"No element has the data-id changed-file-notes.txt."}
+FAILED: breadcrumb-trail (exit 1). Its files are in /tmp/ziggy-tests/graft-breadcrumb-trail-DcB3L1
+--- the end of app.log:
+SPLASH-EVENT started 1798686698774
+SPLASH-EVENT app-started 1798686698878
+The state file /tmp/ziggy-tests/graft-breadcrumb-trail-DcB3L1/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686698968
+SPLASH-EVENT frontend-ready-received 1798686699245
+SPLASH-EVENT app-web-view-visible 1798686699245
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:35245, the script on 127.0.0.1:44579.
+Passed 0, failed 1.
+Failed: breadcrumb-trail
+### breadcrumb-slow-no-wait run 5 of 5 2026-12-31T03:11:42Z
+Building the template for linux...
+--- breadcrumb-trail
+Created the test repo at /tmp/ziggy-tests/graft-breadcrumb-trail-kl2OIX/repo:
+3c4f50f (HEAD -> main) Change the note
+eef13fb (tag: v1.0) Add the notes
+45fd1d6 Add the readme
+FAILED: click changed-file-notes.txt failed: {"ok":false,"error":"No element has the data-id changed-file-notes.txt."}
+FAILED: breadcrumb-trail (exit 1). Its files are in /tmp/ziggy-tests/graft-breadcrumb-trail-kl2OIX
+--- the end of app.log:
+SPLASH-EVENT started 1798686703493
+SPLASH-EVENT app-started 1798686703591
+The state file /tmp/ziggy-tests/graft-breadcrumb-trail-kl2OIX/state/state.json does not exist yet, so the app starts with an empty state.
+SPLASH-EVENT app-web-view-created 1798686703691
+SPLASH-EVENT frontend-ready-received 1798686703955
+SPLASH-EVENT app-web-view-visible 1798686703956
+--- the end of remote-control-server.log:
+The remote control server is listening: the app on 127.0.0.1:40999, the script on 127.0.0.1:43735.
+Passed 0, failed 1.
+Failed: breadcrumb-trail
+RESULT breadcrumb-slow-no-wait: 5 of 5 runs failed

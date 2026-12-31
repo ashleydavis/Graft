@@ -140,14 +140,19 @@ iterations="${EXPERIMENT_ITERATIONS:-1}"
 failures=0
 type_text experiment-copy-delay "${EXPERIMENT_COPY_DELAY_MS:-0}"
 for iteration in $(seq 1 "$iterations"); do
-    type_text experiment-clipboard "docs/new.txt"
+    if [ "$ZIGGY_SMOKE_PLATFORM" = "macos" ]; then
+        printf 'docs/new.txt' | pbcopy
+        type_text experiment-clipboard ""
+    else
+        type_text experiment-clipboard "docs/new.txt"
+    fi
     wait_for_log "clipboard-set"
     type_text commit-summary "Fix the copy key"
     focus_element commit-summary
     press_key CmdOrCtrl+A
     press_key CmdOrCtrl+C
     if [ "${EXPERIMENT_WAIT_FOR_COPY:-0}" = "1" ]; then
-        wait_for_log " copy "
+        wait_for_log "ms copy in=commit-summary"
     fi
     type_text commit-summary ""
     press_key CmdOrCtrl+V
