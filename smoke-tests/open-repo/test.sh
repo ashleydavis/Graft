@@ -39,7 +39,7 @@ open_commit_pane
 wait_for_element commit-list 30
 wait_for_text commit-list "Add the readme" 30
 wait_for_text breadcrumb-repo "first-repo" 30
-wait_for_text breadcrumb-page "Repo explorer" 30
+wait_for_text breadcrumb-page "Local" 30
 wait_for_element left-sidebar-repo-explorer-link 30
 
 open_sidebar_page about

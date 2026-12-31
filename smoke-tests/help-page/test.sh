@@ -32,7 +32,7 @@ wait_for_text help-moving-heading "Moving between pages" 30
 wait_for_text help-left-sidebar-term "Left sidebar" 30
 wait_for_text help-left-sidebar-text "Repo explorer is at the top while a repo is open. Help and About are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again." 30
 wait_for_text help-breadcrumb-trail-term "Breadcrumb trail" 30
-wait_for_text help-breadcrumb-trail-text "The top bar shows the open repo and the page you are on. On the Help and About pages, click the page's name to switch between them." 30
+wait_for_text help-breadcrumb-trail-text "The top bar shows the open repo and the page you are on. On the repo explorer it shows the open panes instead, starting with Local for the directory browser. On the Help and About pages, click the page's name to switch between them." 30
 wait_for_text help-file-menu-term "File menu" 30
 wait_for_text help-file-menu-text "Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page." 30
 wait_for_text help-keyboard-term "Keyboard" 30

@@ -3,13 +3,14 @@
 #
 # Starts the real app with remote control on and no repo open, checks the welcome page's breadcrumb
 # trail is "Welcome" with no repo step, opens a test repo of its own with the welcome page's Open
-# repo button, then goes to the About, repo explorer and Help pages and checks the trail in the top
-# bar on each starts with the repo's name and ends with the page's. On the repo explorer page it
-# opens the commit pane, a commit and its file, then the Branches pane, the branch pane of
-# feature/x, a commit and its file, then the branch pane of a branch with a long name, whose whole
-# name the step shows, then the tag pane of v1.0, then the changes pane and a changed file, and
-# checks the trail gains and loses a step for each pane as it opens and closes. Last it goes to the
-# welcome page and checks its trail is "Welcome" alone with the repo open. See test.md.
+# repo button, then goes to the About and Help pages and checks the trail in the top bar on each
+# starts with the repo's name and ends with the page's. On the repo explorer page it checks the
+# trail is "Local" alone before the repo is open, then "Local" and the repo's name. It opens the
+# commit pane, a commit and its file, then the Branches pane, the branch pane of feature/x, a commit
+# and its file, then the branch pane of a branch with a long name, whose whole name the step shows,
+# then the tag pane of v1.0, then the changes pane and a changed file. It checks the trail gains and
+# loses a step for each pane as it opens and closes. Last it goes to the welcome page and checks its
+# trail is "Welcome" alone with the repo open. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -55,6 +56,12 @@ wait_for_element top-bar-trail 30
 wait_for_missing_element breadcrumb-repo 30
 wait_for_text breadcrumb-page "Welcome" 30
 
+open_sidebar_page repo-explorer
+wait_for_text breadcrumb-page "Local" 30
+wait_for_in_view breadcrumb-page 30
+wait_for_missing_element breadcrumb-repo 30
+open_sidebar_page welcome
+
 open_repo_with_button "$repo"
 open_sidebar_page about
 wait_for_text breadcrumb-repo "repo" 30
@@ -64,16 +71,15 @@ wait_for_text breadcrumb-page "About" 30
 open_sidebar_page repo-explorer
 wait_for_text breadcrumb-repo "repo" 30
 wait_for_in_view breadcrumb-repo 30
-wait_for_text breadcrumb-page "Repo explorer" 30
-wait_for_text breadcrumb-pane-repo-details "Repo details" 30
-wait_for_in_view breadcrumb-pane-repo-details 30
-check_step_order breadcrumb-page breadcrumb-pane-repo-details
+wait_for_text breadcrumb-page "Local" 30
+wait_for_in_view breadcrumb-page 30
+check_step_order breadcrumb-page breadcrumb-repo
 wait_for_missing_element breadcrumb-pane-commits 30
 
 open_commit_pane
 wait_for_text breadcrumb-pane-commits "Commits" 30
 wait_for_in_view breadcrumb-pane-commits 30
-check_step_order breadcrumb-pane-repo-details breadcrumb-pane-commits
+check_step_order breadcrumb-repo breadcrumb-pane-commits
 # The commit pane shows before its commit list has read and drawn the commits, and click fails at
 # once when the element is missing. The Release macOS arm64 workflow failed here with "No element
 # has the data-id commit-<hash>", so the test waits for the row first.
@@ -85,7 +91,7 @@ wait_for_element changed-file-notes.txt 30
 click changed-file-notes.txt
 wait_for_text breadcrumb-pane-file "notes.txt" 30
 wait_for_in_view breadcrumb-pane-file 30
-wait_for_text breadcrumb-page "Repo explorer" 5
+wait_for_text breadcrumb-page "Local" 5
 wait_for_text breadcrumb-repo "repo" 5
 click file-pane-close
 wait_for_missing_element breadcrumb-pane-file 30
@@ -104,9 +110,8 @@ wait_for_missing_element breadcrumb-pane-commit 30
 
 # The order of the first steps is checked here, because the trail collapses them once a commit and
 # its file add their steps.
-check_step_order breadcrumb-repo breadcrumb-page
-check_step_order breadcrumb-page breadcrumb-pane-repo-details
-check_step_order breadcrumb-pane-repo-details breadcrumb-pane-branches
+check_step_order breadcrumb-page breadcrumb-repo
+check_step_order breadcrumb-repo breadcrumb-pane-branches
 check_step_order breadcrumb-pane-branches breadcrumb-pane-branch
 wait_for_element "commit-$head_hash" 30
 click "commit-$head_hash"
@@ -141,7 +146,7 @@ wait_for_missing_element breadcrumb-pane-branches 30
 click repo-details-tag-v1.0
 wait_for_text breadcrumb-pane-tag "v1.0" 30
 wait_for_in_view breadcrumb-pane-tag 30
-check_step_order breadcrumb-page breadcrumb-pane-tag
+check_step_order breadcrumb-repo breadcrumb-pane-tag
 click tag-close
 wait_for_missing_element breadcrumb-pane-tag 30
 

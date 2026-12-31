@@ -20,15 +20,15 @@ import { installFakeZiggy } from "../fake-ziggy";
 //
 const trail: ITrailStep[] = [
     {
-        label: "graft",
-        tooltip: "/repos/graft",
-        dataId: "breadcrumb-repo",
+        label: "Local",
+        tooltip: "Local",
+        dataId: "breadcrumb-page",
         options: [],
     },
     {
-        label: "Repo explorer",
-        tooltip: "Repo explorer",
-        dataId: "breadcrumb-page",
+        label: "graft",
+        tooltip: "/repos/graft",
+        dataId: "breadcrumb-repo",
         options: [],
     },
 ];
@@ -252,9 +252,9 @@ describe("TopBar", () => {
 
     test("shows the breadcrumb trail after Graft's name, last in the left part of the bar", () => {
         renderTopBar(false, false);
-        const trailArea = screen.getByText("Repo explorer").closest("[data-id=\"top-bar-trail\"]");
+        const trailArea = screen.getByText("Local").closest("[data-id=\"top-bar-trail\"]");
         expect(trailArea).not.toBeNull();
-        expect(trailArea?.textContent).toBe("graftRepo explorer");
+        expect(trailArea?.textContent).toBe("Localgraft");
         expect(trailArea?.previousElementSibling?.getAttribute("data-id")).toBe("top-bar-name");
         expect(trailArea?.nextElementSibling).toBeNull();
         expect(trailArea?.parentElement?.getAttribute("data-id")).toBe("top-bar-start");
@@ -275,7 +275,7 @@ describe("TopBar", () => {
         const topBar = container.querySelector("[data-id=\"top-bar\"]");
         expect(topBar?.querySelectorAll("button").length).toBe(4);
         expect(topBar?.querySelectorAll("a").length).toBe(0);
-        expect(topBar?.textContent).toBe("GraftgraftRepo explorer");
+        expect(topBar?.textContent).toBe("GraftLocalgraft");
     });
 });
 

@@ -284,17 +284,17 @@ describe("AppLayout", () => {
 });
 
 describe("AppLayout's pane steps", () => {
-    test("the trail ends with the pane steps the repo explorer page sets, after its own step and the repo details pane's", async () => {
+    test("the trail ends with the pane steps the repo explorer page sets, after its own step and the repo's", async () => {
         const container = await renderAppLayout("/repos/graft");
         act(() => {
             elementWithDataId(container, "left-sidebar-repo-explorer-link")?.click();
         });
         await screen.findByText("The repo explorer page");
-        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo details");
+        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("Localgraft");
         act(() => {
             elementWithDataId(container, "mock-open-pane")?.click();
         });
-        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("graftRepo explorerRepo detailsCommits");
+        expect(elementWithDataId(container, "breadcrumb-trail")?.textContent).toBe("LocalgraftCommits");
         expect(elementWithDataId(container, "breadcrumb-pane-commits")?.textContent).toBe("Commits");
     });
 });

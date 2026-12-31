@@ -1,8 +1,8 @@
 //
 // Works out the breadcrumb trail the top bar shows for each of Graft's pages: the steps from the
-// repo to the page being shown, which of them are drop-downs of their siblings and how each step's
-// text is shortened, with a step for each pane open in the repo explorer, and how many steps
-// collapse into one when the trail has too little room.
+// repo to the page being shown, or a step for each pane open in the repo explorer. It also works
+// out which steps are drop-downs of their siblings, how each step's text is shortened and how many
+// steps collapse into one when the trail has too little room.
 //
 
 import { BRANCHES_LINK, CHANGES_LINK, COMMIT_DETAILS_PATH, COMMITS_LINK, IRepoExplorerState, linkBranch, tagNameOfLink } from "./repo-explorer";
@@ -77,20 +77,21 @@ const APP_GROUP_PAGES: IGroupPage[] = [
 // A page of the left sidebar with no sibling to switch to.
 //
 interface ISinglePage {
-    // The page's name, which is its step's text.
+    // The text of the page's step.
     label: string;
 
     // The path of the page on the router.
     path: string;
 
-    // Whether the page belongs to the open repo, so its trail starts with the repo step.
+    // Whether the page shows the open repo, so the repo's step and the pane steps follow its own.
     isRepoPage: boolean;
 }
 
 //
 // The pages whose trail step is plain text, because each has no sibling page in the left
 // sidebar. The welcome page is the page of the app Graft opens on. The repo explorer is the only
-// page about the repo.
+// page about the repo. Its step is "Local", for the local file system its first pane, the directory
+// browser pane, shows.
 //
 const SINGLE_PAGES: ISinglePage[] = [
     {
@@ -99,7 +100,7 @@ const SINGLE_PAGES: ISinglePage[] = [
         isRepoPage: false,
     },
     {
-        label: "Repo explorer",
+        label: "Local",
         path: "/repo-explorer",
         isRepoPage: true,
     },
@@ -191,19 +192,22 @@ export function collapsedStepCount(widths: ITrailWidths, trailWidthPx: number): 
 }
 
 //
-// Works out the trail for the page at the path. While a repo is open every trail but the welcome
-// page's starts with it, by its folder's name with its full path in the tooltip. Graft has one
-// repo open at a time, so the repo step has no sibling to switch to and is plain text. While no
-// repo is open the trail starts with the page. The welcome page is Graft's start page, the same
-// whichever repo is open, so its trail is its own step alone and reads as a page of the app. The
-// welcome page and the repo explorer page each have no sibling to switch to, so their step is
-// plain text too. The repo explorer page's step stands for its first pane, the directory browser
-// pane. While a repo is open the repo details pane's step follows it, then the pane steps the page
-// gives, one for each pane open to the right of the repo details pane, so the trail ends with the
-// rightmost pane. The Help and About pages share the app's group, so their step is a drop-down of
-// both. Any other path gets the repo step only.
+// Works out the trail for the page at the path. While a repo is open the Help and About pages'
+// trails start with it, by its folder's name with its full path in the tooltip. Graft has one repo
+// open at a time, so the repo step has no sibling to switch to and is plain text. While no repo is
+// open they start with the page. The two pages share the app's group, so their step is a drop-down
+// of both. The welcome page is Graft's start page, the same whichever repo is open, so its trail is
+// its own step alone and reads as a page of the app. The repo explorer page's trail has a step for
+// each open pane, in the order the page shows them. Its own step, "Local", stands for its first
+// pane, the directory browser pane. While a repo is open the repo step follows it and stands for
+// the repo details pane, then the pane steps the page gives, one for each pane open to the right of
+// the repo details pane, so the trail ends with the rightmost pane. The welcome page and the repo
+// explorer page each have no sibling to switch to, so their step is plain text. Any other path gets
+// the repo step only.
 //
 export function pageTrail(pathname: string, repoPath: string | undefined, paneSteps: ITrailStep[]): ITrailStep[] {
+    console.assert(pathname.startsWith("/"), `The router's paths start with "/", so the path "${pathname}" is a bug.`);
+    console.assert(paneSteps.every(step => step.dataId !== PAGE_STEP_DATA_ID), "A pane step has the page step's data-id, so the trail would have two page steps.");
     const repoSteps: ITrailStep[] = [];
     if (repoPath) {
         repoSteps.push({
@@ -245,14 +249,8 @@ export function pageTrail(pathname: string, repoPath: string | undefined, paneSt
                 ];
             }
             return [
-                ...repoSteps,
                 pageStep,
-                {
-                    label: "Repo details",
-                    tooltip: "Repo details",
-                    dataId: "breadcrumb-pane-repo-details",
-                    options: [],
-                },
+                ...repoSteps,
                 ...paneSteps,
             ];
         }
@@ -267,16 +265,16 @@ export function pageTrail(pathname: string, repoPath: string | undefined, paneSt
 
 //
 // Works out the steps for the panes open in the repo explorer to the right of its repo details
-// pane, in the order the page shows them, for pageTrail to put after the repo explorer page's step.
-// The commit pane's step is "Commits" and the changes pane's is "Changes", as the repo details
-// pane's links name them. The Branches pane's step is "Branches" and the branch pane's step after
-// it is the branch's name, as its title shows it, with the branch's full ref name in its tooltip,
-// so a branch and a tag of the same name differ. The commit details pane's step is the commit's
-// short hash, as the commit pane shows it, with the full hash in its tooltip. A file pane's step is
-// the file's name, with its path in the tooltip, and the "Commit details" pane, open in the file
-// pane's place, has a "Commit details" step. The changes pane's file pane shows only while its file
-// is listed, so the page gives that file's path, or undefined while the pane is closed. The tag
-// pane's step is the tag's name, with the tag's full ref name in its tooltip.
+// pane, in the order the page shows them, for pageTrail to put after the repo's step. The commit
+// pane's step is "Commits" and the changes pane's is "Changes", as the repo details pane's links
+// name them. The Branches pane's step is "Branches" and the branch pane's step after it is the
+// branch's name, as its title shows it, with the branch's full ref name in its tooltip, so a branch
+// and a tag of the same name differ. The commit details pane's step is the commit's short hash, as
+// the commit pane shows it, with the full hash in its tooltip. A file pane's step is the file's
+// name, with its path in the tooltip, and the "Commit details" pane, open in the file pane's place,
+// has a "Commit details" step. The changes pane's file pane shows only while its file is listed, so
+// the page gives that file's path, or undefined while the pane is closed. The tag pane's step is the
+// tag's name, with the tag's full ref name in its tooltip.
 //
 export function explorerPaneSteps(state: IRepoExplorerState, changedFilePath: string | undefined): ITrailStep[] {
     const steps: ITrailStep[] = [];

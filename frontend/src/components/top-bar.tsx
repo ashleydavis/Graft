@@ -99,7 +99,7 @@ export interface ITopBarProps {
     // Slides the right sidebar in when it is closed and out when it is open.
     onToggleRightSidebar(): void;
 
-    // The steps of the breadcrumb trail, from the repo to the page being shown.
+    // The steps of the breadcrumb trail, as pageTrail works them out for the page being shown.
     trail: ITrailStep[];
 
     // Opens the page at the path, for the trail's drop-downs.

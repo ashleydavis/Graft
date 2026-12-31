@@ -192,7 +192,7 @@ describe("main", () => {
             elementWithDataId("left-sidebar-repo-explorer-link")?.click();
         });
         expect((await screen.findByText("/repos/graft")).closest("[data-id=\"repo-details-path\"]")).not.toBeNull();
-        expect(elementWithDataId("breadcrumb-page")?.textContent).toBe("Repo explorer");
+        expect(elementWithDataId("breadcrumb-page")?.textContent).toBe("Local");
         act(() => {
             elementWithDataId("left-sidebar-about-link")?.click();
         });

@@ -250,7 +250,7 @@ export function branchListItem(branch: IBranch): IListPaneItem {
 
 //
 // Shows the repo details pane, then the panes the user opens from it, starting at the top of the
-// page because the breadcrumb trail already names the page. It reads the first page of the repo's
+// page because the breadcrumb trail already names the repo. It reads the first page of the repo's
 // commits, newest first, when the Commits link opens the commit pane, and reads them afresh each
 // time the pane opens. It reads the next page when the commit list scrolls near the last commit
 // read, one page at a time, until the page that ends at the repo's first commit. The commit list

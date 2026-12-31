@@ -3,15 +3,15 @@
 #
 # Creates a test repo of the smoke test's own with a bare repo in the test's temporary directory as
 # its remote, and adds a commit to the remote from a second clone. Starts the real app with remote
-# control on and checks the toolbar is hidden while no repo is open. Opens the repo with the
-# welcome page's Open repo button and checks the toolbar sits between the breadcrumb trail and the
-# keyboard shortcuts button, moved right so the repo explorer page's whole trail shows, and centred
-# in the top bar on the About page, whose trail is short. Opens the commit pane and clicks Pull: it
-# checks the commit pane lists the commit pulled and the Git commands panel lists
-# `git pull --rebase`. Then it commits in
-# the test repo, adds a pre-push hook that waits for a file the test creates and clicks Push: it
-# checks the Push button shows its spinner while the hook waits, then that the remote has the
-# commit, the spinner has gone and the Git commands panel lists `git push`. See test.md.
+# control on and checks the toolbar is hidden while no repo is open. Opens the repo with the welcome
+# page's Open repo button and opens a commit's file, so the repo explorer page's trail is long. It
+# checks the toolbar sits between the breadcrumb trail and the keyboard shortcuts button, moved
+# right so the whole trail shows. On the About page, whose trail is short, it checks the toolbar is
+# centred in the top bar. Opens the commit pane and clicks Pull: it checks the commit pane lists the
+# commit pulled and the Git commands panel lists `git pull --rebase`. Then it commits in the test
+# repo, adds a pre-push hook that waits for a file the test creates and clicks Push: it checks the
+# Push button shows its spinner while the hook waits, then that the remote has the commit, the
+# spinner has gone and the Git commands panel lists `git push`. See test.md.
 #
 
 source "$(dirname "${BASH_SOURCE[0]}")/../lib/common.sh"
@@ -32,6 +32,7 @@ repo="$ZIGGY_TEST_DIR/repo"
 remote="$ZIGGY_TEST_DIR/remote.git"
 second="$ZIGGY_TEST_DIR/second"
 "$ZIGGY_SMOKE_APP_DIR/scripts/test/create-test-repo.sh" "$repo" || fail "could not create the test repo at $repo"
+local_hash="$(git -C "$repo" rev-parse HEAD)" || fail "could not read the test repo's newest commit"
 git init --quiet --bare --initial-branch=main "$remote" || fail "could not create the bare remote at $remote"
 git -C "$repo" remote add origin "$remote" || fail "could not add the remote to the test repo"
 git -C "$repo" push --quiet --set-upstream origin main || fail "could not push the test repo to its remote"
@@ -94,11 +95,17 @@ wait_for_element toolbar 30
 wait_for_element toolbar-pull 30
 wait_for_element toolbar-push 30
 
-# The repo explorer page's trail is longer than half the window has room for, so the toolbar moves
-# right to give it room, and the trail shows every step. The About page's trail is short, so the
-# toolbar is centred.
+# With a commit's file open the repo explorer page's trail is longer than half the window has room
+# for, so the toolbar moves right to give it room and the trail shows every step. The About page's
+# trail is short, so the toolbar is centred.
+open_commit_pane
+wait_for_element "commit-$local_hash" 30
+click "commit-$local_hash"
+wait_for_element changed-file-notes.txt 30
+click changed-file-notes.txt
+wait_for_text breadcrumb-pane-file "notes.txt" 30
 check_toolbar_between_trail_and_buttons
-wait_for_text breadcrumb-page "Repo explorer" 30
+wait_for_text breadcrumb-page "Local" 30
 wait_for_missing_element breadcrumb-collapsed 5
 open_sidebar_page about
 wait_for_text breadcrumb-page "About" 30

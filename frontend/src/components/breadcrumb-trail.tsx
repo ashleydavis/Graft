@@ -1,7 +1,8 @@
 //
-// The breadcrumb trail: the steps in the top bar from the repo to the page being shown and its open
-// panes, each one plain text or a drop-down of the pages it can switch to, with the steps between
-// the first and the last collapsed into one when the trail has too little room.
+// The breadcrumb trail: the steps in the top bar from the repo to the page being shown, or for the
+// repo explorer page's open panes, each one plain text or a drop-down of the pages it can switch
+// to, with the steps between the first and the last collapsed into one when the trail has too
+// little room.
 //
 
 import { faChevronDown, faChevronRight, faEllipsis, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
@@ -16,8 +17,8 @@ import { LabelTooltip } from "./tooltip";
 // owns the router, so the trail is given its steps and asks the layout to open a page.
 //
 export interface IBreadcrumbTrailProps {
-    // The steps, from the repo to the page being shown and, on the repo explorer page, its open
-    // panes.
+    // The steps, from the repo to the page being shown or, on the repo explorer page, one for each
+    // open pane.
     steps: ITrailStep[];
 
     // Opens the page at the path.
@@ -68,17 +69,17 @@ export interface ICollapsedStepsProps {
 }
 
 //
-// Shows the steps in order with a chevron between each, so the trail reads from the repo to the
-// page being shown, on one line in the room the top bar gives it. The trail is first drawn with
-// every step in full and none allowed to shrink, which React does before the window paints, so
-// each step can be measured. Then collapsedStepCount works out how many steps after the first to
-// collapse into one step that lists them, to fit the room measureRoom gives, and the trail keeps
-// the width of its steps, up to that room, as its least width, so the top bar makes room for it.
-// Its width never comes from its steps, so the steps drawn in full to be measured never widen the
-// top bar: only its least width does. When every step between the first and last is collapsed
-// the steps left may shrink, and a step with less room than its text is cut short with an
-// ellipsis. The trail measures itself again when its steps change and when the window changes
-// size, which zooming does too, so widening the window brings collapsed steps back.
+// Shows the steps in order with a chevron between each, so the trail reads from its first step to
+// the page or pane being shown, on one line in the room the top bar gives it. The trail is first
+// drawn with every step in full and none allowed to shrink, which React does before the window
+// paints, so each step can be measured. Then collapsedStepCount works out how many steps after the
+// first to collapse into one step that lists them, to fit the room measureRoom gives. The trail
+// keeps the width of its steps, up to that room, as its least width, so the top bar makes room for
+// it. Its width never comes from its steps, so the steps drawn in full to be measured never widen
+// the top bar: only its least width does. When every step between the first and last is collapsed
+// the steps left may shrink. A step with less room than its text is cut short with an ellipsis.
+// The trail measures itself again when its steps change and when the window changes size, which
+// zooming does too, so widening the window brings collapsed steps back.
 //
 export function BreadcrumbTrail({ steps, onNavigate, measureRoom }: IBreadcrumbTrailProps): JSX.Element {
     const navRef = useRef<HTMLElement>(null);

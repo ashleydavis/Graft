@@ -51,7 +51,7 @@ describe("useOpenRepoAction", () => {
         await screen.findByText("The repo explorer page");
         expect(elementWithDataId(container, "breadcrumb-repo")?.textContent).toBe("picked");
         expect(elementWithDataId(container, "breadcrumb-repo")?.getAttribute("aria-label")).toBe("/repos/picked");
-        expect(elementWithDataId(container, "breadcrumb-page")?.textContent).toBe("Repo explorer");
+        expect(elementWithDataId(container, "breadcrumb-page")?.textContent).toBe("Local");
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link")).not.toBeUndefined();
     });
 

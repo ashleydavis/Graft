@@ -6,8 +6,8 @@
 # left sidebar's links. It then starts the app again, with no repo open, and opens the repo
 # explorer page with Ctrl+1, which shows only the directory browser pane, browsing a directory of
 # the test's own kept in Graft's state file. It fails when the repo explorer page's own text holds
-# "Repo explorer" or "About", with a repo open and with none, because the breadcrumb trail names the
-# page.
+# "Repo explorer" or "About", with a repo open and with none, because the breadcrumb trail names its
+# panes.
 # See test.md.
 #
 
@@ -42,14 +42,14 @@ check_no_redundant_page_text() {
 start_app_on_start_page
 open_repo_with_button "$repo"
 open_sidebar_page repo-explorer
-wait_for_text breadcrumb-page "Repo explorer" 30
+wait_for_text breadcrumb-page "Local" 30
 wait_for_path repo-details-path "$repo" 30
 check_no_redundant_page_text
 open_sidebar_page about
 wait_for_text about-heading "About Graft" 30
 wait_for_text breadcrumb-page "About" 30
 open_sidebar_page repo-explorer
-wait_for_text breadcrumb-page "Repo explorer" 30
+wait_for_text breadcrumb-page "Local" 30
 wait_for_element repo-details-pane 30
 
 #
@@ -61,5 +61,5 @@ press_key CmdOrCtrl+1
 wait_for_element repo-explorer-page 30
 wait_for_text directory-browser-current "browse" 30
 wait_for_missing_element repo-details-pane 5
-wait_for_text breadcrumb-page "Repo explorer" 30
+wait_for_text breadcrumb-page "Local" 30
 check_no_redundant_page_text

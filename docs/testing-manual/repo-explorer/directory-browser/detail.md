@@ -29,12 +29,12 @@ On Windows, leave out the `chmod` line and step 6.
 ## Steps
 
 1. Wait for Graft's window to open on the welcome page. Check the left sidebar has a "Repo explorer" link, then click it.
-2. Check the repo explorer page shows one rounded card headed "Directories" with its border in the theme's blue primary colour, a Home directory button, an Up one directory button and the breadcrumbs of your home directory, the first time Graft runs, or of the directory browsed to last. Check the trail reads "Repo explorer" alone.
+2. Check the repo explorer page shows one rounded card headed "Directories" with its border in the theme's blue primary colour, a Home directory button, an Up one directory button and the breadcrumbs of your home directory, the first time Graft runs, or of the directory browsed to last. Check the trail reads "Local" alone.
 3. Click the breadcrumbs' first step, the root of the file system. Check "Reading…" shows briefly in place of the breadcrumbs, then the root's directories show as a tree. Go to `/tmp/graft/browse`: select `tmp` and press Enter, then do the same for `graft` and `browse`.
 4. Check the tree lists `locked-dir`, `plain-dir` and `test-repo`. Check `test-repo` shows the Git icon and a menu button at the row's end and the other two show the folder icon and no menu button.
 5. Click `plain-dir`. Check it is selected and no repo opens.
 6. Click the toggle beside `locked-dir`. Check the pane shows "Graft could not read the directory /tmp/graft/browse/locked-dir because Graft has no permission to read it. Give your user permission to read it, or choose another directory."
-7. Click `test-repo`. Check the repo details pane opens to the right of the directory browser pane with "Commits" selected and the commit pane opens to its right listing "Change the note", "Add the notes" and "Add the readme", with the blue border. Check the trail reads "test-repo", "Repo explorer", "Repo details", "Commits".
+7. Click `test-repo`. Check the repo details pane opens to the right of the directory browser pane with "Commits" selected and the commit pane opens to its right listing "Change the note", "Add the notes" and "Add the readme", with the blue border. Check the trail reads "Local", "test-repo", "Commits".
 8. Click "Change the note" and check the commit details pane opens further right.
 9. Click the menu button on the `test-repo` row and choose "Open in new window". Check a second Graft window opens on the repo explorer with `test-repo` open and its commits showing and this window still shows the commit details pane.
 10. Close the second window. Click the menu button on the `test-repo` row and choose "Open in this window". Check the repo opens afresh with its commits showing and no commit open.

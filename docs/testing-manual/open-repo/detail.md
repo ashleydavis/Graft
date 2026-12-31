@@ -34,9 +34,9 @@ bun run macos
 4. Choose "Open repo". Check the system folder picker opens, titled "Open repo".
 5. Cancel the picker. Check Graft still shows the welcome page with no repo open.
 6. Choose File, then "Open repo" again, and choose `/tmp/graft/test-repo`.
-7. Check the repo explorer page shows the repo details pane with the name "test-repo" and the path `/tmp/graft/test-repo`. Click its "Commits" link and check the commit pane shows the test repo's commits: "Change the note", "Add the notes" and "Add the readme". Check the trail reads "test-repo", "Repo explorer", "Repo details", then "Commits" and the left sidebar has a "Repo explorer" link.
+7. Check the repo explorer page shows the repo details pane with the name "test-repo" and the path `/tmp/graft/test-repo`. Click its "Commits" link and check the commit pane shows the test repo's commits: "Change the note", "Add the notes" and "Add the readme". Check the trail reads "Local", "test-repo", then "Commits" and the left sidebar has a "Repo explorer" link.
 8. Click "About" in the left sidebar, then "Repo explorer", then the repo details pane's "Commits" link. Check the same commits show without choosing the repo again.
-9. Choose File, then "Open repo", and choose `/tmp/graft/other-repo`. Check the trail reads "other-repo", "Repo explorer", then "Repo details", the repo details pane shows "other-repo" and, after a click on its "Commits" link, the commit pane lists that repo's commits.
+9. Choose File, then "Open repo", and choose `/tmp/graft/other-repo`. Check the trail reads "Local" then "other-repo", the repo details pane shows "other-repo" and, after a click on its "Commits" link, the commit pane lists that repo's commits.
 10. Choose File, then "Open repo", and choose a folder outside a Git repo, such as `/tmp`. Check an error toast shows "Git could not find the repo the folder is in:" with git's "fatal: not a git repository" under it and the repo details pane shows the folder. Click the repo details pane's "Commits" link and check the commit pane shows why git could not read it.
 11. Press Ctrl+O (Command+O on macOS). Check the folder picker opens, choose `/tmp/graft/test-repo` and check the repo explorer page shows the test repo in its repo details pane.
 12. From another terminal, make a folder holding a space inside the test repo and change a file at its root:

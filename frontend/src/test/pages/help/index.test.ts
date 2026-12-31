@@ -70,7 +70,7 @@ describe("HelpPage", () => {
         expect(section?.contains(heading)).toBe(true);
         expect(section?.querySelectorAll("dt")).toHaveLength(4);
         expectEntry(container, "help-left-sidebar", "Left sidebar", "Repo explorer is at the top while a repo is open. Help and About are at the bottom. The menu button at the left of the top bar shrinks the sidebar to its icons and expands it again.");
-        expectEntry(container, "help-breadcrumb-trail", "Breadcrumb trail", "The top bar shows the open repo and the page you are on. On the Help and About pages, click the page's name to switch between them.");
+        expectEntry(container, "help-breadcrumb-trail", "Breadcrumb trail", "The top bar shows the open repo and the page you are on. On the repo explorer it shows the open panes instead, starting with Local for the directory browser. On the Help and About pages, click the page's name to switch between them.");
         expectEntry(container, "help-file-menu", "File menu", "Open repo opens a local Git repo in the repo explorer. New window opens another Graft window on the welcome page.");
         expectEntry(container, "help-keyboard", "Keyboard", "Press Ctrl+/ to list Graft's keyboard shortcuts, such as the ones that open a repo and return to the repo explorer. It works in a text box too.");
     });

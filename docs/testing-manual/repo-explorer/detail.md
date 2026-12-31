@@ -144,7 +144,7 @@ env PATH=/tmp/graft/empty-path ./native/linux/zig-out/bin/graft
 
 1. Wait for Graft's window to open on the welcome page.
 2. Choose File, then "Open repo", and choose `/tmp/graft/test-repo`.
-3. Check the breadcrumb trail in the top bar ends with "Repo explorer" and the page starts with the repo details pane, alone, at its top. Click its "Commits" link and check the commit pane opens to its right with a list of the test repo's commits, newest first: "Change the note", "Add the notes" and "Add the readme", each with the author "Ada Author", its date and the first seven characters of its hash.
+3. Check the breadcrumb trail in the top bar reads "Local" then "test-repo" and the page starts with the repo details pane, alone, at its top. Click its "Commits" link and check the commit pane opens to its right with a list of the test repo's commits, newest first: "Change the note", "Add the notes" and "Add the readme", each with the author "Ada Author", its date and the first seven characters of its hash.
 4. Check the hashes match the ones `create-test-repo.sh` printed.
 5. Click "About" in the left sidebar and check the About page shows.
 6. Click "Repo explorer" in the left sidebar, then the repo details pane's "Commits" link, and check the commit pane shows the same commits.
@@ -157,7 +157,7 @@ env PATH=/tmp/graft/empty-path ./native/linux/zig-out/bin/graft
 13. Choose File, then "Open repo", and choose `/tmp/graft/empty-repo`. Click the "Commits" link and check the commit pane shows "There are no commits." in grey text, with no error row.
 14. Run `mkdir -p /tmp/graft/not-a-repo` in a terminal. Choose File, then "Open repo", and choose `/tmp/graft/not-a-repo`. Click the "Commits" link and check an error toast at the bottom left of the window and the commit pane's error row both show "Running git log failed, so the commits could not be read.". Click the toast's Dismiss button and check the toast closes and the error row stays.
 15. Close the window. Start Graft with `PATH` set to an empty directory, so no directory on Graft's `PATH` holds `git`, with the two commands at the end of "Start Graft" above. Open `/tmp/graft/test-repo` and click the "Commits" link. Check an error toast at the bottom left of the window shows "Graft could not find git on PATH. Install git, or add the directory that holds git to PATH, then start Graft again." and the commit pane's error row shows it too. Click the toast's Dismiss button. Click the "Changes" link and check an error toast shows the same text. Close the window.
-16. Start Graft again. Press Ctrl+1 (Cmd+1 on macOS) on the welcome page. Check the breadcrumb trail ends with "Repo explorer" and the page shows only the directory browser pane.
+16. Start Graft again. Press Ctrl+1 (Cmd+1 on macOS) on the welcome page. Check the breadcrumb trail reads "Local" alone and the page shows only the directory browser pane.
 17. Close the window.
 
 ## Expected result

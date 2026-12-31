@@ -75,8 +75,8 @@ start_app_on_start_page
 open_sidebar_page repo-explorer
 wait_for_element directory-browser-pane 30
 wait_for_text directory-browser-current "browse" 30
-wait_for_text breadcrumb-page "Repo explorer" 30
-wait_for_missing_element breadcrumb-pane-repo-details 5
+wait_for_text breadcrumb-page "Local" 30
+wait_for_missing_element breadcrumb-repo 5
 
 # The repo shows the Git icon and its menu. The directory that is not a repo shows the folder and
 # no menu.
@@ -103,7 +103,7 @@ wait_for_element repo-details-pane 30
 wait_for_text repo-details-name "test-repo" 30
 wait_for_element commit-pane 30
 wait_for_text commit-list "Add the readme" 30
-wait_for_text breadcrumb-pane-repo-details "Repo details" 30
+wait_for_text breadcrumb-repo "test-repo" 30
 wait_for_text breadcrumb-pane-commits "Commits" 30
 click "commit-$head_hash"
 wait_for_commit_heading "${head_hash:0:7}"
@@ -117,7 +117,7 @@ click repo-row-menu-open-new-window
 wait_for_missing_element repo-row-menu 30
 wait_for_window_text 2 repo-details-name "test-repo"
 wait_for_window_text 2 breadcrumb-pane-commits "Commits"
-wait_for_window_text 2 breadcrumb-page "Repo explorer"
+wait_for_window_text 2 breadcrumb-page "Local"
 wait_for_element commit-details 5
 wait_for_commit_heading "${head_hash:0:7}"
 

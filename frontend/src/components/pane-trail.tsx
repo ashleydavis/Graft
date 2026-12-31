@@ -10,7 +10,7 @@ import { ITrailStep } from "../lib/breadcrumb-trail";
 // What the layout gives the page it shows, so the page can put its open panes in the trail.
 //
 export interface IPaneTrailContext {
-    // Sets the steps that follow the page's own step in the trail, one per open pane, or none.
+    // Sets the steps that follow the repo's step in the trail, one per open pane, or none.
     setPaneSteps(steps: ITrailStep[]): void;
 }
 

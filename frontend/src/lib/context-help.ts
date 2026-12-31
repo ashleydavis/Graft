@@ -23,7 +23,7 @@ export interface IPageHelp {
     // The page's name in data-ids, such as "repo-explorer" in "help-repo-explorer".
     id: string;
 
-    // The page's name, as the left sidebar and the breadcrumb trail name it.
+    // The page's name, as the left sidebar names it.
     name: string;
 
     // What the page is for.

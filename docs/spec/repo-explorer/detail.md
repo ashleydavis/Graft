@@ -7,7 +7,7 @@ The repo explorer page starts with the directory browser pane (see [directory-br
 ## Behaviour
 
 - The left sidebar's "Repo explorer" link opens the repo explorer page, whether or not a repo is open. With no repo open the page shows the directory browser pane alone.
-- The breadcrumb trail shows the page's title, "Repo explorer", so the page starts with its panes. The title stands for the directory browser pane. After the title it has a step for each open pane, up to the rightmost, as [layout](../layout/detail.md) describes.
+- The breadcrumb trail has a step for each open pane, up to the rightmost, so the page starts with its panes. "Local" stands for the directory browser pane and the repo's name for the repo details pane, as [layout](../layout/detail.md) describes.
 - The page reads the open repo. Opening another repo shows that repo in its place, with only the repo details pane open, or with the commit pane as well when it is opened from the directory browser pane. While no repo is open the page shows the directory browser pane alone.
 - A smoke test opens its own test repo with the welcome page's "Open repo" button, as [open-repo](../open-repo/detail.md) describes.
 - `scripts/test/create-test-repo.sh` creates a test repo in a known state with a few commits, at `/tmp/graft/test-repo` or at the path given as its argument.
@@ -34,7 +34,7 @@ The repo explorer page starts with the directory browser pane (see [directory-br
 - [x] A Ziggy background task runs the `log` wrapper and delivers each parsed page to the UI.
 - [x] A repo explorer page on the TanStack router shows the commits as a list in its commit pane.
 - [x] The left sidebar links to the repo explorer page whether or not a repo is open.
-- [x] The breadcrumb trail shows the page's title and the page starts with its panes, the directory browser pane first.
+- [x] The breadcrumb trail names the open panes, "Local" for the directory browser pane first, then the repo's name for the repo details pane. The page starts with its panes, the directory browser pane first.
 - [x] The page reads the open repo, and a smoke test opens its own test repo with the welcome page's "Open repo" button.
 - [x] A script under `scripts/test/` creates the test repo in a known state with a few commits, at `/tmp/graft/test-repo` or at the path given as its argument.
 - [x] When no directory on `PATH` holds `git`, the commit pane, the commit details pane, the file pane and the changes pane show "Graft could not find git on PATH. Install git, or add the directory that holds git to PATH, then start Graft again." in an error toast.

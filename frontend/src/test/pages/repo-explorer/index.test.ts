@@ -608,7 +608,7 @@ describe("RepoExplorerPage", () => {
         expect(setActivePane).toHaveBeenLastCalledWith("directory-browser-pane");
     });
 
-    test("shows no page heading and no About link while no repo is open, because the breadcrumb trail names the page", async () => {
+    test("shows no page heading and no About link while no repo is open, because the breadcrumb trail names its panes", async () => {
         installFakeTaskZiggy();
         renderRepoExplorerPage(undefined);
         await screen.findByLabelText("Directory browser");
@@ -618,7 +618,7 @@ describe("RepoExplorerPage", () => {
         expect(screen.queryByText("About")).toBeNull();
     });
 
-    test("shows no page heading and no About link while a repo is open, because the breadcrumb trail names the page", async () => {
+    test("shows no page heading and no About link while a repo is open, because the breadcrumb trail names its panes", async () => {
         installFakeTaskZiggy();
         renderRepoExplorerPage("/repos/graft");
         await screen.findByText("/repos/graft");

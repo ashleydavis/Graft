@@ -4,7 +4,7 @@ Smoke test of the repo explorer's directory browser pane. It makes a directory o
 
 It checks:
 
-- The directory browser pane starts in `browse` and the trail ends with "Repo explorer" while no repo is open.
+- The directory browser pane starts in `browse` and the trail is "Local" alone while no repo is open.
 - The repo shows the Git icon and its menu and `plain-dir` shows the folder and no menu.
 - A click on `plain-dir` opens no repo.
 - Opening `locked-dir` in the tree shows why it cannot be read (on Linux and macOS, whose mode bits take away read permission).
