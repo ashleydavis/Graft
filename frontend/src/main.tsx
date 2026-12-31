@@ -13,6 +13,7 @@ import { AppTheme, systemDarkQuery } from "./components/app-theme";
 import { RepoProvider } from "./components/repo-context";
 import { isBackendTimingEvent, recordBackendTiming } from "./lib/backend-timings";
 import { startLongTaskCounting, takeLongTaskResult } from "./lib/long-tasks";
+import { startExperimentLog } from "./lib/experiment-log";
 import { recordPerfMark } from "./lib/perf-marks";
 import { IDocumentLike, installSplashScreen } from "./lib/splash";
 import { ITestCommand, ITestResult, measureScrollCommand, performTestCommand, runTaskCommand, testResultToJson } from "./lib/test-commands";
@@ -141,6 +142,7 @@ export function showSplashScreen(page: IDocumentLike | Document): void {
 //
 export function listenForTestCommands(search: string, page: Document): void {
     if (new URLSearchParams(search).get("testMode") === "1") {
+        startExperimentLog();
         //
         // The tasks that block the UI thread are counted from now on, so every performance run
         // can report how much of it kept the page from drawing.

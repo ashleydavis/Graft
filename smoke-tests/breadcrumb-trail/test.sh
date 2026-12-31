@@ -78,6 +78,9 @@ wait_for_element "commit-$head_hash" 30
 click "commit-$head_hash"
 wait_for_text breadcrumb-pane-commit "${head_hash:0:7}" 30
 wait_for_in_view breadcrumb-pane-commit 30
+if [ "${EXPERIMENT_WAIT_FOR_FILE:-0}" = "1" ]; then
+    wait_for_element changed-file-notes.txt 30
+fi
 click changed-file-notes.txt
 wait_for_text breadcrumb-pane-file "notes.txt" 30
 wait_for_in_view breadcrumb-pane-file 30
@@ -96,6 +99,9 @@ wait_for_element "commit-$head_hash" 30
 click "commit-$head_hash"
 wait_for_text breadcrumb-pane-commit "${head_hash:0:7}" 30
 wait_for_in_view breadcrumb-pane-commit 30
+if [ "${EXPERIMENT_WAIT_FOR_FILE:-0}" = "1" ]; then
+    wait_for_element changed-file-notes.txt 30
+fi
 click changed-file-notes.txt
 wait_for_text breadcrumb-pane-file "notes.txt" 30
 wait_for_in_view breadcrumb-pane-file 30
