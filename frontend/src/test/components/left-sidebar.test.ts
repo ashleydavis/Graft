@@ -1,7 +1,7 @@
 //
 // Tests the left sidebar: renders it expanded and minimised in a router with a welcome page, an
-// About page, a repo explorer page and a Help page and checks its width, which links it shows with
-// which labels, where they go and which one is highlighted.
+// About page, a repo explorer page and a Help page and checks its width, the room round its icons,
+// which links it shows with which labels, where they go and which one is highlighted.
 //
 
 import { act, render, screen } from "@testing-library/react";
@@ -77,7 +77,7 @@ describe("LeftSidebar", () => {
         const container = await renderLeftSidebar(false);
         const sidebar = elementWithDataId(container, "left-sidebar");
         expect(sidebar?.classList.contains("w-[260px]")).toBe(true);
-        expect(sidebar?.classList.contains("w-16")).toBe(false);
+        expect(sidebar?.classList.contains("w-[calc(var(--icon-lg)_+_var(--space-3)_+_var(--space-2)_*_2_+_1px)]")).toBe(false);
         expect(elementWithDataId(container, "left-sidebar-welcome-link-label")?.textContent).toBe("Welcome");
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link-label")?.textContent).toBe("Repo explorer");
         expect(elementWithDataId(container, "left-sidebar-help-link-label")?.textContent).toBe("Help");
@@ -87,7 +87,8 @@ describe("LeftSidebar", () => {
     test("narrows to a strip of icons with no names while minimised", async () => {
         const container = await renderLeftSidebar(true);
         const sidebar = elementWithDataId(container, "left-sidebar");
-        expect(sidebar?.classList.contains("w-16")).toBe(true);
+        expect(sidebar?.classList.contains("w-[calc(var(--icon-lg)_+_var(--space-3)_+_var(--space-2)_*_2_+_1px)]")).toBe(true);
+        expect(sidebar?.classList.contains("p-[var(--space-2)]")).toBe(true);
         expect(sidebar?.classList.contains("w-[260px]")).toBe(false);
         expect(elementWithDataId(container, "left-sidebar-welcome-link-label")).toBeUndefined();
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link-label")).toBeUndefined();
@@ -98,6 +99,31 @@ describe("LeftSidebar", () => {
         expect(elementWithDataId(container, "left-sidebar-help-link")?.querySelector("svg[data-icon=\"circle-question\"]")).not.toBeNull();
         expect(elementWithDataId(container, "left-sidebar-about-link")?.querySelector("svg[data-icon=\"circle-info\"]")).not.toBeNull();
         expect(sidebar?.textContent).toBe("");
+    });
+
+    test("centres each link's icon in a square the size of an icon button while minimised", async () => {
+        const container = await renderLeftSidebar(true);
+        for (const page of ["welcome", "repo-explorer", "help", "about"]) {
+            const link = elementWithDataId(container, `left-sidebar-${page}-link`);
+            expect(link?.classList.contains("px-[var(--space-3)]")).toBe(false);
+            expect(link?.classList.contains("py-[var(--space-1)]")).toBe(false);
+            const iconSquare = link?.firstElementChild;
+            expect(iconSquare?.classList.contains("size-[calc(var(--icon-lg)_+_var(--space-3))]")).toBe(true);
+            expect(iconSquare?.classList.contains("items-center")).toBe(true);
+            expect(iconSquare?.classList.contains("justify-center")).toBe(true);
+        }
+    });
+
+    test("puts each link's icon in a column before its name, with room round them, while expanded", async () => {
+        const container = await renderLeftSidebar(false);
+        for (const page of ["welcome", "repo-explorer", "help", "about"]) {
+            const link = elementWithDataId(container, `left-sidebar-${page}-link`);
+            expect(link?.classList.contains("px-[var(--space-3)]")).toBe(true);
+            expect(link?.classList.contains("py-[var(--space-1)]")).toBe(true);
+            const iconColumn = link?.firstElementChild;
+            expect(iconColumn?.classList.contains("w-[var(--space-6)]")).toBe(true);
+            expect(iconColumn?.classList.contains("justify-center")).toBe(false);
+        }
     });
 
     test("names each link in its label and tooltip, whether expanded or minimised", async () => {

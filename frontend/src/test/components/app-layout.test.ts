@@ -98,7 +98,7 @@ describe("AppLayout", () => {
         act(() => {
             elementWithDataId(container, "left-sidebar-toggle")?.click();
         });
-        expect(elementWithDataId(container, "left-sidebar")?.classList.contains("w-16")).toBe(true);
+        expect(elementWithDataId(container, "left-sidebar")?.classList.contains("w-[calc(var(--icon-lg)_+_var(--space-3)_+_var(--space-2)_*_2_+_1px)]")).toBe(true);
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link-label")).toBeUndefined();
         expect(elementWithDataId(container, "left-sidebar-toggle")?.getAttribute("aria-label")).toBe("Expand the left sidebar");
         act(() => {
@@ -162,7 +162,7 @@ describe("AppLayout", () => {
             savedState: Object.fromEntries(firstRun.stateWrites),
         }), "/repos/graft");
         await waitFor(() => {
-            expect(elementWithDataId(container, "left-sidebar")?.classList.contains("w-16")).toBe(true);
+            expect(elementWithDataId(container, "left-sidebar")?.classList.contains("w-[calc(var(--icon-lg)_+_var(--space-3)_+_var(--space-2)_*_2_+_1px)]")).toBe(true);
         });
         expect(elementWithDataId(container, "left-sidebar-repo-explorer-link-label")).toBeUndefined();
         expect(elementWithDataId(container, "right-sidebar-content")).not.toBeUndefined();
