@@ -5,72 +5,17 @@
 - Convert smoke tests to smoke so they run in parallel:
     - https://github.com/ashleydavis/smoker
 
-## Issue
-
-- Can't view diffs for for stage todo.md in Graft's project/ dir. 
-
-    ~/.local/share/au.com.codecapers.graft/logs/graft-2026-12-11T10-22-03-1276361.log:
-
-    [2026-12-11T10:22:23.095Z] [TOOL] == [Worker 1] git stderr ==
-    fatal: pathspec 'todo.md' did not match any files
-
-    [2026-12-11T10:22:23.095Z] [ERROR] [Worker 1] git add exited with an error, so the file was not staged.
-
-- The folder picker has quirky behaviour. You can't just be in the repo, you must be one level above it and pick the repo from the list for it to get the right directory.
-- Graft has quirky behaviour when opening a non-repo of a sub directory, it shows the changes but staging produces an error. Graft should allow a non-repo to be picked and opened.
-
 ## Now
 
-- Files list: Full paths: The truncation is terrible. It cuts of the first and the last so that we can't tell anything about file except the something in the middle of it's file path! Truncation of file names needs a proper rule in the project to make sure it doesn't happen again and this instance and other instances of file truncation must be fixed.
 - Panes: Draging the divider between panes shows very odd behaviour and needs to be fixed.
-- Panes: maximise/restore/collape/expand of a pane (eg file diff) causes a scroll all the way to the left. You need to remove all uneecessary, frustrating and annoying scrolls to the left that make Graft hard to use!
-- Clean up how the repo explorer page decides to scroll a pane into view (`frontend/src/pages/repo-explorer/index.tsx`, the  `useEffect` that calls `scrollPaneIntoView`). It lists every pane name one by one, so a new pane that is left off the list won't scroll into view, and it has a special case for the changed file's pane, whose name changes when the file is staged or unstaged. Give that pane one fixed name in `openPaneIds()` (`frontend/src/lib/pane-animation.ts`), as the commit file's pane has, then replace the list with `[...Object.values(paneIds), explorer.activePaneIndex]`. 
-  must still pass.
-- Use of JSON.stringify for React comparisons seems like an anti-pattern and should be removed.
-- Directory browser: It doesn't remember the expanded directrories or selected directory. Switching from directory browser to welcome screen and back to directory browser loses its place.
-- Commit pane: The file name and directory version of the file list doesn't use the table with header and columns.
-- Tables: Should be able to sort up and down by clicking in a header.
-- Badges: For tags, branches, etc: Hovering over one should produce a tooltip with full name and other details.
-- Directory browser: Double clicking a directory should expand or collapse it.
-- Commits/Tables: Clicking "Reset columns" causes the "Author" column to go off pane and there's no way to scroll  to see it. The table should support horizontal scrolling when columns go off screen. Also "Reset columns" should fit the columns to the pane width.
-- Tables: It would be good if the borders between columns could be a bit less bright or a bit transparent or something. Not the borders between column headers, but between columns themselves, they need to be downplayed a bit. The higlight of the entire border (header and column) is good, don't change that.
-- Changing between Commits panes seems to flicker. I think it's because you close one pane then leave it blank while the other pane loads showing nothing for a significant time. It's less noticable with other panes, but I'd like it fixed for all panes by only closing the previous pane when the new one has been fully loaded over the top of it.
-- Reduce merge conflicts again. infra-1 halved them (about one per two approved tickets on 2026-11-23, from about one per ticket before), but they still happen. The causes are in `docs/reducing-conflicts.md` under "Session of 2026-11-23".
-- Repo pane: show one "Branches" entry, not a list of every branch. Clicking it opens a Branches pane to its right that lists the branches. Opening a branch there shows its commit log.
-- Branches: moving through the branches with Up and Down updates the Branch Commits pane to show the newly selected branch's commits.
-- Branches: the Branch Commits pane's title names the branch with a "Branch" prefix, for example "Branch worktrees/git-interface-7", not the bare branch name.
-- Commits: moving between commits in the Commits pane with Up and Down makes a noticeable flash as the commit details pane changes from one commit to the next. Cross-fade from one commit's details to the next instead, with a smooth, fast, non-linear transition.
-- Repo pane: show one "Tags" entry, not a list of every tag. Clicking it opens a Tags pane to its right that lists the tags. The Tags pane has a close button. Opening a tag there shows its details.
-- Repo pane: clicking the Commits link or the Changes link (named Commit before the rename) opens its pane but leaves the repo details pane active. The newly opened pane must become the active pane.
-- Repo pane: moving between its items with Up and Down shows each item's pane to its right at once (Commits, Changes, Branches, Tags) without making it active: the repo details pane stays active. Enter opens the selected item's pane and makes it the active pane. A click on an item opens its pane and makes it the active pane.
-- Right sidebar: Git commands and Help are separate tabs, not one panel above the other.
-- Command palette: moving the highlight with Up and Down does not scroll the list, so the highlighted command can be below the visible area. Scroll the highlighted command into view as it moves.
-- Repo explorer: the rightmost pane touches the right edge of the Graft window. Leave a gap there, the same as the gap between panes.
-- Toolbar: add a Sync button next to Push and Pull that pulls and then pushes in one click.
-- Tree view: the hovered or selected row shows a focus button anchored to the right inside the row's hover or selection box.
-- Tree view: pressing A with a nested directory or file selected collapses the tree and hides the selected row, so the selection looks lost and the tree loses the keyboard focus. Pressing A again then does nothing until a top-level row is clicked. When A collapses the tree, select the top-level item above the selected item and keep the keyboard focus, so the next A expands the tree again and selects the item that was selected before.
-- Toasts: show toasts at the bottom middle of the window.
-- Commit details: moving between files in the commit's file list with Up and Down opens the newly selected file's diff in the file pane, also when no file pane was open. The keys spec (`docs/spec/repo-explorer/keys/detail.md`) says today that Up and Down open nothing while no file pane is open, so it needs correcting too.
-- Repo pane: give the repo details pane a close button that closes the repo. Closing it shows a toast with an Undo button that reopens the repo, in case it was closed by accident.
-- Breadcrumb trail: If we are displaying the name of the repo in the breadcrumb trail already I don't think we need to show `Repo explorer` there. Remove that. The name of repo is what represents the Repo pane. 
-- Directory browser: "Directories" should be called "Local filesystem".
-- Directory browser: Each directory / file needs the copy menu.
-- Directory browser: Show the Focus button on hover and selected item. Clicking it should drill down and make that directory the current root. There needs to be an Up button in the toolbar of the pane.
-- Directory browser: This should remember it's state when Graft is started. What directory was focused? Which directories expanded, collapsed and selected?
-- Repo/Commits: There is a flicker when chagning between Commits and different branches. What is need here is a quick but soft non-lineary cross fade between the different Commits panes with no "blank" part in between where nothing is shown. This should be the sane regardless of whether items or clicked or change with up/down keys. This should be the same for item click or selection change that causes a pane to change from one to another, so the same when changing between different commands, different files and everything else the user can change between. Mak sure you get all of them!
-- Horizontal/vertical scrollbars: Make it always be shown when there is something that can be scrolled. Hidden scrollbars are really annoying. Make sure it's 2x wider than it currently is by default and has a slight visual change on hover. Don't change the width on hover.
-- Left sidebar: This is too wide when collapsed with too much white space (border?) on left and right side.
-- Error toast: Errors that reference a log file should be a link that opens the log file.
-- Error log: Need a menu item that opens the current error log.
-- Directory browser: This doesn't appear to have an entry in the breadcrumb trail.
-- Breadcrumb trail: Selecting an entry should select (and scroll into view) the relevant pane.
 
 ## Code Review
 
 ## Later
 
 - Commits pane/Badges column: Badges are truncated even when a column is expanded wide enough to fit all of them. Don't truncate columns in tables unless they need to be.
-- Log: It would be good to have a log in a draw that slides up from the bottom. Toast messages should appear there. The log can be cleared when the repo changes. Toast messages can have a button that open the log and selects that message in the log. The log needs a clear button so the user can clear it out. Each message in the log needs a copy button. The log should be the same as messages in toasts, but if there's is more detail, log message could be expanded to show all the detail.
+- Log: It would be good to have a log in a draw that slides up from the bottom. Toast messages should appear there. The log can be cleared when the repo changes. Toast messages can have a button that open the log and selects that message in the log. The log needs a clear button so the user can clear it out. Each message in the log needs a copy button. The log should be the same as messages in toasts, but if there's is more detail, log message could be expanded to show all the detail. 
+- When a hook is running (e.g. a pre-commit hook running automated tests) there needs to be a progress indicator in the navbar, I should be able to get a tooltip that explains what's running. Clicking it should open the log so I can see what the hook script is outputting. There should be separate tabs in the log to show the regular Graft log and any hooks or separate operations that are running. Each operation (e.g. commit) should be cancellable from the tab in the log.
 - Commits: When searching it should search every aspect of a commit and not just the message, the description, the author and other aspects of the commit.
 - Selected: Pane when ever a pane is selected or focused, make sure it is scrolled fully into view. Same when minimizing/restoring or maximising/restoring a pane.
 - Pane titlebars: Double clicking should minimize the pan. Double clicking anywhere on the collapse pane should restore it.
