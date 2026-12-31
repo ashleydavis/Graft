@@ -6,7 +6,7 @@
 # presses Ctrl+C (Cmd+C on macOS) through the native app as a user does: on a selected commit, a
 # selected file in the commit details pane, a pane with no item selected and both lists of the
 # changes pane, then in the commit section's Summary box. After each press it pastes the clipboard
-# into the keyboard shortcuts overlay's search box, or back into the Summary box, and checks what
+# into the command palette's search box, or back into the Summary box, and checks what
 # was copied. See test.md.
 #
 
@@ -40,36 +40,20 @@ wait_for_value() {
 }
 
 #
-# Presses Ctrl+/ on the element with the data-id, with the key-down test command, because the
-# native app's press-key takes only Ziggy's shortcut syntax, which refuses `/` as a key. It sends a
-# keydown of Control first, as a user presses Control before `/`, because Graft opens or closes the
-# overlay once per press of Control. Usage: press_ctrl_slash <data-id>
-#
-press_ctrl_slash() {
-    local answer
-    answer="$(control "{\"command\":\"key-down\",\"dataId\":\"$1\",\"key\":\"Control\",\"ctrl\":true}")"
-    if [ "$(printf '%s' "$answer" | jq -r '.ok')" != "true" ]; then
-        fail "pressing Control on $1 failed: $answer"
-    fi
-    answer="$(control "{\"command\":\"key-down\",\"dataId\":\"$1\",\"key\":\"/\",\"ctrl\":true}")"
-    if [ "$(printf '%s' "$answer" | jq -r '.ok')" != "true" ]; then
-        fail "pressing Ctrl+/ on $1 failed: $answer"
-    fi
-}
-
-#
-# Pastes the clipboard into the search box of the keyboard shortcuts overlay, which Ctrl+/ on the
-# repo explorer page shows with the focus in that box, as a user does, and checks the box holds the text, so the test reads what
-# the copy key put on the clipboard. Escape then closes the overlay, which gives the focus back to
-# the repo explorer page. Usage: expect_clipboard <text>
+# Pastes the clipboard into the command palette's search box, which has the focus when Ctrl+Shift+P
+# opens the palette, and checks the box holds the text, so the test reads what the copy key put on
+# the clipboard. The palette is opened with press_key because press_key returns before the page has
+# acted on the key: a key pressed next arrives after the copy key, but a test command such as
+# key-down can arrive before it, and then nothing is copied. Escape closes the palette, which gives
+# the focus back to the repo explorer page. Usage: expect_clipboard <text>
 #
 expect_clipboard() {
-    press_ctrl_slash repo-explorer-page
-    wait_for_element shortcuts-overlay-search 30
+    press_key CmdOrCtrl+Shift+P
+    wait_for_element command-palette-search 30
     press_key CmdOrCtrl+V
-    wait_for_value shortcuts-overlay-search "$1"
+    wait_for_value command-palette-search "$1"
     press_key Escape
-    wait_for_missing_element shortcuts-overlay 30
+    wait_for_missing_element command-palette 30
 }
 
 start_app_on_start_page
@@ -116,12 +100,14 @@ press_key Down
 press_key CmdOrCtrl+C
 expect_clipboard "docs/new.txt"
 
-# In the Summary box, with docs/new.txt still selected in the changes pane, Ctrl+A and
-# Ctrl+C copy the text selected in the box. The test clears the box and Ctrl+V pastes the text back.
+# In the Summary box, with docs/new.txt still selected in the changes pane, Ctrl+A and Ctrl+C copy
+# the text selected in the box. The first Ctrl+V replaces the selected text with the copy and the
+# second adds the copy again, so the box holds the text twice only when it was copied. The test uses
+# no type_text after the copy key, because it can change the box before the copy happens.
 type_text commit-summary "Fix the copy key"
 focus_element commit-summary
 press_key CmdOrCtrl+A
 press_key CmdOrCtrl+C
-type_text commit-summary ""
 press_key CmdOrCtrl+V
-wait_for_value commit-summary "Fix the copy key"
+press_key CmdOrCtrl+V
+wait_for_value commit-summary "Fix the copy keyFix the copy key"
