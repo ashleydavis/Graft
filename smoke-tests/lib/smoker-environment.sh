@@ -36,11 +36,13 @@ esac
 #
 # Prints a path smk gave in the form the tests compare and write into files. On Windows smk writes
 # `\` between the parts of a path, which JSON and the shell read as an escape, so there it is
-# printed with `/`. Usage: smoker_path <path>
+# printed with `/`. smk's path can also hold a short name, such as `RUNNER~1` for `runneradmin`,
+# where Graft shows the full one, so there each short name is replaced with the full name.
+# Usage: smoker_path <path>
 #
 smoker_path() {
     if [ "$ZIGGY_SMOKE_PLATFORM" = "windows" ]; then
-        cygpath -m "$1"
+        cygpath --mixed --long-name "$1"
     else
         printf '%s\n' "$1"
     fi
