@@ -54,6 +54,13 @@ export function startExperimentLog(): void {
     }, {
         capture: true,
     });
+    const writeText = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = (text: string) => {
+        record(`writeText start ${JSON.stringify(text)} hasFocus=${document.hasFocus()}`, null);
+        const written = writeText(text);
+        written.then(() => record(`writeText done ${JSON.stringify(text)}`, null), (error: unknown) => record(`writeText REFUSED ${JSON.stringify(text)}: ${String(error)}`, null));
+        return written;
+    };
     for (const name of ["copy", "paste", "input"]) {
         window.addEventListener(name, event => {
             if (event.target === clipboardInput) {
@@ -68,7 +75,11 @@ export function startExperimentLog(): void {
                 return;
             }
             if (event.target !== delayInput) {
-                record(name, event.target);
+                let pasted = "";
+                if (event instanceof ClipboardEvent && name === "paste") {
+                    pasted = ` data=${JSON.stringify(event.clipboardData?.getData("text"))}`;
+                }
+                record(name + pasted, event.target);
             }
         }, {
             capture: true,

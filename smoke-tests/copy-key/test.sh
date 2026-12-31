@@ -36,6 +36,10 @@ wait_for_value() {
         sleep 1
         waited=$((waited + 1))
     done
+    echo "    page log: $(text_of experiment-log | tr ';' '\n')"
+    if [ "$ZIGGY_SMOKE_PLATFORM" = "macos" ]; then
+        echo "    the clipboard holds: $(pbpaste)"
+    fi
     fail "$1 held \"$shown\", not \"$2\""
 }
 
@@ -118,61 +122,11 @@ expect_clipboard "docs/new.txt"
 
 # In the Summary box, with docs/new.txt still selected in the changes pane, Ctrl+A and
 # Ctrl+C copy the text selected in the box. The test clears the box and Ctrl+V pastes the text back.
-#
-# Root cause experiment: the step above, repeated EXPERIMENT_ITERATIONS times in one app. EXPERIMENT_COPY_DELAY_MS holds back the
-# Copy action. EXPERIMENT_WAIT_FOR_COPY=1 waits until the page has seen the copy before the box is cleared. After each try the
-# page's own record of what happened, in order, is printed.
-#
-wait_for_log() {
-    local waited=0
-    while [ "$waited" -lt 200 ]; do
-        case "$(text_of experiment-log)" in
-            *"$1"*)
-                return 0
-                ;;
-        esac
-        sleep 0.05
-        waited=$((waited + 1))
-    done
-    fail "the page never recorded \"$1\": $(text_of experiment-log)"
-}
-iterations="${EXPERIMENT_ITERATIONS:-1}"
-failures=0
-type_text experiment-copy-delay "${EXPERIMENT_COPY_DELAY_MS:-0}"
-for iteration in $(seq 1 "$iterations"); do
-    if [ "$ZIGGY_SMOKE_PLATFORM" = "macos" ]; then
-        printf 'docs/new.txt' | pbcopy
-        type_text experiment-clipboard ""
-    else
-        type_text experiment-clipboard "docs/new.txt"
-    fi
-    wait_for_log "clipboard-set"
-    type_text commit-summary "Fix the copy key"
-    focus_element commit-summary
-    press_key CmdOrCtrl+A
-    press_key CmdOrCtrl+C
-    if [ "${EXPERIMENT_WAIT_FOR_COPY:-0}" = "1" ]; then
-        wait_for_log "ms copy in=commit-summary"
-    fi
-    type_text commit-summary ""
-    press_key CmdOrCtrl+V
-    waited=0
-    held="$(value_of commit-summary)"
-    while [ "$held" = "" ] && [ "$waited" -lt 100 ]; do
-        sleep 0.05
-        waited=$((waited + 1))
-        held="$(value_of commit-summary)"
-    done
-    if [ "$held" = "Fix the copy key" ]; then
-        echo "try $iteration ok"
-    else
-        failures=$((failures + 1))
-        echo "try $iteration FAILED: commit-summary held \"$held\", not \"Fix the copy key\""
-    fi
-    if [ "$held" != "Fix the copy key" ] || [ "$iteration" -le 2 ]; then
-        sleep 0.5
-        echo "    page log: $(text_of experiment-log)"
-    fi
-done
-echo "TRIES: $failures of $iterations failed"
-[ "$failures" -eq 0 ] || fail "$failures of $iterations tries held the wrong text"
+type_text commit-summary "Fix the copy key"
+focus_element commit-summary
+press_key CmdOrCtrl+A
+press_key CmdOrCtrl+C
+type_text commit-summary ""
+press_key CmdOrCtrl+V
+wait_for_value commit-summary "Fix the copy key"
+echo "    page log: $(text_of experiment-log | tr ';' '\n')"
