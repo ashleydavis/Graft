@@ -1,38 +1,38 @@
 {
     "startup": {
         "none": {
-            "splash:shown": 387,
-            "welcome:shown": 513,
-            "welcome:usable": 2925
+            "splash:shown": 518,
+            "welcome:shown": 702,
+            "welcome:usable": 3055
         }
     },
     "directory-browser": {
         "large": {
-            "directory-browser:rows-shown": 178,
-            "directory-browser:directory-rows-shown": 2533
+            "directory-browser:rows-shown": 378,
+            "directory-browser:directory-rows-shown": 3952
         }
     },
     "open-repo": {
         "small": {
-            "repo-details:shown": 214,
-            "commit-list:rows-shown": 484,
-            "commit-list:all-loaded": 485
+            "repo-details:shown": 285,
+            "commit-list:rows-shown": 610,
+            "commit-list:all-loaded": 610
         },
         "medium": {
-            "repo-details:shown": 225,
-            "commit-list:rows-shown": 468,
-            "commit-list:page-loaded": 6552
+            "repo-details:shown": 250,
+            "commit-list:rows-shown": 573,
+            "commit-list:page-loaded": 8715
         },
         "large": {
-            "repo-details:shown": 192,
-            "commit-list:rows-shown": 548,
-            "commit-list:page-loaded": 6819
+            "repo-details:shown": 279,
+            "commit-list:rows-shown": 640,
+            "commit-list:page-loaded": 8958
         }
     },
     "changes": {
         "small": {
-            "changes-pane:lists-shown": 134,
-            "changes-pane:lists-updated": 153
+            "changes-pane:lists-shown": 193,
+            "changes-pane:lists-updated": 238
         },
         "medium": {
             "changes-pane:lists-shown": 6262,
@@ -45,35 +45,35 @@
     },
     "scroll": {
         "large": {
-            "scroll:measured": 2504
+            "scroll:measured": 2512
         }
     },
     "select-commit": {
         "small": {
-            "commit-details:files-shown": 153,
-            "file-pane:diff-shown": 164
+            "commit-details:files-shown": 188,
+            "file-pane:diff-shown": 207
         },
         "medium": {
-            "commit-details:files-shown": 178,
-            "file-pane:diff-shown": 180
+            "commit-details:files-shown": 264,
+            "file-pane:diff-shown": 198
         },
         "large": {
-            "commit-details:files-shown": 170,
-            "file-pane:diff-shown": 178
+            "commit-details:files-shown": 259,
+            "file-pane:diff-shown": 205
         }
     },
     "switch-repo": {
         "small": {
-            "commit-list:rows-shown": 300,
-            "commit-list:all-loaded": 300
+            "commit-list:rows-shown": 367,
+            "commit-list:all-loaded": 367
         },
         "medium": {
-            "commit-list:rows-shown": 313,
-            "commit-list:page-loaded": 6810
+            "commit-list:rows-shown": 419,
+            "commit-list:page-loaded": 8650
         },
         "large": {
-            "commit-list:rows-shown": 324,
-            "commit-list:page-loaded": 7157
+            "commit-list:rows-shown": 389,
+            "commit-list:page-loaded": 8572
         }
     },
     "big-diff": {
@@ -83,13 +83,13 @@
     },
     "responsiveness": {
         "small": {
-            "commit-list:selection-shown": 19
+            "commit-list:selection-shown": 35
         },
         "medium": {
-            "commit-list:selection-shown": 32
+            "commit-list:selection-shown": 50
         },
         "large": {
-            "commit-list:selection-shown": 37
+            "commit-list:selection-shown": 53
         }
     }
 }
