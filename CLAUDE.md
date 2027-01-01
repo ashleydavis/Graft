@@ -29,6 +29,9 @@ See `docs/architecture.md` for the reasons.
 - On top of it are separate wrapper functions, one per operation as needed, such as `commit` and `clone`. The Git interface function and the wrappers are kept separate.
 - Git interfaces, abstractions and mocks are added only when a feature in Graft needs them, or when the developer explicitly asks for them.
 - A mock of the Git interface is built with it. Every unit test uses the mock, except the unit tests of the Git interface function, which check the Git interface works with real `git` on temporary repos.
+- HIGH PRIORITY: Never load the full data of a repo, such as all of its commits or one field of every commit, into memory, in the backend or the frontend. Read only the part that is needed, a page at a time. Loading it all is very bad for performance and the user experience.
+- HIGH PRIORITY: Never read a massive amount of data and throw most of it away to get a result, such as reading the whole history to keep one page of it. It is inefficient and very bad for performance. Read only the data that is needed.
+- HIGH PRIORITY: Never create derived data from a repo, such as a sort index, a cache or a copy of what git printed, unless the developer directly asks for it.
 - Expensive work runs in a Ziggy task on a worker thread, never on the backend's main thread or the UI thread.
 - Threads share no state and use no locks. They talk only by messages.
 - Several instances of Graft can run at once, for example on different virtual desktops. Each instance is a separate process with one window.
