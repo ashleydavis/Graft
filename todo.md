@@ -1,10 +1,5 @@
 # Todo
 
-## Immediate
-
-- Convert smoke tests to smoke so they run in parallel:
-    - https://github.com/ashleydavis/smoker
-
 ## Now
 
 - Panes: Draging the divider between panes shows very odd behaviour and needs to be fixed.
