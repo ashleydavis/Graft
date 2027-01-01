@@ -86,6 +86,18 @@ The enforced rule set is in `docs/rules/` (coding style, the style guide, testin
 - A rule says what every change must or must not do. Rules go in `docs/rules/`.
 - Documentation says how things work and how to use them (how to run, how to write a test, how a part fits together). It goes in the matching file under "Docs" above, never in `docs/rules/`. A major topic, such as performance testing, gets its own file in `docs/`, listed under "Docs".
 
+## Shortening names and paths
+
+These apply everywhere the UI shows a branch, tag, remote, worktree, file, directory or repo.
+
+- A name or path that fits shows in full. It is cut only when it does not fit, and worked out again when its room changes.
+- One shared function cuts every branch, tag and worktree name, and one shared function cuts every file name, directory name, repo name and path. Never cut one any other way, such as with CSS `truncate` or `text-ellipsis`.
+- Branch, tag and worktree names: the parts before the last `/`, such as `origin`, `feature` and `worktrees`, shorten first, from the left, each to its first letter and an ellipsis, as in `o…/f…/long-name`. The real name, after the last `/`, is cut in its middle only when it still does not fit.
+- Paths: the middle of the directory goes first. The start of the directory and the whole file name stay, as in `frontend/…/components/file-path.tsx`.
+- File names: cut only when too wide on their own, keeping the start and the extension, as in `a-long-na….tsx`.
+- Directory paths and repo paths: as for paths, with the last directory in the file name's place.
+- Whatever can be cut short has a tooltip with the full name or path, and copying always copies it in full.
+
 ## Communication style
 
 - Be simple and direct.
