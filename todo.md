@@ -6,23 +6,25 @@
 
 ## Multiple repos
 
-- Directory browser: Can we have it search several levels deep for repos and expand the tree to show them. Also make sure each repo is slightly bolder or brigher than other items in the tree so the repos stand out.
-- Graft must have a searchable list of recent repos.
-- A popup dialog to search and open repos. This has to be fast and keyboard driven. So hotkey (Ctrl+P) to show/hide (also Escape to hide). And up/down arrows to navigate. Type to search for a repo by name or description.
-- To show which repos are open, we just need an open repos section in the left side pane. Like vs code open editors.
-- Breadcrumb trail: The breadcrumb trail can also be used to switch between open repos by clicking on the repo name in the breadcrumb trail. This opens a drop down searachable list of open repos. A hotkey should also trigger that dropdown and it should be navigable and searchable using the keyboards. Search repos just by typing or by clicking the search button and typing in the search input.
+- We need to support multiple open repos. The list will be displayed in the left side bar like how open files are displayed in VS Code. There is no need for tabs I think. The list is what we use to see the current repo (it's higlighted) or change to an other open repo by clicking the item in the list. There will need to be a way to quick switch repos (e.g. ctrl + 1, 2, etc) and the user should be able to easily see the quick switch key. There will need to be a way to close the current repo (button and hotkey). Open repos should all have their state in memory.
+- Repo select dialog: A popup dialog to search and open repos. This has to be fast and keyboard driven. So hotkey (Ctrl+P) to show/hide (also Escape to hide). Enter to open the selected repo (or just switch if already open). And up/down arrows to navigate. Type to search for a repo by name or description. This should show open repos in one section. Recent repos in another section. Then automatically found repos under the home directory in an another section. Search for repos should not delay opening of this list and it should continue scanning while the dialog is open. While searching it should indicate that it is in progress. 
+- Also make the command pallete is navigable by the keyboard, up/down to navigate, escape to cancel, enter to execute selected action.
+- Breadcrumb trail and repo quick select: The breadcrumb trail can also be used to switch between open repos by clicking on the repo name in the breadcrumb trail. This opens a drop down searachable list of open repos. A hotkey should also trigger that dropdown and it should be navigable and searchable using the keyboards. Search repos just by typing or by clicking the search button and typing in the search input.
     - Clicking on the repo name should open the repo quick select dropdown dialog. 
-        - It shows recent repos, all repos it knows about, all repos in the currently authenticated GitHub account. 
         - It is in the center of the screen.
         - It is also triggered by shortcut key.
         - Escape to exit.
         - Arrows keys to navigate repos.
         - Type to trigger search mode and search for repos.
         - Enter to open a repo.
-- However multiple repos are handled, need to be able tear each one out to its own window when required.
+- However multiple repos are handled, need to be able tear each one out to its own window when required. Maybe just a button for now that pops a repo tab out to it's own window and removes it from the previous window. A duplicate instance button would be good as well (choose a better name for it) which opens a new instance of a repo in a new window, leaving it open in the previous window.
+
 
 ## Later
 
+- Directory browser: Can we have it search several levels deep for repos and expand the tree to show them. Also make sure each repo is slightly bolder or brigher than other items in the tree so the repos stand out.
+- Graft must have a searchable list of recent repos.
+- Repo select dialog: Also shows repos in GitHub (when that connection is added to the code).
 - Commits pane/Badges column: Badges are truncated even when a column is expanded wide enough to fit all of them. Don't truncate columns in tables unless they need to be.
 - Log: It would be good to have a log in a draw that slides up from the bottom. Toast messages should appear there. The log can be cleared when the repo changes. Toast messages can have a button that open the log and selects that message in the log. The log needs a clear button so the user can clear it out. Each message in the log needs a copy button. The log should be the same as messages in toasts, but if there's is more detail, log message could be expanded to show all the detail. 
 - When a hook is running (e.g. a pre-commit hook running automated tests) there needs to be a progress indicator in the navbar, I should be able to get a tooltip that explains what's running. Clicking it should open the log so I can see what the hook script is outputting. There should be separate tabs in the log to show the regular Graft log and any hooks or separate operations that are running. Each operation (e.g. commit) should be cancellable from the tab in the log.
