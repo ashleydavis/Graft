@@ -6,22 +6,9 @@
 
 ## Multiple repos
 
-- We need to support multiple open repos. The list will be displayed in the left side bar like how open files are displayed in VS Code. There is no need for tabs I think. The list is what we use to see the current repo (it's higlighted) or change to an other open repo by clicking the item in the list. There will need to be a way to quick switch repos (e.g. ctrl + 1, 2, etc) and the user should be able to easily see the quick switch key. There will need to be a way to close the current repo (button and hotkey). Open repos should all have their state in memory.
-- Repo select dialog: A popup dialog to search and open repos. This has to be fast and keyboard driven. So hotkey (Ctrl+P) to show/hide (also Escape to hide). Enter to open the selected repo (or just switch if already open). And up/down arrows to navigate. Type to search for a repo by name or description. This should show open repos in one section. Recent repos in another section. Then automatically found repos under the home directory in an another section. Search for repos should not delay opening of this list and it should continue scanning while the dialog is open. While searching it should indicate that it is in progress. 
-- Also make the command pallete is navigable by the keyboard, up/down to navigate, escape to cancel, enter to execute selected action.
-- Breadcrumb trail and repo quick select: The breadcrumb trail can also be used to switch between open repos by clicking on the repo name in the breadcrumb trail. This opens a drop down searachable list of open repos. A hotkey should also trigger that dropdown and it should be navigable and searchable using the keyboards. Search repos just by typing or by clicking the search button and typing in the search input.
-    - Clicking on the repo name should open the repo quick select dropdown dialog. 
-        - It is in the center of the screen.
-        - It is also triggered by shortcut key.
-        - Escape to exit.
-        - Arrows keys to navigate repos.
-        - Type to trigger search mode and search for repos.
-        - Enter to open a repo.
-- However multiple repos are handled, need to be able tear each one out to its own window when required. Maybe just a button for now that pops a repo tab out to it's own window and removes it from the previous window. A duplicate instance button would be good as well (choose a better name for it) which opens a new instance of a repo in a new window, leaving it open in the previous window.
-
-
 ## Later
 
+- Context menus: Items with actions require context menus. The first ticket should be to list items that have actions and to list their actions. This should be written to a doc for the human to review and decide next tickets. One item for branches and worktrees should be to open that items a new open repo or in a new Graft window.
 - Directory browser: Can we have it search several levels deep for repos and expand the tree to show them. Also make sure each repo is slightly bolder or brigher than other items in the tree so the repos stand out.
 - Graft must have a searchable list of recent repos.
 - Repo select dialog: Also shows repos in GitHub (when that connection is added to the code).
