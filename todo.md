@@ -4,7 +4,22 @@
 
 - Panes: Draging the divider between panes shows very odd behaviour and needs to be fixed.
 
-## Code Review
+## Multiple repos
+
+- Directory browser: Can we have it search several levels deep for repos and expand the tree to show them. Also make sure each repo is slightly bolder or brigher than other items in the tree so the repos stand out.
+- Graft must have a searchable list of recent repos.
+- A popup dialog to search and open repos. This has to be fast and keyboard driven. So hotkey (Ctrl+P) to show/hide (also Escape to hide). And up/down arrows to navigate. Type to search for a repo by name or description.
+- To show which repos are open, we just need an open repos section in the left side pane. Like vs code open editors.
+- Breadcrumb trail: The breadcrumb trail can also be used to switch between open repos by clicking on the repo name in the breadcrumb trail. This opens a drop down searachable list of open repos. A hotkey should also trigger that dropdown and it should be navigable and searchable using the keyboards. Search repos just by typing or by clicking the search button and typing in the search input.
+    - Clicking on the repo name should open the repo quick select dropdown dialog. 
+        - It shows recent repos, all repos it knows about, all repos in the currently authenticated GitHub account. 
+        - It is in the center of the screen.
+        - It is also triggered by shortcut key.
+        - Escape to exit.
+        - Arrows keys to navigate repos.
+        - Type to trigger search mode and search for repos.
+        - Enter to open a repo.
+- However multiple repos are handled, need to be able tear each one out to its own window when required.
 
 ## Later
 
@@ -14,7 +29,6 @@
 - Commits: When searching it should search every aspect of a commit and not just the message, the description, the author and other aspects of the commit.
 - Selected: Pane when ever a pane is selected or focused, make sure it is scrolled fully into view. Same when minimizing/restoring or maximising/restoring a pane.
 - Pane titlebars: Double clicking should minimize the pan. Double clicking anywhere on the collapse pane should restore it.
-- Directory browser: Can we have it search several levels deep for repos and expand the tree to show them. Also make sure each repo is slightly bolder or brigher than other items in the tree so the repos stand out.
 - Directory browser: Breadcrumb trail: Items should be clickable, showing a dropdown list of other options that is searchable.
 - About: Center it in the page.
 - Help: Center it in the page.
@@ -30,7 +44,6 @@
     - It falls back to polling for changes when file watchers are not working or the quota is reached.
     - It ignores very big directories such as `node_modules` and `.git`.
     - When the watcher notices new files and adds them to the unstaged or staged area, the selection does not change, so the user never loses their place.
-- Graft must have a searchable list of recent repos.
 - Graft needs built-in help that shows the user how to get started. The welcome page and Help page exist, but might need more work. Review them from a new user's point of view.
 - If the Graft config file is bad report the error as a toast message.
 - If the Graft state file is bad, delete it, create it again and report that the file was correcte d in a warning toast message.
@@ -106,22 +119,6 @@
 - Every piece of information Graft shows that can be copied (hashes, paths, names, messages, dates, Git commands and the like) has the style guide's copy button beside it.
 - Commits pane: End selects only the last commit loaded so far, and more commits then load after it. End should load the last page of commits and select the repo's very last commit. Home should do the same the other way: from the end of the list, it goes to the very first commit.
 - Commits pane: Page Up and Page Down move too far. Make each press move about half as many rows as it does now.
-
-## Handling multiple repos
-
-- A popup dialog to search and open repos. This has to be fast and keyboard driven. So hotkey (Ctrl+P) to show/hide (also Escape to hide). And up/down arrows to navigate. Type to search for a repo by name or description.
-- To show which repos are open, we just need an open repos section in the left side pane. Like vs code open editors.
-- Breadcrumb trail: The breadcrumb trail can also be used to switch between open repos by clicking on the repo name in the breadcrumb trail. This opens a drop down searachable list of open repos. A hotkey should also trigger that dropdown and it should be navigable and searchable using the keyboards. Search repos just by typing or by clicking the search button and typing in the search input.
-    - Clicking on the repo name should open the repo quick select dropdown dialog. 
-        - It shows recent repos, all repos it knows about, all repos in the currently authenticated GitHub account. 
-        - It is in the center of the screen.
-        - It is also triggered by shortcut key.
-        - Escape to exit.
-        - Arrows keys to navigate repos.
-        - Type to trigger search mode and search for repos.
-        - Enter to open a repo.
-- However multiple repos are handled, need to be able tear each one out to its own window when required.
-
 
 ## Performance
 
